@@ -1,0 +1,41 @@
+[project]
+name = "spatial-sam3"
+version = "0.1.0"
+description = "Diagnosing and repairing spatial grounding in SAM3"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.7",
+    "torchvision",
+    "sam3",
+    "numpy>=1.26,<2",
+    "pillow",
+    "pandas",
+    # sam3 pins numpy<2; newer pyarrow requires NumPy 2.
+    "pyarrow<22",
+    "pycocotools",
+    "tqdm",
+    # sam3 imports pkg_resources, removed in setuptools 81.
+    "setuptools<81",
+    # Undeclared sam3 runtime imports (model_builder also imports the video stack).
+    "einops",
+    "opencv-python-headless",
+    "psutil",
+    "scipy",
+    "hydra-core",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+sam3 = { git = "https://github.com/facebookresearch/sam3", rev = "7f473cfd983d5eb43040ff608f66bff0d7bdcb53" }
+
+# cu126 is the newest CUDA build that still ships Volta (sm_70) kernels.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

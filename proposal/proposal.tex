@@ -1,0 +1,215 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{pgfgantt}
+
+\definecolor{accent}{HTML}{1F5FAD}
+\definecolor{bad}{HTML}{C0392B}
+\definecolor{good}{HTML}{1E8449}
+\definecolor{muted}{HTML}{6B7280}
+
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{title}{fg=accent}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\color{muted}\insertframenumber/\inserttotalframenumber\hspace*{1.2em}\vspace*{0.6em}}
+
+% Visible placeholder, replace before presenting.
+\newcommand{\placeholder}[1]{\textcolor{bad}{[#1]}}
+
+\tikzset{
+  tree/.pic={
+    \fill[brown!60!black] (-0.07,0) rectangle (0.07,0.3);
+    \fill[green!45!black] (-0.4,0.25) -- (0.4,0.25) -- (0,1.15) -- cycle;
+  },
+  mask/.style={very thick, rounded corners=2pt},
+  stage/.style={draw=accent, very thick, rounded corners=3pt, fill=accent!6,
+    align=center, minimum height=1.3cm, text width=3.5cm, font=\small},
+  io/.style={draw=muted, rounded corners=3pt, align=center, font=\small, minimum height=0.8cm},
+  hyp/.style={align=center, text width=3.1cm, font=\scriptsize, text=muted},
+  flow/.style={-{Stealth[length=2.2mm]}, thick, muted},
+}
+
+% Two-tree scene; #1 = style of left box, #2 = style of right box ("none" to omit).
+\newcommand{\treescene}[2]{%
+  \draw[muted, rounded corners=2pt] (0,0) rectangle (3.6,1.6);
+  \fill[green!15] (0.02,0.02) rectangle (3.58,0.22);
+  \pic at (0.95,0.18) {tree};
+  \pic at (2.65,0.18) {tree};
+  \draw[#1] (0.45,0.12) rectangle (1.45,1.42);
+  \draw[#2] (2.15,0.12) rectangle (3.15,1.42);
+}
+
+\title{Where Does SAM3 Lose ``Left''?}
+\subtitle{Diagnosing and Repairing Spatial Grounding in SAM3\\[0.3em]
+  \small Investigation Track --- Proposal}
+\author{\placeholder{Team member 1 --- Student ID}\\\placeholder{Team member 2 --- Student ID}}
+\institute{\placeholder{Course name}}
+\date{November 3, 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------- 2
+\begin{frame}{Motivation and problem}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}
+        \item \textbf{SAM3} segments \emph{every} instance of a text concept.
+        \item Spatial qualifiers are ignored:\\
+          \texttt{the tree on the left} $\rightarrow$ \textcolor{bad}{both trees}.
+        \item Official fix, \textbf{SAM3 Agent}: an MLLM (Qwen3-VL-8B-Thinking) calls SAM3 as a tool and inspects masks.
+          Accurate, but several long generations per query, plus one MLLM call per candidate mask.
+      \end{itemize}
+      \vspace{0.6em}
+      \textbf{Question.} \emph{Where} inside SAM3 is the spatial information lost ---
+      and can a targeted fix recover SAM3 Agent's accuracy at SAM3's speed?
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[font=\scriptsize, anchor=south west] at (0,1.62) {SAM3: \texttt{the tree on the left}};
+        \treescene{mask, bad}{mask, bad}
+        \begin{scope}[yshift=-2.25cm]
+          \node[font=\scriptsize, anchor=south west] at (0,1.62) {Wanted};
+          \treescene{mask, good}{draw=none}
+        \end{scope}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 3
+\begin{frame}{Model under investigation: SAM3's text path}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[node distance=0.55cm]
+    \node[io] (prompt) {Prompt};
+    \node[stage, right=of prompt] (l1) {\textbf{L1} Text encoder\\CLIP-style, causal,\\32 tokens};
+    \node[stage, right=of l1] (l2) {\textbf{L2} Fusion encoder\\6 layers: image tokens\\cross-attend to text};
+    \node[stage, right=of l2] (l3) {\textbf{L3} DETR decoder\\200 queries + presence\\score = query $\cdot$ pooled text};
+    \node[io, right=of l3] (masks) {Masks};
+    \node[io, below=1.0cm of l1] (img) {Image $\rightarrow$ vision encoder};
+
+    \draw[flow] (prompt) -- (l1);
+    \draw[flow] (l1) -- (l2);
+    \draw[flow] (l2) -- (l3);
+    \draw[flow] (l3) -- (masks);
+    \draw[flow] (img.east) -| (l2.south);
+
+    \node[hyp, above=0.15cm of l1] {spatial words not\\encoded distinctly?};
+    \node[hyp, above=0.15cm of l2] {spatial words ignored\\by image cross-attention?};
+    \node[hyp, above=0.15cm of l3] {pooled text + independent\\scores cannot compare objects?};
+
+    \node[draw=bad, dashed, thick, rounded corners=3pt, inner sep=4pt, align=center, font=\small,
+      fit={($(l1.west |- img.south)+(0,-0.35)$) ($(l3.east |- img.south)+(0,-1.05)$)}] (l4) {};
+    \node[font=\small] at (l4.center) {\textbf{L4} Training objective: rewards returning \emph{every} instance of the concept?};
+  \end{tikzpicture}}
+
+  \vspace{0.4em}
+  {\small 848M-parameter detector--tracker; we study the image detector. Four candidate failure locations, L1--L4.}
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Analysis plan}
+  \footnotesize
+  Run at every stage boundary (text tokens, fused memory, decoder queries, pooled prompt, scores):\par\vspace{0.3em}
+  \begin{tabular}{@{}L{0.30\textwidth}L{0.44\textwidth}L{0.20\textwidth}@{}}
+    \toprule
+    \textbf{Experiment} & \textbf{Question} & \textbf{Signal}\\
+    \midrule
+    (a) Prompt sensitivity & Any change for \texttt{X} / \texttt{X on the left} / \texttt{X on the right}? & score shift\\
+    (b) Counterfactual sim.\ + probes & Where do \emph{left} and \emph{right} become indistinguishable? & probe accuracy\\
+    (c) Activation patching & Which stage's features flip the output? & flip rate\\
+    (d) Component-isolated LoRA & Which part, tuned alone, recovers the most? & dev gIoU gain\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \small
+  \begin{itemize}
+    \item \textbf{Verdict:} a location is accepted when $\ge 2$ experiments agree.
+    \item \textbf{Fix:} redesign that component (e.g.\ token-level scoring, a relational query module with box geometry, or a referring loss) $\rightarrow$ \textbf{SAM3-Sp}.
+    \item \textbf{Control:} SAM3 fine-tuned on the same data \emph{without} the redesign separates architecture from data.
+    \item \textbf{Reference:} a fast selector --- geometry rules + Laya Vision reranker distilled from SAM3 Agent.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 5
+\begin{frame}{Expected results and evaluation plan}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Evaluation}
+      \begin{itemize}\small
+        \item \textbf{Data:} spatial subsets of RefCOCO / RefCOCO+ / RefCOCOg and Ref-L4; hand-labeled failure set; SAM3 Agent synthetic test split.
+        \item \textbf{Metrics:} gIoU (primary), cIoU, Acc@0.5, prompt sensitivity, latency on one V100.
+        \item \textbf{Baselines:} SAM3, SAM3 Agent, same-data fine-tune.
+        \item \textbf{Gap closure:}
+          $G = \dfrac{\mathrm{gIoU}_{\text{ours}} - \mathrm{gIoU}_{\text{SAM3}}}{\mathrm{gIoU}_{\text{Agent}} - \mathrm{gIoU}_{\text{SAM3}}}$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Expected results}
+      \begin{itemize}\small
+        \item Diagnosis localizes the failure to one or more of L1--L4, backed by $\ge 2$ experiments.
+        \item SAM3-Sp beats SAM3 on every RefCOCO/+/g spatial split, and beats the same-data control.
+        \item Best pipeline: $G \ge 0.70$ while running $\ge 5\times$ faster than SAM3 Agent.
+        \item Deliverables: CLI, reproducible evaluation scripts, diagnosis study, report.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 6
+\begin{frame}{Timetable and division of work}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{ganttchart}[
+      hgrid, vgrid={*1{draw=black!15}},
+      x unit=1.3cm, y unit chart=0.4cm, y unit title=0.5cm,
+      title label font=\small, bar label font=\small, milestone label font=\small\bfseries,
+      bar height=0.6, bar/.append style={fill=accent!70, draw=none},
+      milestone/.append style={fill=bad, draw=none},
+    ]{1}{9}
+    \gantttitle{Development ($\sim$4 weeks)}{4}\gantttitle{Buffer}{2}\gantttitle{Wrap-up}{3}\\
+    \gantttitle{11/04}{1}\gantttitle{11/11}{1}\gantttitle{11/18}{1}\gantttitle{11/25}{1}%
+    \gantttitle{12/02}{1}\gantttitle{12/09}{1}\gantttitle{12/16}{1}\gantttitle{12/23}{1}\gantttitle{12/30}{1}\\
+    \ganttbar{V100 setup, data, (a) sensitivity}{1}{1}\\
+    \ganttbar{Baselines + Agent labels}{1}{2}\\
+    \ganttbar{(b)(c)(d) Probes, patching, LoRA}{2}{2}\\
+    \ganttmilestone{Diagnosis verdict}{2}\\
+    \ganttbar{Redesign + train SAM3-Sp}{3}{4}\\
+    \ganttbar{Selector reference}{2}{4}\\
+    \ganttbar{Full eval, ablations}{4}{4}\\
+    \ganttbar{Fix failed gates, iterate}{5}{6}\\
+    \ganttbar{Final slides}{6}{7}\\
+    \ganttmilestone{Final presentation 12/17}{7}\\
+    \ganttbar{Final report + code}{7}{9}\\
+    \ganttmilestone{Due 1/3}{9}
+  \end{ganttchart}}
+
+  \vspace{0.5em}
+  \footnotesize
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Workstream} & Data + eval & Diagnosis & SAM3-Sp redesign & Selector reference & Report\\
+    \textbf{Owner} & \placeholder{Name} & \placeholder{Name} & \placeholder{Name} & \placeholder{Name} & \placeholder{All}\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3em}
+  {\scriptsize\color{muted}Compute: $\le$ 2 V100s (Slurm, \texttt{art2})}
+\end{frame}
+
+\end{document}

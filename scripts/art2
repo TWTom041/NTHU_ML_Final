@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Run a command on art2 inside the project environment.
+#   GPUS=1 CPUS=8 MEM=32G TIME=60 scripts/art2 uv run python -m spatial_sam3.smoke
+# Always request explicit memory: the partition default is the whole node, which
+# would block every other job on art2.
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+gres=()
+if [[ "${GPUS:-0}" -gt 0 ]]; then
+  if [[ "${GPUS}" -gt 2 ]]; then
+    echo "cluster limit: at most 2 GPUs on art2" >&2
+    exit 1
+  fi
+  gres=(--gres="gpu:${GPUS}")
+fi
+cmd=$(printf '%q ' "$@")
+exec srun -p gpu -w art2 "${gres[@]}" -c "${CPUS:-8}" --mem="${MEM:-32G}" -t "${TIME:-60}" \
+  bash -c "source '$repo/scripts/env.sh' && cd '$repo' && $cmd"

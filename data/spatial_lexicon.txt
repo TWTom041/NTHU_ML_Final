@@ -1,0 +1,74 @@
+# Spatial lexicon v1. Format: <relation_type> <TAB> <phrase>
+# Matching is case-insensitive on word boundaries. When an expression matches
+# several types, the type with the highest priority wins:
+#   relative > ordinal > absolute
+# so "second from left" is ordinal and "cup left of the laptop" is relative.
+# Size ("bigger") and depth ("closest", "far") words are out of scope.
+# `exclude` phrases are removed before matching (non-spatial uses of spatial words).
+
+exclude	tank top
+exclude	tube top
+exclude	crop top
+exclude	top hat
+exclude	first base
+
+relative	next to
+relative	beside
+relative	besides
+relative	near
+relative	nearby
+relative	behind
+relative	in front of
+relative	above
+relative	below
+relative	under
+relative	underneath
+relative	beneath
+relative	between
+relative	in between
+relative	on top of
+relative	left of
+relative	right of
+relative	across from
+relative	against
+relative	inside
+relative	closest to
+relative	nearest to
+
+ordinal	first
+ordinal	second
+ordinal	third
+ordinal	fourth
+ordinal	fifth
+ordinal	1st
+ordinal	2nd
+ordinal	3rd
+ordinal	4th
+ordinal	5th
+ordinal	last
+ordinal	leftmost
+ordinal	rightmost
+ordinal	topmost
+ordinal	bottommost
+ordinal	left most
+ordinal	right most
+ordinal	far left
+ordinal	far right
+ordinal	from left
+ordinal	from right
+ordinal	from the left
+ordinal	from the right
+ordinal	from top
+ordinal	from bottom
+ordinal	from the top
+ordinal	from the bottom
+
+absolute	left
+absolute	right
+absolute	top
+absolute	bottom
+absolute	upper
+absolute	lower
+absolute	center
+absolute	centre
+absolute	middle
