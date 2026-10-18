@@ -126,7 +126,22 @@ Gates, failure buckets, and the symptom → probe → fix catalog are defined in
 - V100 (sm70): no bf16, no FlashAttention 2/3 → fp16/fp32 only.
 - SAM3 is 848M parameters; Track B fine-tuning fits ≤ 2 V100s via frozen vision encoder, LoRA, and activation checkpointing as needed.
 - Python 3.12 (SAM3 requirement), managed with `uv`; PyTorch **cu126** wheels (cu128 wheels drop Volta from PyTorch 2.11).
+- SAM3 Agent's MLLM (Qwen3-VL-8B-Thinking) is served by vLLM 0.19.1 from the separate `agent_server/` uv project — the last vLLM wheel that runs on Volta.
+
+## Running
+
+`/home` is NFS-shared and nearly full, so the venvs, caches, datasets, and checkpoints live on art2's local disk (`/var/tmp/twtom/ml_final`, configured in `scripts/env.sh`). Every command goes through `scripts/art2`, which runs it on art2 inside the project environment:
+
+```bash
+CPUS=8 MEM=16G scripts/art2 uv sync                                          # environment
+scripts/art2 uv run python -m spatial_sam3.data.prepare                       # subsets, splits, leakage check
+GPUS=1 MEM=48G scripts/art2 uv run python -m spatial_sam3.experiments.g0_precision
+GPUS=1 MEM=48G scripts/art2 uv run python -m spatial_sam3.experiments.baseline_dev
+TIME=240 scripts/agent_job.sh --per-cell 3 --concurrency 4 --tag pilot      # SAM3 Agent (2 GPUs)
+```
+
+SAM3 weights: `sam3.pt` from the ModelScope mirror of `facebook/sam3` (sha256 identical to Hugging Face); the Hugging Face repo is gated.
 
 ## Status
 
-Early setup. Completion criteria: [SPEC.md](SPEC.md).
+Week 1 in progress: environment, data, plain-SAM3 baseline, and diagnosis experiment B1(a) done. Running log and findings: [experiments/LOG.md](experiments/LOG.md). Completion criteria: [SPEC.md](SPEC.md).

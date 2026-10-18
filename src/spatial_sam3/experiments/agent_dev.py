@@ -1,0 +1,103 @@
+"""SAM3 Agent on a stratified sample of dev spatial expressions (gate G2 teacher precision,
+Agent gIoU vs plain SAM3 on the same expressions, latency and MLLM call counts).
+
+Needs a running agent_server; use scripts/agent_job.sh, which starts it on one GPU and runs
+this module on the other:
+
+    scripts/agent_job.sh --per-cell 4 --concurrency 4 --tag pilot
+"""
+
+import argparse
+import json
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+import pandas as pd
+import torch
+
+from spatial_sam3.agent_runner import AgentRunner
+from spatial_sam3.data import refcoco, splits
+from spatial_sam3.masks import iou
+from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
+from spatial_sam3.sam3_runner import Sam3Runner
+
+SEED = 0
+MATCH_IOU = 0.5
+
+
+def stratified_sample(per_cell: int) -> pd.DataFrame:
+    df = refcoco.load_expressions()
+    dev = df[(df["split"] == "train") & df["image_id"].isin(splits.read_split("dev")) & df["relation"].notna()]
+    return (
+        dev.sample(frac=1.0, random_state=SEED)
+        .groupby(["dataset", "relation"])
+        .head(per_cell)
+        .reset_index(drop=True)
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--per-cell", type=int, required=True, help="expressions per dataset x relation cell")
+    parser.add_argument("--concurrency", type=int, default=4)
+    parser.add_argument("--server-url", default="http://127.0.0.1:8001/v1")
+    parser.add_argument("--tag", required=True)
+    args = parser.parse_args()
+
+    sample = stratified_sample(args.per_cell)
+    baseline = {r["sent_id"]: r for r in json.loads((RESULTS_DIR / "baseline_dev.json").read_text())}
+    agent = AgentRunner(Sam3Runner(amp_dtype=torch.float16), args.server_url)
+    run_dir = ML_ROOT / "agent_runs" / args.tag
+
+    def evaluate(r) -> dict:
+        out = agent.run(str(refcoco.image_path(r.file_name)), r.sentence, run_dir / str(r.sent_id))
+        gt = refcoco.decode_mask(r.segmentation, r.height, r.width)
+        pred = np.logical_or.reduce(out["masks"]) if out["masks"] else np.zeros_like(gt)
+        record = {
+            "sent_id": int(r.sent_id),
+            "dataset": r.dataset,
+            "relation": r.relation,
+            "sentence": r.sentence,
+            "status": out["status"],
+            "num_masks": len(out["masks"]),
+            "iou": iou(pred, gt),
+            "sam3_iou": baseline[int(r.sent_id)]["iou_top"],
+            "num_mllm_calls": out["num_mllm_calls"],
+            "mllm_seconds": out["mllm_seconds"],
+            "seconds": out["seconds"],
+        }
+        print(json.dumps(record), flush=True)
+        return record
+
+    with ThreadPoolExecutor(args.concurrency) as pool:
+        records = list(pool.map(evaluate, sample.itertuples(index=False)))
+
+    df = pd.DataFrame(records)
+    ok = df[df["status"] == "ok"]
+    summary = {
+        "n": len(df),
+        "ok_rate": float((df["status"] == "ok").mean()),
+        "agent_gIoU": float(df["iou"].mean()),
+        "sam3_gIoU_same_expressions": float(df["sam3_iou"].mean()),
+        "agent_acc@0.5 (teacher precision)": float((df["iou"] >= MATCH_IOU).mean()),
+        "sam3_acc@0.5_same_expressions": float((df["sam3_iou"] >= MATCH_IOU).mean()),
+        "mean_mllm_calls": float(ok["num_mllm_calls"].mean()) if len(ok) else None,
+        "median_seconds_concurrent": float(df["seconds"].median()),
+        "concurrency": args.concurrency,
+        "by_relation": {
+            rel: {
+                "n": len(g),
+                "agent_gIoU": float(g["iou"].mean()),
+                "sam3_gIoU": float(g["sam3_iou"].mean()),
+            }
+            for rel, g in df.groupby("relation")
+        },
+        "errors": df.loc[df["status"] != "ok", "status"].value_counts().to_dict(),
+    }
+    out_path = RESULTS_DIR / f"agent_dev_{args.tag}.json"
+    out_path.write_text(json.dumps({"summary": summary, "records": records}, indent=2))
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

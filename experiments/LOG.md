@@ -67,7 +67,7 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 ## 2026-10-19 · Track B · Plain SAM3 baseline on dev, failure buckets
 
-- Config: `spatial_sam3.experiments.baseline_dev`, fp16, all 9,865 dev spatial expressions + 2,000 non-spatial dev expressions; prediction = top-1 query. Full table: `results/baseline_dev.md`.
+- Config: `spatial_sam3.experiments.baseline_dev`, fp16, all 7,865 dev spatial expressions + 2,000 non-spatial dev expressions; prediction = top-1 query. Full table: `results/baseline_dev.md`.
 - Result (gIoU / Acc@0.5; top-1 wrong-instance rate; thresholded "nothing" and "referent + others" rates):
 
   | dataset | relation | n | gIoU | Acc@0.5 | wrong instance | @0.5 nothing | @0.5 over-select |
@@ -87,3 +87,65 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
   1. **Absolute expressions are not the weak spot** (RefCOCO gIoU 0.660 vs 0.596 non-spatial). **Ordinal and relative are**: gIoU −0.10 to −0.30 vs absolute, driven by picking the wrong instance of the right category (21–42%, 54% on RefCOCO+'s 33 ordinal expressions).
   2. At SAM3's 0.5 threshold, the dominant user-facing outcome is **nothing returned** (45–69%); over-selection (referent + same-category others) is 11–24%.
 - Decision: the project's gap is relational/ordinal grounding and score calibration under referring prompts. This is consistent with L3 (independent per-query scoring against one pooled prompt cannot compare objects) and with L4. B1(b)–(d) concentrate on relative/ordinal dev expressions; Track A rules matter mainly for ordinal.
+
+## 2026-10-19 · Shared · G0 Environment — SAM3 Agent serving on V100
+
+- vLLM ≥ 0.21 wheels have no sm_70 kernels and no cu126 wheels are published; art2 has no usable `nvcc` for a source build. **vLLM 0.19.1** (pinned to torch 2.10.0+cu128, the last cu128 torch with Volta kernels) runs. Separate uv project `agent_server/` with its own venv (`$AGENT_VENV`).
+- First attempt failed: torch.compile (Inductor) crashed during vLLM's profiling run (`Permission denied: 'nvcc'`). Fix: `--compilation-config '{"mode": 0, "cudagraph_mode": "FULL_DECODE_ONLY"}'` (no Inductor, CUDA graphs for decode).
+- Qwen3-VL-8B-Thinking, fp16, TP 1, max length 32,768, prefix caching: 16.6 GiB weights, 57,744-token KV cache (1.76 concurrent full-length requests), TRITON_ATTN backend (FlashAttention 2 needs sm80), ~38–40 tok/s single-stream decode. One thinking answer to a simple image question: 1,514 tokens, 40 s.
+- Job layout (`scripts/agent_job.sh`): 2 GPUs on art2, vLLM on the first, SAM3 + agent loop (official `agent_core`, unchanged) on the second. SAM3 calls are serialized; several sessions share vLLM.
+
+## 2026-10-19 · Shared · SAM3 Agent pilot on dev · G2 teacher precision **FAIL (preliminary)**
+
+- Config: `scripts/agent_job.sh --per-cell 3 --concurrency 4 --tag pilot`; 27 dev spatial expressions (3 per dataset × relation cell), official `agent_core` loop, Qwen3-VL-8B-Thinking (vLLM fp16, 1 V100), SAM3 fp16 on the other V100, `max_tokens` 4096 (sam3 default). Result: `results/agent_dev_pilot.json`.
+- Fix during the run: the sam3 wheel does not package `sam3/agent/system_prompts/*.txt`; `ensure_system_prompts()` fetches them from the pinned commit (66,050 + 5,851 bytes).
+- Result:
+
+  | | SAM3 Agent | plain SAM3 (same expressions) |
+  |---|---:|---:|
+  | gIoU | 0.509 | 0.474 |
+  | Acc@0.5 (teacher precision) | 0.593 | 0.556 |
+  | MLLM calls / query | 2.92 mean, max 22 | — |
+  | seconds / query, 4 concurrent sessions | 159 median, max 1,200 | ~0.2 |
+  | agent errors | 2 / 27 (invalid tool JSON; missing verdict) | — |
+
+- Observations: the Agent fixes several ordinal/relative failures (`last giraffe in line` 0.00 → 0.83, `far right dog …` 0.00 → 0.79, `urinal near window` 0.02 → 0.80) and breaks one (`the third portapotty on the cart` 0.95 → 0.00).
+- Hypothesis for G2 failure: an 8B thinking MLLM is a weak teacher; the published SAM3 Agent gains use much larger MLLMs. Not yet probed.
+- Decisions:
+  1. Per the §5.3 catalog ("errors match teacher mistakes"): Track B and LV-ft training use **RefCOCO train GT** where it exists; Agent labels only where they agree with GT.
+  2. The gap-closure metric $G$ has a small denominator if the Agent's gain over SAM3 stays ≈ +0.035 gIoU. A larger Agent dev run (≥ 200 expressions) is needed before relying on $G$; raised with the user.
+
+## 2026-10-19 · Track B · B1(c) activation patching — plain SAM3
+
+- Config: `spatial_sam3.experiments.b1c_patching`, fp16, B1(a) cases, prompts `the X on the left/right` and `the X at the top/bottom`. The prompt reaches the output via E (text → fusion encoder → memory), D (text → decoder cross-attention + presence), S (text → `DotProductScoring` pooled prompt). 2×2×2 factorial: each route takes its text from the first or second prompt. Margin = class-logit difference between the two extreme instances' matched queries. Result: `results/b1c_patching.md`.
+- Result (medians over cases whose margin changes by > 0.5 logit: 184 horizontal, 176 vertical):
+
+  | route | sufficiency (h / v) | necessity (h / v) |
+  |---|---:|---:|
+  | E, text → fusion encoder | 0.996 / 1.002 | 1.001 / 0.973 |
+  | D, text → decoder | −0.001 / 0.004 | 0.004 / 0.002 |
+  | S, text → scoring | 0.000 / 0.025 | 0.000 / −0.004 |
+
+- Finding: **all** instance discrimination by relation words travels through the fusion encoder's image memory. The decoder's text cross-attention and the scoring prompt do not discriminate between instances of the concept; they act on the concept as a whole.
+
+## 2026-10-19 · Track B · B1(b) linear probes — plain SAM3
+
+- Config: `spatial_sam3.experiments.b1b_probes`, fp16. 7,811 dev spatial expressions whose referent's category has ≥ 2 instances and whose referent is matched by a query (35,854 candidates). Softmax-over-candidates probes, 70/30 split by image (5,417 / 2,394 expressions), 300 full-batch AdamW steps. Result: `results/b1b_probes.md`.
+- Result (top-1 among same-category candidates, test):
+
+  | | overall | absolute | ordinal | relative |
+  |---|---:|---:|---:|---:|
+  | chance | 0.316 | 0.327 | 0.215 | 0.334 |
+  | SAM3 score | 0.508 | 0.550 | 0.423 | 0.456 |
+  | geometry, linear (prior control) | 0.389 | 0.409 | 0.255 | 0.403 |
+  | vision (prompt-free), linear (prior control) | 0.397 | 0.413 | 0.299 | 0.403 |
+  | geometry × prompt | 0.638 | 0.758 | 0.500 | 0.452 |
+  | vision × prompt | 0.670 | 0.770 | 0.624 | 0.487 |
+  | fused memory, linear | 0.775 | 0.885 | 0.679 | 0.594 |
+  | decoder query, linear | 0.764 | 0.872 | 0.664 | 0.589 |
+
+- Findings:
+  1. A linear readout of SAM3's frozen decoder queries identifies the referent in 76% of cases vs 51% for SAM3's own score (+26 points; +24 ordinal, +13 relative, +32 absolute). The prompt-free controls are near chance, so this is not a dataset prior.
+  2. The bilinear probes do slightly worse than linear (more parameters, same data): the prompt conditioning needed is already inside the memory/queries, consistent with B1(c).
+- **Interim diagnosis (B1 (b) + (c) agree):** the referent information reaches the decoder queries (via the fusion encoder) but SAM3's **scoring head (L3)**, a dot product with one mean-pooled prompt vector trained for exhaustive concept detection (**L4**), does not read it out. L1 and L2 are not the bottleneck for the instance choice. Relative expressions remain the hardest even for the probe (0.59), so a relational module may still be needed on top of a new readout.
+- Next: B1(d) component-isolated fine-tuning (scoring head vs decoder vs fusion vs text) to confirm; the "query, linear" probe is already a frozen-SAM3 preview of a referring scoring head.

@@ -23,6 +23,9 @@ dependencies = [
     "psutil",
     "scipy",
     "hydra-core",
+    # sam3.agent client side (rendering + OpenAI-compatible calls to agent_server).
+    "openai",
+    "matplotlib",
 ]
 
 [build-system]
