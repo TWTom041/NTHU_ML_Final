@@ -31,6 +31,7 @@ from spatial_sam3.experiments import baseline_dev
 from spatial_sam3.lora import LoRALinear, apply_lora, rank_for_budget
 from spatial_sam3.masks import box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
+from spatial_sam3.sam3_runner import Sam3Runner
 
 COMPONENTS = {
     "text": lambda m: m.backbone.language_backbone,
@@ -38,7 +39,7 @@ COMPONENTS = {
     "decoder": lambda m: m.transformer.decoder,
     "scoring": lambda m: m.dot_prod_scoring,
 }
-BUDGET = 131_072
+BUDGET = 262_144  # smallest budget that fits rank-1 LoRA on the text encoder (247,040)
 STEPS = 1500
 EXPRESSIONS_PER_STEP = 8
 LR = 1e-3
@@ -52,22 +53,37 @@ def train_expressions() -> pd.DataFrame:
     return df[(df["split"] == "train") & df["image_id"].isin(pool) & df["relation"].notna()]
 
 
-def referent_targets(g, rows: pd.DataFrame) -> tuple[torch.Tensor, torch.Tensor]:
-    """Index of the query best matching each referent box, and whether the match is valid."""
+def referent_queries(g, rows: pd.DataFrame) -> torch.Tensor:
+    """(P, Q) box IoU between each query and its expression's referent box."""
     gt = torch.tensor(
         [[x / r.width, y / r.height, (x + w) / r.width, (y + h) / r.height]
          for r in rows.itertuples() for x, y, w, h in [r.bbox_xywh]],
         device=g.logits.device,
     )
-    ious = torch.stack([box_iou_xyxy(gt[i : i + 1], g.boxes_xyxy[i].detach())[0] for i in range(len(rows))])
-    best_iou, best_q = ious.max(1)
-    return best_q, best_iou >= MATCH_IOU
+    return torch.stack([box_iou_xyxy(gt[i : i + 1], g.boxes_xyxy[i].detach())[0] for i in range(len(rows))])
+
+
+def referring_loss(logits: torch.Tensor, ious: torch.Tensor, kind: str) -> torch.Tensor | None:
+    """single: cross-entropy to the best-IoU query (v1).
+    multi: every query with IoU >= MATCH_IOU is a positive, -log(sum of their softmax mass) (v2);
+    near-duplicate queries of the referent are no longer pushed against each other."""
+    pos = ious >= MATCH_IOU
+    valid = pos.any(1)
+    if not valid.any():
+        return None
+    z, ious, pos = logits[valid], ious[valid], pos[valid]
+    if kind == "single":
+        return F.cross_entropy(z, ious.argmax(1))
+    return (torch.logsumexp(z, 1) - torch.logsumexp(z.masked_fill(~pos, float("-inf")), 1)).mean()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--component", choices=sorted(COMPONENTS), required=True)
     parser.add_argument("--steps", type=int, default=STEPS)
+    parser.add_argument("--loss", choices=("single", "multi"), default="multi")
+    parser.add_argument("--lr", type=float, default=LR)
+    parser.add_argument("--budget", type=int, default=BUDGET)
     args = parser.parse_args()
 
     torch.manual_seed(SEED)
@@ -77,13 +93,14 @@ def main() -> None:
     for p in model.parameters():
         p.requires_grad_(False)
     component = COMPONENTS[args.component](model)
-    rank = rank_for_budget(component, BUDGET)
+    rank = rank_for_budget(component, args.budget)
+    run_name = f"{args.component}_{args.loss}_lr{args.lr:g}"
     params = apply_lora(component, rank)
     num_trainable = sum(p.numel() for p in params)
     print(f"component={args.component} rank={rank} trainable={num_trainable}", flush=True)
 
-    optimizer = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
-    scheduler = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=LR, total_steps=args.steps, pct_start=0.05)
+    optimizer = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0)
+    scheduler = torch.optim.lr_scheduler.OneCycleLR(optimizer, max_lr=args.lr, total_steps=args.steps, pct_start=0.05)
     scaler = torch.amp.GradScaler()
     train = train_expressions()
     groups = [g for _, g in train.groupby("image_id")]
@@ -97,10 +114,9 @@ def main() -> None:
         features = runner.encode_image(image)
         with torch.enable_grad():
             g = runner.forward_grounding(features, list(rows["sentence"]))
-            target, valid = referent_targets(g, rows)
-            if not valid.any():
+            loss = referring_loss(g.logits, referent_queries(g, rows), args.loss)
+            if loss is None:
                 continue
-            loss = F.cross_entropy(g.logits[valid], target[valid])
         optimizer.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.step(optimizer)
@@ -116,7 +132,7 @@ def main() -> None:
 
     ckpt_dir = ML_ROOT / "ckpt/b1d"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
-    torch.save([p.detach().cpu() for p in params], ckpt_dir / f"{args.component}.pt")
+    torch.save([p.detach().cpu() for p in params], ckpt_dir / f"{run_name}.pt")
 
     expressions = baseline_dev.dev_expressions()
     coco = COCO(str(DATA_ROOT / "coco/annotations/instances_train2014.json"))
@@ -127,14 +143,17 @@ def main() -> None:
     summary = baseline_dev.summarize(pd.DataFrame(records))
     out = {
         "component": args.component,
+        "loss": args.loss,
         "rank": rank,
         "trainable_params": num_trainable,
         "steps": args.steps,
+        "lr": args.lr,
+        "budget": args.budget,
         "train_seconds": time.perf_counter() - start,
         "final_loss": float(np.mean(losses[-100:])),
         "summary": summary.to_dict(orient="records"),
     }
-    (RESULTS_DIR / f"b1d_{args.component}.json").write_text(json.dumps(out, indent=2))
+    (RESULTS_DIR / f"b1d_{run_name}.json").write_text(json.dumps(out, indent=2))
     print(baseline_dev.to_markdown(summary))
 
 

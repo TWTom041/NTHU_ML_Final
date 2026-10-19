@@ -149,3 +149,30 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
   2. The bilinear probes do slightly worse than linear (more parameters, same data): the prompt conditioning needed is already inside the memory/queries, consistent with B1(c).
 - **Interim diagnosis (B1 (b) + (c) agree):** the referent information reaches the decoder queries (via the fusion encoder) but SAM3's **scoring head (L3)**, a dot product with one mean-pooled prompt vector trained for exhaustive concept detection (**L4**), does not read it out. L1 and L2 are not the bottleneck for the instance choice. Relative expressions remain the hardest even for the probe (0.59), so a relational module may still be needed on top of a new readout.
 - Next: B1(d) component-isolated fine-tuning (scoring head vs decoder vs fusion vs text) to confirm; the "query, linear" probe is already a frozen-SAM3 preview of a referring scoring head.
+
+## 2026-10-19 · Shared · Operations — yield GPUs to other users
+
+- User instruction: whenever another user's job is waiting, our jobs give up the GPUs. `scripts/yield_watch.sh` runs inside every job started by `scripts/art2` / `scripts/agent_job.sh` and `scancel`s it when another user's job is pending on partition `gpu`. `agent_dev` is resumable (per-expression `record.json`); other experiments are short enough to rerun.
+
+## 2026-10-19 · Shared · SAM3 Agent on 225 dev expressions · G2 **FAIL**
+
+- Config: `scripts/agent_job.sh --per-cell 25 --concurrency 4 --tag dev225`, 25 per dataset × relation cell, otherwise as the pilot. Slurm job 504, 4.6 h on 2 GPUs. Result: `results/agent_dev_dev225.json`.
+- Result:
+
+  | | SAM3 Agent | plain SAM3 (same expressions) |
+  |---|---:|---:|
+  | gIoU | 0.527 | 0.466 |
+  | Acc@0.5 (teacher precision) | 0.600 | 0.529 |
+  | gIoU, absolute (n = 75) | 0.559 | 0.559 |
+  | gIoU, ordinal (n = 75) | 0.477 | 0.438 |
+  | gIoU, relative (n = 75) | 0.546 | 0.402 |
+  | gIoU on sessions without agent error (n = 191) | 0.621 | 0.477 |
+  | agent errors | 15% (malformed tool JSON 22, missing verdict 12) | — |
+  | MLLM calls / query | 3.08 | — |
+  | seconds / query, 4 concurrent sessions | 163 median | ~0.2 |
+
+- Findings:
+  1. The Agent's gain over SAM3 (+0.061 gIoU) is concentrated on **relative** expressions (+0.145); none on absolute. It fixes 50 expressions (IoU ≥ 0.5 where SAM3 < 0.5) and breaks 34.
+  2. 15% of sessions fail on malformed thinking-model output (the 8B model writes its analysis where the tool JSON / verdict tag belongs); these count as IoU 0, as the official loop raises.
+  3. Teacher precision 0.60 confirms G2 failure (expectation 0.85). Decision from the pilot stands: train on GT; Agent labels only where they agree with GT.
+- For $G$ on dev: denominator +0.061 overall, +0.145 relative; A1b's absolute floor (+0.05 on ordinal + relative) is the stricter bar.
