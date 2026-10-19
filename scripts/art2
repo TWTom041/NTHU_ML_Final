@@ -15,4 +15,4 @@ if [[ "${GPUS:-0}" -gt 0 ]]; then
 fi
 cmd=$(printf '%q ' "$@")
 exec srun -p gpu -w art2 "${gres[@]}" -c "${CPUS:-8}" --mem="${MEM:-32G}" -t "${TIME:-60}" \
-  bash -c "source '$repo/scripts/env.sh' && cd '$repo' && $cmd"
+  bash -c "source '$repo/scripts/env.sh' && cd '$repo' && { '$repo/scripts/yield_watch.sh' \$SLURM_JOB_ID & } && $cmd"

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from spatial_sam3.agent_runner import AgentRunner
+from spatial_sam3.agent_runner import AgentRunner, decode_final_masks
 from spatial_sam3.data import refcoco, splits
 from spatial_sam3.masks import iou
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
@@ -50,8 +50,17 @@ def main() -> None:
     run_dir = ML_ROOT / "agent_runs" / args.tag
 
     def evaluate(r) -> dict:
-        out = agent.run(str(refcoco.image_path(r.file_name)), r.sentence, run_dir / str(r.sent_id))
+        work_dir = run_dir / str(r.sent_id)
+        record_path = work_dir / "record.json"
+        if record_path.exists():  # resumed run
+            return json.loads(record_path.read_text())
         gt = refcoco.decode_mask(r.segmentation, r.height, r.width)
+        if (work_dir / "final.json").exists():
+            # Finished by a run that predates record.json: masks are on disk, timings are not.
+            out = {"status": "ok", "masks": decode_final_masks(json.loads((work_dir / "final.json").read_text())),
+                   "num_mllm_calls": None, "mllm_seconds": None, "seconds": None}
+        else:
+            out = agent.run(str(refcoco.image_path(r.file_name)), r.sentence, work_dir)
         pred = np.logical_or.reduce(out["masks"]) if out["masks"] else np.zeros_like(gt)
         record = {
             "sent_id": int(r.sent_id),
@@ -66,6 +75,8 @@ def main() -> None:
             "mllm_seconds": out["mllm_seconds"],
             "seconds": out["seconds"],
         }
+        work_dir.mkdir(parents=True, exist_ok=True)
+        record_path.write_text(json.dumps(record))
         print(json.dumps(record), flush=True)
         return record
 

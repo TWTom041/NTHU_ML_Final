@@ -130,7 +130,7 @@ Gates, failure buckets, and the symptom → probe → fix catalog are defined in
 
 ## Running
 
-`/home` is NFS-shared and nearly full, so the venvs, caches, datasets, and checkpoints live on art2's local disk (`/var/tmp/twtom/ml_final`, configured in `scripts/env.sh`). Every command goes through `scripts/art2`, which runs it on art2 inside the project environment:
+`/home` is NFS-shared and nearly full, so the venvs, caches, datasets, and checkpoints live on art2's local disk (`/var/tmp/twtom/ml_final`, configured in `scripts/env.sh`). Every command goes through `scripts/art2`, which runs it on art2 inside the project environment. Jobs **yield to other users**: `scripts/yield_watch.sh` runs inside every job and cancels it as soon as another user's job is pending on the `gpu` partition; long experiments are resumable, so re-running the same command continues where it stopped.
 
 ```bash
 CPUS=8 MEM=16G scripts/art2 uv sync                                          # environment

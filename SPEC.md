@@ -49,6 +49,7 @@ The headline targets (A1, S1) MAY be met by Track A, Track B, or a combination; 
 | ID | Requirement |
 |---|---|
 | **A1 [REQ]** | The final pipeline reaches $G \ge 0.70$ on the RefCOCO, RefCOCO+, and RefCOCOg spatial subsets (each of `val`, `testA`, `testB`; `val`, `test` for RefCOCOg). |
+| **A1b [REQ]** | Absolute floor (added 2026-10-19 after the Agent pilot showed only ≈ +0.035 gIoU over SAM3 with Qwen3-VL-8B-Thinking): the final pipeline's gIoU is ≥ SAM3's + 0.05 on the union of **ordinal and relative** expressions across all RefCOCO/+/g evaluation splits. |
 | **A2 [REQ]** | The final pipeline has gIoU strictly above SAM3 on the Ref-L4 spatial subset, the custom set, and the synthetic test split. |
 | **A3 [REQ]** | Per-relation-type breakdown (absolute / ordinal / relative) reported for every method on RefCOCO/+/g. |
 | **S1 [REQ]** | Median latency of the final pipeline ≤ 1/5 of SAM3 Agent's on the same sample (≥ 5× faster). |

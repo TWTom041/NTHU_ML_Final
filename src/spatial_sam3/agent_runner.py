@@ -92,10 +92,7 @@ class AgentRunner:
 
         masks = []
         if final is not None:
-            h, w = final["orig_img_h"], final["orig_img_w"]
-            for counts in final["pred_masks"]:
-                rle = {"size": [h, w], "counts": counts.encode() if isinstance(counts, str) else counts}
-                masks.append(mask_utils.decode(rle).astype(bool))
+            masks = decode_final_masks(final)
             (work_dir / "final.json").write_text(json.dumps(final))
         if history is not None:
             (work_dir / "history.json").write_text(json.dumps(history))
@@ -106,3 +103,12 @@ class AgentRunner:
             "mllm_seconds": float(np.sum(call_seconds)),
             "seconds": seconds,
         }
+
+
+def decode_final_masks(final: dict) -> list[np.ndarray]:
+    """Masks of an agent's final output (`select_masks_and_return`) as HxW bool arrays."""
+    h, w = final["orig_img_h"], final["orig_img_w"]
+    return [
+        mask_utils.decode({"size": [h, w], "counts": c.encode() if isinstance(c, str) else c}).astype(bool)
+        for c in final["pred_masks"]
+    ]

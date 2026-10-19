@@ -81,7 +81,7 @@ class Sam3Runner:
             return nullcontext()
         return torch.autocast("cuda", dtype=self.amp_dtype)
 
-    @torch.inference_mode()
+    @torch.no_grad()  # not inference_mode: training graphs may consume these features
     def encode_image(self, image: Image.Image) -> dict:
         pixels = self.transform(v2.functional.to_image(image.convert("RGB")).to(self.device))
         with self._autocast():
@@ -89,6 +89,10 @@ class Sam3Runner:
 
     @torch.inference_mode()
     def ground(self, image_features: dict, prompts: list[str], capture: bool = False) -> Grounding:
+        return self.forward_grounding(image_features, prompts, capture)
+
+    def forward_grounding(self, image_features: dict, prompts: list[str], capture: bool = False) -> Grounding:
+        """Grounding for `prompts` on one encoded image; differentiable when grad is enabled."""
         from sam3.model.data_misc import FindStage
 
         model = self.model

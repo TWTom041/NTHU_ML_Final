@@ -9,6 +9,7 @@ exec srun -p gpu -w art2 --gres=gpu:2 -c "${CPUS:-16}" --mem="${MEM:-96G}" -t "$
 set -euo pipefail
 source '$repo/scripts/env.sh'
 cd '$repo'
+scripts/yield_watch.sh \$SLURM_JOB_ID &
 IFS=, read -r gpu_server gpu_client <<< \"\$CUDA_VISIBLE_DEVICES\"
 log=\$ML_ROOT/vllm_\$SLURM_JOB_ID.log
 CUDA_VISIBLE_DEVICES=\$gpu_server agent_server/serve.sh > \$log 2>&1 &
