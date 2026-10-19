@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run a 1-GPU job on art2 through one of two shared slots, so concurrent workers never
+# exceed the cluster cap of 2 GPUs. Blocks until a slot is free. Locks live on art1's
+# local /tmp (flock is reliable there, unlike on NFS).
+#   CPUS=8 MEM=48G TIME=60 scripts/gpu_slot uv run python -m spatial_sam3.experiments.baseline_dev
+set -uo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+dir=/tmp/ml_final_gpu_slots
+mkdir -p "$dir"
+while true; do
+  for slot in 0 1; do
+    exec {fd}>"$dir/$slot"
+    if flock -n "$fd"; then
+      echo "gpu_slot: slot $slot acquired" >&2
+      GPUS=1 "$here/art2" "$@"
+      rc=$?
+      flock -u "$fd"
+      exit $rc
+    fi
+    exec {fd}>&-
+  done
+  sleep 20
+done
