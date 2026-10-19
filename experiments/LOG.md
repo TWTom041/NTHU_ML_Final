@@ -266,3 +266,22 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Findings: same pattern as on dev — absolute ≈ non-spatial, **ordinal (−0.15 box gIoU) and relative (−0.09) are the weak spots**. Objects365 rows are harder than COCO rows (spatial box gIoU 0.558 vs 0.631). Truncation at 32 tokens shows no penalty (0.616 truncated vs 0.601 not; confounded: 88% of truncated captions are COCO).
 - Decision: Ref-L4 A2 comparisons use box gIoU on the val+test spatial subsets (mask gIoU on COCO rows as secondary). Ref-L4 has no dev split and val/test share objects, so no tuning on either. Redesigns that change the text path should keep the 32-token context in mind (or report the truncated slice).
 - Operations bug found by this worker: `scripts/art2` with `CPUS=1` ran the command twice (2 threads per core → `-c 1` allocates 2 CPUs → srun starts 2 tasks without `-n`). Fixed with `-n 1` in `scripts/art2` and `scripts/agent_job.sh`; verified a single run. All experiments used `CPUS` ≥ 2 (one task) and are unaffected; earlier duplicated progress-check output is explained.
+
+## 2026-10-20 · Shared · E1/A3/S2/P2/P3 — official evaluation harness, latency, CLI; reference numbers for SAM3 and rules-rel
+
+- Harness: `spatial_sam3.methods` (registry; `predict(image, sentence)` → masks + boxes + route, per-stage `StageTimer`; methods `sam3`, `rules`, `rules-rel`; SAM3-Sp / LV-ft = one new entry each), `spatial_sam3.evaluation` (`official`, `summary`, `latency`, `p3_demo`), CLI `uv run spatial-sam3 segment IMG "PROMPT" -o mask.png [--overlay] [--method]` (default `rules-rel` until the final pipeline is declared). Commands: `scripts/eval_official.sh <benchmark|all> <methods|all>` (resumable: per-image records under `$ML_ROOT/runs/official/`), `scripts/latency.sh <method>`. Outputs: `results/official/<benchmark>/<method>.{json,csv,md}`, `<benchmark>/table.md`, `results/official/summary.md`.
+- Config: spatial subsets (lexicon v1) of all 8 RefCOCO/+/g eval splits and Ref-L4 val/test; prediction = union of selected masks (empty = IoU 0); Ref-L4 box IoU on all rows (box enclosing the selected boxes) + mask IoU on COCO rows; fp16. Slurm 599 (3.8 h, 1 V100). Reference numbers only — not used for any tuning.
+- Result (gIoU; Ref-L4 box gIoU), SAM3 → rules-rel:
+
+  | split | all | relative |
+  |---|---:|---:|
+  | RefCOCO val / testA / testB | 0.613→0.616 / 0.624→0.623 / 0.603→0.608 | 0.319→0.351 / 0.358→0.349 / 0.329→0.371 |
+  | RefCOCO+ val / testA / testB | 0.278→0.334 / 0.299→0.336 / 0.292→0.360 | 0.260→0.323 / 0.296→0.336 / 0.270→0.347 |
+  | RefCOCOg val / test | 0.549→0.566 / 0.541→0.549 | 0.500→0.528 / 0.495→0.508 |
+  | Ref-L4 val / test | 0.607→0.601 / 0.607→0.602 | 0.578→0.567 / 0.584→0.575 |
+
+  A1b (ordinal + relative, union of the 8 RefCOCO/+/g splits, n = 8,201): 0.409 → 0.435 (+0.025; floor +0.05). Plain SAM3 on Ref-L4 val reproduces `refl4_baseline_val` (box 0.607, mask 0.573).
+- Latency (S2; `data/latency_sample.csv`, 300 spatial val expressions, 100 per dataset, seed 0; single stream, warm, image path → host mask, V100): SAM3 median 203.9 ms (encode 135.7, ground 64.5); rules-rel median 263.3 ms, p90 328.9 (relative 326 ms: target+anchor grounding, plus a second SAM3 call when the rule is unresolved). The SAM3 Agent is to be timed on the same sample file.
+- P3 (`results/official/p3_demo/`): COCO has no tree, so 30 dev images with exactly two horizontally separated instances of one category, `the <X> on the left/right`; pass = IoU ≥ 0.5 with the named instance and < 10% of the other covered. Left / right pass rate: sam3 0.867 / 0.967, rules 0.767 / 0.833, rules-rel 0.867 / 0.967. Demo: CLI overlays for a chair case (all methods pass at IoU ≈ 0.5) and a two-sheep image (IoU 0.95).
+- Findings: (1) the dev pattern holds on official splits — rules help on relative expressions in RefCOCO/+/g (routed expressions +0.03 to +0.21 IoU, except refcoco-testA −0.026), and A1b's +0.025 matches dev (+0.024); (2) on Ref-L4's long captions rules hurt relative expressions (routed −0.03; [INFERENCE] the rule parser handles long captions poorly); (3) absolute "X on the left" goes to SAM3, which fails P3 on 4 of 30 images; (4) unrouted expressions agree with plain SAM3 except for 49 / ~45k records (fp16 batch-composition noise).
+- Decision: rules-rel alone does not meet A1b; `rules-rel` remains the CLI default only until the final pipeline (SAM3-Sp and/or LV-ft) is registered and evaluated with the same commands.

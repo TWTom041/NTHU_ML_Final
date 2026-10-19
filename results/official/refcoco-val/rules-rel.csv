@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+refcoco-val,rules-rel,spatial,6518,0.6160,0.5362,0.6853,0.0393
+refcoco-val,rules-rel,absolute,4941,0.6776,0.6170,0.7547,0.0000
+refcoco-val,rules-rel,ordinal,911,0.4761,0.3276,0.5247,0.0000
+refcoco-val,rules-rel,relative,666,0.3511,0.2362,0.3904,0.3844

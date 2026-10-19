@@ -1,0 +1,228 @@
+"""Combined official tables from every results/official/<benchmark>/<method>.json and
+results/official/latency_<method>.json (SPEC E1, A3, M5, S2).
+
+  results/official/<benchmark>/table.{csv,md}   rows = methods x subset, all metrics + latency
+  results/official/summary.{csv,md}             rows = methods, columns = benchmark x relation
+
+Any method whose JSON follows the official.py format (summary rows + columnar records) is
+picked up, so later pipelines (SAM3-Sp, LV-ft, SAM3 Agent on a sample) extend the tables
+by writing their files.
+
+    python -m spatial_sam3.evaluation.summary
+"""
+
+import json
+import math
+
+import numpy as np
+import pandas as pd
+
+from spatial_sam3 import methods
+from spatial_sam3.evaluation.benchmarks import BENCHMARKS, REFCOCO_BENCHMARKS
+from spatial_sam3.lexicon import RELATION_TYPES
+from spatial_sam3.paths import RESULTS_DIR
+
+OUT_DIR = RESULTS_DIR / "official"
+SUBSETS = ("spatial", *reversed(RELATION_TYPES))  # spatial, absolute, ordinal, relative
+SHORT = {"spatial": "all", "absolute": "abs", "ordinal": "ord", "relative": "rel"}
+A1B_RELATIONS = ("ordinal", "relative")
+STAGES = methods.STAGES
+
+
+def _missing(v) -> bool:
+    return v is None or (isinstance(v, (float, np.floating)) and math.isnan(v))
+
+
+def _fmt(v, col: str = "") -> str:
+    if _missing(v):
+        return "—"
+    if isinstance(v, (bool, np.bool_)):
+        return str(v)
+    if isinstance(v, (int, np.integer)) or col == "n" or col.startswith("n "):
+        return str(int(v))
+    if isinstance(v, (float, np.floating)):
+        if col.startswith("Δ"):
+            return f"{v:+.3f}"
+        return f"{v:.1f}" if col.endswith("(ms)") else f"{v:.3f}"
+    return str(v)
+
+
+def _is_numeric(values) -> bool:
+    vals = [v for v in values if not _missing(v)]
+    return bool(vals) and all(isinstance(v, (int, float, np.number)) and not isinstance(v, bool) for v in vals)
+
+
+def render_table(table: pd.DataFrame) -> str:
+    """Markdown table; cells read per column so integer columns stay integers."""
+    cols = list(table.columns)
+    lines = [
+        "| " + " | ".join(cols) + " |",
+        "|" + "|".join("---:" if _is_numeric(table[c]) else "---" for c in cols) + "|",
+    ]
+    for i in range(len(table)):
+        lines.append("| " + " | ".join(_fmt(table[c].iloc[i], c) for c in cols) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def _method_order(names) -> list[str]:
+    registered = [m for m in methods.REGISTRY if m in names]
+    return registered + sorted(set(names) - set(registered))
+
+
+def load_results() -> dict[tuple[str, str], dict]:
+    """(benchmark, method) -> result JSON."""
+    out = {}
+    for bench in BENCHMARKS:
+        d = OUT_DIR / bench
+        if not d.is_dir():
+            continue
+        for p in sorted(d.glob("*.json")):
+            res = json.loads(p.read_text())
+            out[(bench, res["method"])] = res
+    return out
+
+
+def load_latency() -> dict[str, dict]:
+    out = {}
+    for p in sorted(OUT_DIR.glob("latency_*.json")):
+        res = json.loads(p.read_text())
+        out[res["method"]] = res
+    return out
+
+
+def _cell(results, bench: str, method: str, subset: str, metric: str):
+    res = results.get((bench, method))
+    if res is None:
+        return None
+    row = next(r for r in res["summary"] if r["subset"] == subset)
+    return row.get(metric)
+
+
+def benchmark_table(bench: str, results, latency) -> pd.DataFrame | None:
+    names = _method_order([m for b, m in results if b == bench])
+    if not names:
+        return None
+    rows = []
+    for subset in SUBSETS:
+        for m in names:
+            row = {"method": m, **next(r for r in results[(bench, m)]["summary"] if r["subset"] == subset)}
+            row["latency median (ms)"] = 1000 * latency[m]["total"]["median"] if m in latency else float("nan")
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def a1b_union(results, method: str) -> dict | None:
+    """gIoU on the union of ordinal + relative expressions over all RefCOCO/+/g splits (A1b)."""
+    frames = []
+    for b in REFCOCO_BENCHMARKS:
+        res = results.get((b.name, method))
+        if res is None:
+            return None
+        df = pd.DataFrame(res["records"])
+        frames.append(df[df["relation"].isin(A1B_RELATIONS)])
+    df = pd.concat(frames)
+    return {"n": len(df), "gIoU": float(df["iou"].mean())}
+
+
+def summary_tables(results, latency) -> tuple[str, pd.DataFrame]:
+    names = _method_order({m for _, m in results} | set(latency))
+    long_rows = [
+        {"benchmark": b, "method": m, **row} for (b, m), res in results.items() for row in res["summary"]
+    ]
+    parts = [
+        "# Official results — combined summary",
+        "",
+        "Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = benchmark × "
+        "relation type (`all` = whole spatial subset). Prediction = union of selected masks. "
+        "Generated by `python -m spatial_sam3.evaluation.summary` from `results/official/*/<method>.json`; "
+        "per-benchmark tables with cIoU / Acc@0.5 are in `results/official/<benchmark>/table.md`.",
+        "",
+    ]
+    groups = [
+        ("RefCOCO", ["refcoco-val", "refcoco-testA", "refcoco-testB"], "gIoU"),
+        ("RefCOCO+", ["refcoco+-val", "refcoco+-testA", "refcoco+-testB"], "gIoU"),
+        ("RefCOCOg", ["refcocog-val", "refcocog-test"], "gIoU"),
+        ("Ref-L4 (box gIoU, all rows)", ["refl4-val", "refl4-test"], "box gIoU"),
+        ("Ref-L4 (mask gIoU, COCO rows)", ["refl4-val", "refl4-test"], "mask gIoU"),
+    ]
+    for title, benches, metric in groups:
+        rows = []
+        for m in names:
+            row = {"method": m}
+            for b in benches:
+                for s in SUBSETS:
+                    row[f"{b.split('-', 1)[1]} {SHORT[s]}"] = _cell(results, b, m, s, metric)
+            rows.append(row)
+        sizes = {"method": "n"}
+        for b in benches:
+            for s in SUBSETS:
+                n_col = "n mask" if metric == "mask gIoU" else "n"
+                sizes[f"{b.split('-', 1)[1]} {SHORT[s]}"] = next(
+                    (r[n_col] for (bb, _), res in results.items() if bb == b for r in res["summary"] if r["subset"] == s),
+                    None,
+                )
+        table = pd.DataFrame([sizes, *rows], dtype=object)
+        parts += [f"## {title} — {metric}", "", render_table(table)]
+
+    a1b = []
+    base = a1b_union(results, "sam3")
+    for m in names:
+        u = a1b_union(results, m)
+        if u is not None:
+            a1b.append({"method": m, "n": u["n"], "gIoU": u["gIoU"], "Δ vs sam3": u["gIoU"] - base["gIoU"] if base else None})
+    if a1b:
+        parts += [
+            "## A1b — ordinal + relative, union of all 8 RefCOCO/+/g splits (target: Δ ≥ +0.05)",
+            "",
+            render_table(pd.DataFrame(a1b)),
+        ]
+
+    lat_rows = []
+    for m in names:
+        if m not in latency:
+            continue
+        lat = latency[m]
+        row = {
+            "method": m,
+            "n": lat["n"],
+            "median (ms)": 1000 * lat["total"]["median"],
+            "mean (ms)": 1000 * lat["total"]["mean"],
+            "p90 (ms)": 1000 * lat["total"]["p90"],
+        }
+        lat_rows.append(row)
+    if lat_rows:
+        stages = [s for s in STAGES if any(s in latency[r["method"]]["stages"] for r in lat_rows)]
+        for row in lat_rows:
+            measured = latency[row["method"]]["stages"]
+            for s in stages:
+                row[f"{s} mean (ms)"] = 1000 * measured[s]["mean"] if s in measured else None
+        lat = next(iter(latency.values()))
+        parts += [
+            f"## Latency (SPEC S2) — single stream, warm, 1 {lat['gpu']}, sample `{lat['sample']}`",
+            "",
+            "Per-stage means include zeros for expressions that skip a stage (e.g. `rules` on non-routed "
+            "expressions); stage boundaries are CUDA-synchronized. Raw numbers: `results/official/latency_<method>.json`.",
+            "",
+            render_table(pd.DataFrame(lat_rows, dtype=object)),
+        ]
+    return "\n".join(parts), pd.DataFrame(long_rows)
+
+
+def write_all() -> None:
+    results = load_results()
+    latency = load_latency()
+    for bench in BENCHMARKS:
+        table = benchmark_table(bench, results, latency)
+        if table is None:
+            continue
+        table.to_csv(OUT_DIR / bench / "table.csv", index=False, float_format="%.4f")
+        (OUT_DIR / bench / "table.md").write_text(f"# {bench} — spatial subset, all methods\n\n" + render_table(table))
+    md, long = summary_tables(results, latency)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "summary.md").write_text(md)
+    long.to_csv(OUT_DIR / "summary.csv", index=False, float_format="%.4f")
+
+
+if __name__ == "__main__":
+    write_all()
+    print((OUT_DIR / "summary.md").read_text())

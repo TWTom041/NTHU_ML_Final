@@ -28,6 +28,9 @@ dependencies = [
     "matplotlib",
 ]
 
+[project.scripts]
+spatial-sam3 = "spatial_sam3.cli:main"
+
 [build-system]
 requires = ["uv_build>=0.8,<0.13"]
 build-backend = "uv_build"

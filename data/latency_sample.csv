@@ -1,0 +1,301 @@
+dataset,split,sent_id,image_id,file_name,height,width,relation,sentence
+refcoco,val,66167,314065,COCO_train2014_000000314065.jpg,513,640,absolute,left guy
+refcoco,val,58019,344319,COCO_train2014_000000344319.jpg,427,640,ordinal,second from left horse
+refcoco,val,107880,139763,COCO_train2014_000000139763.jpg,478,640,relative,chair on right closest to girl
+refcoco,val,34176,444348,COCO_train2014_000000444348.jpg,480,640,ordinal,second carrot from right
+refcoco,val,79941,257804,COCO_train2014_000000257804.jpg,375,500,absolute,face on right
+refcoco,val,66386,313434,COCO_train2014_000000313434.jpg,427,640,absolute,man on right at front table
+refcoco,val,94530,197401,COCO_train2014_000000197401.jpg,480,640,relative,furthest zebra behind bush
+refcoco,val,116111,105219,COCO_train2014_000000105219.jpg,360,480,absolute,man in center
+refcoco,val,86163,231987,COCO_train2014_000000231987.jpg,427,640,relative,guy with jacket and white shirt standing next to drinking girl
+refcoco,val,122467,79441,COCO_train2014_000000079441.jpg,489,640,absolute,green bottle left
+refcoco,val,85460,235316,COCO_train2014_000000235316.jpg,448,640,absolute,the serviceman on the left
+refcoco,val,107182,142637,COCO_train2014_000000142637.jpg,427,640,absolute,guy on right with sun visor
+refcoco,val,132437,40455,COCO_train2014_000000040455.jpg,512,640,ordinal,second duck from right
+refcoco,val,28973,464715,COCO_train2014_000000464715.jpg,480,640,relative,orange on left next to orange tipping over
+refcoco,val,10815,538544,COCO_train2014_000000538544.jpg,427,640,absolute,water glass right
+refcoco,val,127846,57689,COCO_train2014_000000057689.jpg,480,640,absolute,right z
+refcoco,val,40861,417006,COCO_train2014_000000417006.jpg,480,640,ordinal,fourth remote from left
+refcoco,val,140975,5587,COCO_train2014_000000005587.jpg,612,612,absolute,top tier plate
+refcoco,val,93398,202657,COCO_train2014_000000202657.jpg,640,621,absolute,right umbrella
+refcoco,val,72304,289212,COCO_train2014_000000289212.jpg,480,640,absolute,black blurred car on left
+refcoco,val,98888,179164,COCO_train2014_000000179164.jpg,480,640,ordinal,back of person far right
+refcoco,val,46193,394992,COCO_train2014_000000394992.jpg,590,640,ordinal,debbie mullins second from left top row
+refcoco,val,112354,121965,COCO_train2014_000000121965.jpg,480,640,absolute,cat on the left
+refcoco,val,75662,276089,COCO_train2014_000000276089.jpg,640,609,absolute,girl on left
+refcoco,val,15048,521064,COCO_train2014_000000521064.jpg,480,640,absolute,top banana
+refcoco,val,105932,148129,COCO_train2014_000000148129.jpg,640,427,relative,near left
+refcoco,val,70395,297665,COCO_train2014_000000297665.jpg,480,640,ordinal,second cakelike thing from the left
+refcoco,val,111688,124580,COCO_train2014_000000124580.jpg,427,640,absolute,left girl
+refcoco,val,138732,14686,COCO_train2014_000000014686.jpg,480,640,ordinal,second giraffe from left
+refcoco,val,4690,563679,COCO_train2014_000000563679.jpg,333,500,absolute,left zebra
+refcoco,val,14162,524710,COCO_train2014_000000524710.jpg,612,612,absolute,center knife
+refcoco,val,129216,52928,COCO_train2014_000000052928.jpg,458,640,absolute,right guy
+refcoco,val,11791,534772,COCO_train2014_000000534772.jpg,409,299,relative,blue under bat
+refcoco,val,32899,449197,COCO_train2014_000000449197.jpg,427,640,absolute,left blurry lady
+refcoco,val,44318,402448,COCO_train2014_000000402448.jpg,414,640,absolute,chair on left
+refcoco,val,30006,460568,COCO_train2014_000000460568.jpg,612,612,relative,pizza behind the glass
+refcoco,val,44119,403221,COCO_train2014_000000403221.jpg,640,480,absolute,left cow butt
+refcoco,val,71068,295294,COCO_train2014_000000295294.jpg,640,480,relative,red fruit middle between oranges
+refcoco,val,129063,53643,COCO_train2014_000000053643.jpg,480,640,absolute,chair on left
+refcoco,val,83333,244171,COCO_train2014_000000244171.jpg,426,640,absolute,person to the right just a few feet from the kids
+refcoco,val,135932,26052,COCO_train2014_000000026052.jpg,480,640,absolute,glass in middle with lemon
+refcoco,val,113804,115917,COCO_train2014_000000115917.jpg,520,640,absolute,player left
+refcoco,val,68450,306128,COCO_train2014_000000306128.jpg,428,640,ordinal,leftmost guy red shorts
+refcoco,val,136748,22740,COCO_train2014_000000022740.jpg,395,500,absolute,right person
+refcoco,val,121922,81283,COCO_train2014_000000081283.jpg,480,640,relative,sandwich closest to you
+refcoco,val,133551,35817,COCO_train2014_000000035817.jpg,428,640,absolute,middle lady
+refcoco,val,26142,476934,COCO_train2014_000000476934.jpg,428,640,absolute,hands right
+refcoco,val,80019,257392,COCO_train2014_000000257392.jpg,428,640,ordinal,right most person
+refcoco,val,77125,269160,COCO_train2014_000000269160.jpg,475,640,absolute,blue car right
+refcoco,val,119938,89921,COCO_train2014_000000089921.jpg,480,640,absolute,girl on left
+refcoco,val,19171,504566,COCO_train2014_000000504566.jpg,344,640,absolute,woman furthest right
+refcoco,val,48631,385401,COCO_train2014_000000385401.jpg,375,500,absolute,laptop in middle with hands on it
+refcoco,val,81090,253049,COCO_train2014_000000253049.jpg,612,612,absolute,right pic bottom left donut
+refcoco,val,1797,574870,COCO_train2014_000000574870.jpg,462,640,absolute,woman on left
+refcoco,val,24370,484108,COCO_train2014_000000484108.jpg,535,640,absolute,left guy
+refcoco,val,12741,530750,COCO_train2014_000000530750.jpg,480,640,ordinal,person on far left
+refcoco,val,55538,354690,COCO_train2014_000000354690.jpg,640,480,ordinal,far right plaid coat person
+refcoco,val,23253,488127,COCO_train2014_000000488127.jpg,427,640,ordinal,military person on far right
+refcoco,val,74768,279415,COCO_train2014_000000279415.jpg,480,640,absolute,woman on right
+refcoco,val,22848,489971,COCO_train2014_000000489971.jpg,427,640,absolute,animal on right
+refcoco,val,88764,221053,COCO_train2014_000000221053.jpg,480,640,relative,table on side to right of mans hand
+refcoco,val,121565,83353,COCO_train2014_000000083353.jpg,640,429,absolute,green plant bottom
+refcoco,val,122619,78836,COCO_train2014_000000078836.jpg,427,640,absolute,dude left
+refcoco,val,19487,503478,COCO_train2014_000000503478.jpg,480,640,absolute,glass on left
+refcoco,val,140099,9185,COCO_train2014_000000009185.jpg,428,640,relative,little orange to the right of the big orange in the back
+refcoco,val,41548,414032,COCO_train2014_000000414032.jpg,427,640,absolute,right
+refcoco,val,104757,152871,COCO_train2014_000000152871.jpg,480,640,relative,white pants behind birthday boy
+refcoco,val,51437,373251,COCO_train2014_000000373251.jpg,457,640,ordinal,guy on the far left
+refcoco,val,25649,478885,COCO_train2014_000000478885.jpg,426,640,absolute,black monitor in middle
+refcoco,val,63028,326092,COCO_train2014_000000326092.jpg,640,480,absolute,hands on right side
+refcoco,val,44120,403221,COCO_train2014_000000403221.jpg,640,480,ordinal,cow cut off on far left
+refcoco,val,134454,31812,COCO_train2014_000000031812.jpg,426,640,absolute,cake upper right
+refcoco,val,120628,87248,COCO_train2014_000000087248.jpg,388,640,absolute,left boy
+refcoco,val,104978,151908,COCO_train2014_000000151908.jpg,296,640,ordinal,leftmost elephant
+refcoco,val,38005,428093,COCO_train2014_000000428093.jpg,478,640,absolute,man on left
+refcoco,val,97487,184578,COCO_train2014_000000184578.jpg,428,640,absolute,left big elephant ass
+refcoco,val,12539,531752,COCO_train2014_000000531752.jpg,480,640,ordinal,second hot dog from right
+refcoco,val,69063,303370,COCO_train2014_000000303370.jpg,427,640,ordinal,woman on far right with suit case
+refcoco,val,29384,462957,COCO_train2014_000000462957.jpg,426,640,absolute,person on left
+refcoco,val,136061,25353,COCO_train2014_000000025353.jpg,412,640,absolute,man on right
+refcoco,val,141843,1488,COCO_train2014_000000001488.jpg,427,640,absolute,person on left edge
+refcoco,val,37995,428109,COCO_train2014_000000428109.jpg,612,612,ordinal,top third from left banana
+refcoco,val,114439,113032,COCO_train2014_000000113032.jpg,427,640,relative,guy in dark suit and glasses next to redhead guy
+refcoco,val,92885,204529,COCO_train2014_000000204529.jpg,480,640,ordinal,third wine glass from the left
+refcoco,val,139133,13372,COCO_train2014_000000013372.jpg,425,640,relative,boat closest to us
+refcoco,val,74366,281051,COCO_train2014_000000281051.jpg,424,640,absolute,top right corner of pic curly hair
+refcoco,val,135308,28451,COCO_train2014_000000028451.jpg,612,612,absolute,lemon on right
+refcoco,val,34182,444348,COCO_train2014_000000444348.jpg,480,640,absolute,left carrot
+refcoco,val,65398,317573,COCO_train2014_000000317573.jpg,480,640,absolute,coffee bottom
+refcoco,val,107595,140738,COCO_train2014_000000140738.jpg,480,640,relative,behind guys head
+refcoco,val,52116,370162,COCO_train2014_000000370162.jpg,400,640,absolute,left bald
+refcoco,val,123193,76414,COCO_train2014_000000076414.jpg,457,640,absolute,right
+refcoco,val,139605,11292,COCO_train2014_000000011292.jpg,640,640,absolute,woman wearing scarf arms crossed to the left
+refcoco,val,67994,307745,COCO_train2014_000000307745.jpg,612,612,absolute,right train
+refcoco,val,40957,416651,COCO_train2014_000000416651.jpg,523,640,ordinal,guy far right
+refcoco,val,76304,272729,COCO_train2014_000000272729.jpg,480,640,absolute,left van
+refcoco,val,65676,316238,COCO_train2014_000000316238.jpg,425,640,absolute,on right one standing
+refcoco,val,134601,31112,COCO_train2014_000000031112.jpg,500,309,absolute,person left
+refcoco,val,82138,248733,COCO_train2014_000000248733.jpg,480,640,absolute,woman on right
+refcoco,val,39875,421208,COCO_train2014_000000421208.jpg,513,640,absolute,zebra on left
+refcoco+,val,58096,343201,COCO_train2014_000000343201.jpg,478,640,relative,donut closest to corner
+refcoco+,val,26949,472654,COCO_train2014_000000472654.jpg,640,640,relative,wicker chair behind girl turned to side
+refcoco+,val,91353,208963,COCO_train2014_000000208963.jpg,640,578,relative,guy behind pole left side
+refcoco+,val,43248,406034,COCO_train2014_000000406034.jpg,640,427,relative,table next to fire extinguisher
+refcoco+,val,36490,433647,COCO_train2014_000000433647.jpg,640,467,relative,plain cake next to chocolate cake
+refcoco+,val,107970,137724,COCO_train2014_000000137724.jpg,425,640,relative,chair next to man with glassws
+refcoco+,val,127662,56604,COCO_train2014_000000056604.jpg,554,640,ordinal,fourth woman
+refcoco+,val,38991,423890,COCO_train2014_000000423890.jpg,450,600,relative,table behind the man
+refcoco+,val,83566,241887,COCO_train2014_000000241887.jpg,373,640,relative,zebra behind
+refcoco+,val,132435,38122,COCO_train2014_000000038122.jpg,427,640,relative,girl hand under chin
+refcoco+,val,93705,199640,COCO_train2014_000000199640.jpg,331,640,relative,the bike under the orange shirt man
+refcoco+,val,14112,524710,COCO_train2014_000000524710.jpg,612,612,absolute,knife 2 from lower edge of pic
+refcoco+,val,5585,560525,COCO_train2014_000000560525.jpg,480,640,relative,the green comic under the road to mars book
+refcoco+,val,43247,406034,COCO_train2014_000000406034.jpg,640,427,relative,table behind woman
+refcoco+,val,102320,162200,COCO_train2014_000000162200.jpg,640,480,relative,spiral glazed brown doughnut under cinnamon one under paper
+refcoco+,val,6570,555771,COCO_train2014_000000555771.jpg,426,640,relative,zebra closest to you
+refcoco+,val,113145,116824,COCO_train2014_000000116824.jpg,426,640,relative,sheep furthest behind the rest barely can see head
+refcoco+,val,67121,310518,COCO_train2014_000000310518.jpg,480,640,relative,table closest to camera
+refcoco+,val,121710,80590,COCO_train2014_000000080590.jpg,375,500,ordinal,third wine glass
+refcoco+,val,75963,273184,COCO_train2014_000000273184.jpg,640,478,relative,back of chair closest to mouse
+refcoco+,val,51754,370986,COCO_train2014_000000370986.jpg,450,640,relative,last elephant behind
+refcoco+,val,126267,61877,COCO_train2014_000000061877.jpg,480,640,relative,white shirt closest to table
+refcoco+,val,37697,428537,COCO_train2014_000000428537.jpg,491,640,relative,sheep in foreground whose head is above another
+refcoco+,val,72062,289212,COCO_train2014_000000289212.jpg,480,640,relative,car behind white van at 9 o clock
+refcoco+,val,82773,244983,COCO_train2014_000000244983.jpg,480,640,relative,train near tall pole
+refcoco+,val,42349,409825,COCO_train2014_000000409825.jpg,378,640,relative,gray hair guy in tie next to lady in blue
+refcoco+,val,67593,308536,COCO_train2014_000000308536.jpg,612,612,relative,keyboard under the closet pile
+refcoco+,val,54991,355922,COCO_train2014_000000355922.jpg,426,640,relative,white color behind vase
+refcoco+,val,44738,399880,COCO_train2014_000000399880.jpg,516,640,relative,man wearing very white hat standing behind man holding his had
+refcoco+,val,18221,508140,COCO_train2014_000000508140.jpg,426,640,relative,car next to man with white hat
+refcoco+,val,68427,305231,COCO_train2014_000000305231.jpg,424,640,relative,small bowl of food near sandwich and cup of something
+refcoco+,val,122144,78900,COCO_train2014_000000078900.jpg,480,640,relative,cow closest to us
+refcoco+,val,75494,275707,COCO_train2014_000000275707.jpg,402,640,relative,partial person next to the green mailbox
+refcoco+,val,15620,518552,COCO_train2014_000000518552.jpg,640,640,relative,the one next to the wall
+refcoco+,val,34023,444348,COCO_train2014_000000444348.jpg,480,640,relative,carrot with green stem near knife
+refcoco+,val,49223,381961,COCO_train2014_000000381961.jpg,427,640,relative,big elephant near small one
+refcoco+,val,84371,238231,COCO_train2014_000000238231.jpg,480,640,relative,bicycle next to woman
+refcoco+,val,563,579667,COCO_train2014_000000579667.jpg,640,480,relative,cat under sink
+refcoco+,val,66406,312943,COCO_train2014_000000312943.jpg,640,510,relative,deer behind fence
+refcoco+,val,91719,207467,COCO_train2014_000000207467.jpg,375,500,relative,white shirt near us
+refcoco+,val,36224,435076,COCO_train2014_000000435076.jpg,427,640,relative,gray hair blue shirt near tray
+refcoco+,val,78735,261381,COCO_train2014_000000261381.jpg,378,640,relative,man next to man reaching into breast pocket
+refcoco+,val,135781,24086,COCO_train2014_000000024086.jpg,417,640,relative,couch behind pink girl
+refcoco+,val,92963,203034,COCO_train2014_000000203034.jpg,480,640,relative,appliance next to fridge
+refcoco+,val,100409,170683,COCO_train2014_000000170683.jpg,567,640,relative,black car near nearest the sign
+refcoco+,val,64682,319543,COCO_train2014_000000319543.jpg,480,640,relative,couch closest to fire place
+refcoco+,val,139061,10727,COCO_train2014_000000010727.jpg,640,623,relative,the person next to the one with the hat that is complete covered
+refcoco+,val,121117,83353,COCO_train2014_000000083353.jpg,640,429,relative,the person closest to the camera
+refcoco+,val,110495,127543,COCO_train2014_000000127543.jpg,427,640,relative,black vase closest to camera
+refcoco+,val,4078,565769,COCO_train2014_000000565769.jpg,427,640,relative,elephant behind bush
+refcoco+,val,3156,569613,COCO_train2014_000000569613.jpg,425,640,relative,elephant behind
+refcoco+,val,52438,367549,COCO_train2014_000000367549.jpg,443,640,relative,the smaller boat in front of larger boat
+refcoco+,val,88492,220842,COCO_train2014_000000220842.jpg,480,640,relative,the led display under the stove burners
+refcoco+,val,68666,304150,COCO_train2014_000000304150.jpg,480,640,relative,woman next to man in glasses
+refcoco+,val,132464,38033,COCO_train2014_000000038033.jpg,455,640,relative,half of sandwich closest to pretzels
+refcoco+,val,35114,439870,COCO_train2014_000000439870.jpg,361,640,relative,animal behind fence
+refcoco+,val,136516,21206,COCO_train2014_000000021206.jpg,480,640,relative,bull between
+refcoco+,val,104362,152871,COCO_train2014_000000152871.jpg,480,640,relative,reddish pink next to kid
+refcoco+,val,65343,316801,COCO_train2014_000000316801.jpg,640,640,relative,car behind premier car
+refcoco+,val,57807,344319,COCO_train2014_000000344319.jpg,427,640,relative,horse in between white and black horse
+refcoco+,val,90663,211683,COCO_train2014_000000211683.jpg,480,640,relative,kid closest to us
+refcoco+,val,121690,80634,COCO_train2014_000000080634.jpg,426,640,relative,slice of pizza closest to us
+refcoco+,val,16441,515623,COCO_train2014_000000515623.jpg,487,640,relative,motorcycle behind 1
+refcoco+,val,87154,226046,COCO_train2014_000000226046.jpg,480,640,relative,bottle behind knife
+refcoco+,val,123295,74183,COCO_train2014_000000074183.jpg,489,640,relative,man edge glove dangling between legs
+refcoco+,val,26951,472654,COCO_train2014_000000472654.jpg,640,640,relative,wicker chair next to woman in pic where she is facing us
+refcoco+,val,76721,269532,COCO_train2014_000000269532.jpg,640,640,relative,sheep closest to you
+refcoco+,val,135352,26052,COCO_train2014_000000026052.jpg,480,640,relative,glass of water behind the slice of pizza
+refcoco+,val,50188,377609,COCO_train2014_000000377609.jpg,375,500,relative,dog closest to pillows
+refcoco+,val,121927,79722,COCO_train2014_000000079722.jpg,428,640,relative,in red beside a baptist
+refcoco+,val,52605,366789,COCO_train2014_000000366789.jpg,427,640,relative,bike next to woman
+refcoco+,val,63153,324732,COCO_train2014_000000324732.jpg,441,640,relative,refrigerator next to open one
+refcoco+,val,3345,568873,COCO_train2014_000000568873.jpg,424,640,relative,boy next to khaki guy
+refcoco+,val,62003,328969,COCO_train2014_000000328969.jpg,640,480,relative,nut topping behind chocolate frosting
+refcoco+,val,86682,228000,COCO_train2014_000000228000.jpg,483,640,relative,tan couch near red shirt
+refcoco+,val,16939,513643,COCO_train2014_000000513643.jpg,425,640,relative,upside down broccoli not near chop sticks
+refcoco+,val,71419,292498,COCO_train2014_000000292498.jpg,361,640,relative,bus behind the main bus seen
+refcoco+,val,75283,276666,COCO_train2014_000000276666.jpg,480,640,relative,giraffe not closest to tree
+refcoco+,val,23713,485868,COCO_train2014_000000485868.jpg,425,640,relative,woman behind cake
+refcoco+,val,72232,288691,COCO_train2014_000000288691.jpg,480,640,relative,red cow next to black one
+refcoco+,val,26682,473726,COCO_train2014_000000473726.jpg,480,640,relative,object sitting behind clock
+refcoco+,val,72226,288691,COCO_train2014_000000288691.jpg,480,640,relative,least pic of animal near white tail
+refcoco+,val,20544,498770,COCO_train2014_000000498770.jpg,426,640,relative,broccoli above biggest piece
+refcoco+,val,36824,432372,COCO_train2014_000000432372.jpg,426,640,ordinal,this row third down
+refcoco+,val,8881,546301,COCO_train2014_000000546301.jpg,480,640,relative,gray luggae sitting next to the red luggage
+refcoco+,val,117689,96596,COCO_train2014_000000096596.jpg,427,640,relative,blond near edge
+refcoco+,val,103653,156258,COCO_train2014_000000156258.jpg,429,640,relative,cutting board near pizza onions
+refcoco+,val,38696,424821,COCO_train2014_000000424821.jpg,640,429,relative,kid behind the batter
+refcoco+,val,116160,103419,COCO_train2014_000000103419.jpg,427,640,ordinal,second screen
+refcoco+,val,111716,122667,COCO_train2014_000000122667.jpg,427,640,relative,boy under 2010
+refcoco+,val,10359,540436,COCO_train2014_000000540436.jpg,640,480,relative,table part under white container
+refcoco+,val,14584,522462,COCO_train2014_000000522462.jpg,480,640,relative,brown muffintop closest to camera
+refcoco+,val,62782,326350,COCO_train2014_000000326350.jpg,428,640,relative,the guy in white closest to us
+refcoco+,val,114685,109895,COCO_train2014_000000109895.jpg,428,640,relative,woman behind couch
+refcoco+,val,133248,34616,COCO_train2014_000000034616.jpg,221,640,relative,truck grill near skaters
+refcoco+,val,49447,380885,COCO_train2014_000000380885.jpg,478,640,relative,zebra behind tree trunk
+refcoco+,val,42350,409825,COCO_train2014_000000409825.jpg,378,640,relative,man next to woman
+refcoco+,val,63113,324923,COCO_train2014_000000324923.jpg,427,640,relative,back of mans head closest to camera
+refcoco+,val,87628,224168,COCO_train2014_000000224168.jpg,425,640,relative,chair next to table behind cats head
+refcoco+,val,67120,310518,COCO_train2014_000000310518.jpg,480,640,relative,dining area near orange drink
+refcocog,val,52785,72396,COCO_train2014_000000072396.jpg,480,640,relative,the speaker behind the laptop
+refcocog,val,15998,364169,COCO_train2014_000000364169.jpg,427,640,relative,a person wearing jeans and a sweater standing near a child
+refcocog,val,104456,135694,COCO_train2014_000000135694.jpg,427,640,ordinal,the pizza to the far left
+refcocog,val,33549,533050,COCO_train2014_000000533050.jpg,436,640,ordinal,the second bird from the front
+refcocog,val,689,404905,COCO_train2014_000000404905.jpg,640,478,ordinal,a dark table in the far left hand background
+refcocog,val,6147,443410,COCO_train2014_000000443410.jpg,480,640,absolute,middle - aged dark brown or black hair woman with read dress and glasses
+refcocog,val,55571,258538,COCO_train2014_000000258538.jpg,480,640,absolute,white bungalow top with wooden chairs in it
+refcocog,val,52547,513811,COCO_train2014_000000513811.jpg,480,640,absolute,the bigger pizza on the right
+refcocog,val,97023,501177,COCO_train2014_000000501177.jpg,612,612,absolute,man on left with low cut hair
+refcocog,val,73695,524227,COCO_train2014_000000524227.jpg,480,640,relative,a sofa behind an eating boy
+refcocog,val,86438,181393,COCO_train2014_000000181393.jpg,480,640,relative,this is a zebra in front of another one
+refcocog,val,17348,340535,COCO_train2014_000000340535.jpg,640,480,relative,a man wearing a striped shirt and glasses sitting at a table next to a female
+refcocog,val,77239,495609,COCO_train2014_000000495609.jpg,427,640,absolute,the elephant on the right is ahead of the other one
+refcocog,val,21033,339579,COCO_train2014_000000339579.jpg,640,383,relative,the sandwich standing next to the man ' s thumb
+refcocog,val,3116,213005,COCO_train2014_000000213005.jpg,360,640,relative,a small lamb lying closest to the adult
+refcocog,val,91314,208243,COCO_train2014_000000208243.jpg,433,640,relative,a black motorcycle between the car and the silver motorcycle
+refcocog,val,37472,549499,COCO_train2014_000000549499.jpg,425,640,relative,a grey jet in front of another jet
+refcocog,val,76700,464605,COCO_train2014_000000464605.jpg,429,640,absolute,the skier ' s left ski
+refcocog,val,68118,131277,COCO_train2014_000000131277.jpg,480,640,relative,a man holding a remote standing next to a woman
+refcocog,val,96639,37122,COCO_train2014_000000037122.jpg,358,640,absolute,the bird on the right
+refcocog,val,14889,200010,COCO_train2014_000000200010.jpg,426,640,absolute,chair with the white cushion on the left
+refcocog,val,52027,532711,COCO_train2014_000000532711.jpg,480,640,relative,a person off the screen in a white shirt next to a pizza
+refcocog,val,103342,490887,COCO_train2014_000000490887.jpg,640,640,relative,the back wheel of a bicycle that is next to a blue bicycle
+refcocog,val,41531,485014,COCO_train2014_000000485014.jpg,480,640,absolute,a women wearing black dress holding a phone in the right hand
+refcocog,val,30309,171581,COCO_train2014_000000171581.jpg,428,640,relative,a guy in a red shirt and jeans on top of a brown horse
+refcocog,val,73873,562100,COCO_train2014_000000562100.jpg,481,640,absolute,apples to the right side of the bananas
+refcocog,val,13680,335376,COCO_train2014_000000335376.jpg,375,500,absolute,the two slices of pizza to the right
+refcocog,val,89381,433435,COCO_train2014_000000433435.jpg,480,640,absolute,the elephant which is in the centre of the picture
+refcocog,val,43513,238630,COCO_train2014_000000238630.jpg,480,640,relative,the bed closest to the viewer
+refcocog,val,94121,189836,COCO_train2014_000000189836.jpg,512,640,relative,a brown cow standing behind the fence
+refcocog,val,32147,111000,COCO_train2014_000000111000.jpg,333,500,absolute,a person in the middle wearing a pure white t - shirt
+refcocog,val,97981,154257,COCO_train2014_000000154257.jpg,480,640,absolute,the horse on the right in the right hand picture
+refcocog,val,8530,316557,COCO_train2014_000000316557.jpg,640,604,ordinal,the person standing second from left
+refcocog,val,35706,348315,COCO_train2014_000000348315.jpg,360,640,relative,"a zebra standing in front of another , with his tail blowing in the wind"
+refcocog,val,94517,19874,COCO_train2014_000000019874.jpg,640,480,relative,black car that is behind the green car
+refcocog,val,38116,233746,COCO_train2014_000000233746.jpg,427,640,relative,2 pieces of broccoli closest to the left side of the plate
+refcocog,val,57992,418989,COCO_train2014_000000418989.jpg,426,640,relative,the back of a giraffe standing behind another giraffe
+refcocog,val,83023,32105,COCO_train2014_000000032105.jpg,471,640,absolute,a black suitcase touching a blue and black bag with a green hat on top
+refcocog,val,14376,38552,COCO_train2014_000000038552.jpg,479,640,relative,lamb in a meadow grazing next to two other lambs
+refcocog,val,62133,551244,COCO_train2014_000000551244.jpg,640,428,relative,a glass of juice is placed on the table near pizza
+refcocog,val,94672,408266,COCO_train2014_000000408266.jpg,427,640,relative,the table which is behind the boy
+refcocog,val,4718,330716,COCO_train2014_000000330716.jpg,427,640,relative,the floral vase in the back left of the picture
+refcocog,val,78430,240500,COCO_train2014_000000240500.jpg,640,618,relative,an elderly man standing beside a park bench
+refcocog,val,92406,66518,COCO_train2014_000000066518.jpg,427,640,absolute,the left half of the sandwhich
+refcocog,val,103284,451842,COCO_train2014_000000451842.jpg,619,640,relative,a person on a tennis court near green wall
+refcocog,val,99988,124694,COCO_train2014_000000124694.jpg,496,640,absolute,the sheep on the right
+refcocog,val,4717,330716,COCO_train2014_000000330716.jpg,427,640,relative,a floral vase to the left of a larger vase
+refcocog,val,55703,537337,COCO_train2014_000000537337.jpg,375,500,relative,a book holding a charging mobile near the cat
+refcocog,val,70177,421086,COCO_train2014_000000421086.jpg,480,640,relative,pizza in front of white apron
+refcocog,val,45647,116040,COCO_train2014_000000116040.jpg,640,503,relative,2 air force jets in between the outer jets
+refcocog,val,95526,344073,COCO_train2014_000000344073.jpg,480,640,absolute,the computer on the back left
+refcocog,val,23574,238187,COCO_train2014_000000238187.jpg,500,375,absolute,the top of the banana on the apple
+refcocog,val,47564,140210,COCO_train2014_000000140210.jpg,426,640,relative,cut out log closest to camera
+refcocog,val,37118,174749,COCO_train2014_000000174749.jpg,428,640,relative,a man wearing a black shirt and black watch standing at the back left of a commercial kitchen
+refcocog,val,39800,347972,COCO_train2014_000000347972.jpg,640,480,relative,a green and orange traincar standing to the left of the fully visible traincar
+refcocog,val,89019,445628,COCO_train2014_000000445628.jpg,360,640,relative,black bird sitting on top of a piece of wood looking off the screen
+refcocog,val,33331,80590,COCO_train2014_000000080590.jpg,375,500,absolute,the clear glass in the middle
+refcocog,val,48256,187939,COCO_train2014_000000187939.jpg,480,640,relative,this is the black laptop next to a white laptop
+refcocog,val,81283,363190,COCO_train2014_000000363190.jpg,423,640,relative,the chair in between two other chairs at the counter
+refcocog,val,83287,277188,COCO_train2014_000000277188.jpg,428,640,absolute,"the center ambulance of three , white with yellow stripes"
+refcocog,val,48860,287140,COCO_train2014_000000287140.jpg,425,640,relative,"a silver , black , and red motor bike parked next to other motor bikes"
+refcocog,val,101680,182406,COCO_train2014_000000182406.jpg,480,640,relative,blue and black backpack in front of a man on the phone
+refcocog,val,86941,18093,COCO_train2014_000000018093.jpg,427,640,relative,the inside of an oven
+refcocog,val,86111,334600,COCO_train2014_000000334600.jpg,424,640,relative,a open red umbrella with a person laying on a towel in front of it
+refcocog,val,98835,338242,COCO_train2014_000000338242.jpg,480,640,relative,bench closest to camera
+refcocog,val,39288,220037,COCO_train2014_000000220037.jpg,480,640,relative,a section of the black seating that is behind the woman in a dark patterned top
+refcocog,val,67313,40433,COCO_train2014_000000040433.jpg,480,640,absolute,the bigger elephant on the right
+refcocog,val,86163,100812,COCO_train2014_000000100812.jpg,640,480,absolute,the white chair on the left
+refcocog,val,35630,468117,COCO_train2014_000000468117.jpg,480,640,relative,two slices of pizza sit next to a slice that has the tip cut off
+refcocog,val,98990,98038,COCO_train2014_000000098038.jpg,480,640,relative,a silver four door car is closely behind a large truck
+refcocog,val,52607,27149,COCO_train2014_000000027149.jpg,480,640,relative,person closest to front
+refcocog,val,93034,223023,COCO_train2014_000000223023.jpg,426,640,relative,a bidet next to a toilet
+refcocog,val,91253,238187,COCO_train2014_000000238187.jpg,500,375,absolute,a small banana piece on table towards left side of the image
+refcocog,val,43930,8300,COCO_train2014_000000008300.jpg,425,640,absolute,the tallest giraffe on the left
+refcocog,val,89747,429059,COCO_train2014_000000429059.jpg,427,640,relative,yellow fabric on a shelf behind a man
+refcocog,val,42484,564271,COCO_train2014_000000564271.jpg,480,640,absolute,a black colored fridge which is kept at the left corner of the room
+refcocog,val,3911,41730,COCO_train2014_000000041730.jpg,480,640,relative,a container of various foods sitting on a table next to other foods
+refcocog,val,80223,559700,COCO_train2014_000000559700.jpg,640,426,relative,a baby elephant between a sleeping elephant and a standing large elephant
+refcocog,val,89075,538108,COCO_train2014_000000538108.jpg,480,640,relative,a flower pot bottle near by the keyboard and mug
+refcocog,val,15344,443410,COCO_train2014_000000443410.jpg,480,640,absolute,woman in middle
+refcocog,val,43458,235582,COCO_train2014_000000235582.jpg,427,640,relative,the wine glass in front of the picture
+refcocog,val,36969,242090,COCO_train2014_000000242090.jpg,440,640,relative,a man in a striped shirt is standing oppsite and between two men
+refcocog,val,25799,571658,COCO_train2014_000000571658.jpg,480,640,absolute,a school bus that is travelling in the middle of a grey car and another bus
+refcocog,val,1644,538196,COCO_train2014_000000538196.jpg,640,640,relative,a tv underneath the clocl
+refcocog,val,45576,234516,COCO_train2014_000000234516.jpg,350,416,relative,"a truck right beneath the "" glass "" sign"
+refcocog,val,18921,109654,COCO_train2014_000000109654.jpg,425,640,relative,a stone bench that doesnt have an animal in front of it
+refcocog,val,23140,347596,COCO_train2014_000000347596.jpg,427,640,absolute,a surfboard being carried by a man walking right
+refcocog,val,7220,524966,COCO_train2014_000000524966.jpg,427,640,absolute,it is a young black male wearing black rimmed glasses with his right foot on a soccer ball
+refcocog,val,21037,131449,COCO_train2014_000000131449.jpg,426,640,absolute,the bus on the right
+refcocog,val,86112,334600,COCO_train2014_000000334600.jpg,424,640,absolute,the top of a red umbrella on a beach
+refcocog,val,27360,301943,COCO_train2014_000000301943.jpg,333,500,relative,a puppy that is sitting in front of another puppy
+refcocog,val,49237,56616,COCO_train2014_000000056616.jpg,640,609,absolute,a skier on the top portion of the card
+refcocog,val,57274,36574,COCO_train2014_000000036574.jpg,480,640,relative,the wooden chair closest to the table
+refcocog,val,6905,199485,COCO_train2014_000000199485.jpg,427,640,relative,an elephant between two other elephants
+refcocog,val,86610,281464,COCO_train2014_000000281464.jpg,480,640,relative,a spoon in front of a cup which has black cream in it
+refcocog,val,97419,234699,COCO_train2014_000000234699.jpg,375,500,absolute,a powdered blackberry donut with real blackberries on top
+refcocog,val,89868,90310,COCO_train2014_000000090310.jpg,395,640,absolute,the bear cub on the left
+refcocog,val,100616,523484,COCO_train2014_000000523484.jpg,375,500,relative,a simple wooden chair in front of a cat
+refcocog,val,21999,220037,COCO_train2014_000000220037.jpg,480,640,relative,the section of black bench back behind the woman in glasses
+refcocog,val,48388,11426,COCO_train2014_000000011426.jpg,480,640,relative,a black motorcycle on green grass near a sign that reads 141 parked near other vehicles

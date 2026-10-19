@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+refcoco+-val,sam3,spatial,1060,0.2780,0.1918,0.3019,0.0000
+refcoco+-val,sam3,absolute,70,0.5009,0.4006,0.5571,0.0000
+refcoco+-val,sam3,ordinal,43,0.3076,0.1671,0.3023,0.0000
+refcoco+-val,sam3,relative,947,0.2602,0.1807,0.2830,0.0000
