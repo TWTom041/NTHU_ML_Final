@@ -1,0 +1,31 @@
+[project]
+name = "lv-reranker"
+version = "0.1.0"
+description = "Laya Vision reranker over SAM3 candidates (SPEC M3); kept apart from the main env, which pins numpy<2 for sam3"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Laya Vision, pinned commit (2026-09-30); its own pins in modal_app.py are torch 2.14.0 / transformers 5.17.0.
+    "laya",
+    "transformers==5.17.0",
+    "torch==2.14.1",
+    # SmolVLM's image processor needs torchvision (not declared by laya).
+    "torchvision==0.29.1",
+    "safetensors",
+    "huggingface-hub",
+    "numpy",
+    "pillow",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+laya = { git = "https://github.com/r33drichards/laya-vision", rev = "9e1e2419d855ad3e1a2af4d4bd1ef6be5418842c" }
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+# cu126 is the newest CUDA build that still ships Volta (sm_70) kernels.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

@@ -202,7 +202,7 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 - Config: as v1 except multi-positive loss, budget 262,144 (all components 247k–260k params), lr ∈ {1e-4, 3e-4, 1e-3}; best lr per component by dev ordinal + relative gIoU (diagnostic selection on dev, no test data touched). 12 Slurm jobs via `scripts/b1d_sweep.sh`, 2.5 h. Summary: `results/b1d_summary.md`.
 - New metric: **instance choice** = correct / (correct + wrong instance) — how often the top-1 is the referent when it lands on an instance of the referent's category. The raw wrong-instance rate is misleading here: it rises when misses turn into detections.
-- Result (dev; ordinal + relative = 4,017 expressions):
+- Result (dev; ordinal + relative = 3,217 expressions: 893 + 2,324):
 
   | LoRA on | best lr | ord+rel gIoU | ord+rel instance choice | RefCOCO ord | RefCOCO rel | RefCOCO+ rel | RefCOCOg rel | non-spatial (3 sets) |
   |---|---|---:|---:|---:|---:|---:|---:|---|
@@ -230,3 +230,20 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 - Findings: rules over a bare noun phrase lose to SAM3 on absolute and RefCOCO ordinal (SAM3 already uses those words; parsing them away discards attributes and context) but win on every relative cell (+0.012 / +0.058 / +0.024) via anchor geometry, where rules fire on 35–43% of expressions.
 - Next (Track A, §5.3): route only relative expressions to rules; LV reranker work is lower priority than Track B given B1(d).
+- Relative-only routing (rules for relative expressions, SAM3 elsewhere; computed from the saved records): relative 0.386 → 0.419 (+0.033), ordinal + relative 0.415 → 0.439 (+0.024), unchanged elsewhere. Below the A1b floor (+0.05) on its own.
+
+## 2026-10-20 · Operations — parallel workers
+
+- Work now runs in parallel subagents (B2 ablation, Laya Vision, Ref-L4 data). `scripts/gpu_slot` gates every 1-GPU job through two `flock` slots on art1's local `/tmp`, so all workers together never exceed the 2-GPU cap; the yield watcher still applies inside each job.
+
+## 2026-10-20 · Track A · M3 LV-zs (Laya Vision zero-shot reranker) · G0 Laya **PASS** · A-G3 **FAIL**
+
+- Environment: separate uv project `reranker/` (venv `$ML_ROOT/lv-venv`, `reranker/run.sh`): laya git `9e1e241` (2026-09-30), `thaitea/laya-vision` Hub revision `f2fe3c1`, transformers 5.17.0 (laya's own pin), torch 2.14.1+cu126; needs numpy 2, so not in the main env. The checkpoint is fp32 (laya only knows fp32/bf16); fp16 = `torch.autocast(float16)` over fp32 weights, as for SAM3.
+- Pipeline: stage 1 `spatial_sam3.experiments.lv_candidates` (main env, Slurm 554, 9 min): parse → SAM3 on the target phrase → `rules.candidates` (≥ 0.3, dedup 0.7, ≤ 20) → candidate masks (RLE), IoU vs GT, per-candidate renderings under `$ML_ROOT/lv/dev/`. Stage 2 `reranker/lv_score.py`: one `noul` question per candidate rendering. Stage 3 `spatial_sam3.experiments.lv_zs_dev`: argmax P(true); no candidates → plain SAM3 top-1. Stages 2–3: `scripts/gpu_slot reranker/lv_zs_job.sh` (Slurm 575). Expressions: all 3,217 dev ordinal + relative (893 + 2,324) + 1,000 absolute (seed 0) = 4,217.
+- G0 (`reranker/g0_laya.py`, Slurm 559, `results/g0_laya.json`): 50 dev candidate sets (≥ 2 candidates, 219 candidates, seed 0), both variants: fp16 vs fp32 decision agreement **1.00** (expectation ≥ 0.98), mean |ΔP(true)| 0.0012 (max 0.012); median 49 ms (fp16) vs 58 ms (fp32) per candidate. Decision: fp16 autocast for Laya Vision.
+- Variants (300-expression dev subset, seed 0; criterion LV-zs gIoU, fixed before running): `dim` (others dimmed to 35%, candidate tinted red + contour; 'Does the highlighted region show: "<expr>"?') 0.323 gIoU, AUC 0.488; `outline` (full image, red contour + box; 'Is the object outlined in red the one described as "<expr>"?') 0.305, AUC 0.567. SAM3 0.489, top-score candidate 0.362, random 0.313, oracle 0.661. Chosen: `dim`.
+- Result (dev, `results/lv_zs_dev.md`; gIoU, SAM3 / rules / LV-zs): ordinal 0.491 / 0.476 / 0.274; relative 0.386 / 0.419 / 0.321; ordinal + relative 0.415 / 0.435 / 0.308 (−0.107 vs SAM3); absolute (1k) 0.655 / 0.597 / 0.396. Below SAM3 in every dataset × relation cell (smallest gap: RefCOCO+ relative −0.025). Laya latency on V100 fp16: 49.7 ms mean per candidate, 0.249 s per expression with candidates (unbatched).
+- A-G3 (selection accuracy among expressions with candidate recall, all 4,217): LV-zs 0.390 vs SAM3 top-score candidate 0.475 vs random candidate 0.364 → **FAIL** (beats random, loses to top-score).
+- Attribution (§5.2): candidate recall 0.649 (26% of expressions get no candidate at ≥ 0.3) and oracle 0.653 on ordinal + relative cap any selector. Within that ceiling the failure is **Selection**: P(true) ranks a correct candidate above a wrong one of the same expression in 53.6% of pairs (0.5 = chance; ordinal 0.546, relative 0.523, absolute 0.558).
+- Probe ("LV ignores the expression?"): 632 pairs of dev expressions on the same image with identical candidate sets but different referents. LV picks the same candidate for both in 36% of pairs, and the per-candidate logit margins correlate only r = 0.31 between the two expressions. The answer moves with the text, but not toward the referent: off-the-shelf Laya Vision cannot judge "is this highlighted region the X on the left / next to Y".
+- Decision: LV-zs is not used in any pipeline. Next per §5.3: LV-ft (fine-tuning on synthetic-pool candidate renderings with GT labels), assigned to the same worker.
