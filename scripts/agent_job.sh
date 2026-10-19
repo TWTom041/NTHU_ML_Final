@@ -5,7 +5,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 args=$(printf '%q ' "$@")
-exec srun -p gpu -w art2 --gres=gpu:2 -c "${CPUS:-16}" --mem="${MEM:-96G}" -t "${TIME:-240}" bash -c "
+exec srun -p gpu -w art2 -n 1 --gres=gpu:2 -c "${CPUS:-16}" --mem="${MEM:-96G}" -t "${TIME:-240}" bash -c "
 set -euo pipefail
 source '$repo/scripts/env.sh'
 cd '$repo'

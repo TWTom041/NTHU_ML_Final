@@ -247,3 +247,22 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Attribution (§5.2): candidate recall 0.649 (26% of expressions get no candidate at ≥ 0.3) and oracle 0.653 on ordinal + relative cap any selector. Within that ceiling the failure is **Selection**: P(true) ranks a correct candidate above a wrong one of the same expression in 53.6% of pairs (0.5 = chance; ordinal 0.546, relative 0.523, absolute 0.558).
 - Probe ("LV ignores the expression?"): 632 pairs of dev expressions on the same image with identical candidate sets but different referents. LV picks the same candidate for both in 36% of pairs, and the per-candidate logit margins correlate only r = 0.31 between the two expressions. The answer moves with the text, but not toward the referent: off-the-shelf Laya Vision cannot judge "is this highlighted region the X on the left / next to Y".
 - Decision: LV-zs is not used in any pipeline. Next per §5.3: LV-ft (fine-tuning on synthetic-pool candidate renderings with GT labels), assigned to the same worker.
+
+## 2026-10-20 · Shared · Data D1/D4 — Ref-L4 subsets, leakage; plain SAM3 Ref-L4 val baseline
+
+- Data: `JierunChen/Ref-L4` → `spatial_sam3.data.refl4` (`$DATA_ROOT/refl4/expressions.parquet`, `data/refl4_summary.md`). 45,341 captions (val 13,420 / test 31,921), 9,735 images (COCO train2014 + Objects365), 18,653 objects. GT is a **box only**; COCO-sourced rows (`bbox_id = coco_<ann id>`, box equals COCO box within 1 px, asserted) get the COCO instance mask, Objects365 rows have none. val and test caption the **same objects** (8,900 of 10,311 val objects shared).
+- Spatial subsets (lexicon v1): val 10,202 / 13,420 (relative 6,081, ordinal 570, absolute 3,551); test 24,364 / 31,921 (14,564 / 1,399 / 8,401). Captions average 24.3 words (30.5 SAM3 BPE tokens); **36% exceed SAM3's 32-token text context** (40% of spatial), and in 295 val spatial captions every relation term lies beyond the cut.
+- Leakage (D4): all 6,502 Ref-L4 COCO images are already RefCOCO/+/g val/test images (in `eval_images.txt`); overlap with dev 0, synth_pool 0. `splits.check_leakage(expressions, refl4_expressions)` now treats Ref-L4 COCO ids as evaluation images; passes. Splits unchanged.
+- Baseline config: `spatial_sam3.experiments.refl4_baseline`, Slurm 570 (31 min, 1 V100), fp16, full caption as prompt, prediction = top-1 query. Box IoU (top-1 query box vs GT box) on all rows; mask IoU on COCO rows only. Result `results/refl4_baseline_val.md`:
+
+  | Ref-L4 val | n | box gIoU | box Acc@0.5 | mask gIoU (COCO rows) |
+  |---|---:|---:|---:|---:|
+  | spatial | 10,202 | 0.607 | 0.628 | 0.573 (n = 6,852) |
+  | relative | 6,081 | 0.578 | 0.593 | 0.530 |
+  | ordinal | 570 | 0.525 | 0.535 | 0.487 |
+  | absolute | 3,551 | 0.671 | 0.702 | 0.658 |
+  | non-spatial | 3,218 | 0.667 | 0.702 | 0.617 |
+
+- Findings: same pattern as on dev — absolute ≈ non-spatial, **ordinal (−0.15 box gIoU) and relative (−0.09) are the weak spots**. Objects365 rows are harder than COCO rows (spatial box gIoU 0.558 vs 0.631). Truncation at 32 tokens shows no penalty (0.616 truncated vs 0.601 not; confounded: 88% of truncated captions are COCO).
+- Decision: Ref-L4 A2 comparisons use box gIoU on the val+test spatial subsets (mask gIoU on COCO rows as secondary). Ref-L4 has no dev split and val/test share objects, so no tuning on either. Redesigns that change the text path should keep the 32-token context in mind (or report the truncated slice).
+- Operations bug found by this worker: `scripts/art2` with `CPUS=1` ran the command twice (2 threads per core → `-c 1` allocates 2 CPUs → srun starts 2 tasks without `-n`). Fixed with `-n 1` in `scripts/art2` and `scripts/agent_job.sh`; verified a single run. All experiments used `CPUS` ≥ 2 (one task) and are unaffected; earlier duplicated progress-check output is explained.

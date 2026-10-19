@@ -14,5 +14,6 @@ if [[ "${GPUS:-0}" -gt 0 ]]; then
   gres=(--gres="gpu:${GPUS}")
 fi
 cmd=$(printf '%q ' "$@")
-exec srun -p gpu -w art2 "${gres[@]}" -c "${CPUS:-8}" --mem="${MEM:-32G}" -t "${TIME:-60}" \
+# -n 1: with 2 threads per core, `-c 1` is allocated 2 CPUs and srun would otherwise start 2 tasks.
+exec srun -p gpu -w art2 -n 1 "${gres[@]}" -c "${CPUS:-8}" --mem="${MEM:-32G}" -t "${TIME:-60}" \
   bash -c "source '$repo/scripts/env.sh' && cd '$repo' && { '$repo/scripts/yield_watch.sh' \$SLURM_JOB_ID & } && $cmd"

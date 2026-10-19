@@ -1,7 +1,8 @@
 """Image-disjoint splits (SPEC D3-D5) and the leakage check (D4).
 
 Evaluation images: every image in any val/test split of RefCOCO, RefCOCO+, or RefCOCOg
-(they share COCO train2014 images, so a RefCOCOg train image can be a RefCOCO test image).
+(they share COCO train2014 images, so a RefCOCOg train image can be a RefCOCO test image),
+plus the COCO images of Ref-L4 (checked, not used to build the splits).
 Remaining train images are split into a GT-labeled dev set and a pool for synthetic
 SAM3 Agent labels (which is itself split train/dev/test later, by image).
 """
@@ -44,9 +45,14 @@ def read_split(name: str) -> set[int]:
     return {int(x) for x in (SPLITS_DIR / f"{name}_images.txt").read_text().split()}
 
 
-def check_leakage(expressions: pd.DataFrame) -> None:
-    """Raise if any training/dev image appears in an evaluation split (SPEC D4)."""
-    eval_ids = eval_image_ids(expressions) | read_split("eval")
+def check_leakage(expressions: pd.DataFrame, refl4_expressions: pd.DataFrame) -> None:
+    """Raise if any training/dev image appears in an evaluation split (SPEC D4).
+
+    `refl4_expressions`: the Ref-L4 table (`spatial_sam3.data.refl4`); its COCO-sourced
+    images count as evaluation images. Its Objects365 images cannot collide with COCO ids.
+    """
+    refl4_ids = {int(i) for i in refl4_expressions["coco_image_id"].dropna()}
+    eval_ids = eval_image_ids(expressions) | read_split("eval") | refl4_ids
     for name in ("dev", "synth_pool"):
         leaked = read_split(name) & eval_ids
         if leaked:

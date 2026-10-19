@@ -1,11 +1,11 @@
-"""Build expressions, spatial subsets, and splits; then run the leakage check.
+"""Build expressions (RefCOCO/+/g, Ref-L4), spatial subsets, and splits; then run the leakage check.
 
     scripts/art2 uv run python -m spatial_sam3.data.prepare
 """
 
 import pandas as pd
 
-from spatial_sam3.data import refcoco, splits
+from spatial_sam3.data import refcoco, refl4, splits
 from spatial_sam3.lexicon import RELATION_TYPES, default_lexicon
 from spatial_sam3.paths import DERIVED_DIR
 
@@ -40,7 +40,7 @@ def main() -> None:
 
     split_ids = splits.build_splits(expressions)
     splits.write_splits(split_ids)
-    splits.check_leakage(expressions)
+    splits.check_leakage(expressions, refl4.prepare())
 
     summary = summarize(expressions)
     SUMMARY_PATH.write_text(
