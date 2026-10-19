@@ -61,7 +61,7 @@ def evaluate_image(runner: Sam3Runner, rows: pd.DataFrame) -> list[dict]:
 
 def main() -> None:
     expressions = baseline_dev.dev_expressions()
-    baseline = pd.DataFrame(json.loads((RESULTS_DIR / "baseline_dev.json").read_text())).set_index("sent_id")
+    baseline = pd.DataFrame(json.loads((RESULTS_DIR / "baseline_dev.json").read_text())).set_index(["dataset", "sent_id"])
     runner = Sam3Runner(amp_dtype=torch.float16)
     records = []
     with torch.inference_mode():
@@ -69,8 +69,9 @@ def main() -> None:
             records.extend(evaluate_image(runner, rows))
             if i % 200 == 0:
                 print(f"{i} images", flush=True)
-    df = pd.DataFrame(records).set_index("sent_id")
-    base = baseline.loc[df.index]
+    df = pd.DataFrame(records)
+    # sent_ids repeat across datasets: align on (dataset, sent_id), then share df's index.
+    base = baseline.loc[pd.MultiIndex.from_frame(df[["dataset", "sent_id"]])].set_index(df.index)
     variants = {}
     for name, use_rules in (
         ("rules", df["resolved"]),
@@ -98,7 +99,7 @@ def main() -> None:
                 }
             )
     summary = pd.DataFrame(rows)
-    OUT_JSON.write_text(json.dumps({"summary": rows, "records": df.reset_index().to_dict(orient="records")}))
+    OUT_JSON.write_text(json.dumps({"summary": rows, "records": df.to_dict(orient="records")}))
     lines = ["| dataset | relation | method | n | gIoU | cIoU | Acc@0.5 | rules used |", "|---|---|---|---:|---:|---:|---:|---:|"]
     for r in summary.itertuples(index=False):
         lines.append(

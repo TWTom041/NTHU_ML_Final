@@ -3,9 +3,9 @@
     "n": 225,
     "ok_rate": 0.8488888888888889,
     "agent_gIoU": 0.5273656333112517,
-    "sam3_gIoU_same_expressions": 0.46623442783609,
+    "sam3_gIoU_same_expressions": 0.4629170184122531,
     "agent_acc@0.5 (teacher precision)": 0.6,
-    "sam3_acc@0.5_same_expressions": 0.5288888888888889,
+    "sam3_acc@0.5_same_expressions": 0.5244444444444445,
     "mean_mllm_calls": 3.0785340314136125,
     "median_seconds_concurrent": 162.64356299862266,
     "concurrency": 4,
@@ -18,7 +18,7 @@
       "ordinal": {
         "n": 75,
         "agent_gIoU": 0.4766335977430305,
-        "sam3_gIoU": 0.43811657574960244
+        "sam3_gIoU": 0.42816434747809157
       },
       "relative": {
         "n": 75,
@@ -2359,7 +2359,7 @@
       "status": "ok",
       "num_masks": 1,
       "iou": 0.0011127862732428747,
-      "sam3_iou": 0.9211127967351125,
+      "sam3_iou": 0.17469567637180225,
       "num_mllm_calls": 3,
       "mllm_seconds": 307.801953246817,
       "seconds": 308.5415540449321

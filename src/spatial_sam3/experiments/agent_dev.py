@@ -36,21 +36,61 @@ def stratified_sample(per_cell: int) -> pd.DataFrame:
     )
 
 
+def load_baseline() -> dict[tuple[str, int], dict]:
+    """Plain-SAM3 dev records keyed by (dataset, sent_id): sent_ids repeat across datasets."""
+    return {(r["dataset"], r["sent_id"]): r for r in json.loads((RESULTS_DIR / "baseline_dev.json").read_text())}
+
+
+def summarize(records: list[dict], concurrency: int) -> dict:
+    df = pd.DataFrame(records)
+    ok = df[df["status"] == "ok"]
+    return {
+        "n": len(df),
+        "ok_rate": float((df["status"] == "ok").mean()),
+        "agent_gIoU": float(df["iou"].mean()),
+        "sam3_gIoU_same_expressions": float(df["sam3_iou"].mean()),
+        "agent_acc@0.5 (teacher precision)": float((df["iou"] >= MATCH_IOU).mean()),
+        "sam3_acc@0.5_same_expressions": float((df["sam3_iou"] >= MATCH_IOU).mean()),
+        "mean_mllm_calls": float(ok["num_mllm_calls"].mean()) if len(ok) else None,
+        "median_seconds_concurrent": float(df["seconds"].median()),
+        "concurrency": concurrency,
+        "by_relation": {
+            rel: {"n": len(g), "agent_gIoU": float(g["iou"].mean()), "sam3_gIoU": float(g["sam3_iou"].mean())}
+            for rel, g in df.groupby("relation")
+        },
+        "errors": df.loc[df["status"] != "ok", "status"].value_counts().to_dict(),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--per-cell", type=int, required=True, help="expressions per dataset x relation cell")
+    parser.add_argument("--per-cell", type=int, help="expressions per dataset x relation cell")
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--server-url", default="http://127.0.0.1:8001/v1")
     parser.add_argument("--tag", required=True)
+    parser.add_argument(
+        "--resummarize", action="store_true", help="recompute sam3_iou and the summary of saved records only"
+    )
     args = parser.parse_args()
+    out_path = RESULTS_DIR / f"agent_dev_{args.tag}.json"
+    baseline = load_baseline()
+
+    if args.resummarize:
+        saved = json.loads(out_path.read_text())
+        records = saved["records"]
+        for rec in records:
+            rec["sam3_iou"] = baseline[(rec["dataset"], rec["sent_id"])]["iou_top"]
+        summary = summarize(records, saved["summary"]["concurrency"])
+        out_path.write_text(json.dumps({"summary": summary, "records": records}, indent=2))
+        print(json.dumps(summary, indent=2))
+        return
 
     sample = stratified_sample(args.per_cell)
-    baseline = {r["sent_id"]: r for r in json.loads((RESULTS_DIR / "baseline_dev.json").read_text())}
     agent = AgentRunner(Sam3Runner(amp_dtype=torch.float16), args.server_url)
     run_dir = ML_ROOT / "agent_runs" / args.tag
 
     def evaluate(r) -> dict:
-        work_dir = run_dir / str(r.sent_id)
+        work_dir = run_dir / r.dataset / str(r.sent_id)
         record_path = work_dir / "record.json"
         if record_path.exists():  # resumed run
             return json.loads(record_path.read_text())
@@ -70,7 +110,7 @@ def main() -> None:
             "status": out["status"],
             "num_masks": len(out["masks"]),
             "iou": iou(pred, gt),
-            "sam3_iou": baseline[int(r.sent_id)]["iou_top"],
+            "sam3_iou": baseline[(r.dataset, int(r.sent_id))]["iou_top"],
             "num_mllm_calls": out["num_mllm_calls"],
             "mllm_seconds": out["mllm_seconds"],
             "seconds": out["seconds"],
@@ -82,30 +122,7 @@ def main() -> None:
 
     with ThreadPoolExecutor(args.concurrency) as pool:
         records = list(pool.map(evaluate, sample.itertuples(index=False)))
-
-    df = pd.DataFrame(records)
-    ok = df[df["status"] == "ok"]
-    summary = {
-        "n": len(df),
-        "ok_rate": float((df["status"] == "ok").mean()),
-        "agent_gIoU": float(df["iou"].mean()),
-        "sam3_gIoU_same_expressions": float(df["sam3_iou"].mean()),
-        "agent_acc@0.5 (teacher precision)": float((df["iou"] >= MATCH_IOU).mean()),
-        "sam3_acc@0.5_same_expressions": float((df["sam3_iou"] >= MATCH_IOU).mean()),
-        "mean_mllm_calls": float(ok["num_mllm_calls"].mean()) if len(ok) else None,
-        "median_seconds_concurrent": float(df["seconds"].median()),
-        "concurrency": args.concurrency,
-        "by_relation": {
-            rel: {
-                "n": len(g),
-                "agent_gIoU": float(g["iou"].mean()),
-                "sam3_gIoU": float(g["sam3_iou"].mean()),
-            }
-            for rel, g in df.groupby("relation")
-        },
-        "errors": df.loc[df["status"] != "ok", "status"].value_counts().to_dict(),
-    }
-    out_path = RESULTS_DIR / f"agent_dev_{args.tag}.json"
+    summary = summarize(records, args.concurrency)
     out_path.write_text(json.dumps({"summary": summary, "records": records}, indent=2))
     print(json.dumps(summary, indent=2))
 

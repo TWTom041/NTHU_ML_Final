@@ -161,18 +161,58 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
   | | SAM3 Agent | plain SAM3 (same expressions) |
   |---|---:|---:|
-  | gIoU | 0.527 | 0.466 |
-  | Acc@0.5 (teacher precision) | 0.600 | 0.529 |
+  | gIoU | 0.527 | 0.463 |
+  | Acc@0.5 (teacher precision) | 0.600 | 0.524 |
   | gIoU, absolute (n = 75) | 0.559 | 0.559 |
-  | gIoU, ordinal (n = 75) | 0.477 | 0.438 |
+  | gIoU, ordinal (n = 75) | 0.477 | 0.428 |
   | gIoU, relative (n = 75) | 0.546 | 0.402 |
-  | gIoU on sessions without agent error (n = 191) | 0.621 | 0.477 |
+  | gIoU on sessions without agent error (n = 191) | 0.621 | 0.473 |
   | agent errors | 15% (malformed tool JSON 22, missing verdict 12) | — |
   | MLLM calls / query | 3.08 | — |
   | seconds / query, 4 concurrent sessions | 163 median | ~0.2 |
 
 - Findings:
-  1. The Agent's gain over SAM3 (+0.061 gIoU) is concentrated on **relative** expressions (+0.145); none on absolute. It fixes 50 expressions (IoU ≥ 0.5 where SAM3 < 0.5) and breaks 34.
+  1. The Agent's gain over SAM3 (+0.064 gIoU) is concentrated on **relative** expressions (+0.145); ordinal +0.049; none on absolute. It fixes 50 expressions (IoU ≥ 0.5 where SAM3 < 0.5) and breaks 33.
   2. 15% of sessions fail on malformed thinking-model output (the 8B model writes its analysis where the tool JSON / verdict tag belongs); these count as IoU 0, as the official loop raises.
   3. Teacher precision 0.60 confirms G2 failure (expectation 0.85). Decision from the pilot stands: train on GT; Agent labels only where they agree with GT.
-- For $G$ on dev: denominator +0.061 overall, +0.145 relative; A1b's absolute floor (+0.05 on ordinal + relative) is the stricter bar.
+- For $G$ on dev: denominator +0.064 overall, +0.145 relative; A1b's absolute floor (+0.05 on ordinal + relative) is the stricter bar.
+- Correction (same day): `sent_id` is not unique across RefCOCO/RefCOCO+/RefCOCOg (156 collisions in the dev set). One of the 225 records had taken plain SAM3's IoU from another dataset; all joins now key on (dataset, sent_id), agent run dirs are per dataset, and `agent_dev --resummarize` recomputed the numbers above (SAM3 0.466 → 0.463). Pilot unaffected.
+
+## 2026-10-19 · Track B · B1(d) v1 component-isolated LoRA — protocol flaws found
+
+- Config (v1): `spatial_sam3.experiments.b1d_component_ft --loss single`; LoRA on one component's forward()-invoked Linears, budget 131,072 params; 1,500 steps × ≤ 8 expressions, AdamW lr 1e-3 one-cycle, fp16; training data = RefCOCO/+/g train-split spatial expressions in synthetic-pool images (dev untouched); loss = cross-entropy over 200 queries to the best-IoU query. Eval = `baseline_dev` set. Results: `results/b1d_*_single_lr0.001.json`.
+- Result (dev gIoU; plain SAM3 → tuned):
+
+  | component | rank / params | final loss | RefCOCO abs | RefCOCO ord | RefCOCO rel | RefCOCO+ rel | RefCOCOg rel |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | plain SAM3 | — | — | 0.660 | 0.497 | 0.361 | 0.267 | 0.482 |
+  | scoring (L3) | 23 / 129,536 | 1.99 | 0.689 | 0.529 | 0.348 | 0.302 | 0.492 |
+  | decoder (L3) | 4 / 130,148 | 3.30 | 0.691 | 0.539 | 0.377 | 0.294 | 0.500 |
+  | fusion (L2) | 4 / 110,592 | 4.86 | 0.171 | 0.173 | 0.136 | 0.113 | 0.187 |
+  | text (L1) | 1 / **247,040** | 3.63 | **0.769** | **0.657** | **0.439** | **0.356** | **0.564** |
+
+- Findings and flaws (§5.2 step 4, hypotheses to test):
+  1. Scoring/decoder LoRA did not reduce wrong-instance errors (RefCOCO ordinal 0.287 → 0.300 / 0.289); their gains came from fewer misses/partial masks. Hypothesis: the single-target loss pushes the referent's own near-duplicate queries against each other (high loss floor ≈ 2.0). Fix: multi-positive loss (all queries with box IoU ≥ 0.5 to the referent are positives).
+  2. Fusion collapsed: the fused memory also feeds the box/mask heads, which a score-only loss does not constrain; lr 1e-3 is too aggressive for it. Fix: per-component lr sweep.
+  3. Text LoRA is the strongest by far (+0.16 RefCOCO ordinal, +0.08 relative, +0.09 RefCOCO+ relative, also +0.04 non-spatial) but used 1.9× the budget (rank 1 is the minimum). Fix: budget 262,144 for all components.
+  4. Tension with the interim B1(b)+(c) diagnosis (scoring head): consistent with B1(c) that instance discrimination flows through the text → fusion-encoder route (E); tuning the text encoder changes what that route receives. Not conclusive until v2.
+- Next: v2 sweep (`scripts/b1d_sweep.sh`): multi-positive loss, budget 262,144, lr ∈ {1e-4, 3e-4, 1e-3} per component, best lr per component chosen on dev ordinal + relative gIoU.
+
+## 2026-10-19 · Track B · B1(d) v2 component-isolated LoRA · B-G1 Diagnosis **PASS**
+
+- Config: as v1 except multi-positive loss, budget 262,144 (all components 247k–260k params), lr ∈ {1e-4, 3e-4, 1e-3}; best lr per component by dev ordinal + relative gIoU (diagnostic selection on dev, no test data touched). 12 Slurm jobs via `scripts/b1d_sweep.sh`, 2.5 h. Summary: `results/b1d_summary.md`.
+- New metric: **instance choice** = correct / (correct + wrong instance) — how often the top-1 is the referent when it lands on an instance of the referent's category. The raw wrong-instance rate is misleading here: it rises when misses turn into detections.
+- Result (dev; ordinal + relative = 4,017 expressions):
+
+  | LoRA on | best lr | ord+rel gIoU | ord+rel instance choice | RefCOCO ord | RefCOCO rel | RefCOCO+ rel | RefCOCOg rel | non-spatial (3 sets) |
+  |---|---|---:|---:|---:|---:|---:|---:|---|
+  | plain SAM3 | — | 0.415 | 0.600 | 0.497 | 0.361 | 0.267 | 0.482 | 0.596 / 0.525 / 0.662 |
+  | text (L1) | 3e-4 | **0.497** | 0.640 | **0.621** | **0.436** | 0.332 | **0.549** | 0.644 / 0.548 / 0.673 |
+  | fusion (L2) | 1e-3 | 0.486 | **0.646** | 0.601 | 0.430 | **0.344** | 0.532 | 0.636 / 0.566 / 0.654 |
+  | decoder (L3) | 1e-3 | 0.447 | 0.620 | 0.548 | 0.377 | 0.293 | 0.517 | 0.607 / 0.541 / 0.666 |
+  | scoring (L3) | 1e-3 | 0.444 | 0.613 | 0.544 | 0.366 | 0.319 | 0.495 | 0.626 / 0.549 / 0.661 |
+
+- Notes: with the multi-positive loss fusion does not collapse even at 1e-3 (v1 collapse was the single-target loss). Decoder condition: 6 of its LoRA layers (box head, presence head) receive no gradient from a score-only loss, so it effectively had a smaller budget; scoring had none unused.
+- **Verdict (B-G1, ≥ 2 experiments agree):** B1(c) — instance discrimination by relation words flows entirely through the text → fusion-encoder route (E); B1(d) — capacity on that route (text L1 or fusion L2) gives ~2× the gain of the same capacity in the decoder or scoring head (L3). The failure is located on the **L1 → L2 pathway**: how relation words condition the image memory. B1(b) (referent information is present in the queries) is consistent: what reaches the queries is produced on that pathway; L3 scoring is a secondary readout limit, not the primary location.
+- Architectural lead for B2 (from source): the fusion encoder's image→text cross-attention runs with `pos_enc_at_cross_attn_queries=False` and `pos_enc_at_cross_attn_keys=False` (`model_builder._create_transformer_encoder`): an image token's query for attending to the words carries **no explicit position**, so matching "left"/"next to" to locations must go through content features. Candidate redesign (L2): coordinate-aware fusion — add a learned, zero-initialized positional term to the cross-attention queries (identical to SAM3 at initialization), trained with the L1/L2 LoRA. B4 control: same data and LoRA without the positional term.
+- A1b check (dev, informal): text LoRA alone is +0.082 gIoU on ordinal + relative, above the +0.05 floor.
