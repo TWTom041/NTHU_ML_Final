@@ -216,3 +216,17 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - **Verdict (B-G1, ≥ 2 experiments agree):** B1(c) — instance discrimination by relation words flows entirely through the text → fusion-encoder route (E); B1(d) — capacity on that route (text L1 or fusion L2) gives ~2× the gain of the same capacity in the decoder or scoring head (L3). The failure is located on the **L1 → L2 pathway**: how relation words condition the image memory. B1(b) (referent information is present in the queries) is consistent: what reaches the queries is produced on that pathway; L3 scoring is a secondary readout limit, not the primary location.
 - Architectural lead for B2 (from source): the fusion encoder's image→text cross-attention runs with `pos_enc_at_cross_attn_queries=False` and `pos_enc_at_cross_attn_keys=False` (`model_builder._create_transformer_encoder`): an image token's query for attending to the words carries **no explicit position**, so matching "left"/"next to" to locations must go through content features. Candidate redesign (L2): coordinate-aware fusion — add a learned, zero-initialized positional term to the cross-attention queries (identical to SAM3 at initialization), trained with the L1/L2 LoRA. B4 control: same data and LoRA without the positional term.
 - A1b check (dev, informal): text LoRA alone is +0.082 gIoU on ordinal + relative, above the +0.05 floor.
+
+## 2026-10-19 · Track A · Rules-only (M1 parser + M2 geometry rules) on dev
+
+- Config: `spatial_sam3.experiments.rules_dev`, fp16; parser v1 (`spatial_sam3/parser.py`), candidates = SAM3 queries for the parsed target phrase with score ≥ 0.3, de-duplicated at box IoU 0.7; unresolved expressions fall back to SAM3 on the full sentence. Result: `results/rules_dev.md`. (First run crashed in summarization on the `sent_id` collision; fixed.)
+- Result (dev gIoU, rules vs plain SAM3):
+
+  | | absolute | ordinal | relative |
+  |---|---:|---:|---:|
+  | RefCOCO | 0.603 vs 0.660 | 0.471 vs 0.497 | 0.373 vs 0.361 |
+  | RefCOCO+ | 0.415 vs 0.399 | 0.340 vs 0.173 (n = 33) | 0.325 vs 0.267 |
+  | RefCOCOg | 0.594 vs 0.656 | 0.567 vs 0.556 | 0.506 vs 0.482 |
+
+- Findings: rules over a bare noun phrase lose to SAM3 on absolute and RefCOCO ordinal (SAM3 already uses those words; parsing them away discards attributes and context) but win on every relative cell (+0.012 / +0.058 / +0.024) via anchor geometry, where rules fire on 35–43% of expressions.
+- Next (Track A, §5.3): route only relative expressions to rules; LV reranker work is lower priority than Track B given B1(d).
