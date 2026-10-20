@@ -2,7 +2,7 @@
 
 Spatial referring expressions on multi-instance COCO scenes where plain SAM3 fails. The assistant drafted them, and the **user verifies them** in a local review tool. Only user-verified items count. The benchmark `custom` refuses to run until `verified.json` holds a complete review, and it never falls back to draft labels.
 
-**Status: DRAFT, not verified yet** (211 drafted items on 72 images; 0 verified).
+**Status: VERIFIED** (2026-10-21). The user reviewed the draft and confirmed that all 211 drafted items on 72 images are correct; `verified.json` (all accepted, none edited or rejected) was written from `draft.json` on that confirmation.
 
 ## Sources
 

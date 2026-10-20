@@ -1,0 +1,3600 @@
+{
+ "format": "spatial_sam3 D2 verified v1",
+ "draft_version": "2026-10-21",
+ "exported_at": "2026-10-20T14:51:25.642871+00:00",
+ "reviewer": "user (confirmed in chat 2026-10-21 that all 211 drafted items are correct; written by the assistant from draft.json)",
+ "counts": {
+  "accepted": 211,
+  "rejected": 0,
+  "pending": 0
+ },
+ "items": [
+  {
+   "item_id": 43641000,
+   "image_id": 436410,
+   "ann_id": 1056092,
+   "sentence": "the broccoli floret in the center of the bowl",
+   "status": "accepted",
+   "note": "Dish full of unannotated rapini leaves/stems; #0 is the floret near center.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the broccoli floret in the center of the bowl",
+    "ann_id": 1056092
+   },
+   "edited": false
+  },
+  {
+   "item_id": 43641001,
+   "image_id": 436410,
+   "ann_id": 1559858,
+   "sentence": "the long broccoli stalk at the top right",
+   "status": "accepted",
+   "note": "Other green stems exist (e.g. right edge mid-height).",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the long broccoli stalk at the top right",
+    "ann_id": 1559858
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7625000,
+   "image_id": 76250,
+   "ann_id": 1927666,
+   "sentence": "the topmost iced roll on the left tray",
+   "status": "accepted",
+   "note": "COCO 'cake' = iced cinnamon rolls.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the topmost iced roll on the left tray",
+    "ann_id": 1927666
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7625001,
+   "image_id": 76250,
+   "ann_id": 1927300,
+   "sentence": "frosted cinnamon roll in the bottom left corner of the tray",
+   "status": "accepted",
+   "note": "#0 is a partly hidden roll just behind it.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "frosted cinnamon roll in the bottom left corner of the tray",
+    "ann_id": 1927300
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7625002,
+   "image_id": 76250,
+   "ann_id": 1927882,
+   "sentence": "the iced roll in the middle of the left tray",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the iced roll in the middle of the left tray",
+    "ann_id": 1927882
+   },
+   "edited": false
+  },
+  {
+   "item_id": 9822000,
+   "image_id": 98220,
+   "ann_id": 1057974,
+   "sentence": "the big pile of greens in the middle of the dish",
+   "status": "accepted",
+   "note": "COCO 'broccoli' is kale; small unannotated kale bits elsewhere.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the big pile of greens in the middle of the dish",
+    "ann_id": 1057974
+   },
+   "edited": false
+  },
+  {
+   "item_id": 9822001,
+   "image_id": 98220,
+   "ann_id": 1058455,
+   "sentence": "the small patch of greens at the upper right",
+   "status": "accepted",
+   "note": "Kale labeled broccoli.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the small patch of greens at the upper right",
+    "ann_id": 1058455
+   },
+   "edited": false
+  },
+  {
+   "item_id": 6742000,
+   "image_id": 67420,
+   "ann_id": 2118761,
+   "sentence": "second cinnamon swirl from the left",
+   "status": "accepted",
+   "note": "5 roll slices visible, only 3 annotated; counting all 5 this is #0.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "second cinnamon swirl from the left",
+    "ann_id": 2118761
+   },
+   "edited": false
+  },
+  {
+   "item_id": 6742001,
+   "image_id": 67420,
+   "ann_id": 2118570,
+   "sentence": "the middle one of the five cinnamon roll slices",
+   "status": "accepted",
+   "note": "Counting all 5 visible slices (2 unannotated at ends).",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the middle one of the five cinnamon roll slices",
+    "ann_id": 2118570
+   },
+   "edited": false
+  },
+  {
+   "item_id": 6742002,
+   "image_id": 67420,
+   "ann_id": 2118838,
+   "sentence": "fourth cinnamon swirl from the left",
+   "status": "accepted",
+   "note": "5 roll slices visible, only 3 annotated; counting all 5 this is #2 (x~0.73).",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "fourth cinnamon swirl from the left",
+    "ann_id": 2118838
+   },
+   "edited": false
+  },
+  {
+   "item_id": 45124000,
+   "image_id": 451240,
+   "ann_id": 714323,
+   "sentence": "the large pot on the stove to the left of the woman",
+   "status": "accepted",
+   "note": "COCO 'bowl' is a steel pot.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the large pot on the stove to the left of the woman",
+    "ann_id": 714323
+   },
+   "edited": false
+  },
+  {
+   "item_id": 45124001,
+   "image_id": 451240,
+   "ann_id": 718493,
+   "sentence": "the leftmost plate on the tray",
+   "status": "accepted",
+   "note": "COCO 'bowl' is a salad plate; 3 plates on tray.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the leftmost plate on the tray",
+    "ann_id": 718493
+   },
+   "edited": false
+  },
+  {
+   "item_id": 52048000,
+   "image_id": 520480,
+   "ann_id": 313949,
+   "sentence": "the tall palm plant at the top center",
+   "status": "accepted",
+   "note": "Photo pasted into a sketch.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the tall palm plant at the top center",
+    "ann_id": 313949
+   },
+   "edited": false
+  },
+  {
+   "item_id": 52048001,
+   "image_id": 520480,
+   "ann_id": 314008,
+   "sentence": "the small plant on the counter, second from the left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the small plant on the counter, second from the left",
+    "ann_id": 314008
+   },
+   "edited": false
+  },
+  {
+   "item_id": 52048002,
+   "image_id": 520480,
+   "ann_id": 292716,
+   "sentence": "the bushy plant at the far right by the lamp",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the bushy plant at the far right by the lamp",
+    "ann_id": 292716
+   },
+   "edited": false
+  },
+  {
+   "item_id": 10958000,
+   "image_id": 109580,
+   "ann_id": 545409,
+   "sentence": "the partially visible person at the far left edge",
+   "status": "accepted",
+   "note": "Only a sliver visible.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the partially visible person at the far left edge",
+    "ann_id": 545409
+   },
+   "edited": false
+  },
+  {
+   "item_id": 10958001,
+   "image_id": 109580,
+   "ann_id": 1707518,
+   "sentence": "the man in the gray cap at the right edge",
+   "status": "accepted",
+   "note": "Green-jacket man also wears a cap.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the man in the gray cap at the right edge",
+    "ann_id": 1707518
+   },
+   "edited": false
+  },
+  {
+   "item_id": 10958002,
+   "image_id": 109580,
+   "ann_id": 498641,
+   "sentence": "the passenger directly to the right of the man in the suit",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the passenger directly to the right of the man in the suit",
+    "ann_id": 498641
+   },
+   "edited": false
+  },
+  {
+   "item_id": 10958003,
+   "image_id": 109580,
+   "ann_id": 1718671,
+   "sentence": "the standing person at the top, behind the seated men",
+   "status": "accepted",
+   "note": "Dark background; other faint figures in window reflections.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the standing person at the top, behind the seated men",
+    "ann_id": 1718671
+   },
+   "edited": false
+  },
+  {
+   "item_id": 22410000,
+   "image_id": 224100,
+   "ann_id": 2118058,
+   "sentence": "the rightmost donut, in the bag at the top right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost donut, in the bag at the top right",
+    "ann_id": 2118058
+   },
+   "edited": false
+  },
+  {
+   "item_id": 22410001,
+   "image_id": 224100,
+   "ann_id": 1572497,
+   "sentence": "the donut in the basket closest to the handle",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the donut in the basket closest to the handle",
+    "ann_id": 1572497
+   },
+   "edited": false
+  },
+  {
+   "item_id": 22410002,
+   "image_id": 224100,
+   "ann_id": 1573848,
+   "sentence": "the donut at the bottom of the basket, partly hidden between the other two",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the donut at the bottom of the basket, partly hidden between the other two",
+    "ann_id": 1573848
+   },
+   "edited": false
+  },
+  {
+   "item_id": 21326000,
+   "image_id": 213260,
+   "ann_id": 1585454,
+   "sentence": "the wooden chair back beside the boy's shoulder on the right",
+   "status": "accepted",
+   "note": "#2 (lower) chair piece also on right; this is the upper one.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the wooden chair back beside the boy's shoulder on the right",
+    "ann_id": 1585454
+   },
+   "edited": false
+  },
+  {
+   "item_id": 21326001,
+   "image_id": 213260,
+   "ann_id": 1589060,
+   "sentence": "the empty chair in the upper left, by the boy's raised hand",
+   "status": "accepted",
+   "note": "Unannotated chair at far left edge.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the empty chair in the upper left, by the boy's raised hand",
+    "ann_id": 1589060
+   },
+   "edited": false
+  },
+  {
+   "item_id": 4454000,
+   "image_id": 44540,
+   "ann_id": 18807,
+   "sentence": "the flower pot in the bottom left corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the flower pot in the bottom left corner",
+    "ann_id": 18807
+   },
+   "edited": false
+  },
+  {
+   "item_id": 4454001,
+   "image_id": 44540,
+   "ann_id": 1609901,
+   "sentence": "the potted plant at the far right, up on the wall",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the potted plant at the far right, up on the wall",
+    "ann_id": 1609901
+   },
+   "edited": false
+  },
+  {
+   "item_id": 41980000,
+   "image_id": 419800,
+   "ann_id": 1056959,
+   "sentence": "the broccoli piece resting on top of the bowl's rim",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the broccoli piece resting on top of the bowl's rim",
+    "ann_id": 1056959
+   },
+   "edited": false
+  },
+  {
+   "item_id": 41980001,
+   "image_id": 419800,
+   "ann_id": 1560896,
+   "sentence": "the blurry broccoli in the bottom right corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the blurry broccoli in the bottom right corner",
+    "ann_id": 1560896
+   },
+   "edited": false
+  },
+  {
+   "item_id": 41980002,
+   "image_id": 419800,
+   "ann_id": 1914536,
+   "sentence": "the broccoli in the lower left corner of the bowl",
+   "status": "accepted",
+   "note": "#1 small piece just right of it at the bottom edge.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the broccoli in the lower left corner of the bowl",
+    "ann_id": 1914536
+   },
+   "edited": false
+  },
+  {
+   "item_id": 30268000,
+   "image_id": 302680,
+   "ann_id": 389691,
+   "sentence": "the distant sofa on the far left, under the window",
+   "status": "accepted",
+   "note": "Couch #1 merges several sofas, not used.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the distant sofa on the far left, under the window",
+    "ann_id": 389691
+   },
+   "edited": false
+  },
+  {
+   "item_id": 30268001,
+   "image_id": 302680,
+   "ann_id": 20864,
+   "sentence": "the big potted orchid at the far right",
+   "status": "accepted",
+   "note": "Other plants: palm at center, small ones on mantel.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the big potted orchid at the far right",
+    "ann_id": 20864
+   },
+   "edited": false
+  },
+  {
+   "item_id": 30268002,
+   "image_id": 302680,
+   "ann_id": 100643,
+   "sentence": "the dark wooden chair in front of the middle sofa",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the dark wooden chair in front of the middle sofa",
+    "ann_id": 100643
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53400000,
+   "image_id": 534000,
+   "ann_id": 103129,
+   "sentence": "the high-backed chair on the right side of the dining table",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the high-backed chair on the right side of the dining table",
+    "ann_id": 103129
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53400001,
+   "image_id": 534000,
+   "ann_id": 105581,
+   "sentence": "the chair on the far side of the table behind the flowers",
+   "status": "accepted",
+   "note": "Tiny, partly hidden.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the chair on the far side of the table behind the flowers",
+    "ann_id": 105581
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53400002,
+   "image_id": 534000,
+   "ann_id": 289863,
+   "sentence": "the dining chair just right of the seated man",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the dining chair just right of the seated man",
+    "ann_id": 289863
+   },
+   "edited": false
+  },
+  {
+   "item_id": 23304000,
+   "image_id": 233040,
+   "ann_id": 1945816,
+   "sentence": "the dark leather chair on the left with the man in it",
+   "status": "accepted",
+   "note": "Duplicated as couch 99143 in COCO.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the dark leather chair on the left with the man in it",
+    "ann_id": 1945816
+   },
+   "edited": false
+  },
+  {
+   "item_id": 23304001,
+   "image_id": 233040,
+   "ann_id": 1586614,
+   "sentence": "the red leather chair at the bottom, next to the sheepskin",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the red leather chair at the bottom, next to the sheepskin",
+    "ann_id": 1586614
+   },
+   "edited": false
+  },
+  {
+   "item_id": 48496000,
+   "image_id": 484960,
+   "ann_id": 718031,
+   "sentence": "the steel mixing bowl to the right of the ham",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the steel mixing bowl to the right of the ham",
+    "ann_id": 718031
+   },
+   "edited": false
+  },
+  {
+   "item_id": 48496001,
+   "image_id": 484960,
+   "ann_id": 1038011,
+   "sentence": "the stack of blue and white bowls on the far right",
+   "status": "accepted",
+   "note": "Mask covers a stack of several bowls.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the stack of blue and white bowls on the far right",
+    "ann_id": 1038011
+   },
+   "edited": false
+  },
+  {
+   "item_id": 48496002,
+   "image_id": 484960,
+   "ann_id": 682860,
+   "sentence": "the clear plastic tub on the far right of the counter",
+   "status": "accepted",
+   "note": "COCO cup; another tub near center.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the clear plastic tub on the far right of the counter",
+    "ann_id": 682860
+   },
+   "edited": false
+  },
+  {
+   "item_id": 48496003,
+   "image_id": 484960,
+   "ann_id": 88879,
+   "sentence": "the rightmost of the two plastic bottles in the middle",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the rightmost of the two plastic bottles in the middle",
+    "ann_id": 88879
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38736000,
+   "image_id": 387360,
+   "ann_id": 2101154,
+   "sentence": "the glass peeking out behind the pizza in the middle",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the glass peeking out behind the pizza in the middle",
+    "ann_id": 2101154
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38736001,
+   "image_id": 387360,
+   "ann_id": 669976,
+   "sentence": "the glass jar behind the right side of the pizza",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the glass jar behind the right side of the pizza",
+    "ann_id": 669976
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38736002,
+   "image_id": 387360,
+   "ann_id": 681212,
+   "sentence": "the jar at the top, right above the dark lid",
+   "status": "accepted",
+   "note": "More unannotated jars at top right.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the jar at the top, right above the dark lid",
+    "ann_id": 681212
+   },
+   "edited": false
+  },
+  {
+   "item_id": 227000,
+   "image_id": 2270,
+   "ann_id": 108833,
+   "sentence": "the rattan armchair next to the piano",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rattan armchair next to the piano",
+    "ann_id": 108833
+   },
+   "edited": false
+  },
+  {
+   "item_id": 227001,
+   "image_id": 2270,
+   "ann_id": 102712,
+   "sentence": "the wooden chair back at the bottom edge of the photo",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the wooden chair back at the bottom edge of the photo",
+    "ann_id": 102712
+   },
+   "edited": false
+  },
+  {
+   "item_id": 227002,
+   "image_id": 2270,
+   "ann_id": 2122448,
+   "sentence": "the black leather footstool in the lower left",
+   "status": "accepted",
+   "note": "COCO 'chair' is an ottoman.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the black leather footstool in the lower left",
+    "ann_id": 2122448
+   },
+   "edited": false
+  },
+  {
+   "item_id": 48940000,
+   "image_id": 489400,
+   "ann_id": 1557839,
+   "sentence": "the largest orange, in the upper left corner",
+   "status": "accepted",
+   "note": "Broccoli targets unusable (fragments of one bagged vegetable).",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the largest orange, in the upper left corner",
+    "ann_id": 1557839
+   },
+   "edited": false
+  },
+  {
+   "item_id": 48940001,
+   "image_id": 489400,
+   "ann_id": 1559071,
+   "sentence": "the orange just right of the peeled tangerine",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the orange just right of the peeled tangerine",
+    "ann_id": 1559071
+   },
+   "edited": false
+  },
+  {
+   "item_id": 19445000,
+   "image_id": 194450,
+   "ann_id": 424508,
+   "sentence": "the child in the foreground at the bottom, flying the kite",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the child in the foreground at the bottom, flying the kite",
+    "ann_id": 424508
+   },
+   "edited": false
+  },
+  {
+   "item_id": 19445001,
+   "image_id": 194450,
+   "ann_id": 467710,
+   "sentence": "the woman on the left of the couple walking away",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the woman on the left of the couple walking away",
+    "ann_id": 467710
+   },
+   "edited": false
+  },
+  {
+   "item_id": 19445002,
+   "image_id": 194450,
+   "ann_id": 503228,
+   "sentence": "the man on the right in the white shirt",
+   "status": "accepted",
+   "note": "Child also wears a light shirt.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the man on the right in the white shirt",
+    "ann_id": 503228
+   },
+   "edited": false
+  },
+  {
+   "item_id": 19445003,
+   "image_id": 194450,
+   "ann_id": 511709,
+   "sentence": "the leftmost of the distant people on the path",
+   "status": "accepted",
+   "note": "Tiny figures.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the leftmost of the distant people on the path",
+    "ann_id": 511709
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53676000,
+   "image_id": 536760,
+   "ann_id": 1155489,
+   "sentence": "the round lidded clay jar at lower left",
+   "status": "accepted",
+   "note": "Has a coin slot; big clay basin (bowl) further left.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the round lidded clay jar at lower left",
+    "ann_id": 1155489
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53676001,
+   "image_id": 536760,
+   "ann_id": 1157286,
+   "sentence": "the goblet-shaped piece, the rightmost of the two clay vessels in front",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the goblet-shaped piece, the rightmost of the two clay vessels in front",
+    "ann_id": 1157286
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53676002,
+   "image_id": 536760,
+   "ann_id": 2228687,
+   "sentence": "the leftmost little pot on the shelf",
+   "status": "accepted",
+   "note": "Cut off at image edge.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the leftmost little pot on the shelf",
+    "ann_id": 2228687
+   },
+   "edited": false
+  },
+  {
+   "item_id": 55364000,
+   "image_id": 553640,
+   "ann_id": 568281,
+   "sentence": "the woman on the right in the short white dress",
+   "status": "accepted",
+   "note": "Overlapping group.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the woman on the right in the short white dress",
+    "ann_id": 568281
+   },
+   "edited": false
+  },
+  {
+   "item_id": 55364001,
+   "image_id": 553640,
+   "ann_id": 565380,
+   "sentence": "the man in the dark suit between the two women",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the man in the dark suit between the two women",
+    "ann_id": 565380
+   },
+   "edited": false
+  },
+  {
+   "item_id": 55364002,
+   "image_id": 553640,
+   "ann_id": 570938,
+   "sentence": "the woman in white on the far left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the woman in white on the far left",
+    "ann_id": 570938
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50791000,
+   "image_id": 507910,
+   "ann_id": 1883392,
+   "sentence": "the empty glass at the far left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the empty glass at the far left",
+    "ann_id": 1883392
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50791001,
+   "image_id": 507910,
+   "ann_id": 677505,
+   "sentence": "the empty glass between the purple candy jar and the swirl lollipops",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the empty glass between the purple candy jar and the swirl lollipops",
+    "ann_id": 677505
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50791002,
+   "image_id": 507910,
+   "ann_id": 1992955,
+   "sentence": "the tall jar of purple candies on the right",
+   "status": "accepted",
+   "note": "COCO vase.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the tall jar of purple candies on the right",
+    "ann_id": 1992955
+   },
+   "edited": false
+  },
+  {
+   "item_id": 6528000,
+   "image_id": 65280,
+   "ann_id": 2186090,
+   "sentence": "the empty green carton on the upper table",
+   "status": "accepted",
+   "note": "COCO 'bowl'; plum cartons below are full.",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the empty green carton on the upper table",
+    "ann_id": 2186090
+   },
+   "edited": false
+  },
+  {
+   "item_id": 6528001,
+   "image_id": 65280,
+   "ann_id": 2185935,
+   "sentence": "the peach basket directly behind the empty green carton",
+   "status": "accepted",
+   "note": "Several unannotated baskets.",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the peach basket directly behind the empty green carton",
+    "ann_id": 2185935
+   },
+   "edited": false
+  },
+  {
+   "item_id": 6528002,
+   "image_id": 65280,
+   "ann_id": 2186075,
+   "sentence": "the small basket peeking out at the right of the peach display",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the small basket peeking out at the right of the peach display",
+    "ann_id": 2186075
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25179000,
+   "image_id": 251790,
+   "ann_id": 1668184,
+   "sentence": "the middle one of the three small white vases",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the middle one of the three small white vases",
+    "ann_id": 1668184
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25179001,
+   "image_id": 251790,
+   "ann_id": 1668318,
+   "sentence": "the rightmost small white vase",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost small white vase",
+    "ann_id": 1668318
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25179002,
+   "image_id": 251790,
+   "ann_id": 1155024,
+   "sentence": "the tall white vase left of the black one",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the tall white vase left of the black one",
+    "ann_id": 1155024
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25179003,
+   "image_id": 251790,
+   "ann_id": 1146484,
+   "sentence": "the leftmost book on the middle shelf",
+   "status": "accepted",
+   "note": "Book masks on top shelf merge several books.",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the leftmost book on the middle shelf",
+    "ann_id": 1146484
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53864000,
+   "image_id": 538640,
+   "ann_id": 1969987,
+   "sentence": "the green screen just above the red double-decker bus",
+   "status": "accepted",
+   "note": "many unannotated screens/billboards; green one is unique in that spot",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the green screen just above the red double-decker bus",
+    "ann_id": 1969987
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53864001,
+   "image_id": 538640,
+   "ann_id": 1969958,
+   "sentence": "second screen from the top in the center tower",
+   "status": "accepted",
+   "note": "center stack: orange-framed screen, white Samsung screen (target), green screen; HSBC sign is not a screen",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "second screen from the top in the center tower",
+    "ann_id": 1969958
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53864002,
+   "image_id": 538640,
+   "ann_id": 1969930,
+   "sentence": "the screen with a man's face above the One Way sign on the right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the screen with a man's face above the One Way sign on the right",
+    "ann_id": 1969930
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53864003,
+   "image_id": 538640,
+   "ann_id": 1970054,
+   "sentence": "the tilted billboard on the left, right below the traffic light",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the tilted billboard on the left, right below the traffic light",
+    "ann_id": 1970054
+   },
+   "edited": false
+  },
+  {
+   "item_id": 57528000,
+   "image_id": 575280,
+   "ann_id": 2055592,
+   "sentence": "the yellow and red canoe at the far right edge",
+   "status": "accepted",
+   "note": "another red/yellow boat partly hidden behind the pillar further left",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the yellow and red canoe at the far right edge",
+    "ann_id": 2055592
+   },
+   "edited": false
+  },
+  {
+   "item_id": 57528001,
+   "image_id": 575280,
+   "ann_id": 2055279,
+   "sentence": "the red outrigger canoe on the left side of the beach",
+   "status": "accepted",
+   "note": "gray canoe and yellow canoes adjacent; check mask covers red hull only",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the red outrigger canoe on the left side of the beach",
+    "ann_id": 2055279
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25063000,
+   "image_id": 250630,
+   "ann_id": 1827804,
+   "sentence": "the backpack at the far left end of the bench",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the backpack at the far left end of the bench",
+    "ann_id": 1827804
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25063001,
+   "image_id": 250630,
+   "ann_id": 1828563,
+   "sentence": "the bigger backpack just left of the woman",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the bigger backpack just left of the woman",
+    "ann_id": 1828563
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56166000,
+   "image_id": 561660,
+   "ann_id": 326161,
+   "sentence": "the leftmost phone on the lower shelf",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the leftmost phone on the lower shelf",
+    "ann_id": 326161
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56166001,
+   "image_id": 561660,
+   "ann_id": 327046,
+   "sentence": "second phone from the left, the one with the gray screen",
+   "status": "accepted",
+   "note": "iPods/camera on shelf could be counted by some",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "second phone from the left, the one with the gray screen",
+    "ann_id": 327046
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56166002,
+   "image_id": 561660,
+   "ann_id": 327172,
+   "sentence": "the small phone below the black dock in the middle",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the small phone below the black dock in the middle",
+    "ann_id": 327172
+   },
+   "edited": false
+  },
+  {
+   "item_id": 40506000,
+   "image_id": 405060,
+   "ann_id": 1720563,
+   "sentence": "the blonde woman on the right side of the CSI cover",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the blonde woman on the right side of the CSI cover",
+    "ann_id": 1720563
+   },
+   "edited": false
+  },
+  {
+   "item_id": 40506001,
+   "image_id": 405060,
+   "ann_id": 1262493,
+   "sentence": "the man's face between the two women on the DVD covers",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the man's face between the two women on the DVD covers",
+    "ann_id": 1262493
+   },
+   "edited": false
+  },
+  {
+   "item_id": 40506002,
+   "image_id": 405060,
+   "ann_id": 1224935,
+   "sentence": "the woman on the leftmost of the two DVD covers",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the woman on the leftmost of the two DVD covers",
+    "ann_id": 1224935
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53039000,
+   "image_id": 530390,
+   "ann_id": 572539,
+   "sentence": "the empty bench in the lower left corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the empty bench in the lower left corner",
+    "ann_id": 572539
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53039001,
+   "image_id": 530390,
+   "ann_id": 579382,
+   "sentence": "the empty bench just left of the couple",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the empty bench just left of the couple",
+    "ann_id": 579382
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53039002,
+   "image_id": 530390,
+   "ann_id": 578025,
+   "sentence": "third bench from the left, where the couple sits",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "third bench from the left, where the couple sits",
+    "ann_id": 578025
+   },
+   "edited": false
+  },
+  {
+   "item_id": 53039003,
+   "image_id": 530390,
+   "ann_id": 579443,
+   "sentence": "the bench on the far right behind the lamp post",
+   "status": "accepted",
+   "note": "small, partly hidden",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the bench on the far right behind the lamp post",
+    "ann_id": 579443
+   },
+   "edited": false
+  },
+  {
+   "item_id": 42669000,
+   "image_id": 426690,
+   "ann_id": 80712,
+   "sentence": "the small jar at the top, just right of the metal tin",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the small jar at the top, just right of the metal tin",
+    "ann_id": 80712
+   },
+   "edited": false
+  },
+  {
+   "item_id": 42669001,
+   "image_id": 426690,
+   "ann_id": 2094012,
+   "sentence": "the metal tin at the top center",
+   "status": "accepted",
+   "note": "unannotated blue bottle bottom right, unaffected",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the metal tin at the top center",
+    "ann_id": 2094012
+   },
+   "edited": false
+  },
+  {
+   "item_id": 42669002,
+   "image_id": 426690,
+   "ann_id": 1492156,
+   "sentence": "the first bottle on the left along the top edge",
+   "status": "accepted",
+   "note": "sliver of an object at the far-left edge is not a bottle",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the first bottle on the left along the top edge",
+    "ann_id": 1492156
+   },
+   "edited": false
+  },
+  {
+   "item_id": 37028000,
+   "image_id": 370280,
+   "ann_id": 399521,
+   "sentence": "the dark cargo container right below the green-and-white crate",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the dark cargo container right below the green-and-white crate",
+    "ann_id": 399521
+   },
+   "edited": false
+  },
+  {
+   "item_id": 37028001,
+   "image_id": 370280,
+   "ann_id": 1797742,
+   "sentence": "second gray cargo cart from the left in the front row",
+   "status": "accepted",
+   "note": "unannotated look-alike carts in the row; slatted cart at left is a different type",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "second gray cargo cart from the left in the front row",
+    "ann_id": 1797742
+   },
+   "edited": false
+  },
+  {
+   "item_id": 37028002,
+   "image_id": 370280,
+   "ann_id": 1799466,
+   "sentence": "the second baggage cart from the right edge",
+   "status": "accepted",
+   "note": "counts the partially visible cart at the right edge; unannotated cart between #1 and #2",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the second baggage cart from the right edge",
+    "ann_id": 1799466
+   },
+   "edited": false
+  },
+  {
+   "item_id": 42800000,
+   "image_id": 428000,
+   "ann_id": 2081922,
+   "sentence": "the navy duffel bag right of the man's legs",
+   "status": "accepted",
+   "note": "same object also annotated as backpack 1828358",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the navy duffel bag right of the man's legs",
+    "ann_id": 2081922
+   },
+   "edited": false
+  },
+  {
+   "item_id": 42800001,
+   "image_id": 428000,
+   "ann_id": 1842598,
+   "sentence": "the gray rolling bag at the bottom center of the truck bed",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the gray rolling bag at the bottom center of the truck bed",
+    "ann_id": 1842598
+   },
+   "edited": false
+  },
+  {
+   "item_id": 42800002,
+   "image_id": 428000,
+   "ann_id": 1445550,
+   "sentence": "the red and black duffel on the pile's far left",
+   "status": "accepted",
+   "note": "red/black backpack above it; duffel shape distinguishes",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the red and black duffel on the pile's far left",
+    "ann_id": 1445550
+   },
+   "edited": false
+  },
+  {
+   "item_id": 15232000,
+   "image_id": 152320,
+   "ann_id": 100239,
+   "sentence": "the wooden chair beside the floral sofa",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the wooden chair beside the floral sofa",
+    "ann_id": 100239
+   },
+   "edited": false
+  },
+  {
+   "item_id": 15232001,
+   "image_id": 152320,
+   "ann_id": 2119998,
+   "sentence": "the narrow chair at the right end of the dining table",
+   "status": "accepted",
+   "note": "dark image",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the narrow chair at the right end of the dining table",
+    "ann_id": 2119998
+   },
+   "edited": false
+  },
+  {
+   "item_id": 15232002,
+   "image_id": 152320,
+   "ann_id": 107303,
+   "sentence": "the middle one of the three chairs at the dining table",
+   "status": "accepted",
+   "note": "unannotated chair with a bag on it further left/front, not at the table",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the middle one of the three chairs at the dining table",
+    "ann_id": 107303
+   },
+   "edited": false
+  },
+  {
+   "item_id": 54245000,
+   "image_id": 542450,
+   "ann_id": 1427646,
+   "sentence": "the blue and white striped umbrella in the top left corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the blue and white striped umbrella in the top left corner",
+    "ann_id": 1427646
+   },
+   "edited": false
+  },
+  {
+   "item_id": 54245001,
+   "image_id": 542450,
+   "ann_id": 1425620,
+   "sentence": "the topmost umbrella, on the right",
+   "status": "accepted",
+   "note": "unannotated dark green umbrella under it",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the topmost umbrella, on the right",
+    "ann_id": 1425620
+   },
+   "edited": false
+  },
+  {
+   "item_id": 54245002,
+   "image_id": 542450,
+   "ann_id": 1427049,
+   "sentence": "the small striped umbrella below the big yellow one",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the small striped umbrella below the big yellow one",
+    "ann_id": 1427049
+   },
+   "edited": false
+  },
+  {
+   "item_id": 40625000,
+   "image_id": 406250,
+   "ann_id": 176249,
+   "sentence": "the big white boat just left of the Fishing Charters sign",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the big white boat just left of the Fishing Charters sign",
+    "ann_id": 176249
+   },
+   "edited": false
+  },
+  {
+   "item_id": 40625001,
+   "image_id": 406250,
+   "ann_id": 177434,
+   "sentence": "the boat at the far right edge",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the boat at the far right edge",
+    "ann_id": 177434
+   },
+   "edited": false
+  },
+  {
+   "item_id": 40625002,
+   "image_id": 406250,
+   "ann_id": 250000,
+   "sentence": "the small boat on the left edge of the harbor",
+   "status": "accepted",
+   "note": "masts of unannotated boats behind",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the small boat on the left edge of the harbor",
+    "ann_id": 250000
+   },
+   "edited": false
+  },
+  {
+   "item_id": 20940000,
+   "image_id": 209400,
+   "ann_id": 274820,
+   "sentence": "the chestnut horse at the far left, facing away",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the chestnut horse at the far left, facing away",
+    "ann_id": 274820
+   },
+   "edited": false
+  },
+  {
+   "item_id": 20940001,
+   "image_id": 209400,
+   "ann_id": 274496,
+   "sentence": "the foal standing in front of the dark brown horse",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the foal standing in front of the dark brown horse",
+    "ann_id": 274496
+   },
+   "edited": false
+  },
+  {
+   "item_id": 20940002,
+   "image_id": 209400,
+   "ann_id": 273856,
+   "sentence": "the grazing chestnut horse on the right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the grazing chestnut horse on the right",
+    "ann_id": 273856
+   },
+   "edited": false
+  },
+  {
+   "item_id": 20940003,
+   "image_id": 209400,
+   "ann_id": 274451,
+   "sentence": "the white pony behind the chestnut horse on the right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the white pony behind the chestnut horse on the right",
+    "ann_id": 274451
+   },
+   "edited": false
+  },
+  {
+   "item_id": 24182000,
+   "image_id": 241820,
+   "ann_id": 125663,
+   "sentence": "the rightmost bicycle in the row",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost bicycle in the row",
+    "ann_id": 125663
+   },
+   "edited": false
+  },
+  {
+   "item_id": 24182001,
+   "image_id": 241820,
+   "ann_id": 129338,
+   "sentence": "the middle bike of the three parked by the trees",
+   "status": "accepted",
+   "note": "the one with the basket",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the middle bike of the three parked by the trees",
+    "ann_id": 129338
+   },
+   "edited": false
+  },
+  {
+   "item_id": 24182002,
+   "image_id": 241820,
+   "ann_id": 129400,
+   "sentence": "the blue bicycle just left of the bike with the basket",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the blue bicycle just left of the bike with the basket",
+    "ann_id": 129400
+   },
+   "edited": false
+  },
+  {
+   "item_id": 21297000,
+   "image_id": 212970,
+   "ann_id": 2218576,
+   "sentence": "the hot dog closest to the gloved hand",
+   "status": "accepted",
+   "note": "all items are hot dogs; target duplicates hot dog 2231139",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the hot dog closest to the gloved hand",
+    "ann_id": 2218576
+   },
+   "edited": false
+  },
+  {
+   "item_id": 21297001,
+   "image_id": 212970,
+   "ann_id": 2218477,
+   "sentence": "second hot dog from the right in the top row",
+   "status": "accepted",
+   "note": "top row has 5 hot dogs",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "second hot dog from the right in the top row",
+    "ann_id": 2218477
+   },
+   "edited": false
+  },
+  {
+   "item_id": 21297002,
+   "image_id": 212970,
+   "ann_id": 1910337,
+   "sentence": "the hot dog in the very middle of the top layer",
+   "status": "accepted",
+   "note": "3rd of 5 in top layer",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the hot dog in the very middle of the top layer",
+    "ann_id": 1910337
+   },
+   "edited": false
+  },
+  {
+   "item_id": 46443000,
+   "image_id": 464430,
+   "ann_id": 431909,
+   "sentence": "the woman in front of the net",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the woman in front of the net",
+    "ann_id": 431909
+   },
+   "edited": false
+  },
+  {
+   "item_id": 46443001,
+   "image_id": 464430,
+   "ann_id": 488692,
+   "sentence": "the player in the back court on the far left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the player in the back court on the far left",
+    "ann_id": 488692
+   },
+   "edited": false
+  },
+  {
+   "item_id": 46443002,
+   "image_id": 464430,
+   "ann_id": 2151193,
+   "sentence": "the man on the right side of the far court",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the man on the right side of the far court",
+    "ann_id": 2151193
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50987000,
+   "image_id": 509870,
+   "ann_id": 1116032,
+   "sentence": "the black keyboard in front of the monitor",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the black keyboard in front of the monitor",
+    "ann_id": 1116032
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50987001,
+   "image_id": 509870,
+   "ann_id": 1634824,
+   "sentence": "the keyboard on the right, further back on the desk",
+   "status": "accepted",
+   "note": "laptop keyboard",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the keyboard on the right, further back on the desk",
+    "ann_id": 1634824
+   },
+   "edited": false
+  },
+  {
+   "item_id": 55650000,
+   "image_id": 556500,
+   "ann_id": 2163051,
+   "sentence": "the person cut off in the top left corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the person cut off in the top left corner",
+    "ann_id": 2163051
+   },
+   "edited": false
+  },
+  {
+   "item_id": 55650001,
+   "image_id": 556500,
+   "ann_id": 1211443,
+   "sentence": "the figure on the sign board at the right, behind the scooter",
+   "status": "accepted",
+   "note": "person is a picture on the sandwich board",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the figure on the sign board at the right, behind the scooter",
+    "ann_id": 1211443
+   },
+   "edited": false
+  },
+  {
+   "item_id": 39677000,
+   "image_id": 396770,
+   "ann_id": 157435,
+   "sentence": "the jet on the left side of the runway",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the jet on the left side of the runway",
+    "ann_id": 157435
+   },
+   "edited": false
+  },
+  {
+   "item_id": 39677001,
+   "image_id": 396770,
+   "ann_id": 247274,
+   "sentence": "the rightmost of the two jets taxiing",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost of the two jets taxiing",
+    "ann_id": 247274
+   },
+   "edited": false
+  },
+  {
+   "item_id": 39677002,
+   "image_id": 396770,
+   "ann_id": 156567,
+   "sentence": "the wing in front of the two jets",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the wing in front of the two jets",
+    "ann_id": 156567
+   },
+   "edited": false
+  },
+  {
+   "item_id": 37963000,
+   "image_id": 379630,
+   "ann_id": 111570,
+   "sentence": "the armchair in front of the window",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the armchair in front of the window",
+    "ann_id": 111570
+   },
+   "edited": false
+  },
+  {
+   "item_id": 37963001,
+   "image_id": 379630,
+   "ann_id": 112207,
+   "sentence": "the sofa in the bottom left corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the sofa in the bottom left corner",
+    "ann_id": 112207
+   },
+   "edited": false
+  },
+  {
+   "item_id": 17376000,
+   "image_id": 173760,
+   "ann_id": 72374,
+   "sentence": "the cow lying in front on the left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the cow lying in front on the left",
+    "ann_id": 72374
+   },
+   "edited": false
+  },
+  {
+   "item_id": 17376001,
+   "image_id": 173760,
+   "ann_id": 74245,
+   "sentence": "the cow just right of the fence post",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the cow just right of the fence post",
+    "ann_id": 74245
+   },
+   "edited": false
+  },
+  {
+   "item_id": 17376002,
+   "image_id": 173760,
+   "ann_id": 76042,
+   "sentence": "the cow at the far right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the cow at the far right",
+    "ann_id": 76042
+   },
+   "edited": false
+  },
+  {
+   "item_id": 32226000,
+   "image_id": 322260,
+   "ann_id": 1174327,
+   "sentence": "the black bag on the bed in the room on the left",
+   "status": "accepted",
+   "note": "a backpack 2073551 is annotated inside the same dark pile",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the black bag on the bed in the room on the left",
+    "ann_id": 1174327
+   },
+   "edited": false
+  },
+  {
+   "item_id": 32226001,
+   "image_id": 322260,
+   "ann_id": 1175427,
+   "sentence": "the flat black case on the table, in front of the cardboard box",
+   "status": "accepted",
+   "note": "leopard-print bag nearby on table",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the flat black case on the table, in front of the cardboard box",
+    "ann_id": 1175427
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7527000,
+   "image_id": 75270,
+   "ann_id": 714806,
+   "sentence": "the red mixing bowl near the man's hands in the upper left photo",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the red mixing bowl near the man's hands in the upper left photo",
+    "ann_id": 714806
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7527001,
+   "image_id": 75270,
+   "ann_id": 715495,
+   "sentence": "the round cake pan in the bottom left photo",
+   "status": "accepted",
+   "note": "COCO 'bowl' is the cake pan; mask includes the cake",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the round cake pan in the bottom left photo",
+    "ann_id": 715495
+   },
+   "edited": false
+  },
+  {
+   "item_id": 2327000,
+   "image_id": 23270,
+   "ann_id": 55472,
+   "sentence": "the large white horse right of the tall fence post",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the large white horse right of the tall fence post",
+    "ann_id": 55472
+   },
+   "edited": false
+  },
+  {
+   "item_id": 2327001,
+   "image_id": 23270,
+   "ann_id": 58265,
+   "sentence": "the brown horse cut off at the right edge",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the brown horse cut off at the right edge",
+    "ann_id": 58265
+   },
+   "edited": false
+  },
+  {
+   "item_id": 2327002,
+   "image_id": 23270,
+   "ann_id": 56578,
+   "sentence": "the white horse between the two fence posts on the left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the white horse between the two fence posts on the left",
+    "ann_id": 56578
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56583000,
+   "image_id": 565830,
+   "ann_id": 1140156,
+   "sentence": "the blue pamphlets at the far left edge of the counter",
+   "status": "accepted",
+   "note": "other brochures in the middle of counter unannotated",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the blue pamphlets at the far left edge of the counter",
+    "ann_id": 1140156
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56583001,
+   "image_id": 565830,
+   "ann_id": 1140156,
+   "sentence": "the brochures below the latte picture",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the brochures below the latte picture",
+    "ann_id": 1140156
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56583002,
+   "image_id": 565830,
+   "ann_id": 1446649,
+   "sentence": "the brown bag on the floor to the right of the woman",
+   "status": "accepted",
+   "note": "COCO 'suitcase'",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the brown bag on the floor to the right of the woman",
+    "ann_id": 1446649
+   },
+   "edited": false
+  },
+  {
+   "item_id": 26599000,
+   "image_id": 265990,
+   "ann_id": 1774797,
+   "sentence": "the white car at the far left edge",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the white car at the far left edge",
+    "ann_id": 1774797
+   },
+   "edited": false
+  },
+  {
+   "item_id": 26599001,
+   "image_id": 265990,
+   "ann_id": 138271,
+   "sentence": "the SUV in the top right corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the SUV in the top right corner",
+    "ann_id": 138271
+   },
+   "edited": false
+  },
+  {
+   "item_id": 26599002,
+   "image_id": 265990,
+   "ann_id": 1783507,
+   "sentence": "the car on the right, just above the bicycle",
+   "status": "accepted",
+   "note": "mostly occluded by the umbrella",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the car on the right, just above the bicycle",
+    "ann_id": 1783507
+   },
+   "edited": false
+  },
+  {
+   "item_id": 20709000,
+   "image_id": 207090,
+   "ann_id": 1114696,
+   "sentence": "the laptop keyboard in the upper left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the laptop keyboard in the upper left",
+    "ann_id": 1114696
+   },
+   "edited": false
+  },
+  {
+   "item_id": 20709001,
+   "image_id": 207090,
+   "ann_id": 1117566,
+   "sentence": "the black keyboard beneath the boy's arm",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the black keyboard beneath the boy's arm",
+    "ann_id": 1117566
+   },
+   "edited": false
+  },
+  {
+   "item_id": 20709002,
+   "image_id": 207090,
+   "ann_id": 1117566,
+   "sentence": "the black keyboard in the lower middle of the desk",
+   "status": "accepted",
+   "note": "keyboard is below and slightly right of the calculator",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the black keyboard in the lower middle of the desk",
+    "ann_id": 1117566
+   },
+   "edited": false
+  },
+  {
+   "item_id": 30225000,
+   "image_id": 302250,
+   "ann_id": 219123,
+   "sentence": "the woman sitting on the bench beside the bronze statue",
+   "status": "accepted",
+   "note": "statue is not a COCO person",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the woman sitting on the bench beside the bronze statue",
+    "ann_id": 219123
+   },
+   "edited": false
+  },
+  {
+   "item_id": 30225001,
+   "image_id": 302250,
+   "ann_id": 255679,
+   "sentence": "the rightmost reflected figure in the window",
+   "status": "accepted",
+   "note": "all other persons are reflections in the glass",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the rightmost reflected figure in the window",
+    "ann_id": 255679
+   },
+   "edited": false
+  },
+  {
+   "item_id": 30225002,
+   "image_id": 302250,
+   "ann_id": 1246617,
+   "sentence": "the small reflection in the top left corner of the glass door",
+   "status": "accepted",
+   "note": "tiny figure",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the small reflection in the top left corner of the glass door",
+    "ann_id": 1246617
+   },
+   "edited": false
+  },
+  {
+   "item_id": 2719000,
+   "image_id": 27190,
+   "ann_id": 2006463,
+   "sentence": "the woman in the bottom left corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the woman in the bottom left corner",
+    "ann_id": 2006463
+   },
+   "edited": false
+  },
+  {
+   "item_id": 2719001,
+   "image_id": 27190,
+   "ann_id": 447068,
+   "sentence": "the leftmost shopper at the fruit stand",
+   "status": "accepted",
+   "note": "dark silhouette; check no unannotated people further left behind stand",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the leftmost shopper at the fruit stand",
+    "ann_id": 447068
+   },
+   "edited": false
+  },
+  {
+   "item_id": 2719002,
+   "image_id": 27190,
+   "ann_id": 428053,
+   "sentence": "the man in the gray jacket next to the girl in the red hat",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the man in the gray jacket next to the girl in the red hat",
+    "ann_id": 428053
+   },
+   "edited": false
+  },
+  {
+   "item_id": 28207000,
+   "image_id": 282070,
+   "ann_id": 1917490,
+   "sentence": "the carrot slice in the upper left part of the dish",
+   "status": "accepted",
+   "note": "red pepper pieces look similar",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the carrot slice in the upper left part of the dish",
+    "ann_id": 1917490
+   },
+   "edited": false
+  },
+  {
+   "item_id": 28207001,
+   "image_id": 282070,
+   "ann_id": 2115987,
+   "sentence": "the small carrot piece at the top, just above the dark greens",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the small carrot piece at the top, just above the dark greens",
+    "ann_id": 2115987
+   },
+   "edited": false
+  },
+  {
+   "item_id": 28207002,
+   "image_id": 282070,
+   "ann_id": 1064807,
+   "sentence": "the long carrot slice below the upper left one",
+   "status": "accepted",
+   "note": "many look-alike pepper/carrot pieces",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the long carrot slice below the upper left one",
+    "ann_id": 1064807
+   },
+   "edited": false
+  },
+  {
+   "item_id": 29760000,
+   "image_id": 297600,
+   "ann_id": 501667,
+   "sentence": "the player in white at the top left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the player in white at the top left",
+    "ann_id": 501667
+   },
+   "edited": false
+  },
+  {
+   "item_id": 29760001,
+   "image_id": 297600,
+   "ann_id": 494635,
+   "sentence": "the player in white on the right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the player in white on the right",
+    "ann_id": 494635
+   },
+   "edited": false
+  },
+  {
+   "item_id": 29760002,
+   "image_id": 297600,
+   "ann_id": 502820,
+   "sentence": "the second player from the bottom",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the second player from the bottom",
+    "ann_id": 502820
+   },
+   "edited": false
+  },
+  {
+   "item_id": 29760003,
+   "image_id": 297600,
+   "ann_id": 496624,
+   "sentence": "the dark-shirted player between the two in white",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the dark-shirted player between the two in white",
+    "ann_id": 496624
+   },
+   "edited": false
+  },
+  {
+   "item_id": 19609000,
+   "image_id": 196090,
+   "ann_id": 261756,
+   "sentence": "the person in white sitting at the left edge by the plants",
+   "status": "accepted",
+   "note": "partly hidden by plants",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the person in white sitting at the left edge by the plants",
+    "ann_id": 261756
+   },
+   "edited": false
+  },
+  {
+   "item_id": 19609001,
+   "image_id": 196090,
+   "ann_id": 257855,
+   "sentence": "the scooter rider on the far right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the scooter rider on the far right",
+    "ann_id": 257855
+   },
+   "edited": false
+  },
+  {
+   "item_id": 19609002,
+   "image_id": 196090,
+   "ann_id": 259425,
+   "sentence": "the man in white walking next to the guy in red",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the man in white walking next to the guy in red",
+    "ann_id": 259425
+   },
+   "edited": false
+  },
+  {
+   "item_id": 3838000,
+   "image_id": 38380,
+   "ann_id": 1167280,
+   "sentence": "the bag lying on its side at the far right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the bag lying on its side at the far right",
+    "ann_id": 1167280
+   },
+   "edited": false
+  },
+  {
+   "item_id": 3838001,
+   "image_id": 38380,
+   "ann_id": 1422785,
+   "sentence": "the left black backpack on the ground",
+   "status": "accepted",
+   "note": "a suitcase annotation overlaps #0/#1",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the left black backpack on the ground",
+    "ann_id": 1422785
+   },
+   "edited": false
+  },
+  {
+   "item_id": 3838002,
+   "image_id": 38380,
+   "ann_id": 1165250,
+   "sentence": "the backpack between the other two bags",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the backpack between the other two bags",
+    "ann_id": 1165250
+   },
+   "edited": false
+  },
+  {
+   "item_id": 13158000,
+   "image_id": 131580,
+   "ann_id": 1444368,
+   "sentence": "the wooden chest on top of the stack",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the wooden chest on top of the stack",
+    "ann_id": 1444368
+   },
+   "edited": false
+  },
+  {
+   "item_id": 13158001,
+   "image_id": 131580,
+   "ann_id": 1843059,
+   "sentence": "the thin green case second from the top",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the thin green case second from the top",
+    "ann_id": 1843059
+   },
+   "edited": false
+  },
+  {
+   "item_id": 13158002,
+   "image_id": 131580,
+   "ann_id": 1186590,
+   "sentence": "the brown suitcase right below the flat green one",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the brown suitcase right below the flat green one",
+    "ann_id": 1186590
+   },
+   "edited": false
+  },
+  {
+   "item_id": 13158003,
+   "image_id": 131580,
+   "ann_id": 1182873,
+   "sentence": "the fourth suitcase from the top",
+   "status": "accepted",
+   "note": "bottom outline (#4) may cover two cases; avoided it",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the fourth suitcase from the top",
+    "ann_id": 1182873
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50822000,
+   "image_id": 508220,
+   "ann_id": 1051005,
+   "sentence": "the topmost orange half",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the topmost orange half",
+    "ann_id": 1051005
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50822001,
+   "image_id": 508220,
+   "ann_id": 1913608,
+   "sentence": "the orange slice on the far left, over the dark grapes",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the orange slice on the far left, over the dark grapes",
+    "ann_id": 1913608
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50822002,
+   "image_id": 508220,
+   "ann_id": 1911654,
+   "sentence": "the orange half on the right side of the watermelon",
+   "status": "accepted",
+   "note": "another citrus half at the far right image edge, off the watermelon",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the orange half on the right side of the watermelon",
+    "ann_id": 1911654
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50843000,
+   "image_id": 508430,
+   "ann_id": 63529,
+   "sentence": "the sheep on the far right",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the sheep on the far right",
+    "ann_id": 63529
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50843001,
+   "image_id": 508430,
+   "ann_id": 63967,
+   "sentence": "the sheep standing just behind the front one on the left",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the sheep standing just behind the front one on the left",
+    "ann_id": 63967
+   },
+   "edited": false
+  },
+  {
+   "item_id": 50843002,
+   "image_id": 508430,
+   "ann_id": 62497,
+   "sentence": "the distant sheep at the top of the group",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the distant sheep at the top of the group",
+    "ann_id": 62497
+   },
+   "edited": false
+  },
+  {
+   "item_id": 23691000,
+   "image_id": 236910,
+   "ann_id": 2200605,
+   "sentence": "the red and white ski at the very bottom",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the red and white ski at the very bottom",
+    "ann_id": 2200605
+   },
+   "edited": false
+  },
+  {
+   "item_id": 23691001,
+   "image_id": 236910,
+   "ann_id": 611497,
+   "sentence": "the pair of skis just below the skier's gloves",
+   "status": "accepted",
+   "note": "mask covers both skis of the pair",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the pair of skis just below the skier's gloves",
+    "ann_id": 611497
+   },
+   "edited": false
+  },
+  {
+   "item_id": 23691002,
+   "image_id": 236910,
+   "ann_id": 612510,
+   "sentence": "the ski tip poking out from under the skier's arm",
+   "status": "accepted",
+   "note": "tiny",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the ski tip poking out from under the skier's arm",
+    "ann_id": 612510
+   },
+   "edited": false
+  },
+  {
+   "item_id": 18688000,
+   "image_id": 186880,
+   "ann_id": 1160095,
+   "sentence": "the big cream teddy bear on the right side of the table",
+   "status": "accepted",
+   "note": "small unannotated white bear near the gift, center",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the big cream teddy bear on the right side of the table",
+    "ann_id": 1160095
+   },
+   "edited": false
+  },
+  {
+   "item_id": 18688001,
+   "image_id": 186880,
+   "ann_id": 1162031,
+   "sentence": "the little bear in front of the big brown one in the corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the little bear in front of the big brown one in the corner",
+    "ann_id": 1162031
+   },
+   "edited": false
+  },
+  {
+   "item_id": 18688002,
+   "image_id": 186880,
+   "ann_id": 1162158,
+   "sentence": "the tiny bear at the far left end of the table",
+   "status": "accepted",
+   "note": "tiny",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the tiny bear at the far left end of the table",
+    "ann_id": 1162158
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25080000,
+   "image_id": 250800,
+   "ann_id": 1772671,
+   "sentence": "the car cut off at the far left",
+   "status": "accepted",
+   "note": "cars barely visible through the fence",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the car cut off at the far left",
+    "ann_id": 1772671
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25080001,
+   "image_id": 250800,
+   "ann_id": 352105,
+   "sentence": "the second car from the left",
+   "status": "accepted",
+   "note": "cars barely visible through the fence",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "low",
+   "draft": {
+    "sentence": "the second car from the left",
+    "ann_id": 352105
+   },
+   "edited": false
+  },
+  {
+   "item_id": 25080002,
+   "image_id": 250800,
+   "ann_id": 2041372,
+   "sentence": "the car behind the girl's head",
+   "status": "accepted",
+   "note": "faint behind fence",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the car behind the girl's head",
+    "ann_id": 2041372
+   },
+   "edited": false
+  },
+  {
+   "item_id": 11540000,
+   "image_id": 115400,
+   "ann_id": 403132,
+   "sentence": "the topmost traffic light",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the topmost traffic light",
+    "ann_id": 403132
+   },
+   "edited": false
+  },
+  {
+   "item_id": 11540001,
+   "image_id": 115400,
+   "ann_id": 1386598,
+   "sentence": "the walk signal directly below the red light",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the walk signal directly below the red light",
+    "ann_id": 1386598
+   },
+   "edited": false
+  },
+  {
+   "item_id": 11540002,
+   "image_id": 115400,
+   "ann_id": 2057473,
+   "sentence": "the small signal on the right on the curved lamppost",
+   "status": "accepted",
+   "note": "small, side view",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the small signal on the right on the curved lamppost",
+    "ann_id": 2057473
+   },
+   "edited": false
+  },
+  {
+   "item_id": 44813000,
+   "image_id": 448130,
+   "ann_id": 1188716,
+   "sentence": "the batter at the bottom",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the batter at the bottom",
+    "ann_id": 1188716
+   },
+   "edited": false
+  },
+  {
+   "item_id": 44813001,
+   "image_id": 448130,
+   "ann_id": 518569,
+   "sentence": "the topmost player in the outfield",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the topmost player in the outfield",
+    "ann_id": 518569
+   },
+   "edited": false
+  },
+  {
+   "item_id": 44813002,
+   "image_id": 448130,
+   "ann_id": 513824,
+   "sentence": "the pitcher between the batter and the outfielder",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the pitcher between the batter and the outfielder",
+    "ann_id": 513824
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38902000,
+   "image_id": 389020,
+   "ann_id": 1158523,
+   "sentence": "the left pair of scissors",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the left pair of scissors",
+    "ann_id": 1158523
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38902001,
+   "image_id": 389020,
+   "ann_id": 1157918,
+   "sentence": "the scissors closest to the window",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the scissors closest to the window",
+    "ann_id": 1157918
+   },
+   "edited": false
+  },
+  {
+   "item_id": 39148000,
+   "image_id": 391480,
+   "ann_id": 680757,
+   "sentence": "the black mug closest to the keyboard",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the black mug closest to the keyboard",
+    "ann_id": 680757
+   },
+   "edited": false
+  },
+  {
+   "item_id": 39148001,
+   "image_id": 391480,
+   "ann_id": 675010,
+   "sentence": "the white mug to the right of the black one",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the white mug to the right of the black one",
+    "ann_id": 675010
+   },
+   "edited": false
+  },
+  {
+   "item_id": 39148002,
+   "image_id": 391480,
+   "ann_id": 675010,
+   "sentence": "the right one of the two mugs by the sandwich",
+   "status": "accepted",
+   "note": "unannotated cup in the top right corner on the shelf",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the right one of the two mugs by the sandwich",
+    "ann_id": 675010
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38802000,
+   "image_id": 388020,
+   "ann_id": 2162681,
+   "sentence": "the person cut off at the left edge",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the person cut off at the left edge",
+    "ann_id": 2162681
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38802001,
+   "image_id": 388020,
+   "ann_id": 260264,
+   "sentence": "the rightmost person, partly hidden",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost person, partly hidden",
+    "ann_id": 260264
+   },
+   "edited": false
+  },
+  {
+   "item_id": 38802002,
+   "image_id": 388020,
+   "ann_id": 207786,
+   "sentence": "the woman in the middle, leaning on the gate",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the woman in the middle, leaning on the gate",
+    "ann_id": 207786
+   },
+   "edited": false
+  },
+  {
+   "item_id": 35298000,
+   "image_id": 352980,
+   "ann_id": 168624,
+   "sentence": "the white bus on the left, split by a pole",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the white bus on the left, split by a pole",
+    "ann_id": 168624
+   },
+   "edited": false
+  },
+  {
+   "item_id": 35298001,
+   "image_id": 352980,
+   "ann_id": 167922,
+   "sentence": "the bus just right of the clock tower",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the bus just right of the clock tower",
+    "ann_id": 167922
+   },
+   "edited": false
+  },
+  {
+   "item_id": 35298002,
+   "image_id": 352980,
+   "ann_id": 167922,
+   "sentence": "the rightmost bus",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost bus",
+    "ann_id": 167922
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7144000,
+   "image_id": 71440,
+   "ann_id": 1383181,
+   "sentence": "the topmost signal on the pole",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the topmost signal on the pole",
+    "ann_id": 1383181
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7144001,
+   "image_id": 71440,
+   "ann_id": 403209,
+   "sentence": "the pedestrian light directly below the top one",
+   "status": "accepted",
+   "note": "side-facing yellow signals to the left are unannotated",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the pedestrian light directly below the top one",
+    "ann_id": 403209
+   },
+   "edited": false
+  },
+  {
+   "item_id": 7144002,
+   "image_id": 71440,
+   "ann_id": 403209,
+   "sentence": "the lower signal facing the camera with the green walking man",
+   "status": "accepted",
+   "note": "side-facing yellow signals to the left are unannotated",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the lower signal facing the camera with the green walking man",
+    "ann_id": 403209
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56277000,
+   "image_id": 562770,
+   "ann_id": 1445206,
+   "sentence": "the big red suitcase on the left side of the neon sign",
+   "status": "accepted",
+   "note": "small suitcase icon on the awning below is unannotated",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the big red suitcase on the left side of the neon sign",
+    "ann_id": 1445206
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56277001,
+   "image_id": 562770,
+   "ann_id": 1445723,
+   "sentence": "the orange roller bag beside the red suitcase on the sign",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the orange roller bag beside the red suitcase on the sign",
+    "ann_id": 1445723
+   },
+   "edited": false
+  },
+  {
+   "item_id": 56277002,
+   "image_id": 562770,
+   "ann_id": 1445723,
+   "sentence": "the rightmost suitcase on the neon luggage sign",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost suitcase on the neon luggage sign",
+    "ann_id": 1445723
+   },
+   "edited": false
+  },
+  {
+   "item_id": 27945000,
+   "image_id": 279450,
+   "ann_id": 1485741,
+   "sentence": "the bottle on the top shelf in the upper left corner",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "absolute",
+   "style": "absolute",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the bottle on the top shelf in the upper left corner",
+    "ann_id": 1485741
+   },
+   "edited": false
+  },
+  {
+   "item_id": 27945001,
+   "image_id": 279450,
+   "ann_id": 370590,
+   "sentence": "the jug to the left of the orange juice",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "relative",
+   "style": "relative",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the jug to the left of the orange juice",
+    "ann_id": 370590
+   },
+   "edited": false
+  },
+  {
+   "item_id": 27945002,
+   "image_id": 279450,
+   "ann_id": 371352,
+   "sentence": "the rightmost bottle on the lower shelf",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "high",
+   "draft": {
+    "sentence": "the rightmost bottle on the lower shelf",
+    "ann_id": 371352
+   },
+   "edited": false
+  },
+  {
+   "item_id": 27945003,
+   "image_id": 279450,
+   "ann_id": 371578,
+   "sentence": "the small sauce bottle at the far left, on the lower shelf",
+   "status": "accepted",
+   "note": "",
+   "source": "draft",
+   "relation_lexicon": "ordinal",
+   "style": "ordinal",
+   "confidence": "medium",
+   "draft": {
+    "sentence": "the small sauce bottle at the far left, on the lower shelf",
+    "ann_id": 371578
+   },
+   "edited": false
+  }
+ ]
+}

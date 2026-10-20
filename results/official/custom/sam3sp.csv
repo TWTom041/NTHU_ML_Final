@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+custom,sam3sp,spatial,211,0.4867,0.3665,0.5545,0.0000
+custom,sam3sp,absolute,70,0.5340,0.4015,0.6000,0.0000
+custom,sam3sp,ordinal,61,0.4634,0.3011,0.5082,0.0000
+custom,sam3sp,relative,80,0.4632,0.3711,0.5500,0.0000
