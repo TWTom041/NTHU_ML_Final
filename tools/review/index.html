@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D2 custom set review</title>
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<header>
+  <strong>D2 custom set review</strong>
+  <span id="progress"></span>
+  <label>filter
+    <select id="filter">
+      <option value="all">all</option>
+      <option value="pending">pending</option>
+      <option value="accepted">accepted</option>
+      <option value="rejected">rejected</option>
+      <option value="changed">edited / re-targeted</option>
+    </select>
+  </label>
+  <label>reviewer <input id="reviewer" size="10" placeholder="name"></label>
+  <button id="export" title="Download verified.json">Export verified.json</button>
+  <label class="file">Import… <input id="import" type="file" accept=".json,application/json"></label>
+  <button id="help-btn">Help</button>
+</header>
+<main>
+  <nav id="list"></nav>
+  <section id="view">
+    <div id="canvas-wrap"><canvas id="canvas"></canvas></div>
+    <div id="panel">
+      <div id="item-head"></div>
+      <label for="sentence">Expression (editable)</label>
+      <textarea id="sentence" rows="2" spellcheck="true"></textarea>
+      <div id="lexicon"></div>
+      <div id="target-info"></div>
+      <div class="buttons">
+        <button id="accept" class="accept" title="A">Accept (A)</button>
+        <button id="reject" class="reject" title="R">Reject (R)</button>
+        <button id="pick" title="P, then click an outlined instance">Pick another instance (P)</button>
+        <button id="reset" title="Restore the drafted expression and target">Reset to draft</button>
+      </div>
+      <div class="buttons">
+        <button id="prev" title="← or K">◀ Prev</button>
+        <button id="next" title="→ or J">Next ▶</button>
+        <button id="next-pending" title="Space">Next pending (Space)</button>
+        <button id="add" title="N">Add expression on this image (N)</button>
+        <label><input type="checkbox" id="show-all"> outline all categories</label>
+      </div>
+      <label for="note">Note (optional)</label>
+      <input id="note" placeholder="why rejected / what was fixed">
+      <div id="instances"></div>
+    </div>
+  </section>
+</main>
+<dialog id="help">
+  <h3>How to review</h3>
+  <ul>
+    <li>The <b>filled</b> region is the instance the expression is supposed to describe (its COCO mask is the ground truth). Other instances of the same category are outlined with short ids.</li>
+    <li>Ask: does the expression single out exactly this instance, unambiguously, for a human looking at the image? If yes, <b>Accept</b>.</li>
+    <li>Expression right but wrong instance: <b>Pick another instance</b>, click the right outline (or a row in the instance list), then <b>Accept</b>.</li>
+    <li>Expression slightly off: edit the text, then <b>Accept</b>. The live check under the text tells whether the edited expression is still spatial under lexicon v1 (non-spatial accepted items are excluded from the benchmark).</li>
+    <li>Ambiguous, unfixable, or bad mask: <b>Reject</b> (optionally with a note).</li>
+    <li>Progress is saved in this browser (localStorage) automatically. <b>Export</b> downloads <code>verified.json</code>; put it at <code>data/custom/verified.json</code> in the repo. The benchmark refuses to run while any item is pending.</li>
+    <li>Keys (outside the text boxes): A accept, R reject, P pick, N add, ←/K prev, →/J next, Space next pending, Esc cancel pick. In the text box: Ctrl+Enter accept.</li>
+  </ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="data/items.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

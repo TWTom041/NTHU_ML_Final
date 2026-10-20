@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #222; height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; gap: 14px; align-items: center; padding: 6px 10px; background: #f3f3f3; border-bottom: 1px solid #ccc; flex-wrap: wrap; }
+header .file input { display: none; }
+header .file { border: 1px solid #999; padding: 2px 8px; border-radius: 3px; cursor: pointer; background: #fff; }
+main { flex: 1; display: flex; min-height: 0; }
+#list { width: 270px; overflow-y: auto; border-right: 1px solid #ccc; font-size: 12px; }
+#list div { padding: 4px 8px; cursor: pointer; border-bottom: 1px solid #eee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#list div.current { background: #dde8ff; }
+#list .st { display: inline-block; width: 14px; font-weight: bold; }
+.st-accepted { color: #1a7f37; } .st-rejected { color: #c62828; } .st-pending { color: #999; }
+#view { flex: 1; display: flex; min-width: 0; }
+#canvas-wrap { flex: 1; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 8px; background: #555; }
+#canvas { max-width: 100%; max-height: calc(100vh - 70px); cursor: default; }
+#canvas.picking { cursor: crosshair; outline: 3px solid #ffd400; }
+#panel { width: 400px; padding: 10px; overflow-y: auto; border-left: 1px solid #ccc; }
+#panel label { display: block; margin-top: 8px; font-weight: 600; }
+#panel label input[type=checkbox] { vertical-align: middle; }
+#sentence { width: 100%; font-size: 17px; padding: 4px; }
+#note { width: 100%; }
+#lexicon { font-size: 12px; margin-top: 2px; }
+#lexicon.bad { color: #c62828; font-weight: bold; }
+#item-head { font-size: 12px; color: #555; }
+#item-head .status { font-weight: bold; text-transform: uppercase; }
+#target-info { margin-top: 6px; font-size: 13px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+button { padding: 4px 10px; cursor: pointer; }
+button.accept { background: #d6f5dd; } button.reject { background: #fbdada; }
+button.active { outline: 2px solid #ffd400; }
+#instances table { border-collapse: collapse; margin-top: 10px; font-size: 12px; width: 100%; }
+#instances td, #instances th { border-bottom: 1px solid #eee; padding: 2px 4px; text-align: left; }
+#instances tr { cursor: pointer; }
+#instances tr.target { background: #fff3b0; }
+#instances .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+dialog { max-width: 640px; }

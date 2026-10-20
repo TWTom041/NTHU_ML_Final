@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+geosynth-test,rules-rel,spatial,3000,0.6149,0.5501,0.7023,0.2960
+geosynth-test,rules-rel,absolute,1000,0.6841,0.6218,0.7810,0.0000
+geosynth-test,rules-rel,ordinal,1000,0.5346,0.4047,0.6120,0.0000
+geosynth-test,rules-rel,relative,1000,0.6259,0.6048,0.7140,0.8880

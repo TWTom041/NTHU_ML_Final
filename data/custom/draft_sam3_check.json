@@ -1,0 +1,1279 @@
+{
+ "note": "plain SAM3 (top-1) on the UNVERIFIED draft, used for image/item selection only; not a D2 result",
+ "n_items": 211,
+ "failures": 103,
+ "kinds": {
+  "both": 12,
+  "miss": 37,
+  "ok": 108,
+  "wrong": 54
+ },
+ "items": [
+  {
+   "item_id": 43641000,
+   "iou": 0.0204,
+   "kind": "both",
+   "chosen": 1559858
+  },
+  {
+   "item_id": 43641001,
+   "iou": 0.4333,
+   "kind": "miss",
+   "chosen": 1559858
+  },
+  {
+   "item_id": 7625000,
+   "iou": 0.9133,
+   "kind": "ok",
+   "chosen": 1927666
+  },
+  {
+   "item_id": 7625001,
+   "iou": 0.6971,
+   "kind": "ok",
+   "chosen": 1927300
+  },
+  {
+   "item_id": 7625002,
+   "iou": 0.915,
+   "kind": "ok",
+   "chosen": 1927882
+  },
+  {
+   "item_id": 9822000,
+   "iou": 0.6686,
+   "kind": "ok",
+   "chosen": 1057974
+  },
+  {
+   "item_id": 9822001,
+   "iou": 0.0784,
+   "kind": "both",
+   "chosen": 1057974
+  },
+  {
+   "item_id": 6742000,
+   "iou": 0.9214,
+   "kind": "ok",
+   "chosen": 2118761
+  },
+  {
+   "item_id": 6742001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 2118761
+  },
+  {
+   "item_id": 6742002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 2118761
+  },
+  {
+   "item_id": 45124000,
+   "iou": 0.8927,
+   "kind": "ok",
+   "chosen": 714323
+  },
+  {
+   "item_id": 45124001,
+   "iou": 0.3711,
+   "kind": "miss",
+   "chosen": 718493
+  },
+  {
+   "item_id": 52048000,
+   "iou": 0.4609,
+   "kind": "miss",
+   "chosen": 313949
+  },
+  {
+   "item_id": 52048001,
+   "iou": 0.7278,
+   "kind": "ok",
+   "chosen": 314008
+  },
+  {
+   "item_id": 52048002,
+   "iou": 0.7703,
+   "kind": "ok",
+   "chosen": 292716
+  },
+  {
+   "item_id": 10958000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 460265
+  },
+  {
+   "item_id": 10958001,
+   "iou": 0.0023,
+   "kind": "wrong",
+   "chosen": 498641
+  },
+  {
+   "item_id": 10958002,
+   "iou": 0.0067,
+   "kind": "wrong",
+   "chosen": 460265
+  },
+  {
+   "item_id": 10958003,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1707518
+  },
+  {
+   "item_id": 22410000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1572497
+  },
+  {
+   "item_id": 22410001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1573337
+  },
+  {
+   "item_id": 22410002,
+   "iou": 0.1197,
+   "kind": "both",
+   "chosen": 1573337
+  },
+  {
+   "item_id": 21326000,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1585454
+  },
+  {
+   "item_id": 21326001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1585454
+  },
+  {
+   "item_id": 4454000,
+   "iou": 0.6774,
+   "kind": "ok",
+   "chosen": 18807
+  },
+  {
+   "item_id": 4454001,
+   "iou": 0.8773,
+   "kind": "ok",
+   "chosen": 1609901
+  },
+  {
+   "item_id": 41980000,
+   "iou": 0.7331,
+   "kind": "ok",
+   "chosen": 1056959
+  },
+  {
+   "item_id": 41980001,
+   "iou": 0.5729,
+   "kind": "ok",
+   "chosen": 1560896
+  },
+  {
+   "item_id": 41980002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1056959
+  },
+  {
+   "item_id": 30268000,
+   "iou": 0.8366,
+   "kind": "ok",
+   "chosen": 389691
+  },
+  {
+   "item_id": 30268001,
+   "iou": 0.775,
+   "kind": "ok",
+   "chosen": 20864
+  },
+  {
+   "item_id": 30268002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 102639
+  },
+  {
+   "item_id": 53400000,
+   "iou": 0.6201,
+   "kind": "ok",
+   "chosen": 103129
+  },
+  {
+   "item_id": 53400001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 290444
+  },
+  {
+   "item_id": 53400002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 103129
+  },
+  {
+   "item_id": 23304000,
+   "iou": 0.9354,
+   "kind": "ok",
+   "chosen": 1945816
+  },
+  {
+   "item_id": 23304001,
+   "iou": 0.8102,
+   "kind": "ok",
+   "chosen": 1586614
+  },
+  {
+   "item_id": 48496000,
+   "iou": 0.9452,
+   "kind": "ok",
+   "chosen": 718031
+  },
+  {
+   "item_id": 48496001,
+   "iou": 0.9174,
+   "kind": "ok",
+   "chosen": 1038011
+  },
+  {
+   "item_id": 48496002,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 88879
+  },
+  {
+   "item_id": 48496003,
+   "iou": 0.9126,
+   "kind": "ok",
+   "chosen": 88879
+  },
+  {
+   "item_id": 38736000,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 669976
+  },
+  {
+   "item_id": 38736001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 669976
+  },
+  {
+   "item_id": 38736002,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 669976
+  },
+  {
+   "item_id": 227000,
+   "iou": 0.7319,
+   "kind": "ok",
+   "chosen": 108833
+  },
+  {
+   "item_id": 227001,
+   "iou": 0.8474,
+   "kind": "ok",
+   "chosen": 102712
+  },
+  {
+   "item_id": 227002,
+   "iou": 0.4976,
+   "kind": "miss",
+   "chosen": 2122448
+  },
+  {
+   "item_id": 48940000,
+   "iou": 0.9491,
+   "kind": "ok",
+   "chosen": 1557839
+  },
+  {
+   "item_id": 48940001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1558095
+  },
+  {
+   "item_id": 19445000,
+   "iou": 0.9162,
+   "kind": "ok",
+   "chosen": 424508
+  },
+  {
+   "item_id": 19445001,
+   "iou": 0.8938,
+   "kind": "ok",
+   "chosen": 467710
+  },
+  {
+   "item_id": 19445002,
+   "iou": 0.874,
+   "kind": "ok",
+   "chosen": 503228
+  },
+  {
+   "item_id": 19445003,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 504171
+  },
+  {
+   "item_id": 53676000,
+   "iou": 0.9303,
+   "kind": "ok",
+   "chosen": 1155489
+  },
+  {
+   "item_id": 53676001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1155489
+  },
+  {
+   "item_id": 53676002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1155489
+  },
+  {
+   "item_id": 55364000,
+   "iou": 0.9101,
+   "kind": "ok",
+   "chosen": 568281
+  },
+  {
+   "item_id": 55364001,
+   "iou": 0.8429,
+   "kind": "ok",
+   "chosen": 565380
+  },
+  {
+   "item_id": 55364002,
+   "iou": 0.8277,
+   "kind": "ok",
+   "chosen": 570938
+  },
+  {
+   "item_id": 50791000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1994416
+  },
+  {
+   "item_id": 50791001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1994416
+  },
+  {
+   "item_id": 50791002,
+   "iou": 0.8757,
+   "kind": "ok",
+   "chosen": 1992955
+  },
+  {
+   "item_id": 6528000,
+   "iou": 0.9349,
+   "kind": "ok",
+   "chosen": 2186090
+  },
+  {
+   "item_id": 6528001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 2185935
+  },
+  {
+   "item_id": 6528002,
+   "iou": 0.0041,
+   "kind": "miss",
+   "chosen": 2186075
+  },
+  {
+   "item_id": 25179000,
+   "iou": 0.0057,
+   "kind": "wrong",
+   "chosen": 1155184
+  },
+  {
+   "item_id": 25179001,
+   "iou": 0.9528,
+   "kind": "ok",
+   "chosen": 1668318
+  },
+  {
+   "item_id": 25179002,
+   "iou": 0.948,
+   "kind": "ok",
+   "chosen": 1155024
+  },
+  {
+   "item_id": 25179003,
+   "iou": 0.9335,
+   "kind": "ok",
+   "chosen": 1146484
+  },
+  {
+   "item_id": 53864000,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1969930
+  },
+  {
+   "item_id": 53864001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1970093
+  },
+  {
+   "item_id": 53864002,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1969930
+  },
+  {
+   "item_id": 53864003,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1969987
+  },
+  {
+   "item_id": 57528000,
+   "iou": 0.3854,
+   "kind": "miss",
+   "chosen": 2055592
+  },
+  {
+   "item_id": 57528001,
+   "iou": 0.7602,
+   "kind": "ok",
+   "chosen": 2055279
+  },
+  {
+   "item_id": 25063000,
+   "iou": 0.2672,
+   "kind": "both",
+   "chosen": 1828563
+  },
+  {
+   "item_id": 25063001,
+   "iou": 0.5585,
+   "kind": "ok",
+   "chosen": 1828563
+  },
+  {
+   "item_id": 56166000,
+   "iou": 0.906,
+   "kind": "ok",
+   "chosen": 326161
+  },
+  {
+   "item_id": 56166001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 326161
+  },
+  {
+   "item_id": 56166002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 327046
+  },
+  {
+   "item_id": 40506000,
+   "iou": 0.7634,
+   "kind": "ok",
+   "chosen": 1720563
+  },
+  {
+   "item_id": 40506001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1224935
+  },
+  {
+   "item_id": 40506002,
+   "iou": 0.8564,
+   "kind": "ok",
+   "chosen": 1224935
+  },
+  {
+   "item_id": 53039000,
+   "iou": 0.5496,
+   "kind": "ok",
+   "chosen": 572539
+  },
+  {
+   "item_id": 53039001,
+   "iou": 0.1675,
+   "kind": "both",
+   "chosen": 572539
+  },
+  {
+   "item_id": 53039002,
+   "iou": 0.0,
+   "kind": "both",
+   "chosen": 572539
+  },
+  {
+   "item_id": 53039003,
+   "iou": 0.0088,
+   "kind": "wrong",
+   "chosen": 578531
+  },
+  {
+   "item_id": 42669000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 2094012
+  },
+  {
+   "item_id": 42669001,
+   "iou": 0.3539,
+   "kind": "miss",
+   "chosen": 2094012
+  },
+  {
+   "item_id": 42669002,
+   "iou": 0.9447,
+   "kind": "ok",
+   "chosen": 1492156
+  },
+  {
+   "item_id": 37028000,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 399521
+  },
+  {
+   "item_id": 37028001,
+   "iou": 0.0049,
+   "kind": "wrong",
+   "chosen": 399521
+  },
+  {
+   "item_id": 37028002,
+   "iou": 0.3887,
+   "kind": "miss",
+   "chosen": 1799466
+  },
+  {
+   "item_id": 42800000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1842598
+  },
+  {
+   "item_id": 42800001,
+   "iou": 0.9431,
+   "kind": "ok",
+   "chosen": 1842598
+  },
+  {
+   "item_id": 42800002,
+   "iou": 0.9096,
+   "kind": "ok",
+   "chosen": 1445550
+  },
+  {
+   "item_id": 15232000,
+   "iou": 0.529,
+   "kind": "ok",
+   "chosen": 100239
+  },
+  {
+   "item_id": 15232001,
+   "iou": 0.4051,
+   "kind": "miss",
+   "chosen": 2119998
+  },
+  {
+   "item_id": 15232002,
+   "iou": 0.3474,
+   "kind": "both",
+   "chosen": 107303
+  },
+  {
+   "item_id": 54245000,
+   "iou": 0.8423,
+   "kind": "ok",
+   "chosen": 1427646
+  },
+  {
+   "item_id": 54245001,
+   "iou": 0.9624,
+   "kind": "ok",
+   "chosen": 1425620
+  },
+  {
+   "item_id": 54245002,
+   "iou": 0.8587,
+   "kind": "ok",
+   "chosen": 1427049
+  },
+  {
+   "item_id": 40625000,
+   "iou": 0.9091,
+   "kind": "ok",
+   "chosen": 176249
+  },
+  {
+   "item_id": 40625001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 176249
+  },
+  {
+   "item_id": 40625002,
+   "iou": 0.9093,
+   "kind": "ok",
+   "chosen": 250000
+  },
+  {
+   "item_id": 20940000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 274496
+  },
+  {
+   "item_id": 20940001,
+   "iou": 0.8899,
+   "kind": "ok",
+   "chosen": 274496
+  },
+  {
+   "item_id": 20940002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 274496
+  },
+  {
+   "item_id": 20940003,
+   "iou": 0.9263,
+   "kind": "ok",
+   "chosen": 274451
+  },
+  {
+   "item_id": 24182000,
+   "iou": 0.2538,
+   "kind": "both",
+   "chosen": 125663
+  },
+  {
+   "item_id": 24182001,
+   "iou": 0.17,
+   "kind": "both",
+   "chosen": 125663
+  },
+  {
+   "item_id": 24182002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 130238
+  },
+  {
+   "item_id": 21297000,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1555623
+  },
+  {
+   "item_id": 21297001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1555623
+  },
+  {
+   "item_id": 21297002,
+   "iou": 0.0007,
+   "kind": "wrong",
+   "chosen": 2218477
+  },
+  {
+   "item_id": 46443000,
+   "iou": 0.8754,
+   "kind": "ok",
+   "chosen": 431909
+  },
+  {
+   "item_id": 46443001,
+   "iou": 0.9128,
+   "kind": "ok",
+   "chosen": 488692
+  },
+  {
+   "item_id": 46443002,
+   "iou": 0.88,
+   "kind": "ok",
+   "chosen": 2151193
+  },
+  {
+   "item_id": 50987000,
+   "iou": 0.9738,
+   "kind": "ok",
+   "chosen": 1116032
+  },
+  {
+   "item_id": 50987001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1116032
+  },
+  {
+   "item_id": 55650000,
+   "iou": 0.7129,
+   "kind": "ok",
+   "chosen": 2163051
+  },
+  {
+   "item_id": 55650001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1211443
+  },
+  {
+   "item_id": 39677000,
+   "iou": 0.7821,
+   "kind": "ok",
+   "chosen": 157435
+  },
+  {
+   "item_id": 39677001,
+   "iou": 0.8832,
+   "kind": "ok",
+   "chosen": 247274
+  },
+  {
+   "item_id": 39677002,
+   "iou": 0.9424,
+   "kind": "ok",
+   "chosen": 156567
+  },
+  {
+   "item_id": 37963000,
+   "iou": 0.8023,
+   "kind": "ok",
+   "chosen": 111570
+  },
+  {
+   "item_id": 37963001,
+   "iou": 0.916,
+   "kind": "ok",
+   "chosen": 112207
+  },
+  {
+   "item_id": 17376000,
+   "iou": 0.9572,
+   "kind": "ok",
+   "chosen": 72374
+  },
+  {
+   "item_id": 17376001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 72374
+  },
+  {
+   "item_id": 17376002,
+   "iou": 0.8942,
+   "kind": "ok",
+   "chosen": 76042
+  },
+  {
+   "item_id": 32226000,
+   "iou": 0.9026,
+   "kind": "ok",
+   "chosen": 1174327
+  },
+  {
+   "item_id": 32226001,
+   "iou": 0.9098,
+   "kind": "ok",
+   "chosen": 1175427
+  },
+  {
+   "item_id": 7527000,
+   "iou": 0.9397,
+   "kind": "ok",
+   "chosen": 714806
+  },
+  {
+   "item_id": 7527001,
+   "iou": 0.355,
+   "kind": "miss",
+   "chosen": 715495
+  },
+  {
+   "item_id": 2327000,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 55472
+  },
+  {
+   "item_id": 2327001,
+   "iou": 0.8872,
+   "kind": "ok",
+   "chosen": 58265
+  },
+  {
+   "item_id": 2327002,
+   "iou": 0.6767,
+   "kind": "ok",
+   "chosen": 56578
+  },
+  {
+   "item_id": 56583000,
+   "iou": 0.9129,
+   "kind": "ok",
+   "chosen": 1140156
+  },
+  {
+   "item_id": 56583001,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1137743
+  },
+  {
+   "item_id": 56583002,
+   "iou": 0.9311,
+   "kind": "ok",
+   "chosen": 1446649
+  },
+  {
+   "item_id": 26599000,
+   "iou": 0.7078,
+   "kind": "ok",
+   "chosen": 1774797
+  },
+  {
+   "item_id": 26599001,
+   "iou": 0.8791,
+   "kind": "ok",
+   "chosen": 138271
+  },
+  {
+   "item_id": 26599002,
+   "iou": 0.7783,
+   "kind": "ok",
+   "chosen": 1783507
+  },
+  {
+   "item_id": 20709000,
+   "iou": 0.7643,
+   "kind": "ok",
+   "chosen": 1114696
+  },
+  {
+   "item_id": 20709001,
+   "iou": 0.8754,
+   "kind": "ok",
+   "chosen": 1117566
+  },
+  {
+   "item_id": 20709002,
+   "iou": 0.8662,
+   "kind": "ok",
+   "chosen": 1117566
+  },
+  {
+   "item_id": 30225000,
+   "iou": 0.8838,
+   "kind": "ok",
+   "chosen": 219123
+  },
+  {
+   "item_id": 30225001,
+   "iou": 0.7418,
+   "kind": "ok",
+   "chosen": 255679
+  },
+  {
+   "item_id": 30225002,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 219123
+  },
+  {
+   "item_id": 2719000,
+   "iou": 0.9559,
+   "kind": "ok",
+   "chosen": 2006463
+  },
+  {
+   "item_id": 2719001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 2006463
+  },
+  {
+   "item_id": 2719002,
+   "iou": 0.9392,
+   "kind": "ok",
+   "chosen": 428053
+  },
+  {
+   "item_id": 28207000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1064807
+  },
+  {
+   "item_id": 28207001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1064807
+  },
+  {
+   "item_id": 28207002,
+   "iou": 0.8845,
+   "kind": "ok",
+   "chosen": 1064807
+  },
+  {
+   "item_id": 29760000,
+   "iou": 0.8812,
+   "kind": "ok",
+   "chosen": 501667
+  },
+  {
+   "item_id": 29760001,
+   "iou": 0.7887,
+   "kind": "ok",
+   "chosen": 494635
+  },
+  {
+   "item_id": 29760002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 496624
+  },
+  {
+   "item_id": 29760003,
+   "iou": 0.1922,
+   "kind": "both",
+   "chosen": 484603
+  },
+  {
+   "item_id": 19609000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 259425
+  },
+  {
+   "item_id": 19609001,
+   "iou": 0.7533,
+   "kind": "ok",
+   "chosen": 257855
+  },
+  {
+   "item_id": 19609002,
+   "iou": 0.0006,
+   "kind": "wrong",
+   "chosen": 226335
+  },
+  {
+   "item_id": 3838000,
+   "iou": 0.8005,
+   "kind": "ok",
+   "chosen": 1167280
+  },
+  {
+   "item_id": 3838001,
+   "iou": 0.3889,
+   "kind": "both",
+   "chosen": 1165250
+  },
+  {
+   "item_id": 3838002,
+   "iou": 0.5727,
+   "kind": "ok",
+   "chosen": 1165250
+  },
+  {
+   "item_id": 13158000,
+   "iou": 0.2313,
+   "kind": "both",
+   "chosen": 1185911
+  },
+  {
+   "item_id": 13158001,
+   "iou": 0.9271,
+   "kind": "ok",
+   "chosen": 1843059
+  },
+  {
+   "item_id": 13158002,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1185911
+  },
+  {
+   "item_id": 13158003,
+   "iou": 0.0017,
+   "kind": "wrong",
+   "chosen": 1186590
+  },
+  {
+   "item_id": 50822000,
+   "iou": 0.8633,
+   "kind": "ok",
+   "chosen": 1051005
+  },
+  {
+   "item_id": 50822001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1051005
+  },
+  {
+   "item_id": 50822002,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 1051005
+  },
+  {
+   "item_id": 50843000,
+   "iou": 0.9126,
+   "kind": "ok",
+   "chosen": 63529
+  },
+  {
+   "item_id": 50843001,
+   "iou": 0.0051,
+   "kind": "wrong",
+   "chosen": 62393
+  },
+  {
+   "item_id": 50843002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 63529
+  },
+  {
+   "item_id": 23691000,
+   "iou": 0.8447,
+   "kind": "ok",
+   "chosen": 2200605
+  },
+  {
+   "item_id": 23691001,
+   "iou": 0.729,
+   "kind": "ok",
+   "chosen": 611497
+  },
+  {
+   "item_id": 23691002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 2200605
+  },
+  {
+   "item_id": 18688000,
+   "iou": 0.8653,
+   "kind": "ok",
+   "chosen": 1160095
+  },
+  {
+   "item_id": 18688001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1160095
+  },
+  {
+   "item_id": 18688002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1160886
+  },
+  {
+   "item_id": 25080000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 352105
+  },
+  {
+   "item_id": 25080001,
+   "iou": 0.8324,
+   "kind": "ok",
+   "chosen": 352105
+  },
+  {
+   "item_id": 25080002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 352105
+  },
+  {
+   "item_id": 11540000,
+   "iou": 0.8625,
+   "kind": "ok",
+   "chosen": 403132
+  },
+  {
+   "item_id": 11540001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 403132
+  },
+  {
+   "item_id": 11540002,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 403132
+  },
+  {
+   "item_id": 44813000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 513824
+  },
+  {
+   "item_id": 44813001,
+   "iou": 0.5815,
+   "kind": "ok",
+   "chosen": 518569
+  },
+  {
+   "item_id": 44813002,
+   "iou": 0.7941,
+   "kind": "ok",
+   "chosen": 513824
+  },
+  {
+   "item_id": 38902000,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1157918
+  },
+  {
+   "item_id": 38902001,
+   "iou": 0.6002,
+   "kind": "ok",
+   "chosen": 1157918
+  },
+  {
+   "item_id": 39148000,
+   "iou": 0.9276,
+   "kind": "ok",
+   "chosen": 680757
+  },
+  {
+   "item_id": 39148001,
+   "iou": 0.4578,
+   "kind": "miss",
+   "chosen": 675010
+  },
+  {
+   "item_id": 39148002,
+   "iou": 0.0068,
+   "kind": "miss",
+   "chosen": 675010
+  },
+  {
+   "item_id": 38802000,
+   "iou": 0.8824,
+   "kind": "ok",
+   "chosen": 2162681
+  },
+  {
+   "item_id": 38802001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 2162681
+  },
+  {
+   "item_id": 38802002,
+   "iou": 0.8662,
+   "kind": "ok",
+   "chosen": 207786
+  },
+  {
+   "item_id": 35298000,
+   "iou": 0.0,
+   "kind": "miss",
+   "chosen": 167922
+  },
+  {
+   "item_id": 35298001,
+   "iou": 0.0004,
+   "kind": "miss",
+   "chosen": 167922
+  },
+  {
+   "item_id": 35298002,
+   "iou": 0.4794,
+   "kind": "miss",
+   "chosen": 167922
+  },
+  {
+   "item_id": 7144000,
+   "iou": 0.9072,
+   "kind": "ok",
+   "chosen": 1383181
+  },
+  {
+   "item_id": 7144001,
+   "iou": 0.9024,
+   "kind": "ok",
+   "chosen": 403209
+  },
+  {
+   "item_id": 7144002,
+   "iou": 0.8974,
+   "kind": "ok",
+   "chosen": 403209
+  },
+  {
+   "item_id": 56277000,
+   "iou": 0.4375,
+   "kind": "miss",
+   "chosen": 1445206
+  },
+  {
+   "item_id": 56277001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1445206
+  },
+  {
+   "item_id": 56277002,
+   "iou": 0.9525,
+   "kind": "ok",
+   "chosen": 1445723
+  },
+  {
+   "item_id": 27945000,
+   "iou": 0.96,
+   "kind": "ok",
+   "chosen": 1485741
+  },
+  {
+   "item_id": 27945001,
+   "iou": 0.0,
+   "kind": "wrong",
+   "chosen": 1485741
+  },
+  {
+   "item_id": 27945002,
+   "iou": 0.9562,
+   "kind": "ok",
+   "chosen": 371352
+  },
+  {
+   "item_id": 27945003,
+   "iou": 0.8786,
+   "kind": "ok",
+   "chosen": 371578
+  }
+ ]
+}

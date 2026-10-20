@@ -1,0 +1,121 @@
+benchmark,level,group,method,n,gIoU,cIoU,Acc@0.5,Δ gIoU vs sam3 [95% CI]
+geosynth-test,relation,spatial,sam3,3000,0.5540,0.4678,0.6330,
+geosynth-test,relation,spatial,rules-rel,3000,0.6149,0.5501,0.7023,"+0.061 [+0.050, +0.072]"
+geosynth-test,relation,spatial,sam3sp,3000,0.6284,0.5240,0.7133,"+0.074 [+0.060, +0.089]"
+geosynth-test,relation,spatial,lvft-ordrel,3000,0.6084,0.5563,0.6950,"+0.054 [+0.040, +0.069]"
+geosynth-test,relation,absolute,sam3,1000,0.6841,0.6218,0.7810,
+geosynth-test,relation,absolute,rules-rel,1000,0.6841,0.6218,0.7810,"+0.000 [-0.000, +0.000]"
+geosynth-test,relation,absolute,sam3sp,1000,0.6888,0.5780,0.7810,"+0.005 [-0.016, +0.025]"
+geosynth-test,relation,absolute,lvft-ordrel,1000,0.6841,0.6218,0.7810,"+0.000 [+0.000, +0.000]"
+geosynth-test,relation,ordinal,sam3,1000,0.5346,0.4047,0.6120,
+geosynth-test,relation,ordinal,rules-rel,1000,0.5346,0.4047,0.6120,"+0.000 [-0.000, +0.000]"
+geosynth-test,relation,ordinal,sam3sp,1000,0.6140,0.5056,0.7010,"+0.079 [+0.057, +0.104]"
+geosynth-test,relation,ordinal,lvft-ordrel,1000,0.5597,0.4942,0.6410,"+0.025 [-0.004, +0.055]"
+geosynth-test,relation,relative,sam3,1000,0.4433,0.4007,0.5060,
+geosynth-test,relation,relative,rules-rel,1000,0.6259,0.6048,0.7140,"+0.183 [+0.152, +0.213]"
+geosynth-test,relation,relative,sam3sp,1000,0.5823,0.4897,0.6580,"+0.139 [+0.110, +0.168]"
+geosynth-test,relation,relative,lvft-ordrel,1000,0.5814,0.5510,0.6630,"+0.138 [+0.106, +0.168]"
+geosynth-test,family,abs-lr,sam3,434,0.7484,0.6636,0.8571,
+geosynth-test,family,abs-lr,rules-rel,434,0.7484,0.6636,0.8571,"+0.000 [-0.000, +0.000]"
+geosynth-test,family,abs-lr,sam3sp,434,0.7624,0.6960,0.8664,"+0.014 [-0.012, +0.042]"
+geosynth-test,family,abs-lr,lvft-ordrel,434,0.7484,0.6636,0.8571,"+0.000 [+0.000, +0.000]"
+geosynth-test,family,abs-tb,sam3,434,0.6366,0.6053,0.7212,
+geosynth-test,family,abs-tb,rules-rel,434,0.6366,0.6053,0.7212,"-0.000 [-0.000, +0.000]"
+geosynth-test,family,abs-tb,sam3sp,434,0.6467,0.5376,0.7327,"+0.010 [-0.023, +0.045]"
+geosynth-test,family,abs-tb,lvft-ordrel,434,0.6366,0.6053,0.7212,"+0.000 [-0.000, +0.000]"
+geosynth-test,family,abs-mid,sam3,132,0.6293,0.5574,0.7273,
+geosynth-test,family,abs-mid,rules-rel,132,0.6293,0.5574,0.7273,"+0.000 [+0.000, +0.000]"
+geosynth-test,family,abs-mid,sam3sp,132,0.5853,0.4499,0.6591,"-0.044 [-0.100, +0.011]"
+geosynth-test,family,abs-mid,lvft-ordrel,132,0.6293,0.5574,0.7273,"+0.000 [-0.000, +0.000]"
+geosynth-test,family,ord-extreme,sam3,500,0.6813,0.5792,0.7800,
+geosynth-test,family,ord-extreme,rules-rel,500,0.6813,0.5792,0.7800,"+0.000 [-0.000, +0.000]"
+geosynth-test,family,ord-extreme,sam3sp,500,0.7132,0.6331,0.8100,"+0.032 [+0.004, +0.062]"
+geosynth-test,family,ord-extreme,lvft-ordrel,500,0.6240,0.5777,0.7120,"-0.057 [-0.093, -0.021]"
+geosynth-test,family,ord-second,sam3,500,0.3878,0.2587,0.4440,
+geosynth-test,family,ord-second,rules-rel,500,0.3878,0.2587,0.4440,"+0.000 [+0.000, +0.000]"
+geosynth-test,family,ord-second,sam3sp,500,0.5149,0.3948,0.5920,"+0.127 [+0.089, +0.166]"
+geosynth-test,family,ord-second,lvft-ordrel,500,0.4954,0.4193,0.5700,"+0.108 [+0.059, +0.156]"
+geosynth-test,family,rel-near,sam3,455,0.4633,0.4494,0.5341,
+geosynth-test,family,rel-near,rules-rel,455,0.6353,0.5959,0.7297,"+0.172 [+0.130, +0.214]"
+geosynth-test,family,rel-near,sam3sp,455,0.4876,0.4348,0.5473,"+0.024 [-0.021, +0.068]"
+geosynth-test,family,rel-near,lvft-ordrel,455,0.5055,0.4817,0.5780,"+0.042 [-0.004, +0.087]"
+geosynth-test,family,rel-lr,sam3,393,0.4329,0.3221,0.4911,
+geosynth-test,family,rel-lr,rules-rel,393,0.6345,0.6223,0.7226,"+0.202 [+0.151, +0.252]"
+geosynth-test,family,rel-lr,sam3sp,393,0.6918,0.5590,0.7888,"+0.259 [+0.215, +0.301]"
+geosynth-test,family,rel-lr,lvft-ordrel,393,0.6780,0.6743,0.7710,"+0.245 [+0.198, +0.291]"
+geosynth-test,family,rel-tb,sam3,152,0.4104,0.4076,0.4605,
+geosynth-test,family,rel-tb,rules-rel,152,0.5757,0.6007,0.6447,"+0.165 [+0.095, +0.238]"
+geosynth-test,family,rel-tb,sam3sp,152,0.5829,0.5391,0.6513,"+0.172 [+0.100, +0.245]"
+geosynth-test,family,rel-tb,lvft-ordrel,152,0.5588,0.5631,0.6382,"+0.148 [+0.075, +0.218]"
+geosynth-test,instances,2,sam3,1028,0.5351,0.3988,0.6070,
+geosynth-test,instances,2,rules-rel,1028,0.6557,0.5630,0.7471,"+0.121 [+0.096, +0.147]"
+geosynth-test,instances,2,sam3sp,1028,0.6320,0.4847,0.7130,"+0.097 [+0.071, +0.123]"
+geosynth-test,instances,2,lvft-ordrel,1028,0.6357,0.5342,0.7228,"+0.101 [+0.078, +0.125]"
+geosynth-test,instances,3-4,sam3,932,0.5511,0.4265,0.6309,
+geosynth-test,instances,3-4,rules-rel,932,0.5866,0.4968,0.6685,"+0.035 [+0.021, +0.050]"
+geosynth-test,instances,3-4,sam3sp,932,0.6118,0.4725,0.6964,"+0.061 [+0.034, +0.086]"
+geosynth-test,instances,3-4,lvft-ordrel,932,0.5853,0.4949,0.6674,"+0.034 [+0.007, +0.061]"
+geosynth-test,instances,5-8,sam3,1040,0.5753,0.5324,0.6606,
+geosynth-test,instances,5-8,rules-rel,1040,0.5999,0.5664,0.6885,"+0.025 [+0.013, +0.037]"
+geosynth-test,instances,5-8,sam3sp,1040,0.6397,0.5745,0.7288,"+0.064 [+0.041, +0.088]"
+geosynth-test,instances,5-8,lvft-ordrel,1040,0.6022,0.5959,0.6923,"+0.027 [+0.003, +0.051]"
+geosynth-dev,relation,spatial,sam3,3000,0.5476,0.4499,0.6280,
+geosynth-dev,relation,spatial,rules-rel,3000,0.6132,0.5417,0.7033,"+0.066 [+0.055, +0.077]"
+geosynth-dev,relation,spatial,sam3sp,3000,0.6208,0.5297,0.7080,"+0.073 [+0.059, +0.087]"
+geosynth-dev,relation,spatial,lvft-ordrel,3000,0.5889,0.5167,0.6727,"+0.041 [+0.026, +0.055]"
+geosynth-dev,relation,absolute,sam3,1000,0.6725,0.6081,0.7740,
+geosynth-dev,relation,absolute,rules-rel,1000,0.6725,0.6081,0.7740,"+0.000 [-0.000, +0.000]"
+geosynth-dev,relation,absolute,sam3sp,1000,0.6858,0.5721,0.7770,"+0.013 [-0.006, +0.034]"
+geosynth-dev,relation,absolute,lvft-ordrel,1000,0.6725,0.6081,0.7740,"+0.000 [-0.000, +0.000]"
+geosynth-dev,relation,ordinal,sam3,1000,0.5310,0.4344,0.6080,
+geosynth-dev,relation,ordinal,rules-rel,1000,0.5310,0.4344,0.6080,"+0.000 [-0.000, +0.000]"
+geosynth-dev,relation,ordinal,sam3sp,1000,0.5773,0.4956,0.6580,"+0.046 [+0.024, +0.069]"
+geosynth-dev,relation,ordinal,lvft-ordrel,1000,0.5246,0.4531,0.5960,"-0.006 [-0.035, +0.022]"
+geosynth-dev,relation,relative,sam3,1000,0.4393,0.3492,0.5020,
+geosynth-dev,relation,relative,rules-rel,1000,0.6361,0.5816,0.7280,"+0.197 [+0.167, +0.228]"
+geosynth-dev,relation,relative,sam3sp,1000,0.5993,0.5182,0.6890,"+0.160 [+0.131, +0.189]"
+geosynth-dev,relation,relative,lvft-ordrel,1000,0.5695,0.4981,0.6480,"+0.130 [+0.098, +0.163]"
+geosynth-dev,family,abs-lr,sam3,433,0.7174,0.6551,0.8268,
+geosynth-dev,family,abs-lr,rules-rel,433,0.7174,0.6551,0.8268,"+0.000 [-0.000, +0.000]"
+geosynth-dev,family,abs-lr,sam3sp,433,0.7322,0.6090,0.8337,"+0.015 [-0.012, +0.042]"
+geosynth-dev,family,abs-lr,lvft-ordrel,433,0.7174,0.6551,0.8268,"+0.000 [-0.000, +0.000]"
+geosynth-dev,family,abs-tb,sam3,432,0.6451,0.5949,0.7384,
+geosynth-dev,family,abs-tb,rules-rel,432,0.6451,0.5949,0.7384,"-0.000 [-0.000, +0.000]"
+geosynth-dev,family,abs-tb,sam3sp,432,0.6562,0.5656,0.7338,"+0.011 [-0.020, +0.042]"
+geosynth-dev,family,abs-tb,lvft-ordrel,432,0.6451,0.5949,0.7384,"+0.000 [-0.000, +0.000]"
+geosynth-dev,family,abs-mid,sam3,135,0.6160,0.5053,0.7185,
+geosynth-dev,family,abs-mid,rules-rel,135,0.6160,0.5053,0.7185,"+0.000 [+0.000, +0.000]"
+geosynth-dev,family,abs-mid,sam3sp,135,0.6317,0.4724,0.7333,"+0.016 [-0.039, +0.073]"
+geosynth-dev,family,abs-mid,lvft-ordrel,135,0.6160,0.5053,0.7185,"+0.000 [-0.000, +0.000]"
+geosynth-dev,family,ord-extreme,sam3,500,0.6736,0.6025,0.7660,
+geosynth-dev,family,ord-extreme,rules-rel,500,0.6736,0.6025,0.7660,"+0.000 [-0.000, +0.000]"
+geosynth-dev,family,ord-extreme,sam3sp,500,0.7074,0.6392,0.8000,"+0.034 [+0.007, +0.062]"
+geosynth-dev,family,ord-extreme,lvft-ordrel,500,0.6211,0.5541,0.7000,"-0.052 [-0.086, -0.019]"
+geosynth-dev,family,ord-second,sam3,500,0.3885,0.2826,0.4500,
+geosynth-dev,family,ord-second,rules-rel,500,0.3885,0.2826,0.4500,"-0.000 [-0.000, +0.000]"
+geosynth-dev,family,ord-second,sam3sp,500,0.4471,0.3622,0.5160,"+0.059 [+0.023, +0.097]"
+geosynth-dev,family,ord-second,lvft-ordrel,500,0.4281,0.3590,0.4920,"+0.040 [-0.007, +0.085]"
+geosynth-dev,family,rel-near,sam3,447,0.4668,0.4320,0.5369,
+geosynth-dev,family,rel-near,rules-rel,447,0.6455,0.5971,0.7472,"+0.179 [+0.138, +0.219]"
+geosynth-dev,family,rel-near,sam3sp,447,0.5155,0.4335,0.5928,"+0.049 [+0.005, +0.091]"
+geosynth-dev,family,rel-near,lvft-ordrel,447,0.5008,0.4342,0.5727,"+0.034 [-0.009, +0.077]"
+geosynth-dev,family,rel-lr,sam3,396,0.4148,0.2447,0.4747,
+geosynth-dev,family,rel-lr,rules-rel,396,0.6360,0.5769,0.7273,"+0.221 [+0.171, +0.271]"
+geosynth-dev,family,rel-lr,sam3sp,396,0.6968,0.5939,0.7980,"+0.282 [+0.238, +0.326]"
+geosynth-dev,family,rel-lr,lvft-ordrel,396,0.6559,0.6018,0.7500,"+0.241 [+0.193, +0.293]"
+geosynth-dev,family,rel-tb,sam3,157,0.4227,0.3449,0.4713,
+geosynth-dev,family,rel-tb,rules-rel,157,0.6096,0.5529,0.6752,"+0.187 [+0.116, +0.260]"
+geosynth-dev,family,rel-tb,sam3sp,157,0.5917,0.6317,0.6879,"+0.169 [+0.096, +0.240]"
+geosynth-dev,family,rel-tb,lvft-ordrel,157,0.5474,0.5145,0.6051,"+0.125 [+0.050, +0.201]"
+geosynth-dev,instances,2,sam3,990,0.5412,0.4088,0.6212,
+geosynth-dev,instances,2,rules-rel,990,0.6654,0.5650,0.7646,"+0.124 [+0.100, +0.148]"
+geosynth-dev,instances,2,sam3sp,990,0.6264,0.4656,0.7152,"+0.085 [+0.058, +0.112]"
+geosynth-dev,instances,2,lvft-ordrel,990,0.6237,0.5159,0.7162,"+0.083 [+0.059, +0.109]"
+geosynth-dev,instances,3-4,sam3,914,0.5419,0.4175,0.6247,
+geosynth-dev,instances,3-4,rules-rel,914,0.5881,0.4812,0.6794,"+0.046 [+0.029, +0.064]"
+geosynth-dev,instances,3-4,sam3sp,914,0.6133,0.4889,0.7024,"+0.071 [+0.045, +0.097]"
+geosynth-dev,instances,3-4,lvft-ordrel,914,0.5660,0.4664,0.6455,"+0.024 [-0.002, +0.051]"
+geosynth-dev,instances,5-8,sam3,1096,0.5581,0.4923,0.6369,
+geosynth-dev,instances,5-8,rules-rel,1096,0.5870,0.5577,0.6679,"+0.029 [+0.017, +0.042]"
+geosynth-dev,instances,5-8,sam3sp,1096,0.6220,0.5915,0.7062,"+0.064 [+0.040, +0.088]"
+geosynth-dev,instances,5-8,lvft-ordrel,1096,0.5764,0.5421,0.6560,"+0.018 [-0.006, +0.042]"

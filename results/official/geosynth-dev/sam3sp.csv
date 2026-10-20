@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+geosynth-dev,sam3sp,spatial,3000,0.6208,0.5297,0.7080,0.0000
+geosynth-dev,sam3sp,absolute,1000,0.6858,0.5721,0.7770,0.0000
+geosynth-dev,sam3sp,ordinal,1000,0.5773,0.4956,0.6580,0.0000
+geosynth-dev,sam3sp,relative,1000,0.5993,0.5182,0.6890,0.0000

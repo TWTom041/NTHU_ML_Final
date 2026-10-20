@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+geosynth-dev,lvft-ordrel,spatial,3000,0.5889,0.5167,0.6727,0.6517
+geosynth-dev,lvft-ordrel,absolute,1000,0.6725,0.6081,0.7740,0.0000
+geosynth-dev,lvft-ordrel,ordinal,1000,0.5246,0.4531,0.5960,0.9850
+geosynth-dev,lvft-ordrel,relative,1000,0.5695,0.4981,0.6480,0.9700
