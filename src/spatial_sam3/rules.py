@@ -36,12 +36,17 @@ class Candidate:
         return float(self.box[1] + self.box[3]) / 2
 
 
-def candidates(scores: torch.Tensor, boxes_xyxy: torch.Tensor) -> list[Candidate]:
+def candidates(
+    scores: torch.Tensor,
+    boxes_xyxy: torch.Tensor,
+    threshold: float = CANDIDATE_THRESHOLD,
+    max_candidates: int = MAX_CANDIDATES,
+) -> list[Candidate]:
     """Score-sorted, de-duplicated candidates for one prompt: scores (Q,), boxes (Q, 4)."""
     order = torch.argsort(scores, descending=True)
     kept: list[Candidate] = []
     for q in order.tolist():
-        if float(scores[q]) < CANDIDATE_THRESHOLD or len(kept) >= MAX_CANDIDATES:
+        if float(scores[q]) < threshold or len(kept) >= max_candidates:
             break
         box = boxes_xyxy[q]
         if kept and float(box_iou_xyxy(box[None], torch.stack([c.box for c in kept])).max()) > DEDUP_IOU:

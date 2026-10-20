@@ -400,3 +400,28 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 - Paired sam3sp − sam3 (image-clustered bootstrap, 4,000 resamples): all +0.020 [−0.026, +0.066]; relative +0.095 [+0.029, +0.167]; ordinal −0.054 [−0.143, +0.037].
 - Findings: on human-checked hard scenes SAM3-Sp's gain is concentrated on relative expressions; ordinal is not improved here (unlike RefCOCO/+/g and geosynth), and LV-ft hurts ordinal (consistent with its geosynth ord-extreme regression). A2's D2 condition ("strictly above SAM3") holds on the point estimate but is not statistically significant at n = 211; reported as such.
+
+## 2026-10-21 · Shared · M4/M5 final pipeline selection on dev; `final` registered (CLI default); P2/P3, A1b, A2 numbers
+
+- Config: `spatial_sam3.experiments.final_select` (Slurm 683 dev eval, 1.8 h; 687 candidate latency), all 9,865 `baseline_dev` expressions (7,865 spatial + 2,000 non-spatial), fp16, prediction = union of selected masks (one mask per candidate). Candidates are compositions of `methods.py` classes on SAM3-Sp `control`: (a) sam3sp; (b'/c') geometry rules over SAM3-Sp candidates for relative expressions with a NEAR phrase (next to/beside/near/closest to/…) / for all relative; (b/c) the same over plain-SAM3 candidates grounded on SAM3-Sp's image encoding (identical vision weights, asserted); (d) LV-ft `dim-full-fp32head` argmax over SAM3-Sp candidates on ordinal + relative (source `target` = parsed target phrase vs `sentence` = SAM3-Sp top ≤5 queries ≥ 0.05). Harness changes (default-preserving, agreed with the harness owner): `RulesMethod(rules_runner=, phrases=)`, `LVRerankMethod(source=)` + `candidate_sets()`, `rules.candidates(threshold=, max_candidates=)`, cached SAM3-Sp runner / LV reranker.
+- Rules fixed before running: LV source = higher gIoU on the ordinal + relative rows of the 300-expression `lv_candidates` subset; selection = best dev ord+rel gIoU among candidates with no relation type (pooled abs/ord/rel/non-spatial) below plain SAM3, preferring the earliest (simpler/faster) candidate within 0.005 (order a, b', c', b, c, d).
+- Result (dev, `results/final_select_dev.md`; paired bootstrap 95% CI; single-stream median latency):
+
+  | candidate | ord+rel gIoU | Δ vs SAM3 | Δ vs sam3sp | relative | ordinal | median ms |
+  |---|---:|---|---|---:|---:|---:|
+  | SAM3 | 0.415 | | | 0.386 | 0.491 | 203.9 |
+  | sam3sp | 0.564 | +0.148 [+0.134, +0.163] | | 0.534 | 0.641 | 210.8 |
+  | sp+rulesSp-near (**final**) | 0.573 | +0.158 [+0.144, +0.172] | +0.010 [+0.002, +0.017] | 0.547 | 0.641 | 211.9 |
+  | sp+rulesSp-rel | 0.577 | +0.162 [+0.147, +0.177] | +0.014 [+0.003, +0.025] | 0.553 | 0.641 | 315.1 |
+  | sp+rules-near (plain-SAM3 cands) | 0.557 | +0.142 | −0.006 [−0.013, −0.000] | 0.525 | 0.641 | 212.2 |
+  | sp+rules-rel (plain-SAM3 cands) | 0.546 | +0.130 | −0.018 [−0.027, −0.009] | 0.509 | 0.641 | 264.3 |
+  | sp+lv-target | 0.562 | +0.146 | −0.002 [−0.017, +0.012] | 0.541 | 0.617 | 370.5 |
+  | sp+lv-sentence (not selected by subset check) | 0.558 | +0.142 | −0.006 | 0.533 | 0.623 | 513.0 |
+
+  Absolute (0.789) and non-spatial (0.714) are identical for all candidates (not routed). LV source check: target 0.551 vs sentence 0.549 (n = 226).
+- Findings: (1) rules help on top of SAM3-Sp only over SAM3-Sp's own candidates; over plain-SAM3 candidates they hurt (the geosynth "rules win rel-near" result was vs plain SAM3). The selected rules' gain is concentrated on RefCOCO+ relative (+0.028 [+0.009, +0.050]). (2) LV-ft over SAM3-Sp candidates: candidate recall 0.863 (sentence 0.920) vs 0.649 for plain-SAM3 candidates, oracle 0.792, but LV-ft's argmax is below SAM3-Sp's top-1 (ordinal −0.025): with a referring model as generator, selection — not recall — limits LV-ft. (3) SAM3-Sp records reproduce `sam3sp_control.json` exactly.
+- Decision: best eligible = sp+rulesSp-rel (0.5773); sp+rulesSp-near is within 0.0038 and earlier/faster → **final = SAM3-Sp + geometry rules over SAM3-Sp candidates for NEAR relative expressions, SAM3-Sp elsewhere/unresolved**; registered as `final`, CLI default (P2).
+- P3 (`results/official/p3_demo/p3.md`): final passes left 0.900 / right 0.967 (sam3 0.867 / 0.967); CLI default on the demo image returns only the named chair (IoU 0.813 / 0.812).
+- Official (`scripts/eval_official.sh all final`, Slurm 691, 2.3 h; reference only, not used for selection), gIoU final (sam3sp; SAM3): RefCOCO val/testA/testB 0.750/0.782/0.720 (0.751/0.782/0.720; 0.613/0.624/0.603); RefCOCO+ 0.464/0.500/0.453 (0.429/0.482/0.411; 0.278/0.299/0.292); RefCOCOg val/test 0.663/0.673 (0.669/0.674; 0.549/0.541); Ref-L4 box val/test 0.661/0.657 (0.679/0.674; 0.607/0.607); geosynth-test 0.647 (0.628; 0.554); custom 0.485 (0.487; 0.467; Δ vs SAM3 +0.018 [−0.031, +0.062]). **A1b: 0.574 vs SAM3 0.409 (+0.165; vs sam3sp +0.007 [+0.002, +0.012]) → PASS.** A2 holds on point estimates (Ref-L4, geosynth-test, custom > SAM3); custom not significant. B0 (SAM3-Sp > SAM3 on every RefCOCO/+/g spatial split) holds.
+- Latency (`results/official/latency_final.json`, Slurm 690): median 212.3 ms, p90 347.7 ms (relative median 287 ms). S1 needs the Agent's single-stream timing (pending); its concurrent median was 163 s.
+- Caveat: on Ref-L4 the NEAR routing costs −0.019 / −0.017 box gIoU vs sam3sp (relative −0.03; long captions, as for rules-rel); final stays well above SAM3 there. Not acted on (no selection on Ref-L4).

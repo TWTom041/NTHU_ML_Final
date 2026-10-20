@@ -64,8 +64,8 @@ def main(argv: list[str] | None = None) -> int:
         "--method",
         choices=list(methods.REGISTRY),
         default=methods.DEFAULT_METHOD,
-        help=f"pipeline (default: {methods.DEFAULT_METHOD}, the current best on dev; "
-        "the default becomes the final pipeline once it is declared)",
+        help=f"pipeline (default: {methods.DEFAULT_METHOD}, the declared final pipeline, "
+        "selected on dev in results/final_select_dev.md)",
     )
     args = parser.parse_args(argv)
     if args.command == "segment":

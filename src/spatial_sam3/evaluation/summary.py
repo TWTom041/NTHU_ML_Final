@@ -125,7 +125,7 @@ def a1b_union(results, method: str) -> dict | None:
 
 
 def summary_tables(results, latency) -> tuple[str, pd.DataFrame]:
-    names = _method_order({m for _, m in results} | set(latency))
+    names = _method_order({m for _, m in results})
     long_rows = [
         {"benchmark": b, "method": m, **row} for (b, m), res in results.items() for row in res["summary"]
     ]
@@ -139,25 +139,33 @@ def summary_tables(results, latency) -> tuple[str, pd.DataFrame]:
         "",
     ]
     groups = [
-        ("RefCOCO", ["refcoco-val", "refcoco-testA", "refcoco-testB"], "gIoU"),
-        ("RefCOCO+", ["refcoco+-val", "refcoco+-testA", "refcoco+-testB"], "gIoU"),
-        ("RefCOCOg", ["refcocog-val", "refcocog-test"], "gIoU"),
-        ("Ref-L4 (box gIoU, all rows)", ["refl4-val", "refl4-test"], "box gIoU"),
-        ("Ref-L4 (mask gIoU, COCO rows)", ["refl4-val", "refl4-test"], "mask gIoU"),
+        ("RefCOCO", ["refcoco-val", "refcoco-testA", "refcoco-testB"], "gIoU", False),
+        ("RefCOCO+", ["refcoco+-val", "refcoco+-testA", "refcoco+-testB"], "gIoU", False),
+        ("RefCOCOg", ["refcocog-val", "refcocog-test"], "gIoU", False),
+        ("Ref-L4 (box gIoU, all rows)", ["refl4-val", "refl4-test"], "box gIoU", False),
+        ("Ref-L4 (mask gIoU, COCO rows)", ["refl4-val", "refl4-test"], "mask gIoU", False),
     ]
-    for title, benches, metric in groups:
+    listed = {b for _, benches, _, _ in groups for b in benches}
+    others = [b for b in BENCHMARKS if b not in listed and any(bb == b for bb, _ in results)]
+    if others:  # e.g. custom / synthetic sets registered later
+        groups.append(("Other benchmarks", others, "gIoU", True))
+    for title, benches, metric, full_name in groups:
+
+        def label(b: str, s: str) -> str:
+            return f"{b if full_name else b.split('-', 1)[1]} {SHORT[s]}"
+
         rows = []
         for m in names:
             row = {"method": m}
             for b in benches:
                 for s in SUBSETS:
-                    row[f"{b.split('-', 1)[1]} {SHORT[s]}"] = _cell(results, b, m, s, metric)
+                    row[label(b, s)] = _cell(results, b, m, s, metric)
             rows.append(row)
         sizes = {"method": "n"}
         for b in benches:
             for s in SUBSETS:
                 n_col = "n mask" if metric == "mask gIoU" else "n"
-                sizes[f"{b.split('-', 1)[1]} {SHORT[s]}"] = next(
+                sizes[label(b, s)] = next(
                     (r[n_col] for (bb, _), res in results.items() if bb == b for r in res["summary"] if r["subset"] == s),
                     None,
                 )
@@ -178,9 +186,7 @@ def summary_tables(results, latency) -> tuple[str, pd.DataFrame]:
         ]
 
     lat_rows = []
-    for m in names:
-        if m not in latency:
-            continue
+    for m in _method_order(set(latency)):
         lat = latency[m]
         row = {
             "method": m,
@@ -191,7 +197,9 @@ def summary_tables(results, latency) -> tuple[str, pd.DataFrame]:
         }
         lat_rows.append(row)
     if lat_rows:
-        stages = [s for s in STAGES if any(s in latency[r["method"]]["stages"] for r in lat_rows)]
+        measured_stages = [s for r in lat_rows for s in latency[r["method"]]["stages"]]
+        stages = [s for s in STAGES if s in measured_stages]
+        stages += list(dict.fromkeys(s for s in measured_stages if s not in STAGES))  # e.g. the Agent's mllm/sam3/other
         for row in lat_rows:
             measured = latency[row["method"]]["stages"]
             for s in stages:

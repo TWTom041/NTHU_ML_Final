@@ -1,0 +1,5 @@
+benchmark,method,subset,n,box gIoU,box cIoU,box Acc@0.5,n mask,mask gIoU,mask cIoU,mask Acc@0.5,routed
+refl4-test,final,spatial,24364,0.6571,0.4544,0.6947,16073,0.6985,0.6265,0.7815,0.1352
+refl4-test,final,absolute,8401,0.7046,0.5286,0.7451,5618,0.7610,0.7138,0.8499,0.0000
+refl4-test,final,ordinal,1399,0.6097,0.4307,0.6319,1054,0.6328,0.5476,0.7125,0.0000
+refl4-test,final,relative,14564,0.6343,0.4075,0.6716,9401,0.6685,0.5761,0.7483,0.2262

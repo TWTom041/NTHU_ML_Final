@@ -75,6 +75,16 @@ class AgentRunner:
             call_seconds.append(time.perf_counter() - start)
             return out
 
+        sam_seconds: list[float] = []
+
+        def call_sam(image_path: str, text_prompt: str, output_folder_path: str) -> str:
+            # Includes waiting for the shared-SAM3 lock when sessions run concurrently.
+            start = time.perf_counter()
+            try:
+                return self._call_sam(image_path, text_prompt, output_folder_path)
+            finally:
+                sam_seconds.append(time.perf_counter() - start)
+
         work_dir.mkdir(parents=True, exist_ok=True)
         start = time.perf_counter()
         try:
@@ -82,7 +92,7 @@ class AgentRunner:
                 image_path,
                 prompt,
                 send_generate_request=generate,
-                call_sam_service=self._call_sam,
+                call_sam_service=call_sam,
                 output_dir=str(work_dir),
             )
             status = "ok"
@@ -101,6 +111,8 @@ class AgentRunner:
             "masks": masks,
             "num_mllm_calls": len(call_seconds),
             "mllm_seconds": float(np.sum(call_seconds)),
+            "num_sam3_calls": len(sam_seconds),
+            "sam3_seconds": float(np.sum(sam_seconds)),
             "seconds": seconds,
         }
 

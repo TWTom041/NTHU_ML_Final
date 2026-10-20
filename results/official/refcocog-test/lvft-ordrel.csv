@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+refcocog-test,lvft-ordrel,spatial,2980,0.5746,0.4819,0.6470,0.5305
+refcocog-test,lvft-ordrel,absolute,980,0.6449,0.5949,0.7214,0.0000
+refcocog-test,lvft-ordrel,ordinal,171,0.4698,0.3160,0.5088,0.7602
+refcocog-test,lvft-ordrel,relative,1829,0.5467,0.4416,0.6200,0.7933

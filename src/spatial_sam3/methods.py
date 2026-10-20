@@ -10,11 +10,10 @@ their union, SPEC §1), one pixel box per mask, and the route that produced them
 Per-stage wall-clock times accumulate into an optional `StageTimer` (CUDA-synchronized at
 stage boundaries). Stage names: `STAGES`.
 
-Registering a pipeline = one `REGISTRY` entry whose `build` returns a `Method`; e.g. a
-SAM3-Sp checkpoint is `Sam3Method(runner)` over a Sam3Runner whose model was patched with
-`spatial_sam3.sam3sp.build` + `load`.
+Registering a pipeline = one `REGISTRY` entry whose `build` returns a `Method`.
 """
 
+import io
 import time
 from abc import ABC, abstractmethod
 from collections import defaultdict
@@ -23,18 +22,24 @@ from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from functools import cache
 
+import numpy as np
 import torch
 from PIL import Image
 
 from spatial_sam3.masks import upsample_mask_logits
 from spatial_sam3.parser import parse
-from spatial_sam3.rules import candidates, select
+from spatial_sam3.paths import ML_ROOT
+from spatial_sam3.rules import NEAR, candidates, select
 from spatial_sam3.sam3_runner import Sam3Runner
 
 SAM3_BATCH = 8  # prompts per SAM3 grounding call
 RULES_BATCH = 16
 # load and output are timed by callers (latency benchmark); the rest inside methods.
-STAGES = ("load", "parse", "encode", "ground", "rules", "postprocess", "output")
+STAGES = ("load", "parse", "encode", "ground", "rules", "render", "rerank", "postprocess", "output")
+SAM3SP_CKPT_DIR = ML_ROOT / "ckpt/sam3sp"
+LV_RENDER_JPEG_QUALITY = 92  # LV-ft was trained and tuned on renderings saved as JPEG q92 (lv_candidates)
+LV_SENTENCE_MIN_SCORE = 0.05  # LVRerankMethod(source="sentence"): candidate floor and cap
+LV_SENTENCE_MAX = 5
 
 
 class StageTimer:
@@ -130,22 +135,47 @@ class Sam3Method(Method):
         return sam3_top1(self.runner, features, image, sentences, timer)
 
 
+def assert_shared_vision(a: Sam3Runner, b: Sam3Runner) -> None:
+    """Image features of `a` may be grounded by `b` only if their vision backbones are identical
+    (true for SAM3 vs SAM3-Sp: its LoRA is on the text and fusion encoders only)."""
+    pa = dict(a.model.backbone.vision_backbone.named_parameters())
+    pb = dict(b.model.backbone.vision_backbone.named_parameters())
+    assert pa.keys() == pb.keys() and all(torch.equal(pa[k], pb[k]) for k in pa), "vision backbones differ"
+
+
 class RulesMethod(Method):
     """Track A rules (SPEC M1 + M2, logic of experiments/rules_dev.py): parse; for
-    expressions whose relation type is in `relations`, ground the target (and anchor)
-    phrase, take candidates (score >= 0.3, dedup at box IoU 0.7) and apply the geometry
-    rule. Other relation types and unresolved expressions fall back to plain SAM3."""
+    expressions whose relation type is in `relations` (relative ones only if their relation
+    phrase is in `phrases`, when given), ground the target (and anchor) phrase with
+    `rules_runner` (default: `runner`) on `runner`'s image encoding, take candidates (score >=
+    0.3, dedup at box IoU 0.7) and apply the geometry rule. Other expressions and unresolved
+    ones fall back to `runner` on the full sentence, top-1 query."""
 
-    def __init__(self, runner: Sam3Runner, relations: frozenset[str]):
+    def __init__(
+        self,
+        runner: Sam3Runner,
+        relations: frozenset[str],
+        rules_runner: Sam3Runner | None = None,
+        phrases: frozenset[str] | None = None,
+    ):
         self.runner = runner
+        self.rules_runner = rules_runner or runner
+        if self.rules_runner is not runner:
+            assert_shared_vision(runner, self.rules_runner)
         self.relations = relations
+        self.phrases = phrases
+
+    def routes(self, p) -> bool:
+        if p.relation not in self.relations:
+            return False
+        return p.relation != "relative" or self.phrases is None or p.relation_phrase in self.phrases
 
     @torch.inference_mode()
     def predict_batch(self, image, sentences, timer=None):
         w, h = image.size
         with _stage(timer, "parse"):
             parsed = [parse(s) for s in sentences]
-            routed = [p.relation in self.relations for p in parsed]
+            routed = [self.routes(p) for p in parsed]
             prompts = sorted(
                 {p.target for p, r in zip(parsed, routed) if r} | {p.anchor for p, r in zip(parsed, routed) if r and p.anchor}
             )
@@ -155,7 +185,8 @@ class RulesMethod(Method):
         if prompts:
             with _stage(timer, "ground"):
                 groundings = [
-                    self.runner.ground(features, prompts[s : s + RULES_BATCH]) for s in range(0, len(prompts), RULES_BATCH)
+                    self.rules_runner.ground(features, prompts[s : s + RULES_BATCH])
+                    for s in range(0, len(prompts), RULES_BATCH)
                 ]
                 scores = torch.cat([g.scores for g in groundings])
                 boxes = torch.cat([g.boxes_xyxy for g in groundings])
@@ -187,10 +218,126 @@ class RulesMethod(Method):
         return preds
 
 
+class LVRerankMethod(Method):
+    """Track A hybrid (SPEC M4): for expressions whose relation type is in `relations`, candidate
+    masks are rendered one by one and scored by the Laya Vision reranker (one `noul` question
+    each); the argmax-P(true) candidate is returned (ties broken by the raw logit margin, as in
+    experiments/lv_zs_dev.py). No candidates, or other relation types: `runner` on the full
+    sentence, top-1 query.
+
+    Candidate `source`:
+      target    `runner`'s queries for the parsed target phrase (score >= 0.3, dedup at box IoU
+                0.7, <= 20; as in experiments/lv_candidates.py, on which LV-ft was trained)
+      sentence  `runner`'s queries for the full sentence (score >= LV_SENTENCE_MIN_SCORE, dedup
+                at box IoU 0.7, <= LV_SENTENCE_MAX)"""
+
+    def __init__(self, runner: Sam3Runner, reranker, relations: frozenset[str], source: str = "target"):
+        from spatial_sam3.experiments.lv_candidates import render
+
+        if source not in ("target", "sentence"):
+            raise ValueError(f"unknown candidate source {source!r}")
+        self.runner = runner
+        self.reranker = reranker
+        self.relations = relations
+        self.source = source
+        self._render = render
+
+    def _jpeg(self, image: np.ndarray, mask: np.ndarray) -> bytes:
+        buf = io.BytesIO()
+        Image.fromarray(self._render(image, mask, self.reranker.variant)).save(
+            buf, format="JPEG", quality=LV_RENDER_JPEG_QUALITY
+        )
+        return buf.getvalue()
+
+    def candidate_sets(
+        self, image: Image.Image, features: dict, sentences: list[str], parsed: list, timer: StageTimer | None = None
+    ) -> list[tuple[list, torch.Tensor] | None]:
+        """Per sentence: (candidates, (K, H, W) bool masks) if routed and K >= 1, else None."""
+        w, h = image.size
+        routed = [p.relation in self.relations for p in parsed]
+        if self.source == "target":
+            prompts = sorted({p.target for p, r in zip(parsed, routed) if r})
+            keys = [p.target if r else None for p, r in zip(parsed, routed)]
+            batch, kwargs = RULES_BATCH, {}
+        else:
+            prompts = [s for s, r in zip(sentences, routed) if r]
+            keys = [s if r else None for s, r in zip(sentences, routed)]
+            batch, kwargs = SAM3_BATCH, {"threshold": LV_SENTENCE_MIN_SCORE, "max_candidates": LV_SENTENCE_MAX}
+        sets: list[tuple[list, torch.Tensor] | None] = [None] * len(sentences)
+        if not prompts:
+            return sets
+        with _stage(timer, "ground"):
+            groundings = [self.runner.ground(features, prompts[s : s + batch]) for s in range(0, len(prompts), batch)]
+            scores = torch.cat([g.scores for g in groundings])
+            boxes = torch.cat([g.boxes_xyxy for g in groundings])
+            mask_logits = torch.cat([g.mask_logits for g in groundings])
+        index = {p: i for i, p in enumerate(prompts)}
+        for i, key in enumerate(keys):
+            if key is None:
+                continue
+            t = index[key]
+            with _stage(timer, "postprocess"):
+                cands = candidates(scores[t], boxes[t], **kwargs)
+                if cands:
+                    sets[i] = (cands, upsample_mask_logits(mask_logits[t, [c.query for c in cands]], h, w))
+        return sets
+
+    @torch.inference_mode()
+    def predict_batch(self, image, sentences, timer=None):
+        with _stage(timer, "parse"):
+            parsed = [parse(s) for s in sentences]
+        with _stage(timer, "encode"):
+            features = self.runner.encode_image(image)
+        preds: list[Prediction | None] = [None] * len(sentences)
+        scale = _pixel_scale(image, self.runner.device)
+        pixels = None
+        for i, cand_set in enumerate(self.candidate_sets(image, features, sentences, parsed, timer)):
+            if cand_set is None:
+                continue
+            cands, masks = cand_set
+            with _stage(timer, "render"):
+                if pixels is None:
+                    pixels = np.asarray(image)
+                jpegs = [self._jpeg(pixels, m) for m in masks.cpu().numpy()]
+            with _stage(timer, "rerank"):
+                p_true, margin = self.reranker.score(sentences[i], jpegs)
+            k = max(range(len(cands)), key=lambda j: (p_true[j], margin[j]))
+            preds[i] = Prediction(
+                masks[k : k + 1],
+                (cands[k].box * scale)[None],
+                torch.tensor([p_true[k]], device=masks.device),
+                "lv",
+            )
+        fallback = [i for i, pred in enumerate(preds) if pred is None]
+        if fallback:
+            for i, pred in zip(fallback, sam3_top1(self.runner, features, image, [sentences[i] for i in fallback], timer)):
+                preds[i] = pred
+        return preds
+
+
 @cache
 def plain_sam3_runner() -> Sam3Runner:
     """The frozen SAM3 shared by all methods built in this process (fp16 autocast, SPEC G0)."""
     return Sam3Runner(amp_dtype=torch.float16)
+
+
+@cache
+def sam3sp_runner(name: str) -> Sam3Runner:
+    """SAM3 patched and loaded with the SAM3-Sp checkpoint `$ML_ROOT/ckpt/sam3sp/<name>.pt`
+    (one instance per checkpoint and process, shared by the methods that use it)."""
+    from spatial_sam3 import sam3sp
+
+    runner = Sam3Runner(amp_dtype=torch.float16)
+    sam3sp.load(runner.model, SAM3SP_CKPT_DIR / f"{name}.pt")
+    runner.model.eval()
+    return runner
+
+
+@cache
+def lv_reranker(run: str):
+    from spatial_sam3.lv_bridge import LayaVisionReranker
+
+    return LayaVisionReranker(run)
 
 
 @dataclass(frozen=True)
@@ -212,9 +359,22 @@ REGISTRY: dict[str, MethodSpec] = {
         "geometry rules for relative expressions only, plain SAM3 otherwise",
         lambda: RulesMethod(plain_sam3_runner(), frozenset({"relative"})),
     ),
+    "sam3sp": MethodSpec(
+        "SAM3-Sp v2 control (B4: LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
+        lambda: Sam3Method(sam3sp_runner("control")),
+    ),
+    "lvft-ordrel": MethodSpec(
+        "Track A hybrid: LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise",
+        lambda: LVRerankMethod(plain_sam3_runner(), lv_reranker("dim-full-fp32head"), frozenset({"ordinal", "relative"})),
+    ),
+    "final": MethodSpec(
+        "final pipeline (M4, results/final_select_dev.md): SAM3-Sp full sentence top-1; geometry rules over SAM3-Sp "
+        "candidates for relative expressions with a near/next-to relation phrase (rules.NEAR), SAM3-Sp fallback",
+        lambda: RulesMethod(sam3sp_runner("control"), frozenset({"relative"}), phrases=frozenset(NEAR)),
+    ),
 }
-# Current best pipeline on dev; becomes the final pipeline once declared (SPEC P2).
-DEFAULT_METHOD = "rules-rel"
+# The declared final pipeline (SPEC P2), selected on dev by experiments/final_select.py.
+DEFAULT_METHOD = "final"
 
 
 def build(name: str) -> Method:

@@ -1,0 +1,1601 @@
+benchmark,dataset,split,sent_id,image_id,relation,sentence
+refcoco-val,refcoco,val,66167,314065,absolute,left guy
+refcoco-val,refcoco,val,58019,344319,ordinal,second from left horse
+refcoco-val,refcoco,val,107880,139763,relative,chair on right closest to girl
+refcoco-val,refcoco,val,34176,444348,ordinal,second carrot from right
+refcoco-val,refcoco,val,79941,257804,absolute,face on right
+refcoco-val,refcoco,val,66386,313434,absolute,man on right at front table
+refcoco-val,refcoco,val,94530,197401,relative,furthest zebra behind bush
+refcoco-val,refcoco,val,116111,105219,absolute,man in center
+refcoco-val,refcoco,val,86163,231987,relative,guy with jacket and white shirt standing next to drinking girl
+refcoco-val,refcoco,val,122467,79441,absolute,green bottle left
+refcoco-val,refcoco,val,85460,235316,absolute,the serviceman on the left
+refcoco-val,refcoco,val,107182,142637,absolute,guy on right with sun visor
+refcoco-val,refcoco,val,132437,40455,ordinal,second duck from right
+refcoco-val,refcoco,val,28973,464715,relative,orange on left next to orange tipping over
+refcoco-val,refcoco,val,10815,538544,absolute,water glass right
+refcoco-val,refcoco,val,127846,57689,absolute,right z
+refcoco-val,refcoco,val,40861,417006,ordinal,fourth remote from left
+refcoco-val,refcoco,val,140975,5587,absolute,top tier plate
+refcoco-val,refcoco,val,93398,202657,absolute,right umbrella
+refcoco-val,refcoco,val,72304,289212,absolute,black blurred car on left
+refcoco-val,refcoco,val,98888,179164,ordinal,back of person far right
+refcoco-val,refcoco,val,46193,394992,ordinal,debbie mullins second from left top row
+refcoco-val,refcoco,val,112354,121965,absolute,cat on the left
+refcoco-val,refcoco,val,75662,276089,absolute,girl on left
+refcoco-val,refcoco,val,15048,521064,absolute,top banana
+refcoco-val,refcoco,val,105932,148129,relative,near left
+refcoco-val,refcoco,val,70395,297665,ordinal,second cakelike thing from the left
+refcoco-val,refcoco,val,111688,124580,absolute,left girl
+refcoco-val,refcoco,val,138732,14686,ordinal,second giraffe from left
+refcoco-val,refcoco,val,4690,563679,absolute,left zebra
+refcoco-val,refcoco,val,14162,524710,absolute,center knife
+refcoco-val,refcoco,val,129216,52928,absolute,right guy
+refcoco-val,refcoco,val,11791,534772,relative,blue under bat
+refcoco-val,refcoco,val,32899,449197,absolute,left blurry lady
+refcoco-val,refcoco,val,44318,402448,absolute,chair on left
+refcoco-val,refcoco,val,30006,460568,relative,pizza behind the glass
+refcoco-val,refcoco,val,44119,403221,absolute,left cow butt
+refcoco-val,refcoco,val,71068,295294,relative,red fruit middle between oranges
+refcoco-val,refcoco,val,129063,53643,absolute,chair on left
+refcoco-val,refcoco,val,83333,244171,absolute,person to the right just a few feet from the kids
+refcoco-val,refcoco,val,135932,26052,absolute,glass in middle with lemon
+refcoco-val,refcoco,val,113804,115917,absolute,player left
+refcoco-val,refcoco,val,68450,306128,ordinal,leftmost guy red shorts
+refcoco-val,refcoco,val,136748,22740,absolute,right person
+refcoco-val,refcoco,val,121922,81283,relative,sandwich closest to you
+refcoco-val,refcoco,val,133551,35817,absolute,middle lady
+refcoco-val,refcoco,val,26142,476934,absolute,hands right
+refcoco-val,refcoco,val,80019,257392,ordinal,right most person
+refcoco-val,refcoco,val,77125,269160,absolute,blue car right
+refcoco-val,refcoco,val,119938,89921,absolute,girl on left
+refcoco-val,refcoco,val,19171,504566,absolute,woman furthest right
+refcoco-val,refcoco,val,48631,385401,absolute,laptop in middle with hands on it
+refcoco-val,refcoco,val,81090,253049,absolute,right pic bottom left donut
+refcoco-val,refcoco,val,1797,574870,absolute,woman on left
+refcoco-val,refcoco,val,24370,484108,absolute,left guy
+refcoco-val,refcoco,val,12741,530750,ordinal,person on far left
+refcoco-val,refcoco,val,55538,354690,ordinal,far right plaid coat person
+refcoco-val,refcoco,val,23253,488127,ordinal,military person on far right
+refcoco-val,refcoco,val,74768,279415,absolute,woman on right
+refcoco-val,refcoco,val,22848,489971,absolute,animal on right
+refcoco-val,refcoco,val,88764,221053,relative,table on side to right of mans hand
+refcoco-val,refcoco,val,121565,83353,absolute,green plant bottom
+refcoco-val,refcoco,val,122619,78836,absolute,dude left
+refcoco-val,refcoco,val,19487,503478,absolute,glass on left
+refcoco-val,refcoco,val,140099,9185,relative,little orange to the right of the big orange in the back
+refcoco-val,refcoco,val,41548,414032,absolute,right
+refcoco-val,refcoco,val,104757,152871,relative,white pants behind birthday boy
+refcoco-val,refcoco,val,51437,373251,ordinal,guy on the far left
+refcoco-val,refcoco,val,25649,478885,absolute,black monitor in middle
+refcoco-val,refcoco,val,63028,326092,absolute,hands on right side
+refcoco-val,refcoco,val,44120,403221,ordinal,cow cut off on far left
+refcoco-val,refcoco,val,134454,31812,absolute,cake upper right
+refcoco-val,refcoco,val,120628,87248,absolute,left boy
+refcoco-val,refcoco,val,104978,151908,ordinal,leftmost elephant
+refcoco-val,refcoco,val,38005,428093,absolute,man on left
+refcoco-val,refcoco,val,97487,184578,absolute,left big elephant ass
+refcoco-val,refcoco,val,12539,531752,ordinal,second hot dog from right
+refcoco-val,refcoco,val,69063,303370,ordinal,woman on far right with suit case
+refcoco-val,refcoco,val,29384,462957,absolute,person on left
+refcoco-val,refcoco,val,136061,25353,absolute,man on right
+refcoco-val,refcoco,val,141843,1488,absolute,person on left edge
+refcoco-val,refcoco,val,37995,428109,ordinal,top third from left banana
+refcoco-val,refcoco,val,114439,113032,relative,guy in dark suit and glasses next to redhead guy
+refcoco-val,refcoco,val,92885,204529,ordinal,third wine glass from the left
+refcoco-val,refcoco,val,139133,13372,relative,boat closest to us
+refcoco-val,refcoco,val,74366,281051,absolute,top right corner of pic curly hair
+refcoco-val,refcoco,val,135308,28451,absolute,lemon on right
+refcoco-val,refcoco,val,34182,444348,absolute,left carrot
+refcoco-val,refcoco,val,65398,317573,absolute,coffee bottom
+refcoco-val,refcoco,val,107595,140738,relative,behind guys head
+refcoco-val,refcoco,val,52116,370162,absolute,left bald
+refcoco-val,refcoco,val,123193,76414,absolute,right
+refcoco-val,refcoco,val,139605,11292,absolute,woman wearing scarf arms crossed to the left
+refcoco-val,refcoco,val,67994,307745,absolute,right train
+refcoco-val,refcoco,val,40957,416651,ordinal,guy far right
+refcoco-val,refcoco,val,76304,272729,absolute,left van
+refcoco-val,refcoco,val,65676,316238,absolute,on right one standing
+refcoco-val,refcoco,val,134601,31112,absolute,person left
+refcoco-val,refcoco,val,82138,248733,absolute,woman on right
+refcoco-val,refcoco,val,39875,421208,absolute,zebra on left
+refcoco-val,refcoco,val,95670,192319,relative,the person to the left of the man in white shorts
+refcoco-val,refcoco,val,77459,267779,absolute,couch on left
+refcoco-val,refcoco,val,104822,152556,absolute,left dude
+refcoco-val,refcoco,val,100814,170483,absolute,front red right couch
+refcoco-val,refcoco,val,60145,335865,relative,dark blur to left above flowers
+refcoco-val,refcoco,val,140100,9185,absolute,front orange half on screen on right side
+refcoco-val,refcoco,val,21099,496752,absolute,baby on right that you can see most of
+refcoco-val,refcoco,val,105543,149616,absolute,cow butt on right
+refcoco-val,refcoco,val,34316,443944,absolute,blue recliner on right
+refcoco-val,refcoco,val,117639,98631,absolute,bottom right umbrella
+refcoco-val,refcoco,val,17490,511642,absolute,car on left
+refcoco-val,refcoco,val,60138,335865,absolute,right chair
+refcoco-val,refcoco,val,107083,143258,absolute,orange juice front left
+refcoco-val,refcoco,val,23254,488127,relative,man in hat on the right next to guy in white shirt
+refcoco-val,refcoco,val,36095,436333,absolute,left side guy in black coat leaning over
+refcoco-val,refcoco,val,25866,477828,ordinal,rightmost sheep
+refcoco-val,refcoco,val,66162,314065,absolute,man on the right
+refcoco-val,refcoco,val,70570,297171,absolute,tv on the bottom right
+refcoco-val,refcoco,val,53475,363719,absolute,guy on left
+refcoco-val,refcoco,val,117563,99086,absolute,right zebra
+refcoco-val,refcoco,val,47218,390969,absolute,white van top right
+refcoco-val,refcoco,val,63985,322726,absolute,bird on right
+refcoco-val,refcoco,val,125215,68287,absolute,bottom man in blue
+refcoco-val,refcoco,val,3350,568873,ordinal,second from the right
+refcoco-val,refcoco,val,71759,292116,absolute,middle person
+refcoco-val,refcoco,val,121364,84114,absolute,right kid
+refcoco-val,refcoco,val,109380,133492,absolute,stripes on right
+refcoco-val,refcoco,val,103702,157424,absolute,guy on right
+refcoco-val,refcoco,val,19675,502726,absolute,right couch with cat on it
+refcoco-val,refcoco,val,97491,184578,absolute,elephant butt on left
+refcoco-val,refcoco,val,63404,324677,absolute,right guy
+refcoco-val,refcoco,val,40010,420620,absolute,motorcycle on right
+refcoco-val,refcoco,val,87340,226594,relative,standing girl in pink left of photo
+refcoco-val,refcoco,val,93985,199888,absolute,elephant butt on left
+refcoco-val,refcoco,val,2250,572949,absolute,left person
+refcoco-val,refcoco,val,62938,326475,absolute,right giraffe
+refcoco-val,refcoco,val,57748,345578,absolute,man left
+refcoco-val,refcoco,val,66530,313164,ordinal,person in tank top and shorts on far left
+refcoco-val,refcoco,val,63896,323149,absolute,black car left
+refcoco-val,refcoco,val,105459,149996,absolute,woman on left
+refcoco-val,refcoco,val,121749,82083,absolute,right donut
+refcoco-val,refcoco,val,87268,226961,absolute,right giraffe
+refcoco-val,refcoco,val,103649,157714,relative,teddy that is closest to the girl
+refcoco-val,refcoco,val,97406,184835,absolute,center lady white shirt
+refcoco-val,refcoco,val,15027,521184,absolute,left horse
+refcoco-val,refcoco,val,119004,93531,absolute,dog on right
+refcoco-val,refcoco,val,46693,392684,absolute,umbrella on left
+refcoco-val,refcoco,val,137627,18780,absolute,pizza on bottom
+refcoco-val,refcoco,val,83660,242807,absolute,lady on right
+refcoco-val,refcoco,val,99216,177658,absolute,girl on the left
+refcoco-val,refcoco,val,133023,38033,absolute,the container in the top right corner
+refcoco-val,refcoco,val,5591,560576,absolute,left guy in green leaning
+refcoco-val,refcoco,val,141637,2567,absolute,black jacketg left back
+refcoco-val,refcoco,val,17227,512662,absolute,woman in white on left
+refcoco-val,refcoco,val,47026,391739,ordinal,third woman at table
+refcoco-val,refcoco,val,6844,554699,ordinal,hot dogs far left
+refcoco-val,refcoco,val,4101,565769,relative,right elephants behind
+refcoco-val,refcoco,val,93989,199841,ordinal,first right guy
+refcoco-val,refcoco,val,19924,501710,absolute,right police person
+refcoco-val,refcoco,val,7888,550760,absolute,right
+refcoco-val,refcoco,val,96708,187511,absolute,fries on right
+refcoco-val,refcoco,val,113884,115604,relative,girl chef on right of group
+refcoco-val,refcoco,val,95919,191068,absolute,top pizza can only see half
+refcoco-val,refcoco,val,137936,17578,relative,man in blue shirt behind grill
+refcoco-val,refcoco,val,87405,226348,absolute,woman on the left
+refcoco-val,refcoco,val,116364,104277,absolute,lower left woman in red
+refcoco-val,refcoco,val,97972,182863,absolute,lady on right
+refcoco-val,refcoco,val,94610,197222,absolute,left zebra
+refcoco-val,refcoco,val,80546,255375,absolute,woman left
+refcoco-val,refcoco,val,53171,365138,absolute,left bike
+refcoco-val,refcoco,val,93367,202755,absolute,apple slices on left
+refcoco-val,refcoco,val,141431,3518,absolute,top bananna
+refcoco-val,refcoco,val,76773,270369,absolute,woman left
+refcoco-val,refcoco,val,85040,237193,relative,man next to dog on left
+refcoco-val,refcoco,val,62776,326966,absolute,little kid left
+refcoco-val,refcoco,val,123730,74183,absolute,front row right
+refcoco-val,refcoco,val,141763,1947,absolute,right guy in black
+refcoco-val,refcoco,val,47227,390963,absolute,person left
+refcoco-val,refcoco,val,132435,40455,ordinal,second duck from right
+refcoco-val,refcoco,val,45071,399354,absolute,frame of seat facing left
+refcoco-val,refcoco,val,135864,26498,relative,red guy on left next to 3 others
+refcoco-val,refcoco,val,83971,241369,absolute,right pizza
+refcoco-val,refcoco,val,17486,511642,absolute,car on the right side
+refcoco-val,refcoco,val,34175,444348,ordinal,carrot second to the far right side
+refcoco-val,refcoco,val,92895,204529,ordinal,bottle in the back third from the left
+refcoco-val,refcoco,val,109279,133940,absolute,the boy on the right
+refcoco-val,refcoco,val,108358,137730,absolute,zebra on right
+refcoco-val,refcoco,val,19891,501842,absolute,blurry white car down right with oval rear window
+refcoco-val,refcoco,val,118986,93581,ordinal,broccoli far right
+refcoco-val,refcoco,val,7637,551710,absolute,elderly woman with black suitskirt right side
+refcoco-val,refcoco,val,110897,127543,absolute,vase on right
+refcoco-val,refcoco,val,72279,289282,absolute,bottom right bowl
+refcoco-val,refcoco,val,141588,2823,ordinal,far left red bike
+refcoco-val,refcoco,val,47234,390963,absolute,guy on the right
+refcoco-val,refcoco,val,62271,328676,relative,dark haired little boy on left beside blond girl
+refcoco-val,refcoco,val,114915,110761,ordinal,second man on right
+refcoco-val,refcoco,val,79026,261381,ordinal,man on the far left
+refcoco-val,refcoco,val,81089,253049,absolute,left bottom donut in the right panel
+refcoco-val,refcoco,val,93295,203034,relative,dishwasher beside refrigerator
+refcoco-val,refcoco,val,49087,383391,absolute,blue shirt guy on right
+refcoco-testA,refcoco,testA,69053,303471,absolute,right pic
+refcoco-testA,refcoco,testA,11812,534711,absolute,girl front and center with boots on
+refcoco-testA,refcoco,testA,13044,529352,absolute,boy in bottom right corner in blue hoody
+refcoco-testA,refcoco,testA,132404,40708,relative,arm to the faar left of screen
+refcoco-testA,refcoco,testA,53809,362157,absolute,person sitting right
+refcoco-testA,refcoco,testA,74173,281840,ordinal,second from left woman
+refcoco-testA,refcoco,testA,12278,532622,absolute,person right
+refcoco-testA,refcoco,testA,13412,528020,absolute,woman on the right
+refcoco-testA,refcoco,testA,55508,354771,absolute,right player
+refcoco-testA,refcoco,testA,16542,515470,absolute,left girl
+refcoco-testA,refcoco,testA,123778,74065,absolute,left top person
+refcoco-testA,refcoco,testA,4811,563364,ordinal,lady far right
+refcoco-testA,refcoco,testA,114714,111754,absolute,left person
+refcoco-testA,refcoco,testA,100714,170809,ordinal,half body far left
+refcoco-testA,refcoco,testA,52868,366329,absolute,left player green shorts
+refcoco-testA,refcoco,testA,53611,363150,absolute,skier on right
+refcoco-testA,refcoco,testA,132735,39258,absolute,the person standing on the left
+refcoco-testA,refcoco,testA,137097,21276,absolute,man in middle of picture
+refcoco-testA,refcoco,testA,135877,26438,ordinal,partial person far left
+refcoco-testA,refcoco,testA,132101,41840,absolute,back of lady head center background
+refcoco-testA,refcoco,testA,17763,510572,absolute,right kid
+refcoco-testA,refcoco,testA,129021,53729,absolute,kid close to left in black suit with purple shoulders
+refcoco-testA,refcoco,testA,64005,322634,absolute,man on left
+refcoco-testA,refcoco,testA,123070,77005,ordinal,far right purple shirt
+refcoco-testA,refcoco,testA,21010,496942,absolute,guy on right
+refcoco-testA,refcoco,testA,53493,363624,absolute,man on the left jumping
+refcoco-testA,refcoco,testA,16089,517403,absolute,right lady
+refcoco-testA,refcoco,testA,52229,369801,absolute,big umbrella top of photo
+refcoco-testA,refcoco,testA,1090,577725,ordinal,man on far left on screen
+refcoco-testA,refcoco,testA,136187,24706,absolute,left crouching
+refcoco-testA,refcoco,testA,117862,97795,absolute,woman on left
+refcoco-testA,refcoco,testA,117178,100667,absolute,middle guy
+refcoco-testA,refcoco,testA,11693,535218,absolute,left guy
+refcoco-testA,refcoco,testA,57783,345390,absolute,top right pizza
+refcoco-testA,refcoco,testA,40747,417365,absolute,dude on right
+refcoco-testA,refcoco,testA,5652,560476,ordinal,person third from the left whos putting his hand in the guys face
+refcoco-testA,refcoco,testA,78357,264233,absolute,person on left with arms and legs stretched out
+refcoco-testA,refcoco,testA,137879,17938,absolute,man in the middle in yellow
+refcoco-testA,refcoco,testA,2990,570211,absolute,the person on the left
+refcoco-testA,refcoco,testA,38152,427555,absolute,girl on left
+refcoco-testA,refcoco,testA,93410,202567,absolute,gray hoodie and kakis in middle
+refcoco-testA,refcoco,testA,47610,389157,absolute,left guy in blue
+refcoco-testA,refcoco,testA,45484,397390,absolute,man on right smiling
+refcoco-testA,refcoco,testA,126679,62203,absolute,sry guy in center white hat
+refcoco-testA,refcoco,testA,23962,485364,absolute,grandma right sitting
+refcoco-testA,refcoco,testA,60977,333461,absolute,tan pants middle
+refcoco-testA,refcoco,testA,78859,261843,absolute,man looking at book right
+refcoco-testA,refcoco,testA,1478,576322,absolute,right guy
+refcoco-testA,refcoco,testA,51136,374553,ordinal,rightmost player
+refcoco-testA,refcoco,testA,23861,485757,absolute,guy on left
+refcoco-testA,refcoco,testA,89468,218579,ordinal,arm far left
+refcoco-testA,refcoco,testA,109919,131030,absolute,kid on left
+refcoco-testA,refcoco,testA,76728,270715,relative,man on left face behind umbrella
+refcoco-testA,refcoco,testA,53313,364455,absolute,blond girl left
+refcoco-testA,refcoco,testA,15989,517685,absolute,man on left
+refcoco-testA,refcoco,testA,60562,334714,relative,diamond shape closest to man
+refcoco-testA,refcoco,testA,11449,536055,absolute,guy on right top
+refcoco-testA,refcoco,testA,75734,275741,absolute,person in middle of trio
+refcoco-testA,refcoco,testA,97323,185153,absolute,man standing on the left
+refcoco-testA,refcoco,testA,82529,247082,absolute,left skier
+refcoco-testA,refcoco,testA,2082,573704,absolute,left man
+refcoco-testA,refcoco,testA,88736,221187,ordinal,far right green shirt
+refcoco-testA,refcoco,testA,50401,377594,relative,girl in left in back under kite
+refcoco-testA,refcoco,testA,53480,363718,relative,right man under umbrella dark clothes
+refcoco-testA,refcoco,testA,116002,105633,absolute,lady on right
+refcoco-testA,refcoco,testA,27794,469559,absolute,left guy
+refcoco-testA,refcoco,testA,38237,427238,absolute,man onright bottom
+refcoco-testA,refcoco,testA,42282,410963,ordinal,person in red goggles at far left
+refcoco-testA,refcoco,testA,67898,308139,absolute,person on left
+refcoco-testA,refcoco,testA,86907,228356,relative,girl standing next to the coach
+refcoco-testA,refcoco,testA,138627,14864,absolute,woman on the right
+refcoco-testA,refcoco,testA,31964,453137,absolute,left person
+refcoco-testA,refcoco,testA,87842,224541,absolute,the two hands in the middle
+refcoco-testA,refcoco,testA,40618,418065,ordinal,far right bike
+refcoco-testA,refcoco,testA,13043,529352,absolute,bottom left curly hair
+refcoco-testA,refcoco,testA,141065,5215,absolute,jeans on right
+refcoco-testA,refcoco,testA,132403,40708,relative,arm on left next to child
+refcoco-testA,refcoco,testA,68373,306420,absolute,woman on left
+refcoco-testA,refcoco,testA,17764,510572,absolute,kid right table
+refcoco-testA,refcoco,testA,131730,43232,absolute,center man
+refcoco-testA,refcoco,testA,131735,43232,ordinal,right most man
+refcoco-testA,refcoco,testA,60570,334714,absolute,extreme left side guy bent over
+refcoco-testA,refcoco,testA,61495,331331,absolute,checker shirt top right
+refcoco-testA,refcoco,testA,53306,364455,ordinal,leftmost person
+refcoco-testA,refcoco,testA,81981,249384,absolute,btmbottom sorry left arm in blk shirt
+refcoco-testA,refcoco,testA,128094,56676,ordinal,front row second from right with sunglasses on
+refcoco-testA,refcoco,testA,129212,52929,absolute,left guy
+refcoco-testA,refcoco,testA,109173,134447,absolute,guy furthest to the right on phone
+refcoco-testA,refcoco,testA,23850,485757,ordinal,second cake layer
+refcoco-testA,refcoco,testA,34229,444214,ordinal,man far right
+refcoco-testA,refcoco,testA,107363,141702,absolute,left girl
+refcoco-testA,refcoco,testA,41330,414916,absolute,top pic woman on right
+refcoco-testA,refcoco,testA,17201,512941,absolute,left skier
+refcoco-testA,refcoco,testA,78737,262239,absolute,right dude
+refcoco-testA,refcoco,testA,50133,379093,relative,catcher behind batter
+refcoco-testA,refcoco,testA,47770,388403,absolute,guy on left
+refcoco-testA,refcoco,testA,128944,54003,relative,person to the right of bananas
+refcoco-testA,refcoco,testA,21963,493448,absolute,right partial man
+refcoco-testA,refcoco,testA,102867,161381,relative,person behind the catcher
+refcoco-testA,refcoco,testA,40418,419019,absolute,back of chair at left we barely see the person sitting in it
+refcoco-testA,refcoco,testA,129023,53729,ordinal,far right wihte hat
+refcoco-testA,refcoco,testA,16457,515702,absolute,upper right guy
+refcoco-testA,refcoco,testA,58233,343407,absolute,women left
+refcoco-testA,refcoco,testA,12275,532622,absolute,left guy
+refcoco-testA,refcoco,testA,58741,341027,absolute,right man
+refcoco-testA,refcoco,testA,122999,77377,absolute,top baby
+refcoco-testA,refcoco,testA,51680,372309,relative,cushion to left of person on right
+refcoco-testA,refcoco,testA,60938,333492,absolute,guy on left
+refcoco-testA,refcoco,testA,90478,214265,absolute,middle guy in background
+refcoco-testA,refcoco,testA,101422,167765,relative,jeans in front of puppy sniffing jeans
+refcoco-testA,refcoco,testA,107365,141702,absolute,girl on right
+refcoco-testA,refcoco,testA,51993,370802,absolute,beginning of table middle bottom
+refcoco-testA,refcoco,testA,53305,364455,absolute,person on left
+refcoco-testA,refcoco,testA,86790,229193,absolute,the guy center
+refcoco-testA,refcoco,testA,117177,100667,relative,dude behind everyone
+refcoco-testA,refcoco,testA,123773,74065,ordinal,person on far right
+refcoco-testA,refcoco,testA,5645,560476,absolute,guy in middle front
+refcoco-testA,refcoco,testA,326,580668,absolute,left car
+refcoco-testA,refcoco,testA,23123,488676,absolute,kid on left yellow shirt
+refcoco-testA,refcoco,testA,56625,350070,absolute,guy in middle wearing black
+refcoco-testA,refcoco,testA,136520,23539,absolute,person in middle
+refcoco-testA,refcoco,testA,83576,243071,relative,guy standing next to bike
+refcoco-testA,refcoco,testA,11913,534419,absolute,girl right
+refcoco-testA,refcoco,testA,50017,379434,absolute,person on left side of pic in front
+refcoco-testA,refcoco,testA,131281,44901,ordinal,guy on far right
+refcoco-testA,refcoco,testA,81799,250295,absolute,the person on left in blue helmet
+refcoco-testA,refcoco,testA,2989,570211,absolute,idk my left from my right apparently jeans on right
+refcoco-testA,refcoco,testA,42320,410779,absolute,man in middle
+refcoco-testA,refcoco,testA,44294,402563,absolute,extreme lower left corner
+refcoco-testA,refcoco,testA,41333,414916,absolute,guy top middle
+refcoco-testA,refcoco,testA,78830,261990,absolute,right hand
+refcoco-testA,refcoco,testA,56622,350070,relative,next to guy with blue jacket
+refcoco-testA,refcoco,testA,22373,492096,ordinal,far left blurry man
+refcoco-testA,refcoco,testA,121338,84167,absolute,dark looking guy on the right
+refcoco-testA,refcoco,testA,113526,117114,absolute,women left
+refcoco-testA,refcoco,testA,40927,416723,absolute,the man in the middle
+refcoco-testA,refcoco,testA,59391,338872,absolute,man on right
+refcoco-testA,refcoco,testA,47071,391439,ordinal,woman blue suit far right
+refcoco-testA,refcoco,testA,41329,414916,absolute,lady on right black jacket
+refcoco-testA,refcoco,testA,88048,223871,absolute,woman on left
+refcoco-testA,refcoco,testA,71078,295257,absolute,man on left in back in white shirt
+refcoco-testA,refcoco,testA,123219,76245,relative,middle car behind
+refcoco-testA,refcoco,testA,134911,29799,absolute,man in middle
+refcoco-testA,refcoco,testA,55504,354771,ordinal,second man in from left with white hair
+refcoco-testA,refcoco,testA,140421,7946,ordinal,guy in black on far right facing away from camera
+refcoco-testA,refcoco,testA,135604,27299,absolute,black dress in middle with elbow up
+refcoco-testA,refcoco,testA,15073,520978,absolute,gray top jeans on left face partly hidden
+refcoco-testA,refcoco,testA,123768,74065,absolute,center guy looking at phone
+refcoco-testA,refcoco,testA,16863,514295,absolute,white bowl in center
+refcoco-testA,refcoco,testA,52597,367869,absolute,middle guy all black
+refcoco-testA,refcoco,testA,68963,303923,relative,lady in glasses standing behind man
+refcoco-testA,refcoco,testA,135876,26438,absolute,right edge of pic white shirt
+refcoco-testA,refcoco,testA,8010,550140,absolute,robertson on right
+refcoco-testA,refcoco,testA,10762,538805,absolute,left one
+refcoco-testA,refcoco,testA,39906,421086,absolute,left white shirt
+refcoco-testA,refcoco,testA,53866,361907,relative,black woman behind player
+refcoco-testA,refcoco,testA,38777,425325,absolute,kid in the middle
+refcoco-testA,refcoco,testA,139393,12424,absolute,left player in back
+refcoco-testA,refcoco,testA,16088,517403,absolute,woman on right
+refcoco-testA,refcoco,testA,123157,76590,relative,top dark area above right orange drink
+refcoco-testA,refcoco,testA,21011,496942,ordinal,far right guy
+refcoco-testA,refcoco,testA,82534,247082,absolute,person on right
+refcoco-testA,refcoco,testA,4638,563791,absolute,right person 160
+refcoco-testA,refcoco,testA,131817,42804,ordinal,far right blue mohawk
+refcoco-testA,refcoco,testA,24787,482326,absolute,person on right
+refcoco-testA,refcoco,testA,60961,333461,ordinal,snow board second from left
+refcoco-testA,refcoco,testA,131813,42804,relative,girl in black right side on top of purple girl
+refcoco-testA,refcoco,testA,51684,372309,absolute,couch corner on left
+refcoco-testA,refcoco,testA,109166,134447,absolute,center
+refcoco-testA,refcoco,testA,10759,538805,absolute,right guy
+refcoco-testA,refcoco,testA,69500,301109,absolute,woman middle
+refcoco-testA,refcoco,testA,90330,215003,absolute,kid on left looking up
+refcoco-testA,refcoco,testA,53808,362157,absolute,sitting girl on right
+refcoco-testA,refcoco,testA,137872,17945,relative,man facing the right to the right of umbrella
+refcoco-testA,refcoco,testA,104897,152309,ordinal,woman in sunglasses far right
+refcoco-testA,refcoco,testA,69119,303144,absolute,dude in white top right
+refcoco-testA,refcoco,testA,44274,402632,ordinal,second guy from right
+refcoco-testA,refcoco,testA,17196,512941,absolute,skier on the right
+refcoco-testA,refcoco,testA,52481,368833,absolute,left woman without umbrella white bag
+refcoco-testA,refcoco,testA,78862,261843,absolute,tan woman lower right
+refcoco-testA,refcoco,testA,73216,286000,absolute,man black jacket right side
+refcoco-testA,refcoco,testA,119127,92974,absolute,left guy black jacket
+refcoco-testA,refcoco,testA,7774,551172,absolute,lower person
+refcoco-testA,refcoco,testA,118572,95257,absolute,elephant on left half in frame
+refcoco-testA,refcoco,testA,51681,372309,absolute,brown section bottom right
+refcoco-testA,refcoco,testA,89469,218579,absolute,arm on left side
+refcoco-testA,refcoco,testA,41336,414916,absolute,woman top left
+refcoco-testA,refcoco,testA,71077,295257,absolute,guy on the very left
+refcoco-testA,refcoco,testA,47628,389145,absolute,guy in top center
+refcoco-testA,refcoco,testA,113524,117114,absolute,left white hat
+refcoco-testA,refcoco,testA,108664,136811,absolute,man on right
+refcoco-testA,refcoco,testA,45723,396495,relative,guy in white shirt on the bleachers to the right of the blue shirt
+refcoco-testA,refcoco,testA,30050,460362,ordinal,far left guy
+refcoco-testA,refcoco,testA,55042,356702,absolute,left guy
+refcoco-testA,refcoco,testA,96965,186476,absolute,right partial person
+refcoco-testA,refcoco,testA,12772,530629,absolute,pink top on horse
+refcoco-testA,refcoco,testA,31904,453549,ordinal,girl in blue far left
+refcoco-testA,refcoco,testA,69605,300578,absolute,top right lady
+refcoco-testA,refcoco,testA,55507,354771,ordinal,leftmost blurry dude back
+refcoco-testA,refcoco,testA,34225,444214,absolute,man in front center
+refcoco-testB,refcoco,testB,32124,452380,ordinal,skinny glass far right bottom corner
+refcoco-testB,refcoco,testB,3478,568440,absolute,bananas on top
+refcoco-testB,refcoco,testB,134551,31374,ordinal,second from left train
+refcoco-testB,refcoco,testB,100633,171086,absolute,left top shrimp
+refcoco-testB,refcoco,testB,128331,55966,absolute,top red
+refcoco-testB,refcoco,testB,61554,331216,absolute,front left carrot thing
+refcoco-testB,refcoco,testB,22486,491666,absolute,horse on left
+refcoco-testB,refcoco,testB,140181,8936,absolute,middle giraffe with head lowered
+refcoco-testB,refcoco,testB,103041,160503,absolute,bottom right food
+refcoco-testB,refcoco,testB,125954,64962,absolute,giraffe in middle back
+refcoco-testB,refcoco,testB,31661,454258,ordinal,right most orange
+refcoco-testB,refcoco,testB,100165,173538,absolute,bird on left
+refcoco-testB,refcoco,testB,51687,372292,absolute,wheel on left
+refcoco-testB,refcoco,testB,134549,31374,relative,train next to train number 242 151 9
+refcoco-testB,refcoco,testB,65307,317905,absolute,left monitor
+refcoco-testB,refcoco,testB,140572,7476,ordinal,leftmost bottole
+refcoco-testB,refcoco,testB,25383,480014,absolute,left motorcycle
+refcoco-testB,refcoco,testB,34331,443916,absolute,right bear
+refcoco-testB,refcoco,testB,17824,510334,ordinal,black cattle at far far right
+refcoco-testB,refcoco,testB,133015,38046,absolute,middle dish
+refcoco-testB,refcoco,testB,110676,128286,absolute,lower left kite
+refcoco-testB,refcoco,testB,66733,312454,absolute,left zebra
+refcoco-testB,refcoco,testB,43557,405709,ordinal,topmost right food
+refcoco-testB,refcoco,testB,60191,335752,absolute,sandwich half bottom left
+refcoco-testB,refcoco,testB,84250,239933,absolute,middle bike white and black
+refcoco-testB,refcoco,testB,16143,517123,absolute,right one
+refcoco-testB,refcoco,testB,104458,154244,absolute,partially peeled orange center
+refcoco-testB,refcoco,testB,89234,219349,absolute,bowl of ice cream in bottom left corner
+refcoco-testB,refcoco,testB,128333,55966,relative,the gray suitcase just to the right of center
+refcoco-testB,refcoco,testB,6070,558576,absolute,middle donut
+refcoco-testB,refcoco,testB,140180,9017,absolute,donut on top
+refcoco-testB,refcoco,testB,134553,31374,absolute,train furthest left
+refcoco-testB,refcoco,testB,126567,62477,absolute,black car on left
+refcoco-testB,refcoco,testB,102156,164855,absolute,zebra left
+refcoco-testB,refcoco,testB,26245,476347,absolute,top goose
+refcoco-testB,refcoco,testB,42195,411191,absolute,asparagus lying across middle of plate
+refcoco-testB,refcoco,testB,63500,324401,ordinal,the first orange yu see at the bottom
+refcoco-testB,refcoco,testB,53788,362247,absolute,right giraffe
+refcoco-testB,refcoco,testB,138453,15485,absolute,cream chair on the right
+refcoco-testB,refcoco,testB,41927,412167,absolute,right elephant
+refcoco-testB,refcoco,testB,58818,340703,absolute,top brown briefcase
+refcoco-testB,refcoco,testB,114396,113244,absolute,the bottom right
+refcoco-testB,refcoco,testB,109106,134755,absolute,bottom right container
+refcoco-testB,refcoco,testB,116825,102252,absolute,elephant on left
+refcoco-testB,refcoco,testB,138452,15485,ordinal,chair far right
+refcoco-testB,refcoco,testB,68553,305546,absolute,kitten furthest on the right
+refcoco-testB,refcoco,testB,111317,125785,relative,metal column left of train
+refcoco-testB,refcoco,testB,93883,200181,absolute,pizza in bottom left corner
+refcoco-testB,refcoco,testB,49453,381858,absolute,top giraffe head
+refcoco-testB,refcoco,testB,40366,419171,absolute,left side bananas on table
+refcoco-testB,refcoco,testB,11469,536039,absolute,sandiwch piece on top
+refcoco-testB,refcoco,testB,16986,513704,absolute,bottom right hand shaped donut
+refcoco-testB,refcoco,testB,120255,88726,absolute,left bird
+refcoco-testB,refcoco,testB,125750,65841,absolute,top bed on right
+refcoco-testB,refcoco,testB,29565,462383,absolute,car on right
+refcoco-testB,refcoco,testB,67259,310780,absolute,right section of white space surrounding cat
+refcoco-testB,refcoco,testB,2050,573825,absolute,table top on top left
+refcoco-testB,refcoco,testB,100092,173882,absolute,center most broccoli thats facjng upwards
+refcoco-testB,refcoco,testB,135774,26800,ordinal,third bear from the left
+refcoco-testB,refcoco,testB,96141,190219,absolute,right elephant
+refcoco-testB,refcoco,testB,931,578294,absolute,right vase
+refcoco-testB,refcoco,testB,63496,324401,absolute,orange on the top of the pile
+refcoco-testB,refcoco,testB,100750,170712,absolute,red chair on left
+refcoco-testB,refcoco,testB,108811,136232,absolute,food left at top
+refcoco-testB,refcoco,testB,67012,311709,ordinal,cow far left end
+refcoco-testB,refcoco,testB,70153,298360,ordinal,brown cow second back
+refcoco-testB,refcoco,testB,50906,375568,ordinal,second red chair from the left
+refcoco-testB,refcoco,testB,20836,498007,absolute,black suitcase in the middle front
+refcoco-testB,refcoco,testB,138068,16870,absolute,right image
+refcoco-testB,refcoco,testB,141353,4032,ordinal,third bus from left
+refcoco-testB,refcoco,testB,86459,230321,absolute,bed right
+refcoco-testB,refcoco,testB,50030,379349,absolute,bed on left
+refcoco-testB,refcoco,testB,68556,305546,absolute,top cat on right side
+refcoco-testB,refcoco,testB,21778,494382,absolute,goose on right
+refcoco-testB,refcoco,testB,34108,444598,absolute,top left donut
+refcoco-testB,refcoco,testB,11154,537188,absolute,top left brown case
+refcoco-testB,refcoco,testB,118865,93992,absolute,square dish at right
+refcoco-testB,refcoco,testB,26507,475142,absolute,chocolate donut middle left
+refcoco-testB,refcoco,testB,141272,4424,absolute,left phone case
+refcoco-testB,refcoco,testB,11274,536823,absolute,front and center
+refcoco-testB,refcoco,testB,55904,352814,absolute,top left food
+refcoco-testB,refcoco,testB,70905,296009,ordinal,second vase
+refcoco-testB,refcoco,testB,101734,166653,ordinal,black luggage far right
+refcoco-testB,refcoco,testB,41729,413088,absolute,right chick
+refcoco-testB,refcoco,testB,27640,470174,absolute,right couch
+refcoco-testB,refcoco,testB,123947,73602,relative,white area above dog
+refcoco-testB,refcoco,testB,55829,353284,absolute,left bear
+refcoco-testB,refcoco,testB,68487,305905,absolute,big gray box in middle
+refcoco-testB,refcoco,testB,16145,517123,absolute,left
+refcoco-testB,refcoco,testB,60401,335304,absolute,bottom right white couch
+refcoco-testB,refcoco,testB,20838,498007,absolute,light colored suitcase in the middle
+refcoco-testB,refcoco,testB,75395,277188,absolute,middle truck
+refcoco-testB,refcoco,testB,73601,284639,absolute,monitor on left
+refcoco-testB,refcoco,testB,87790,224753,relative,second truck the 1 behind the front one
+refcoco-testB,refcoco,testB,123522,74942,absolute,plate in middle
+refcoco-testB,refcoco,testB,115139,109777,absolute,cycle on left cut off
+refcoco-testB,refcoco,testB,27643,470174,absolute,no big couch at bottom of screen
+refcoco-testB,refcoco,testB,72,581563,absolute,bpttom left dark
+refcoco-testB,refcoco,testB,42254,411104,absolute,meter left
+refcoco-testB,refcoco,testB,67868,308222,absolute,top right corner pizza
+refcoco-testB,refcoco,testB,85208,236397,relative,chair part behind player
+refcoco-testB,refcoco,testB,69929,299041,absolute,umbrella top right
+refcoco-testB,refcoco,testB,57798,345388,relative,brown suitcase behind the dog
+refcoco-testB,refcoco,testB,17822,510334,absolute,the goat that is front and center
+refcoco-testB,refcoco,testB,114426,113123,absolute,gray thing left
+refcoco-testB,refcoco,testB,84104,240586,absolute,truck on right
+refcoco-testB,refcoco,testB,15735,518455,absolute,bear lower left corner
+refcoco-testB,refcoco,testB,42891,408390,absolute,broccoli bottom right
+refcoco-testB,refcoco,testB,16990,513704,relative,glazed twist that is to the right of the jelly donut
+refcoco-testB,refcoco,testB,14571,522856,absolute,chicken stuff in the front left
+refcoco-testB,refcoco,testB,42755,409111,absolute,brown sheep facing right
+refcoco-testB,refcoco,testB,11179,537127,absolute,lower right chair
+refcoco-testB,refcoco,testB,67046,311616,absolute,left blue and red chair bottom left
+refcoco-testB,refcoco,testB,95178,194564,relative,pizza closest to camera
+refcoco-testB,refcoco,testB,113628,116603,absolute,right orange
+refcoco-testB,refcoco,testB,73238,285897,ordinal,toilet far left no lid
+refcoco-testB,refcoco,testB,19719,502553,absolute,the bed on the left
+refcoco-testB,refcoco,testB,20343,500036,absolute,top brocoli
+refcoco-testB,refcoco,testB,34536,443093,absolute,front brown fritter one itd be the bottom right in the box
+refcoco-testB,refcoco,testB,8156,549605,absolute,cat on the left
+refcoco-testB,refcoco,testB,22218,492408,absolute,left um
+refcoco-testB,refcoco,testB,41912,412194,absolute,right lemon
+refcoco-testB,refcoco,testB,7054,554010,absolute,bus on way right
+refcoco-testB,refcoco,testB,127639,58405,absolute,left front tan bear with pink shirt
+refcoco-testB,refcoco,testB,41999,411803,absolute,train to the right
+refcoco-testB,refcoco,testB,89293,219229,absolute,sheep barely visible right bottom corner
+refcoco-testB,refcoco,testB,61857,329993,absolute,bird on left
+refcoco-testB,refcoco,testB,20390,499862,absolute,dark left slice
+refcoco-testB,refcoco,testB,129821,50736,absolute,right zebra
+refcoco-testB,refcoco,testB,63807,323475,absolute,orange left
+refcoco-testB,refcoco,testB,92050,207496,absolute,phone on right
+refcoco-testB,refcoco,testB,13684,526769,absolute,bus in background right
+refcoco-testB,refcoco,testB,115137,109777,absolute,blue cycle on right
+refcoco-testB,refcoco,testB,35301,439692,absolute,middle giraffe
+refcoco-testB,refcoco,testB,20829,498007,absolute,bottom left suitcase
+refcoco-testB,refcoco,testB,40653,417844,absolute,left zebra
+refcoco-testB,refcoco,testB,110948,127282,absolute,right vase
+refcoco-testB,refcoco,testB,95264,194193,absolute,elephant to the right
+refcoco-testB,refcoco,testB,89748,217290,absolute,front center bus
+refcoco-testB,refcoco,testB,100628,171086,ordinal,top row third from left
+refcoco-testB,refcoco,testB,103193,159682,absolute,left yellow
+refcoco-testB,refcoco,testB,17229,512658,absolute,left banana
+refcoco-testB,refcoco,testB,54154,360555,absolute,right lower
+refcoco-testB,refcoco,testB,10967,537807,relative,wood above bread looks like arch
+refcoco-testB,refcoco,testB,47845,388031,relative,left of the center of the bottle
+refcoco-testB,refcoco,testB,39330,423481,ordinal,racket far right
+refcoco-testB,refcoco,testB,11053,537553,absolute,bear on the left
+refcoco-testB,refcoco,testB,76337,272463,absolute,left bus green
+refcoco-testB,refcoco,testB,52619,367716,ordinal,remote on the far left
+refcoco-testB,refcoco,testB,74919,278816,absolute,backpack on left
+refcoco-testB,refcoco,testB,133623,35529,absolute,suitcase back right
+refcoco-testB,refcoco,testB,47841,388031,relative,bottle to the right of the center bottle in front
+refcoco-testB,refcoco,testB,19725,502553,absolute,mattress in the lower front
+refcoco-testB,refcoco,testB,104937,152197,absolute,rhino on right
+refcoco-testB,refcoco,testB,22219,492408,absolute,left umbrella
+refcoco-testB,refcoco,testB,28572,466024,absolute,top bear
+refcoco-testB,refcoco,testB,117130,100812,absolute,white chair right
+refcoco-testB,refcoco,testB,68757,304765,absolute,chair in the middle
+refcoco-testB,refcoco,testB,119803,90350,absolute,left animal
+refcoco-testB,refcoco,testB,15734,518455,ordinal,far left bear
+refcoco-testB,refcoco,testB,91464,209794,absolute,hot dog left
+refcoco-testB,refcoco,testB,750,579057,absolute,pear on right
+refcoco-testB,refcoco,testB,35004,441212,ordinal,from right second hydrate
+refcoco-testB,refcoco,testB,141572,2843,absolute,the food in the back right
+refcoco-testB,refcoco,testB,818,578734,ordinal,bottom second from right
+refcoco-testB,refcoco,testB,100082,173882,absolute,broccoli on the fa right
+refcoco-testB,refcoco,testB,24643,482775,absolute,bowl middle right cut off
+refcoco-testB,refcoco,testB,42000,411803,absolute,left train
+refcoco-testB,refcoco,testB,112045,122959,relative,light bear on left next to red far left
+refcoco-testB,refcoco,testB,8422,548704,absolute,top banana
+refcoco-testB,refcoco,testB,114859,110989,absolute,cat left
+refcoco-testB,refcoco,testB,114394,113244,absolute,top right cake
+refcoco-testB,refcoco,testB,5324,561545,absolute,half a sub on right
+refcoco-testB,refcoco,testB,11152,537188,absolute,brown luggage top left
+refcoco-testB,refcoco,testB,3826,566992,absolute,fridge on left
+refcoco-testB,refcoco,testB,98950,178987,absolute,right piece
+refcoco-testB,refcoco,testB,101731,166653,absolute,middle black bag
+refcoco-testB,refcoco,testB,35470,439060,absolute,middle motorcycle
+refcoco-testB,refcoco,testB,123906,73680,absolute,left toilet
+refcoco-testB,refcoco,testB,84106,240586,absolute,center of pic truck
+refcoco-testB,refcoco,testB,53144,365205,absolute,cat on left
+refcoco-testB,refcoco,testB,66838,312154,absolute,left giraffe
+refcoco-testB,refcoco,testB,115014,110252,absolute,bananas in bunch left corner bottom
+refcoco-testB,refcoco,testB,32125,452380,absolute,the flute glass furthest right
+refcoco-testB,refcoco,testB,41913,412194,absolute,right lemon
+refcoco-testB,refcoco,testB,83562,243120,absolute,right edge giraffe in sunlight
+refcoco-testB,refcoco,testB,96555,188184,absolute,top donut
+refcoco-testB,refcoco,testB,69885,299123,absolute,left horse
+refcoco-testB,refcoco,testB,117128,100812,relative,chair under table on left
+refcoco-testB,refcoco,testB,105664,149253,absolute,right sheep
+refcoco-testB,refcoco,testB,135769,26800,absolute,bear on right
+refcoco-testB,refcoco,testB,95182,194564,ordinal,pizza far left
+refcoco-testB,refcoco,testB,52618,367716,absolute,bottom left remote
+refcoco-testB,refcoco,testB,34342,443916,absolute,left bear
+refcoco-testB,refcoco,testB,113207,118543,absolute,apple up top center
+refcoco-testB,refcoco,testB,126324,63485,ordinal,the sandwich second from left second from bottom
+refcoco-testB,refcoco,testB,73935,282930,absolute,brocolli direct middle
+refcoco-testB,refcoco,testB,137391,20052,absolute,front right zebra
+refcoco-testB,refcoco,testB,102996,160648,absolute,zebra front left
+refcoco-testB,refcoco,testB,70156,298360,absolute,cow on left
+refcoco+-val,refcoco+,val,58096,343201,relative,donut closest to corner
+refcoco+-val,refcoco+,val,26949,472654,relative,wicker chair behind girl turned to side
+refcoco+-val,refcoco+,val,91353,208963,relative,guy behind pole left side
+refcoco+-val,refcoco+,val,43248,406034,relative,table next to fire extinguisher
+refcoco+-val,refcoco+,val,36490,433647,relative,plain cake next to chocolate cake
+refcoco+-val,refcoco+,val,107970,137724,relative,chair next to man with glassws
+refcoco+-val,refcoco+,val,127662,56604,ordinal,fourth woman
+refcoco+-val,refcoco+,val,38991,423890,relative,table behind the man
+refcoco+-val,refcoco+,val,83566,241887,relative,zebra behind
+refcoco+-val,refcoco+,val,132435,38122,relative,girl hand under chin
+refcoco+-val,refcoco+,val,93705,199640,relative,the bike under the orange shirt man
+refcoco+-val,refcoco+,val,14112,524710,absolute,knife 2 from lower edge of pic
+refcoco+-val,refcoco+,val,5585,560525,relative,the green comic under the road to mars book
+refcoco+-val,refcoco+,val,43247,406034,relative,table behind woman
+refcoco+-val,refcoco+,val,102320,162200,relative,spiral glazed brown doughnut under cinnamon one under paper
+refcoco+-val,refcoco+,val,6570,555771,relative,zebra closest to you
+refcoco+-val,refcoco+,val,113145,116824,relative,sheep furthest behind the rest barely can see head
+refcoco+-val,refcoco+,val,67121,310518,relative,table closest to camera
+refcoco+-val,refcoco+,val,121710,80590,ordinal,third wine glass
+refcoco+-val,refcoco+,val,75963,273184,relative,back of chair closest to mouse
+refcoco+-val,refcoco+,val,51754,370986,relative,last elephant behind
+refcoco+-val,refcoco+,val,126267,61877,relative,white shirt closest to table
+refcoco+-val,refcoco+,val,37697,428537,relative,sheep in foreground whose head is above another
+refcoco+-val,refcoco+,val,72062,289212,relative,car behind white van at 9 o clock
+refcoco+-val,refcoco+,val,82773,244983,relative,train near tall pole
+refcoco+-val,refcoco+,val,42349,409825,relative,gray hair guy in tie next to lady in blue
+refcoco+-val,refcoco+,val,67593,308536,relative,keyboard under the closet pile
+refcoco+-val,refcoco+,val,54991,355922,relative,white color behind vase
+refcoco+-val,refcoco+,val,44738,399880,relative,man wearing very white hat standing behind man holding his had
+refcoco+-val,refcoco+,val,18221,508140,relative,car next to man with white hat
+refcoco+-val,refcoco+,val,68427,305231,relative,small bowl of food near sandwich and cup of something
+refcoco+-val,refcoco+,val,122144,78900,relative,cow closest to us
+refcoco+-val,refcoco+,val,75494,275707,relative,partial person next to the green mailbox
+refcoco+-val,refcoco+,val,15620,518552,relative,the one next to the wall
+refcoco+-val,refcoco+,val,34023,444348,relative,carrot with green stem near knife
+refcoco+-val,refcoco+,val,49223,381961,relative,big elephant near small one
+refcoco+-val,refcoco+,val,84371,238231,relative,bicycle next to woman
+refcoco+-val,refcoco+,val,563,579667,relative,cat under sink
+refcoco+-val,refcoco+,val,66406,312943,relative,deer behind fence
+refcoco+-val,refcoco+,val,91719,207467,relative,white shirt near us
+refcoco+-val,refcoco+,val,36224,435076,relative,gray hair blue shirt near tray
+refcoco+-val,refcoco+,val,78735,261381,relative,man next to man reaching into breast pocket
+refcoco+-val,refcoco+,val,135781,24086,relative,couch behind pink girl
+refcoco+-val,refcoco+,val,92963,203034,relative,appliance next to fridge
+refcoco+-val,refcoco+,val,100409,170683,relative,black car near nearest the sign
+refcoco+-val,refcoco+,val,64682,319543,relative,couch closest to fire place
+refcoco+-val,refcoco+,val,139061,10727,relative,the person next to the one with the hat that is complete covered
+refcoco+-val,refcoco+,val,121117,83353,relative,the person closest to the camera
+refcoco+-val,refcoco+,val,110495,127543,relative,black vase closest to camera
+refcoco+-val,refcoco+,val,4078,565769,relative,elephant behind bush
+refcoco+-val,refcoco+,val,3156,569613,relative,elephant behind
+refcoco+-val,refcoco+,val,52438,367549,relative,the smaller boat in front of larger boat
+refcoco+-val,refcoco+,val,88492,220842,relative,the led display under the stove burners
+refcoco+-val,refcoco+,val,68666,304150,relative,woman next to man in glasses
+refcoco+-val,refcoco+,val,132464,38033,relative,half of sandwich closest to pretzels
+refcoco+-val,refcoco+,val,35114,439870,relative,animal behind fence
+refcoco+-val,refcoco+,val,136516,21206,relative,bull between
+refcoco+-val,refcoco+,val,104362,152871,relative,reddish pink next to kid
+refcoco+-val,refcoco+,val,65343,316801,relative,car behind premier car
+refcoco+-val,refcoco+,val,57807,344319,relative,horse in between white and black horse
+refcoco+-val,refcoco+,val,90663,211683,relative,kid closest to us
+refcoco+-val,refcoco+,val,121690,80634,relative,slice of pizza closest to us
+refcoco+-val,refcoco+,val,16441,515623,relative,motorcycle behind 1
+refcoco+-val,refcoco+,val,87154,226046,relative,bottle behind knife
+refcoco+-val,refcoco+,val,123295,74183,relative,man edge glove dangling between legs
+refcoco+-val,refcoco+,val,26951,472654,relative,wicker chair next to woman in pic where she is facing us
+refcoco+-val,refcoco+,val,76721,269532,relative,sheep closest to you
+refcoco+-val,refcoco+,val,135352,26052,relative,glass of water behind the slice of pizza
+refcoco+-val,refcoco+,val,50188,377609,relative,dog closest to pillows
+refcoco+-val,refcoco+,val,121927,79722,relative,in red beside a baptist
+refcoco+-val,refcoco+,val,52605,366789,relative,bike next to woman
+refcoco+-val,refcoco+,val,63153,324732,relative,refrigerator next to open one
+refcoco+-val,refcoco+,val,3345,568873,relative,boy next to khaki guy
+refcoco+-val,refcoco+,val,62003,328969,relative,nut topping behind chocolate frosting
+refcoco+-val,refcoco+,val,86682,228000,relative,tan couch near red shirt
+refcoco+-val,refcoco+,val,16939,513643,relative,upside down broccoli not near chop sticks
+refcoco+-val,refcoco+,val,71419,292498,relative,bus behind the main bus seen
+refcoco+-val,refcoco+,val,75283,276666,relative,giraffe not closest to tree
+refcoco+-val,refcoco+,val,23713,485868,relative,woman behind cake
+refcoco+-val,refcoco+,val,72232,288691,relative,red cow next to black one
+refcoco+-val,refcoco+,val,26682,473726,relative,object sitting behind clock
+refcoco+-val,refcoco+,val,72226,288691,relative,least pic of animal near white tail
+refcoco+-val,refcoco+,val,20544,498770,relative,broccoli above biggest piece
+refcoco+-val,refcoco+,val,36824,432372,ordinal,this row third down
+refcoco+-val,refcoco+,val,8881,546301,relative,gray luggae sitting next to the red luggage
+refcoco+-val,refcoco+,val,117689,96596,relative,blond near edge
+refcoco+-val,refcoco+,val,103653,156258,relative,cutting board near pizza onions
+refcoco+-val,refcoco+,val,38696,424821,relative,kid behind the batter
+refcoco+-val,refcoco+,val,116160,103419,ordinal,second screen
+refcoco+-val,refcoco+,val,111716,122667,relative,boy under 2010
+refcoco+-val,refcoco+,val,10359,540436,relative,table part under white container
+refcoco+-val,refcoco+,val,14584,522462,relative,brown muffintop closest to camera
+refcoco+-val,refcoco+,val,62782,326350,relative,the guy in white closest to us
+refcoco+-val,refcoco+,val,114685,109895,relative,woman behind couch
+refcoco+-val,refcoco+,val,133248,34616,relative,truck grill near skaters
+refcoco+-val,refcoco+,val,49447,380885,relative,zebra behind tree trunk
+refcoco+-val,refcoco+,val,42350,409825,relative,man next to woman
+refcoco+-val,refcoco+,val,63113,324923,relative,back of mans head closest to camera
+refcoco+-val,refcoco+,val,87628,224168,relative,chair next to table behind cats head
+refcoco+-val,refcoco+,val,67120,310518,relative,dining area near orange drink
+refcoco+-val,refcoco+,val,62006,328969,relative,doughnut with chunkies next to black leftyi
+refcoco+-val,refcoco+,val,67353,309519,relative,car closest to point of tie
+refcoco+-val,refcoco+,val,85115,235316,relative,main next to guy in glasses
+refcoco+-val,refcoco+,val,25151,480576,relative,purple cushion just above fingers in corner
+refcoco+-val,refcoco+,val,20542,498770,relative,brocoli that is blurry on side near black spot
+refcoco+-val,refcoco+,val,14114,524710,absolute,middle utensil
+refcoco+-val,refcoco+,val,74350,279882,relative,car behind guy
+refcoco+-val,refcoco+,val,63177,324705,relative,man closest to us sitting down
+refcoco+-val,refcoco+,val,140327,5587,relative,plate of food closest to sky
+refcoco+-val,refcoco+,val,43546,404828,relative,man with blue jacket and red shirt under
+refcoco+-val,refcoco+,val,131467,41988,absolute,lower silver oven
+refcoco+-val,refcoco+,val,122175,78836,relative,smiling guy next to the red tie guy
+refcoco+-val,refcoco+,val,57608,345265,relative,red shirt next to glass
+refcoco+-val,refcoco+,val,92362,205250,relative,the man wearing a leather jacket closest to us
+refcoco+-val,refcoco+,val,64655,319644,relative,kid between man with stache and man without one
+refcoco+-val,refcoco+,val,55935,351759,relative,portion of bed closest to our score
+refcoco+-val,refcoco+,val,140292,5638,relative,dark clothes near striped sign
+refcoco+-val,refcoco+,val,107204,140733,absolute,plane on the lower area
+refcoco+-val,refcoco+,val,64667,319644,relative,kid kneeling on ground no one above him
+refcoco+-val,refcoco+,val,39903,420183,relative,broccoli next to carrot slice closest to you
+refcoco+-val,refcoco+,val,138511,13352,relative,bush on ground near pink hydrant
+refcoco+-val,refcoco+,val,123296,74183,relative,man edge row one holding glove near knee
+refcoco+-val,refcoco+,val,106671,143258,relative,glass of juice near hand
+refcoco+-val,refcoco+,val,125585,64619,relative,the dark color behind this guy not sure if person
+refcoco+-val,refcoco+,val,116138,103430,relative,the pice of bread on the score side closest to us
+refcoco+-val,refcoco+,val,123688,72995,relative,greyish luggage tallest closest to door
+refcoco+-val,refcoco+,val,34171,443944,relative,recliner closest to tan stool
+refcoco+-val,refcoco+,val,111286,124580,relative,man closest to flag
+refcoco+-val,refcoco+,val,87676,224056,relative,laptop next to white cup
+refcoco+-val,refcoco+,val,1926,574251,relative,luggage near last
+refcoco+-val,refcoco+,val,70178,297665,ordinal,third scone
+refcoco+-val,refcoco+,val,67590,308536,relative,keyboard at 3 o clock next to white patch
+refcoco+-val,refcoco+,val,564,579667,relative,black cat under piped
+refcoco+-val,refcoco+,val,95587,191068,relative,cake with person behind
+refcoco+-val,refcoco+,val,132690,37089,relative,sandwich closest to bottle
+refcoco+-val,refcoco+,val,81255,251368,relative,shoe behind dog
+refcoco+-val,refcoco+,val,132691,37089,relative,sandwich closest to the bottle
+refcoco+-val,refcoco+,val,32458,450457,ordinal,last zebra with visible head
+refcoco+-val,refcoco+,val,122147,78900,relative,cow closest to tree with full side showing
+refcoco+-val,refcoco+,val,105161,149566,relative,table next to bowl
+refcoco+-val,refcoco+,val,34027,444348,relative,carrot above knife tip
+refcoco+-val,refcoco+,val,131051,43892,relative,peach behind apple
+refcoco+-val,refcoco+,val,90691,211576,relative,elephant behind tree
+refcoco+-val,refcoco+,val,98753,178192,relative,laptop on stand between others
+refcoco+-val,refcoco+,val,29934,460370,relative,dude closest to us
+refcoco+-val,refcoco+,val,40582,417220,relative,the brown suitcase sitting above the red
+refcoco+-val,refcoco+,val,121137,83178,relative,red shawl person facing away next to suit guy
+refcoco+-val,refcoco+,val,98263,180179,absolute,center zebra can see most of
+refcoco+-val,refcoco+,val,25752,477797,relative,coconut covered piece closest to us
+refcoco+-val,refcoco+,val,34159,444010,relative,table closest to us
+refcoco+-val,refcoco+,val,114682,109895,relative,person near blue placemat
+refcoco+-val,refcoco+,val,94274,197222,relative,zebra closest to us all their heads are pointing towards ihm
+refcoco+-val,refcoco+,val,91819,207083,relative,standing all in black at end of green tube in front of sitting guy
+refcoco+-val,refcoco+,val,89056,218863,ordinal,third
+refcoco+-val,refcoco+,val,126216,62057,relative,the bus closest to the flag
+refcoco+-val,refcoco+,val,114024,113032,relative,blue jacket next to red hair
+refcoco+-val,refcoco+,val,39807,420620,relative,bike behind shorter man
+refcoco+-val,refcoco+,val,114439,111002,relative,sheep closest to you
+refcoco+-val,refcoco+,val,70841,295294,relative,apple beside orange not sure
+refcoco+-val,refcoco+,val,68244,306128,relative,guy to the far left in red shorts and a white shirt with black long sleeves under
+refcoco+-val,refcoco+,val,12060,533293,relative,blue tie under red thread
+refcoco+-val,refcoco+,val,137126,18370,relative,bike next to main one
+refcoco+-val,refcoco+,val,137362,17451,relative,coin slot closest to you
+refcoco+-val,refcoco+,val,95337,192319,relative,blurry white thing near fruit
+refcoco+-val,refcoco+,val,83011,244171,relative,shadow back under super pointy black umbrella
+refcoco+-val,refcoco+,val,98751,178192,relative,laptop closest to rounds remaining counter
+refcoco+-val,refcoco+,val,84983,235802,relative,bike near window
+refcoco+-val,refcoco+,val,57821,344259,relative,orange next to banana
+refcoco+-val,refcoco+,val,121688,80634,relative,side 2 pieces above cup of sauce
+refcoco+-val,refcoco+,val,121789,80471,relative,man closest to biker
+refcoco+-val,refcoco+,val,71628,291493,relative,sandwich half behind the other half
+refcoco+-val,refcoco+,val,87035,226552,relative,whole apple not near any sides
+refcoco+-val,refcoco+,val,11631,535229,relative,clear bottle between candles without yellow cap
+refcoco+-val,refcoco+,val,121708,80590,ordinal,second glass
+refcoco+-val,refcoco+,val,137297,17578,relative,blurry corner near blue thing
+refcoco+-val,refcoco+,val,87681,224056,relative,gray and black laptop above drawers
+refcoco+-val,refcoco+,val,67115,310518,relative,girl closest to camera
+refcoco+-val,refcoco+,val,86681,228000,relative,beige couch behind man in red shirt
+refcoco+-val,refcoco+,val,93068,202657,relative,umbrella closest to us
+refcoco+-val,refcoco+,val,96467,187119,relative,black car in front of the silver ride
+refcoco+-val,refcoco+,val,119842,88647,relative,couch against large wall
+refcoco+-val,refcoco+,val,104463,152479,relative,the man in between the men holding glasses
+refcoco+-val,refcoco+,val,61242,331463,relative,girls head behind curly boys head
+refcoco+-val,refcoco+,val,80773,253049,absolute,donut upper cornerr
+refcoco+-val,refcoco+,val,105061,149996,ordinal,third girl with blacck shorts and black flip flops
+refcoco+-val,refcoco+,val,80788,253049,relative,chocolate doughnut next to 2 glazed
+refcoco+-val,refcoco+,val,134728,28451,relative,lemon that appears closest to us
+refcoco+-val,refcoco+,val,141203,1507,relative,the plate under the soup bowl
+refcoco+-val,refcoco+,val,2221,572949,relative,dude sitting next to the bald one
+refcoco+-val,refcoco+,val,87032,226552,relative,it looks more like an orange and it is between two shinier apples
+refcoco+-val,refcoco+,val,137127,18370,relative,silver bike in back near a chair
+refcoco+-val,refcoco+,val,16175,516791,relative,dirty coffee cup near green napikin
+refcoco+-val,refcoco+,val,37694,428537,relative,sheep just behind man with butt facing us
+refcoco+-val,refcoco+,val,108504,135822,relative,couch closest to tv
+refcoco+-val,refcoco+,val,75347,276417,relative,white shorts behind fence
+refcoco+-val,refcoco+,val,117276,98447,relative,man with leg out near person with a blurry green flame
+refcoco+-val,refcoco+,val,33065,447738,relative,flowers below the tall orange glass
+refcoco+-val,refcoco+,val,119843,88647,relative,couch against the wall
+refcoco+-val,refcoco+,val,94860,194550,relative,gray suit maniquin with brown hair under mouth
+refcoco+-val,refcoco+,val,77134,267871,relative,center chair closest to us
+refcoco+-testA,refcoco+,testA,132176,39195,relative,guy behind long hair guy
+refcoco+-testA,refcoco+,testA,39753,420864,relative,chair behind woman in red shirt
+refcoco+-testA,refcoco+,testA,10694,538872,relative,you suck at this game girl closest to hydrant
+refcoco+-testA,refcoco+,testA,121512,81135,relative,the one with the reddish hair under the umbrella
+refcoco+-testA,refcoco+,testA,59370,337976,relative,giraffe behind kid in green
+refcoco+-testA,refcoco+,testA,62704,326569,relative,man in red behind net or fence
+refcoco+-testA,refcoco+,testA,51484,372309,relative,couch under person in black
+refcoco+-testA,refcoco+,testA,101436,166408,relative,woman below hat
+refcoco+-testA,refcoco+,testA,39714,421086,relative,slice next to handled piece
+refcoco+-testA,refcoco+,testA,67621,308470,relative,sitter closest to fence in yellow
+refcoco+-testA,refcoco+,testA,75793,274267,relative,tray next to green bib
+refcoco+-testA,refcoco+,testA,75466,275741,relative,man between two women
+refcoco+-testA,refcoco+,testA,49579,380395,absolute,leg partially seen in upper corner
+refcoco+-testA,refcoco+,testA,96625,186476,relative,partial man closest to camera
+refcoco+-testA,refcoco+,testA,94440,196653,relative,black knees behind blue in hand
+refcoco+-testA,refcoco+,testA,39752,420864,relative,thing beside white thing
+refcoco+-testA,refcoco+,testA,21483,495169,relative,the couch behind the three people but dont click on the person sitting on the couch
+refcoco+-testA,refcoco+,testA,114374,111195,absolute,boy in dark hat center portion
+refcoco+-testA,refcoco+,testA,47448,389145,relative,player near mascot
+refcoco+-testA,refcoco+,testA,53004,364862,relative,on ground closest to guy not part of group
+refcoco+-testA,refcoco+,testA,89401,217429,relative,pillow behind girl
+refcoco+-testA,refcoco+,testA,39754,420864,relative,chair back next to leg in navy slacks
+refcoco+-testA,refcoco+,testA,68186,306359,relative,person next to green bananas woman
+refcoco+-testA,refcoco+,testA,77555,266240,relative,cake near people
+refcoco+-testA,refcoco+,testA,42731,408266,relative,table under kid
+refcoco+-testA,refcoco+,testA,69401,300578,relative,black clothing under umbrella
+refcoco+-testA,refcoco+,testA,75462,275741,relative,blurry person closest to us
+refcoco+-testA,refcoco+,testA,134566,28953,relative,blur behind green bag
+refcoco+-testA,refcoco+,testA,5609,560476,relative,man closest to us facing back looks like hes waking
+refcoco+-testA,refcoco+,testA,2990,570211,relative,without dog between legs
+refcoco+-testA,refcoco+,testA,95288,192524,relative,woman cut off next to man reading
+refcoco+-testA,refcoco+,testA,115769,104973,relative,person in black behind woman
+refcoco+-testA,refcoco+,testA,16798,514295,relative,white bowl next to the carrots
+refcoco+-testA,refcoco+,testA,69463,300197,relative,figure standing up in black shirt can only see arm near person in uniform
+refcoco+-testA,refcoco+,testA,16488,515470,relative,person near remote
+refcoco+-testA,refcoco+,testA,119195,91056,relative,blurry person near bottles in back
+refcoco+-testA,refcoco+,testA,32336,450878,relative,standing man behind fence
+refcoco+-testA,refcoco+,testA,8459,548175,relative,white shirt boy near the one in plaid
+refcoco+-testA,refcoco+,testA,53667,361907,relative,gray jacket behind racket
+refcoco+-testA,refcoco+,testA,53597,362157,relative,partial person on couch next to standing man
+refcoco+-testA,refcoco+,testA,51487,372309,relative,the couch next to man
+refcoco+-testA,refcoco+,testA,69126,301988,relative,guy next to moto
+refcoco+-testA,refcoco+,testA,60702,333546,relative,woman in picture closest to remaining rounds box
+refcoco+-testA,refcoco+,testA,37947,427555,relative,table near girl
+refcoco+-testA,refcoco+,testA,57575,345390,relative,slice next to larger pie
+refcoco+-testA,refcoco+,testA,59372,337976,relative,giraffe head above the hand of green shirt
+refcoco+-testA,refcoco+,testA,56417,350070,relative,goofy dude next to blue jacket chick
+refcoco+-testA,refcoco+,testA,101222,167220,relative,apron guy behind the shelf
+refcoco+-testA,refcoco+,testA,79498,258249,relative,suit guy under umbrella
+refcoco+-testA,refcoco+,testA,69052,302415,relative,man behind tomatoes facing back wall
+refcoco+-testA,refcoco+,testA,129893,47953,relative,man near ball
+refcoco+-testA,refcoco+,testA,126659,60378,relative,man in white near bike
+refcoco+-testA,refcoco+,testA,35877,436515,relative,black space near woman
+refcoco+-testA,refcoco+,testA,39756,420864,absolute,back of the wooden chair on the left
+refcoco+-testA,refcoco+,testA,31645,453930,relative,woman striped hat closest to us
+refcoco+-testA,refcoco+,testA,56977,347796,relative,apple closest to us
+refcoco+-testA,refcoco+,testA,112839,118150,relative,man closest to camera
+refcoco+-testA,refcoco+,testA,34064,444285,relative,legs next to umbrella handle
+refcoco+-testA,refcoco+,testA,130854,44625,relative,girl with hand against mouth not cheeck
+refcoco+-testA,refcoco+,testA,98384,179753,relative,person standing next to the letter left
+refcoco+-testA,refcoco+,testA,11851,534419,relative,persons behind
+refcoco+-testA,refcoco+,testA,1512,576188,relative,red shirt player next to striped shirt guy
+refcoco+-testA,refcoco+,testA,40717,416723,ordinal,man pointing totally had last one
+refcoco+-testA,refcoco+,testA,5611,560476,ordinal,last man with one foot up
+refcoco+-testA,refcoco+,testA,86576,228356,absolute,girl in lower row cant see hands
+refcoco+-testA,refcoco+,testA,70543,296631,absolute,person in upper corner in dark clothing partially seen
+refcoco+-testA,refcoco+,testA,112028,121683,relative,backward screen behind typewriter
+refcoco+-testA,refcoco+,testA,97615,182947,relative,child between parents
+refcoco+-testA,refcoco+,testA,79496,258249,relative,man under clear umbrella
+refcoco+-testA,refcoco+,testA,2907,570581,relative,man closest to you
+refcoco+-testA,refcoco+,testA,22278,492096,relative,person walking very blurry near guy in beige jacket
+refcoco+-testA,refcoco+,testA,134205,30340,relative,blue plaid thingy under the red suitcase
+refcoco+-testA,refcoco+,testA,22371,491707,relative,person in black next to luggage
+refcoco+-testA,refcoco+,testA,98370,179823,relative,woman under umbrella
+refcoco+-testA,refcoco+,testA,59481,337689,relative,arm behind glass
+refcoco+-testA,refcoco+,testA,45713,395853,absolute,upper woman number 2
+refcoco+-testA,refcoco+,testA,67618,308470,relative,man in orange with afro closest to fence
+refcoco+-testA,refcoco+,testA,25220,480196,relative,woman at closest to 9 o clock in jeans and gray shirt
+refcoco+-testA,refcoco+,testA,53664,361907,relative,blurry black hat behind racquet
+refcoco+-testA,refcoco+,testA,97671,182505,relative,man next to orders
+refcoco+-testA,refcoco+,testA,51463,372404,relative,woman next to man
+refcoco+-testA,refcoco+,testA,109199,132529,relative,chair under bigger person
+refcoco+-testA,refcoco+,testA,108833,134100,relative,between others
+refcoco+-testA,refcoco+,testA,127590,56676,relative,girl kneeling under 2 windows
+refcoco+-testA,refcoco+,testA,67622,308470,relative,most visible player sitting near banana box
+refcoco+-testA,refcoco+,testA,109201,132529,relative,chair under girl in black jacket
+refcoco+-testA,refcoco+,testA,118143,95257,relative,half elehant near woman in stripes
+refcoco+-testA,refcoco+,testA,58125,343009,absolute,lower lady
+refcoco+-testA,refcoco+,testA,40414,418056,relative,all white uniform kneeling in front of red jacket
+refcoco+-testA,refcoco+,testA,136471,21276,relative,hoodie black near orange shirt
+refcoco+-testA,refcoco+,testA,135301,26438,relative,half a dude near tree with hat and khaki shorts
+refcoco+-testA,refcoco+,testA,119194,91056,relative,blurred person in gray jacket near bottles
+refcoco+-testA,refcoco+,testA,55123,355440,relative,girl next to laptop
+refcoco+-testA,refcoco+,testA,21487,495169,relative,brown part of sofa behind woman
+refcoco+-testA,refcoco+,testA,86582,228356,relative,girl hold racket up smiling and near woman in white baseball hat
+refcoco+-testA,refcoco+,testA,16393,515815,relative,person near tv
+refcoco+-testA,refcoco+,testA,27979,468401,relative,man in red behind batter
+refcoco+-testA,refcoco+,testA,77787,265186,relative,person closest to you in the image
+refcoco+-testA,refcoco+,testA,118071,95455,relative,in blue shirt closest to us
+refcoco+-testA,refcoco+,testA,92506,204792,relative,sheep in front of dark hair girl
+refcoco+-testA,refcoco+,testA,45709,395853,relative,woman closest to pink squares on wall
+refcoco+-testA,refcoco+,testA,59480,337689,relative,person in corner behind glass
+refcoco+-testA,refcoco+,testA,21484,495169,relative,couch under pictures
+refcoco+-testA,refcoco+,testA,71929,289791,relative,person next to white sleeves
+refcoco+-testA,refcoco+,testA,54216,359308,relative,blue blurry near horses tail
+refcoco+-testA,refcoco+,testA,123329,74065,relative,glasses behind guy with hand up
+refcoco+-testA,refcoco+,testA,23743,485757,relative,man whose face is behind the cake
+refcoco+-testA,refcoco+,testA,139769,7946,relative,blond head looking down to find something near glasses
+refcoco+-testA,refcoco+,testA,32236,451336,relative,arm closest to you
+refcoco+-testA,refcoco+,testA,84723,237137,relative,cake near green monster
+refcoco+-testA,refcoco+,testA,115809,104752,relative,oven side near man
+refcoco+-testA,refcoco+,testA,59382,337976,absolute,kid in lower
+refcoco+-testA,refcoco+,testA,56972,347796,relative,apple laptop near buzzcut man
+refcoco+-testA,refcoco+,testA,91887,206968,relative,black hoddie blue jeans closest to us
+refcoco+-testA,refcoco+,testA,104590,151854,relative,man with white shirt under his shirt
+refcoco+-testA,refcoco+,testA,134700,28560,relative,truck behind open door
+refcoco+-testA,refcoco+,testA,136282,22102,relative,pizza closest to us
+refcoco+-testA,refcoco+,testA,100344,170809,relative,woman under purple
+refcoco+-testA,refcoco+,testA,65416,316446,relative,thing with stripes below beside girl
+refcoco+-testA,refcoco+,testA,23003,488676,relative,orange shirt guy near red leaping guy
+refcoco+-testA,refcoco+,testA,51486,372309,relative,brown couch closest to camera
+refcoco+-testA,refcoco+,testA,41122,414916,relative,man between girls
+refcoco+-testA,refcoco+,testA,51793,370802,relative,empty portion of table closest to camera
+refcoco+-testA,refcoco+,testA,94441,196653,relative,person against window
+refcoco+-testA,refcoco+,testA,56419,350070,relative,person in all black wedged between orange jacket people
+refcoco+-testA,refcoco+,testA,98224,180285,relative,black hat above the polar bear stuffy
+refcoco+-testA,refcoco+,testA,86572,228356,ordinal,last girl in row 1
+refcoco+-testA,refcoco+,testA,132178,39195,relative,guy behind the purple blazer whos talking to dude
+refcoco+-testA,refcoco+,testA,71930,289791,relative,peron in background next to guy in black and white
+refcoco+-testA,refcoco+,testA,25212,480196,relative,woman closest to us
+refcoco+-testA,refcoco+,testA,130856,44625,relative,woman with hand near face dark scarf
+refcoco+-testA,refcoco+,testA,55966,351719,relative,person with hands closest to the white cake
+refcoco+-testA,refcoco+,testA,98372,179823,relative,sall thing in black looking up under umbrella
+refcoco+-testA,refcoco+,testA,53277,363718,relative,short guy under umbrella in black
+refcoco+-testA,refcoco+,testA,77908,264567,relative,white guy next to black guy on horse
+refcoco+-testA,refcoco+,testA,106164,144851,relative,brown hair above camera
+refcoco+-testA,refcoco+,testA,13826,526070,relative,guy next to fire hydrant
+refcoco+-testA,refcoco+,testA,82430,246390,relative,behind the ball
+refcoco+-testA,refcoco+,testA,42397,409732,relative,woman closest to closed door
+refcoco+-testA,refcoco+,testA,39924,420028,relative,person under tallest tree
+refcoco+-testA,refcoco+,testA,69499,299932,relative,white shirt kid next to red shirt guy
+refcoco+-testA,refcoco+,testA,119508,89882,relative,guy on skateboard near us
+refcoco+-testA,refcoco+,testA,135910,23539,relative,in between
+refcoco+-testA,refcoco+,testA,115807,104752,relative,black square between their faces
+refcoco+-testA,refcoco+,testA,105198,149498,relative,lady at table behind
+refcoco+-testA,refcoco+,testA,42734,408266,relative,table under dark haired guy with bear can behind boy
+refcoco+-testA,refcoco+,testA,108919,133654,relative,man between women
+refcoco+-testA,refcoco+,testA,53651,361907,relative,seats closest to the man wearing a green jacket
+refcoco+-testA,refcoco+,testA,64394,320432,relative,man with id badge next to papers
+refcoco+-testA,refcoco+,testA,133353,34223,relative,guy standing above blue bars
+refcoco+-testA,refcoco+,testA,53275,363718,relative,short man under umbrella
+refcoco+-testA,refcoco+,testA,98222,180285,relative,black above white stuffed animal
+refcoco+-testA,refcoco+,testA,61178,331616,relative,man next to guy in black shirt
+refcoco+-testA,refcoco+,testA,11636,535218,relative,man behind other man
+refcoco+-testA,refcoco+,testA,41120,414916,relative,lady in black standing next to taller man with goatee
+refcoco+-testA,refcoco+,testA,53272,363718,relative,directly under umbrella
+refcoco+-testA,refcoco+,testA,136470,21276,ordinal,second main man
+refcoco+-testA,refcoco+,testA,78570,261843,relative,woman next to menu guy
+refcoco+-testA,refcoco+,testA,58845,339918,relative,legs with feet hidden under board
+refcoco+-testA,refcoco+,testA,2640,571661,absolute,middle person
+refcoco+-testA,refcoco+,testA,49576,380395,relative,bag next to trash can farther away from camera
+refcoco+-testA,refcoco+,testA,83250,243071,relative,man standing next to bike
+refcoco+-testA,refcoco+,testA,38029,427238,relative,man closest to us
+refcoco+-testA,refcoco+,testA,39755,420864,relative,chair near navy blue
+refcoco+-testA,refcoco+,testA,62706,326569,relative,man behind in the fence in black and red
+refcoco+-testA,refcoco+,testA,69403,300578,relative,solid black under embrella
+refcoco+-testA,refcoco+,testA,104641,151729,relative,empty bench in corner near white girl
+refcoco+-testA,refcoco+,testA,123331,74065,relative,man with back of head visible next to stripes
+refcoco+-testA,refcoco+,testA,132919,36017,relative,wine filled part of glass near bowl of chips
+refcoco+-testA,refcoco+,testA,24858,481667,relative,girl next to man on elephant
+refcoco+-testA,refcoco+,testA,98223,180285,relative,dark spot above white looking animal
+refcoco+-testA,refcoco+,testA,9245,545187,relative,woman between man and dark hair woman
+refcoco+-testA,refcoco+,testA,52995,364862,relative,guy under the arm of no 8
+refcoco+-testA,refcoco+,testA,101605,165606,relative,shirtless boy near girl with hat
+refcoco+-testA,refcoco+,testA,2075,573704,absolute,middle player
+refcoco+-testA,refcoco+,testA,77789,265186,relative,back of persons head closest to us
+refcoco+-testA,refcoco+,testA,54217,359308,relative,corner next to horses butt
+refcoco+-testA,refcoco+,testA,18333,507761,relative,person behind woman
+refcoco+-testA,refcoco+,testA,21488,495169,relative,chair near the tallest woman
+refcoco+-testA,refcoco+,testA,41608,412691,relative,snowboarder next to sun
+refcoco+-testA,refcoco+,testA,132629,37286,relative,the red shirted male near the bananas
+refcoco+-testA,refcoco+,testA,98362,179823,relative,black suit man closest to naked man knee
+refcoco+-testA,refcoco+,testA,83950,239784,relative,person next to pink hat person only shoulder is visible
+refcoco+-testA,refcoco+,testA,14667,522288,relative,leg behind the dog
+refcoco+-testA,refcoco+,testA,121812,80305,relative,part of table next to glass and mug
+refcoco+-testA,refcoco+,testA,122238,78583,relative,green outfit in between
+refcoco+-testA,refcoco+,testA,75613,275180,relative,the person directly behind the racket
+refcoco+-testA,refcoco+,testA,136281,22102,relative,pizza with no eater near knife and fork
+refcoco+-testA,refcoco+,testA,42729,408266,relative,kick closest to us
+refcoco+-testA,refcoco+,testA,31247,455406,relative,person next to couch
+refcoco+-testA,refcoco+,testA,2071,573704,relative,batter closest to pole
+refcoco+-testA,refcoco+,testA,6422,556698,ordinal,last hotdog mess thing
+refcoco+-testA,refcoco+,testA,51488,372309,relative,couch under the man
+refcoco+-testA,refcoco+,testA,95286,192524,relative,woman in white next to the man
+refcoco+-testA,refcoco+,testA,43537,404852,relative,woman black coat next to jean jaclket
+refcoco+-testA,refcoco+,testA,6397,556830,relative,umpire behind cathcer
+refcoco+-testA,refcoco+,testA,113104,117114,relative,black shirt next to woman with umbrella
+refcoco+-testA,refcoco+,testA,135595,24706,relative,girl crouched closest to correct rounds remaining
+refcoco+-testA,refcoco+,testA,34750,441640,relative,black blanket near you
+refcoco+-testA,refcoco+,testA,24859,481667,relative,girl behind black guy
+refcoco+-testB,refcoco+,testB,124475,69510,absolute,cow on left side
+refcoco+-testB,refcoco+,testB,127817,55966,relative,under net yellow stripe
+refcoco+-testB,refcoco+,testB,74118,280873,absolute,upper part of black keyboard
+refcoco+-testB,refcoco+,testB,14148,524520,relative,car near red light
+refcoco+-testB,refcoco+,testB,76888,268897,relative,giraffe closest to white stick
+refcoco+-testB,refcoco+,testB,7499,551994,relative,leaf behind table in corner
+refcoco+-testB,refcoco+,testB,83462,242350,relative,tan bear between red thing and white bear
+refcoco+-testB,refcoco+,testB,4672,563658,relative,truck behind other one
+refcoco+-testB,refcoco+,testB,133864,31885,relative,carrot half covered in bag behind the ccut carrot
+refcoco+-testB,refcoco+,testB,33981,444598,relative,row closest to us 3 down
+refcoco+-testB,refcoco+,testB,64509,320077,relative,back of chair at table next to the one by window
+refcoco+-testB,refcoco+,testB,38214,426525,relative,sorry animal closest to us
+refcoco+-testB,refcoco+,testB,127147,58405,relative,dark brown bear near edge closet to us
+refcoco+-testB,refcoco+,testB,917,578294,absolute,smallest on the left
+refcoco+-testB,refcoco+,testB,31981,452380,relative,glass near plate of cheese
+refcoco+-testB,refcoco+,testB,39130,423412,relative,under pinky
+refcoco+-testB,refcoco+,testB,6015,558576,relative,on the under one on the column closest to the side
+refcoco+-testB,refcoco+,testB,140369,5434,relative,brown pot closest to us
+refcoco+-testB,refcoco+,testB,89522,216840,relative,bike rear end closest to the corner
+refcoco+-testB,refcoco+,testB,88964,219229,relative,partial sheep near you at 500
+refcoco+-testB,refcoco+,testB,68349,305546,relative,caut under the other with a visible head
+refcoco+-testB,refcoco+,testB,74658,278816,relative,bed behind man
+refcoco+-testB,refcoco+,testB,89907,215357,relative,giraffe behind other one
+refcoco+-testB,refcoco+,testB,43358,405663,relative,horse closest to bull with blue and white rider
+refcoco+-testB,refcoco+,testB,69141,301938,relative,umbrella near you
+refcoco+-testB,refcoco+,testB,102666,160503,relative,piece of pizza closest to the cup
+refcoco+-testB,refcoco+,testB,68280,305905,relative,dark chest beside suitcases
+refcoco+-testB,refcoco+,testB,87753,223790,relative,glass behind pie
+refcoco+-testB,refcoco+,testB,34391,443093,ordinal,highest row fourth donut in brown
+refcoco+-testB,refcoco+,testB,29439,462398,relative,cycle behind the closest
+refcoco+-testB,refcoco+,testB,83919,239933,relative,like an inch over heh here white bike next to black bike
+refcoco+-testB,refcoco+,testB,46985,391175,relative,laptop behind the closed book
+refcoco+-testB,refcoco+,testB,81740,248957,relative,chair behind the white montior
+refcoco+-testB,refcoco+,testB,87751,223790,relative,tall glass next to lidded jar
+refcoco+-testB,refcoco+,testB,17750,510334,relative,next to whit one 3 o cloc side
+refcoco+-testB,refcoco+,testB,68343,305546,ordinal,first instance of red chair
+refcoco+-testB,refcoco+,testB,736,579057,relative,perfectly rounf orange between bananas and apples
+refcoco+-testB,refcoco+,testB,60214,335304,relative,light couch with several pillows closest to us
+refcoco+-testB,refcoco+,testB,69444,300392,ordinal,third porta toilet
+refcoco+-testB,refcoco+,testB,21679,494382,absolute,middle duck
+refcoco+-testB,refcoco+,testB,74650,278816,relative,bag near bottle and bed
+refcoco+-testB,refcoco+,testB,35303,439060,relative,the blue scooter under in out sign
+refcoco+-testB,refcoco+,testB,104067,154244,relative,orange under orange bear head
+refcoco+-testB,refcoco+,testB,13979,525342,relative,the orange near leaf
+refcoco+-testB,refcoco+,testB,50529,376750,relative,red and yellow bike near 4 clock
+refcoco+-testB,refcoco+,testB,112772,118543,relative,apple next to plastic bag
+refcoco+-testB,refcoco+,testB,75424,275932,absolute,lower bird
+refcoco+-testB,refcoco+,testB,96345,187566,relative,hot dog with char marks in sunlight closest to steak
+refcoco+-testB,refcoco+,testB,71,581563,relative,truck closest to trees
+refcoco+-testB,refcoco+,testB,62258,327881,relative,zebra with face near gate
+refcoco+-testB,refcoco+,testB,81739,248957,relative,chair behind white square
+refcoco+-testB,refcoco+,testB,9378,544516,relative,horse between others
+refcoco+-testB,refcoco+,testB,124612,68866,relative,suitcase closest to camera on the bot
+refcoco+-testB,refcoco+,testB,125093,66566,relative,chicken looking thing pure white stars under alice lid
+refcoco+-testB,refcoco+,testB,47358,389425,relative,plants beside tennis racket
+refcoco+-testB,refcoco+,testB,126506,61144,relative,white toy underneath pink bear
+refcoco+-testB,refcoco+,testB,69144,301938,relative,black umbrella above all
+refcoco+-testB,refcoco+,testB,37749,428208,relative,purple one next to different color in the same like
+refcoco+-testB,refcoco+,testB,106833,142426,relative,lighter suitcase next to the blue one
+refcoco+-testB,refcoco+,testB,43360,405663,relative,horse under red shirt
+refcoco+-testB,refcoco+,testB,133046,35529,relative,case closest to remaining rounds box the small one
+refcoco+-testB,refcoco+,testB,20271,500036,relative,brocoli near u
+refcoco+-testB,refcoco+,testB,117652,96808,relative,bed closest to camera
+refcoco+-testB,refcoco+,testB,65102,317905,absolute,lower screen
+refcoco+-testB,refcoco+,testB,119985,87878,relative,white one next to pink one
+refcoco+-testB,refcoco+,testB,104066,154244,relative,orange slice closest to the thumb
+refcoco+-testB,refcoco+,testB,50447,376945,relative,the cow next to the couch looking in our direction
+refcoco+-testB,refcoco+,testB,114311,111705,relative,small clickable area white table near red basket
+refcoco+-testB,refcoco+,testB,96222,188184,relative,item next to donut
+refcoco+-testB,refcoco+,testB,47361,389425,relative,patch of flowers near feet
+refcoco+-testB,refcoco+,testB,112869,117969,relative,zebra behind the visible one
+refcoco+-testB,refcoco+,testB,76012,272773,absolute,lower bear
+refcoco+-testB,refcoco+,testB,90050,214875,relative,meter under ail
+refcoco+-testB,refcoco+,testB,83771,240586,relative,next to the truck
+refcoco+-testB,refcoco+,testB,34384,443093,relative,brown closest to us
+refcoco+-testB,refcoco+,testB,102668,160503,relative,pice of sauce and cheese closest to blue cup
+refcoco+-testB,refcoco+,testB,124132,71221,relative,bananna next to gray stuff
+refcoco+-testB,refcoco+,testB,57484,345835,absolute,cow in back left e f t corner
+refcoco+-testB,refcoco+,testB,108602,135338,relative,umbrella almost 10 o clock closest to us
+refcoco+-testB,refcoco+,testB,14511,522856,relative,part of food near 12 o clock
+refcoco+-testB,refcoco+,testB,89477,217043,relative,big huge fat taking up whole area near us vase
+refcoco+-testB,refcoco+,testB,63601,323475,relative,orange between apple and banana
+refcoco+-testB,refcoco+,testB,39210,422969,relative,chair between window and legs
+refcoco+-testB,refcoco+,testB,2037,573825,relative,table under plate
+refcoco+-testB,refcoco+,testB,89790,215701,relative,sandwich below fork tines
+refcoco+-testB,refcoco+,testB,43770,403730,relative,elephant walking towards us next to baby
+refcoco+-testB,refcoco+,testB,110563,127214,relative,elephant next to fully visible elephant
+refcoco+-testB,refcoco+,testB,42514,409166,relative,cake behind other cake
+refcoco+-testB,refcoco+,testB,8366,548704,absolute,upper most of those in a row
+refcoco+-testB,refcoco+,testB,137558,16496,relative,red bike next to white bike
+refcoco+-testB,refcoco+,testB,125850,63485,relative,sandwich between egg sandwiches
+refcoco+-testB,refcoco+,testB,100376,170712,relative,red chair behind corner
+refcoco+-testB,refcoco+,testB,93552,200181,relative,pizza near knife
+refcoco+-testB,refcoco+,testB,95452,191754,relative,in between bus click on it
+refcoco+-testB,refcoco+,testB,47523,388807,relative,bear in white behind bear in pink
+refcoco+-testB,refcoco+,testB,37105,430759,relative,black object near purple flower
+refcoco+-testB,refcoco+,testB,799,578734,relative,limes near edge beneath half cut lime
+refcoco+-testB,refcoco+,testB,13944,525555,relative,chairs under umb
+refcoco+-testB,refcoco+,testB,137658,16089,relative,half of sandwhich behind half
+refcoco+-testB,refcoco+,testB,71802,290265,relative,horse closest to us
+refcoco+-testB,refcoco+,testB,462,580238,relative,bench near man
+refcoco+-testB,refcoco+,testB,140710,4032,relative,bus under word description that looks like its sticking out more
+refcoco+-testB,refcoco+,testB,38647,425052,absolute,middle giraffe
+refcoco+-testB,refcoco+,testB,57625,345207,ordinal,white car and dude last one you were 1 pixel off so close
+refcoco+-testB,refcoco+,testB,78759,261283,relative,sandwich closest to fork
+refcoco+-testB,refcoco+,testB,25251,480014,relative,motorcycle closest to car
+refcoco+-testB,refcoco+,testB,47919,387202,relative,hotdog near gold fish
+refcoco+-testB,refcoco+,testB,103067,158362,relative,yellow umbrella over sunflowers closest to camera
+refcoco+-testB,refcoco+,testB,133056,35529,relative,suitcase behind small suitcase
+refcoco+-testB,refcoco+,testB,135195,26800,relative,brown bear beside another brown bear at the end
+refcoco+-testB,refcoco+,testB,66087,313786,absolute,all the windows middle way
+refcoco+-testB,refcoco+,testB,41206,414607,relative,under cat
+refcoco+-testB,refcoco+,testB,73691,282930,relative,brocolli closest to camera with stem facing down toward the plate
+refcoco+-testB,refcoco+,testB,130191,47001,relative,portion of pizza closest to us next to the olives
+refcoco+-testB,refcoco+,testB,96340,187566,absolute,middle hot dog
+refcoco+-testB,refcoco+,testB,104566,152079,relative,bear near ball
+refcoco+-testB,refcoco+,testB,68352,305546,relative,cat on 3pm side above other cat there
+refcoco+-testB,refcoco+,testB,46589,392394,relative,zebra closest to us looking directly at us
+refcoco+-testB,refcoco+,testB,108600,135338,relative,umbrella closest to the camera not with the tree
+refcoco+-testB,refcoco+,testB,137156,18276,relative,blurry sandwich not closest to you
+refcoco+-testB,refcoco+,testB,13953,525459,relative,donut between 9 and 12 o clock
+refcoco+-testB,refcoco+,testB,8357,548772,relative,area below the y part of the plate
+refcoco+-testB,refcoco+,testB,47654,388031,relative,botlle thats next to main bottle lighter color
+refcoco+-testB,refcoco+,testB,49379,381128,relative,boat closest to man
+refcoco+-testB,refcoco+,testB,66645,312154,relative,giraffe behind
+refcoco+-testB,refcoco+,testB,124611,68866,absolute,lower rightiest suitcase
+refcoco+-testB,refcoco+,testB,93391,200971,relative,frige behind the man
+refcoco+-testB,refcoco+,testB,88955,219229,relative,sheep hiding behind wall
+refcoco+-testB,refcoco+,testB,7494,551994,relative,ferns in absolute corner near letter a
+refcoco+-testB,refcoco+,testB,99022,176810,relative,dark area closest to us
+refcoco+-testB,refcoco+,testB,8340,548875,relative,in between medium elephant looking at us
+refcoco+-testB,refcoco+,testB,44669,400124,relative,slice of blood orange closest to carrots
+refcoco+-testB,refcoco+,testB,56230,350819,relative,bench under outstretched arm
+refcoco+-testB,refcoco+,testB,116621,101548,relative,thin white towel under black jacket
+refcoco+-testB,refcoco+,testB,139422,9353,relative,black bike behind the blue one
+refcoco+-testB,refcoco+,testB,74654,278816,relative,bed under off lamp
+refcoco+-testB,refcoco+,testB,13982,525342,relative,between green apples
+refcoco+-testB,refcoco+,testB,11553,535399,relative,bottle and sticker behind the bear face bottle
+refcoco+-testB,refcoco+,testB,139035,10881,relative,empty table closest to camera
+refcoco+-testB,refcoco+,testB,8405,548559,relative,yellow train closest to viewer
+refcoco+-testB,refcoco+,testB,56231,350819,relative,bench below the mans hand
+refcoco+-testB,refcoco+,testB,90045,214875,relative,meter closest to dog
+refcoco+-testB,refcoco+,testB,111768,122436,absolute,half on left
+refcoco+-testB,refcoco+,testB,83752,240662,relative,coffee closest to camera
+refcoco+-testB,refcoco+,testB,94186,197407,relative,mayo below empty spot
+refcoco+-testB,refcoco+,testB,115616,105620,relative,chip standing up nearest to jam
+refcoco+-testB,refcoco+,testB,66848,311616,relative,chair red and blue next to straw
+refcoco+-testB,refcoco+,testB,28675,465200,relative,the hot dog beside the slaw
+refcoco+-testB,refcoco+,testB,20750,498007,relative,black bag next to white floor and white bag
+refcoco+-testB,refcoco+,testB,104561,152079,relative,black next to abby
+refcoco+-testB,refcoco+,testB,89833,215563,relative,meter closest to bike seat
+refcoco+-testB,refcoco+,testB,34681,441972,relative,the horse near the edge
+refcoco+-testB,refcoco+,testB,66531,312454,relative,zebra closest to white tent
+refcoco+-testB,refcoco+,testB,46853,391733,relative,the area inside fridge by eggs
+refcoco+-testB,refcoco+,testB,16542,515252,relative,bus next to horse
+refcoco+-testB,refcoco+,testB,95872,189957,relative,cup closest to camera
+refcoco+-testB,refcoco+,testB,86787,227554,relative,black bag under white bag
+refcoco+-testB,refcoco+,testB,73693,282930,ordinal,broccoli cut in half fourth piece
+refcoco+-testB,refcoco+,testB,115600,105660,absolute,giraffe with lower head
+refcoco+-testB,refcoco+,testB,113982,113244,relative,cake above ugly cake
+refcoco+-testB,refcoco+,testB,107312,140320,relative,sofa near window
+refcoco+-testB,refcoco+,testB,70210,297527,relative,hot dog closest to camera not the bun
+refcoco+-testB,refcoco+,testB,1915,574299,relative,cop bike closest to suv
+refcoco+-testB,refcoco+,testB,95873,189957,relative,tumbler next to hidden pink
+refcoco+-testB,refcoco+,testB,46920,391332,relative,screen behind lowest number
+refcoco+-testB,refcoco+,testB,134801,28069,relative,giraffe near more green scenery
+refcoco+-testB,refcoco+,testB,70688,296009,relative,vase behind closest one
+refcoco+-testB,refcoco+,testB,55620,353284,relative,the animal with his face looking behind
+refcoco+-testB,refcoco+,testB,132316,38558,relative,car nearest to us
+refcoco+-testB,refcoco+,testB,62495,327198,relative,the half of keyboard near the mouse
+refcoco+-testB,refcoco+,testB,128966,51835,relative,elephant behind people
+refcoco+-testB,refcoco+,testB,114735,109777,relative,dark cycle closest to us
+refcoco+-testB,refcoco+,testB,7771,550993,absolute,books with brightly colored lower bindings
+refcoco+-testB,refcoco+,testB,59333,338120,relative,boat least visible near to camera
+refcoco+-testB,refcoco+,testB,11406,536039,relative,sandwich half under other one
+refcoco+-testB,refcoco+,testB,66810,311709,relative,cow with two legs under face
+refcoco+-testB,refcoco+,testB,55510,353997,relative,green part of bananas below the outlet
+refcoco+-testB,refcoco+,testB,47656,388031,relative,bottle 3 in shade starting with number 1 closest to us
+refcoco+-testB,refcoco+,testB,25105,480729,relative,small doughnut near partially eaten doughnut
+refcoco+-testB,refcoco+,testB,56771,348639,relative,train next to people
+refcoco+-testB,refcoco+,testB,99020,176810,relative,inside of car door nearest you
+refcoco+-testB,refcoco+,testB,22230,492155,relative,sheep behind ears
+refcoco+-testB,refcoco+,testB,39208,422969,relative,chair near fireplace
+refcoco+-testB,refcoco+,testB,68345,305546,relative,chair under single cat
+refcoco+-testB,refcoco+,testB,84570,237515,relative,the chair the cat is under
+refcoco+-testB,refcoco+,testB,25254,480014,relative,bike next to bud light glass
+refcoco+-testB,refcoco+,testB,114012,113123,absolute,left green suitcase
+refcoco+-testB,refcoco+,testB,2616,571694,absolute,all the way to the left
+refcoco+-testB,refcoco+,testB,140366,5434,relative,plan in white pot behind the dog
+refcoco+-testB,refcoco+,testB,116623,101548,relative,bedsheet section under the red purse
+refcoco+-testB,refcoco+,testB,7311,552549,relative,food nearest to us
+refcoco+-testB,refcoco+,testB,84572,237515,relative,chair above cat
+refcoco+-testB,refcoco+,testB,44673,400124,relative,three orange slices closest to the pickle
+refcoco+-testB,refcoco+,testB,73064,285529,relative,apple peel full ring next to blade
+refcoco+-testB,refcoco+,testB,13983,525342,relative,closer red apple in between green apples
+refcoco+-testB,refcoco+,testB,67477,309087,ordinal,third bottle in
+refcoco+-testB,refcoco+,testB,44988,398924,relative,sanwich closest to screen
+refcoco+-testB,refcoco+,testB,95464,191667,relative,under table above cat
+refcoco+-testB,refcoco+,testB,19640,502553,relative,bed under person
+refcoco+-testB,refcoco+,testB,46709,392145,relative,white chair closest to us
+refcocog-val,refcocog,val,52785,72396,relative,the speaker behind the laptop
+refcocog-val,refcocog,val,15998,364169,relative,a person wearing jeans and a sweater standing near a child
+refcocog-val,refcocog,val,104456,135694,ordinal,the pizza to the far left
+refcocog-val,refcocog,val,33549,533050,ordinal,the second bird from the front
+refcocog-val,refcocog,val,689,404905,ordinal,a dark table in the far left hand background
+refcocog-val,refcocog,val,6147,443410,absolute,middle - aged dark brown or black hair woman with read dress and glasses
+refcocog-val,refcocog,val,55571,258538,absolute,white bungalow top with wooden chairs in it
+refcocog-val,refcocog,val,52547,513811,absolute,the bigger pizza on the right
+refcocog-val,refcocog,val,97023,501177,absolute,man on left with low cut hair
+refcocog-val,refcocog,val,73695,524227,relative,a sofa behind an eating boy
+refcocog-val,refcocog,val,86438,181393,relative,this is a zebra in front of another one
+refcocog-val,refcocog,val,17348,340535,relative,a man wearing a striped shirt and glasses sitting at a table next to a female
+refcocog-val,refcocog,val,77239,495609,absolute,the elephant on the right is ahead of the other one
+refcocog-val,refcocog,val,21033,339579,relative,the sandwich standing next to the man ' s thumb
+refcocog-val,refcocog,val,3116,213005,relative,a small lamb lying closest to the adult
+refcocog-val,refcocog,val,91314,208243,relative,a black motorcycle between the car and the silver motorcycle
+refcocog-val,refcocog,val,37472,549499,relative,a grey jet in front of another jet
+refcocog-val,refcocog,val,76700,464605,absolute,the skier ' s left ski
+refcocog-val,refcocog,val,68118,131277,relative,a man holding a remote standing next to a woman
+refcocog-val,refcocog,val,96639,37122,absolute,the bird on the right
+refcocog-val,refcocog,val,14889,200010,absolute,chair with the white cushion on the left
+refcocog-val,refcocog,val,52027,532711,relative,a person off the screen in a white shirt next to a pizza
+refcocog-val,refcocog,val,103342,490887,relative,the back wheel of a bicycle that is next to a blue bicycle
+refcocog-val,refcocog,val,41531,485014,absolute,a women wearing black dress holding a phone in the right hand
+refcocog-val,refcocog,val,30309,171581,relative,a guy in a red shirt and jeans on top of a brown horse
+refcocog-val,refcocog,val,73873,562100,absolute,apples to the right side of the bananas
+refcocog-val,refcocog,val,13680,335376,absolute,the two slices of pizza to the right
+refcocog-val,refcocog,val,89381,433435,absolute,the elephant which is in the centre of the picture
+refcocog-val,refcocog,val,43513,238630,relative,the bed closest to the viewer
+refcocog-val,refcocog,val,94121,189836,relative,a brown cow standing behind the fence
+refcocog-val,refcocog,val,32147,111000,absolute,a person in the middle wearing a pure white t - shirt
+refcocog-val,refcocog,val,97981,154257,absolute,the horse on the right in the right hand picture
+refcocog-val,refcocog,val,8530,316557,ordinal,the person standing second from left
+refcocog-val,refcocog,val,35706,348315,relative,"a zebra standing in front of another , with his tail blowing in the wind"
+refcocog-val,refcocog,val,94517,19874,relative,black car that is behind the green car
+refcocog-val,refcocog,val,38116,233746,relative,2 pieces of broccoli closest to the left side of the plate
+refcocog-val,refcocog,val,57992,418989,relative,the back of a giraffe standing behind another giraffe
+refcocog-val,refcocog,val,83023,32105,absolute,a black suitcase touching a blue and black bag with a green hat on top
+refcocog-val,refcocog,val,14376,38552,relative,lamb in a meadow grazing next to two other lambs
+refcocog-val,refcocog,val,62133,551244,relative,a glass of juice is placed on the table near pizza
+refcocog-val,refcocog,val,94672,408266,relative,the table which is behind the boy
+refcocog-val,refcocog,val,4718,330716,relative,the floral vase in the back left of the picture
+refcocog-val,refcocog,val,78430,240500,relative,an elderly man standing beside a park bench
+refcocog-val,refcocog,val,92406,66518,absolute,the left half of the sandwhich
+refcocog-val,refcocog,val,103284,451842,relative,a person on a tennis court near green wall
+refcocog-val,refcocog,val,99988,124694,absolute,the sheep on the right
+refcocog-val,refcocog,val,4717,330716,relative,a floral vase to the left of a larger vase
+refcocog-val,refcocog,val,55703,537337,relative,a book holding a charging mobile near the cat
+refcocog-val,refcocog,val,70177,421086,relative,pizza in front of white apron
+refcocog-val,refcocog,val,45647,116040,relative,2 air force jets in between the outer jets
+refcocog-val,refcocog,val,95526,344073,absolute,the computer on the back left
+refcocog-val,refcocog,val,23574,238187,absolute,the top of the banana on the apple
+refcocog-val,refcocog,val,47564,140210,relative,cut out log closest to camera
+refcocog-val,refcocog,val,37118,174749,relative,a man wearing a black shirt and black watch standing at the back left of a commercial kitchen
+refcocog-val,refcocog,val,39800,347972,relative,a green and orange traincar standing to the left of the fully visible traincar
+refcocog-val,refcocog,val,89019,445628,relative,black bird sitting on top of a piece of wood looking off the screen
+refcocog-val,refcocog,val,33331,80590,absolute,the clear glass in the middle
+refcocog-val,refcocog,val,48256,187939,relative,this is the black laptop next to a white laptop
+refcocog-val,refcocog,val,81283,363190,relative,the chair in between two other chairs at the counter
+refcocog-val,refcocog,val,83287,277188,absolute,"the center ambulance of three , white with yellow stripes"
+refcocog-val,refcocog,val,48860,287140,relative,"a silver , black , and red motor bike parked next to other motor bikes"
+refcocog-val,refcocog,val,101680,182406,relative,blue and black backpack in front of a man on the phone
+refcocog-val,refcocog,val,86941,18093,relative,the inside of an oven
+refcocog-val,refcocog,val,86111,334600,relative,a open red umbrella with a person laying on a towel in front of it
+refcocog-val,refcocog,val,98835,338242,relative,bench closest to camera
+refcocog-val,refcocog,val,39288,220037,relative,a section of the black seating that is behind the woman in a dark patterned top
+refcocog-val,refcocog,val,67313,40433,absolute,the bigger elephant on the right
+refcocog-val,refcocog,val,86163,100812,absolute,the white chair on the left
+refcocog-val,refcocog,val,35630,468117,relative,two slices of pizza sit next to a slice that has the tip cut off
+refcocog-val,refcocog,val,98990,98038,relative,a silver four door car is closely behind a large truck
+refcocog-val,refcocog,val,52607,27149,relative,person closest to front
+refcocog-val,refcocog,val,93034,223023,relative,a bidet next to a toilet
+refcocog-val,refcocog,val,91253,238187,absolute,a small banana piece on table towards left side of the image
+refcocog-val,refcocog,val,43930,8300,absolute,the tallest giraffe on the left
+refcocog-val,refcocog,val,89747,429059,relative,yellow fabric on a shelf behind a man
+refcocog-val,refcocog,val,42484,564271,absolute,a black colored fridge which is kept at the left corner of the room
+refcocog-val,refcocog,val,3911,41730,relative,a container of various foods sitting on a table next to other foods
+refcocog-val,refcocog,val,80223,559700,relative,a baby elephant between a sleeping elephant and a standing large elephant
+refcocog-val,refcocog,val,89075,538108,relative,a flower pot bottle near by the keyboard and mug
+refcocog-val,refcocog,val,15344,443410,absolute,woman in middle
+refcocog-val,refcocog,val,43458,235582,relative,the wine glass in front of the picture
+refcocog-val,refcocog,val,36969,242090,relative,a man in a striped shirt is standing oppsite and between two men
+refcocog-val,refcocog,val,25799,571658,absolute,a school bus that is travelling in the middle of a grey car and another bus
+refcocog-val,refcocog,val,1644,538196,relative,a tv underneath the clocl
+refcocog-val,refcocog,val,45576,234516,relative,"a truck right beneath the "" glass "" sign"
+refcocog-val,refcocog,val,18921,109654,relative,a stone bench that doesnt have an animal in front of it
+refcocog-val,refcocog,val,23140,347596,absolute,a surfboard being carried by a man walking right
+refcocog-val,refcocog,val,7220,524966,absolute,it is a young black male wearing black rimmed glasses with his right foot on a soccer ball
+refcocog-val,refcocog,val,21037,131449,absolute,the bus on the right
+refcocog-val,refcocog,val,86112,334600,absolute,the top of a red umbrella on a beach
+refcocog-val,refcocog,val,27360,301943,relative,a puppy that is sitting in front of another puppy
+refcocog-val,refcocog,val,49237,56616,absolute,a skier on the top portion of the card
+refcocog-val,refcocog,val,57274,36574,relative,the wooden chair closest to the table
+refcocog-val,refcocog,val,6905,199485,relative,an elephant between two other elephants
+refcocog-val,refcocog,val,86610,281464,relative,a spoon in front of a cup which has black cream in it
+refcocog-val,refcocog,val,97419,234699,absolute,a powdered blackberry donut with real blackberries on top
+refcocog-val,refcocog,val,89868,90310,absolute,the bear cub on the left
+refcocog-val,refcocog,val,100616,523484,relative,a simple wooden chair in front of a cat
+refcocog-val,refcocog,val,21999,220037,relative,the section of black bench back behind the woman in glasses
+refcocog-val,refcocog,val,48388,11426,relative,a black motorcycle on green grass near a sign that reads 141 parked near other vehicles
+refcocog-val,refcocog,val,77876,348935,absolute,small giraffe on left
+refcocog-val,refcocog,val,41711,130163,relative,brown chair on far right of picture
+refcocog-val,refcocog,val,22609,467760,relative,zebra with its head behind the other zebra
+refcocog-val,refcocog,val,72904,217978,relative,spaniel closest to patio
+refcocog-val,refcocog,val,27141,517985,absolute,the green vegetable in the left
+refcocog-val,refcocog,val,81503,33581,relative,the spoon to the left of the cup
+refcocog-val,refcocog,val,70082,334080,relative,a giraffe to the right of another
+refcocog-val,refcocog,val,75801,62759,absolute,the skis that the right hand side person is using
+refcocog-val,refcocog,val,87767,577206,absolute,the girl in a pink top
+refcocog-val,refcocog,val,78343,517123,absolute,the white sheep on the right
+refcocog-val,refcocog,val,104010,346026,ordinal,the second bench in the right
+refcocog-val,refcocog,val,46070,50601,relative,a black animal right next to a fencepost
+refcocog-val,refcocog,val,1020,551244,relative,a glass of flatware sits next to a fresh pizza
+refcocog-val,refcocog,val,21873,102144,absolute,the bear furthest to the right
+refcocog-val,refcocog,val,45099,74201,absolute,glass bowl right top corner
+refcocog-val,refcocog,val,64802,111040,relative,a multi - colored cat sleeping next to a black cat
+refcocog-val,refcocog,val,44324,306837,relative,a zebra that is eating while standing to the right of another zebra
+refcocog-val,refcocog,val,28874,137173,relative,a horse that is behind the other horse
+refcocog-val,refcocog,val,18565,66518,relative,a skewered half sandwich with its other half between it and a glass of red wine
+refcocog-val,refcocog,val,2843,569037,relative,the clear glass cup next to the short white cup
+refcocog-val,refcocog,val,18566,66518,relative,half of a sandwich to the right of another half
+refcocog-val,refcocog,val,32123,550308,absolute,the top piece of bread for the sandwich furthest to the right
+refcocog-val,refcocog,val,85503,8856,relative,person in dark brown sweater behind blonde
+refcocog-val,refcocog,val,93035,223023,relative,a bidet beside a toilet
+refcocog-val,refcocog,val,85942,209356,absolute,"the sandwich on the left , that ' s partially bent apart"
+refcocog-val,refcocog,val,93375,568840,relative,the coffee cup closest to the chocolate glazed donut with the spiderweb design
+refcocog-val,refcocog,val,10881,141207,relative,an orange bus in between two other buses
+refcocog-val,refcocog,val,44981,210187,absolute,the table to the top left with the ketchup bottle on it
+refcocog-val,refcocog,val,12608,475980,relative,overstuffed leather tan sofa against the wall with the american flag on it
+refcocog-val,refcocog,val,19767,210187,relative,a fine wooden table in front of a girl
+refcocog-val,refcocog,val,9485,517095,absolute,a horse is in right side of the driving person
+refcocog-val,refcocog,val,96731,344073,ordinal,the top and rightmost of three open laptops
+refcocog-val,refcocog,val,270,96586,absolute,giraffe in the middle which is not eating leaves
+refcocog-val,refcocog,val,83452,213419,absolute,the boat on the right with the person in it
+refcocog-val,refcocog,val,11734,213652,absolute,the left half of a club sandwich
+refcocog-val,refcocog,val,54882,413297,relative,one zebra closest to the camera
+refcocog-val,refcocog,val,31353,534155,relative,"body of the huge silver plane , behind the red and blue"
+refcocog-val,refcocog,val,4420,504744,relative,fruit underneath banana in the basket
+refcocog-val,refcocog,val,87637,395013,absolute,a police officer driving a motorcycle on the right side of the road
+refcocog-val,refcocog,val,33352,78274,relative,"a futon in front of a tv , right next to a glass door"
+refcocog-val,refcocog,val,101461,192891,relative,the broccoli under the other broccoli
+refcocog-val,refcocog,val,39599,46592,relative,the dog closest to the man
+refcocog-val,refcocog,val,103264,311706,relative,"a man with longer hair past his ears , standing to the right of another man"
+refcocog-val,refcocog,val,60630,142431,absolute,cracked clay in a gentleman ' s left hand
+refcocog-val,refcocog,val,78966,332385,relative,a zebra standing in between two zebras
+refcocog-val,refcocog,val,43481,510027,relative,half of an egg salad sandwich with the other half below it
+refcocog-val,refcocog,val,16269,364803,absolute,two orange carrots in the center of some other vegetables
+refcocog-val,refcocog,val,40455,153814,relative,a pizza in front of a woman in a black tank top
+refcocog-val,refcocog,val,80351,244836,absolute,left plate
+refcocog-val,refcocog,val,56155,527925,relative,blue backpack near the black cat
+refcocog-val,refcocog,val,27233,438663,relative,a yellow color truk parked near white car
+refcocog-val,refcocog,val,73614,291493,relative,the shaded area to the bottom left of the plate
+refcocog-val,refcocog,val,44636,204339,relative,black chair that is to the left of the tv
+refcocog-val,refcocog,val,22610,467760,absolute,a zebra that is on the left and is not completely visible
+refcocog-val,refcocog,val,59069,356916,relative,the white table the man is standing next to
+refcocog-val,refcocog,val,89465,115505,relative,wrapped flowers with woman in pink top directly behind
+refcocog-val,refcocog,val,14893,70380,relative,an empty glass on the table on the right side behind a white frosted cake
+refcocog-val,refcocog,val,29410,338819,absolute,ram on left butting other ram
+refcocog-val,refcocog,val,41358,343158,absolute,the tire of a partially visible bike on the right in the right hand picture
+refcocog-val,refcocog,val,52775,28988,relative,a cow standing next to a tub
+refcocog-val,refcocog,val,42911,444346,absolute,giraffe looking to the left side
+refcocog-val,refcocog,val,77410,36546,relative,a zebra under an alcove
+refcocog-val,refcocog,val,53748,154257,relative,the horse on the left closest to the water
+refcocog-val,refcocog,val,69876,171484,ordinal,the giraffe on the far right
+refcocog-val,refcocog,val,271,96586,absolute,the giraffe in the middle
+refcocog-val,refcocog,val,56020,122259,absolute,man wearing a brown striped sweater sitting on the right laughing
+refcocog-val,refcocog,val,104457,135694,absolute,the pizza that has olives on it on the left burner
+refcocog-val,refcocog,val,2187,1261,relative,a plate with fruit on it behind two other dishes
+refcocog-val,refcocog,val,57999,331419,relative,the poodle behind the the other dog next to the dark brown dog
+refcocog-val,refcocog,val,57526,174700,relative,a grey cat on a red suitcase between two black cats
+refcocog-val,refcocog,val,36874,43655,relative,a cat on the left side sitting next to another cat
+refcocog-val,refcocog,val,14809,578369,absolute,diner by himself on the right side of the table
+refcocog-val,refcocog,val,28364,454144,relative,a man with blue full sleeves and hand inside pocket
+refcocog-val,refcocog,val,66975,48707,relative,a tea cup with blue pattern on saucer next to a bowl full of edibles
+refcocog-val,refcocog,val,15243,492638,absolute,large man in white and gold sweater on the right
+refcocog-val,refcocog,val,87073,237853,relative,a white computer keyboard in front of a stuffed monkey
+refcocog-val,refcocog,val,52165,29962,relative,the umbrella closest to the camera
+refcocog-val,refcocog,val,73820,333842,relative,the monitor with mario in front of it
+refcocog-val,refcocog,val,87127,111000,relative,man with both arms high above his head
+refcocog-val,refcocog,val,90241,558824,relative,lady with curly hair in ponyail under umbrella and looking to her left
+refcocog-val,refcocog,val,23966,230570,relative,a part of a sandwich that is next to the other half thats been eaten on
+refcocog-val,refcocog,val,53199,222676,relative,a man between other two holding a badminton racket on his chest
+refcocog-val,refcocog,val,62593,205202,relative,an empty brown wooden chair pushed up under a table next to three kids
+refcocog-val,refcocog,val,74051,155549,relative,a brown sofa in front of the television beside the wall
+refcocog-val,refcocog,val,34228,259514,relative,an open black hp laptop in front of a woman wearing a grey t - shirt
+refcocog-val,refcocog,val,2494,456658,absolute,the bigger laptop on the left
+refcocog-val,refcocog,val,61462,234819,relative,a red honda motorcycle on the grass in front of a couple of motorcycles and a few cars
+refcocog-val,refcocog,val,41055,1407,relative,the man to the far left of the guy in the wheelchair
+refcocog-val,refcocog,val,87636,395013,relative,a police motorcycle to the left of the other motorcycle
+refcocog-val,refcocog,val,55702,537337,relative,the book under th phone
+refcocog-val,refcocog,val,29701,212635,absolute,brown chair left side
+refcocog-val,refcocog,val,77241,101140,relative,the yellow truck behind the truck loaded with bags
+refcocog-val,refcocog,val,10882,141207,absolute,the bus in the middle
+refcocog-val,refcocog,val,32410,566319,absolute,the left pot in the right hand picture
+refcocog-val,refcocog,val,46982,130163,relative,brown leather chair with a coffee table in front of it
+refcocog-val,refcocog,val,33066,219943,relative,half of a sandwich laying between fries and a pickle
+refcocog-val,refcocog,val,103718,198785,relative,a pretty woman with silver hoop earings sitting on a motorcycle between her two friends
+refcocog-val,refcocog,val,85371,151729,relative,the bench next to the one the kids are sitting on
+refcocog-val,refcocog,val,16645,125658,relative,a two decker red bus is parked between two other buses
+refcocog-val,refcocog,val,235,416948,relative,the front most cow to the right of other cows
+refcocog-test,refcocog,test,18453,44298,absolute,the person with the red sweatshirt to the right
+refcocog-test,refcocog,test,91026,488404,absolute,the pastry in the right hand
+refcocog-test,refcocog,test,94693,214563,relative,the chair behind pink computer in the right hand picture
+refcocog-test,refcocog,test,72552,22223,relative,cow closest to the camera
+refcocog-test,refcocog,test,98536,528970,absolute,a green plastic vase on the left holding a bunch of purple and white flowers
+refcocog-test,refcocog,test,93047,347976,relative,a black bike in between two other bikes
+refcocog-test,refcocog,test,9440,359865,ordinal,a half of a sandwich on the far right side of a blue plate
+refcocog-test,refcocog,test,936,360759,relative,a chair nearest to some donuts
+refcocog-test,refcocog,test,32267,79456,absolute,a girl with blonde hair wearing white top
+refcocog-test,refcocog,test,22907,502838,relative,black leather couch behind child
+refcocog-test,refcocog,test,75172,138507,ordinal,the first bottom banana in the right hand picture
+refcocog-test,refcocog,test,33222,128647,absolute,person with glasses and middle length blond hair standing with arms crossed
+refcocog-test,refcocog,test,60224,476520,absolute,a zebra standing to the right in a grassy plain
+refcocog-test,refcocog,test,33607,139612,relative,a white car in front of others
+refcocog-test,refcocog,test,62882,320454,relative,black dog sitting next to a laptop and staring at the screen
+refcocog-test,refcocog,test,18798,557746,relative,a pizza in front of the woman on the table
+refcocog-test,refcocog,test,63389,52729,absolute,the skis of the man in the middle
+refcocog-test,refcocog,test,61067,382005,absolute,a white car on the left
+refcocog-test,refcocog,test,21305,132626,relative,the motorcycles side view mirror in front of the woman with the green jacket
+refcocog-test,refcocog,test,10660,546944,relative,a wooden chair with a light - colored cushioned and positioned behind a white cat
+refcocog-test,refcocog,test,20405,471698,relative,the table behind the people talking
+refcocog-test,refcocog,test,31073,31411,relative,"giraffe standing to the left of another giraffe , interacting with the other giraffe"
+refcocog-test,refcocog,test,1340,295864,absolute,the computer on the right in the right hand picture
+refcocog-test,refcocog,test,24299,272022,absolute,the horse on the right
+refcocog-test,refcocog,test,77893,542799,absolute,the white blur in the upper right corner
+refcocog-test,refcocog,test,98448,100182,absolute,the boat furthest to the right
+refcocog-test,refcocog,test,68408,323249,relative,an oncoming public bus in front of another bus
+refcocog-test,refcocog,test,78743,307475,relative,the catcher behind the batter
+refcocog-test,refcocog,test,98620,484307,absolute,left shoe
+refcocog-test,refcocog,test,4594,25192,absolute,glass right top corner
+refcocog-test,refcocog,test,82512,302656,relative,2 giraffes behind a tree
+refcocog-test,refcocog,test,26594,507342,relative,a car to the left of another car
+refcocog-test,refcocog,test,17822,547767,absolute,the right side of a dining room table
+refcocog-test,refcocog,test,90061,345578,absolute,a woman on the right screen
+refcocog-test,refcocog,test,68322,54541,relative,wine glass between the two bottles
+refcocog-test,refcocog,test,3676,286116,relative,a woman touching a lapop wearing a white tank top under a black shirt
+refcocog-test,refcocog,test,40936,412002,relative,a woman with brown hair and a black and white outfit standing between two staircases with bearded man
+refcocog-test,refcocog,test,18666,127515,relative,a baseball catcher in front of a baseball umpire
+refcocog-test,refcocog,test,78694,543490,absolute,a pegeon at the middle of another two
+refcocog-test,refcocog,test,22766,40855,relative,"the woman sitting with her her black purse and water bottle beside her , and she is holding a blue cell phone up to her ear"
+refcocog-test,refcocog,test,8764,10471,relative,an elephant with a tusk standing between two other elephants
+refcocog-test,refcocog,test,40684,303608,absolute,bus in the middle of the crowd
+refcocog-test,refcocog,test,91992,543617,ordinal,person far left side standing striped shirt
+refcocog-test,refcocog,test,101630,367357,relative,a man sitting on the bench behind a woman
+refcocog-test,refcocog,test,39927,225210,absolute,person on surfboard bottom right screen
+refcocog-test,refcocog,test,28253,143096,relative,some pieces of apple or something next to the carrots and meat
+refcocog-test,refcocog,test,61419,226681,relative,a hot dog next to bacon
+refcocog-test,refcocog,test,12492,23539,ordinal,first skier on the left
+refcocog-test,refcocog,test,59805,170327,absolute,zebra walking to back side in the right side of the image
+refcocog-test,refcocog,test,27931,313071,relative,a little girl eating next to her mom
+refcocog-test,refcocog,test,57051,351686,relative,"an unusually straight , slightly green banana next to a more ripe banana"
+refcocog-test,refcocog,test,97223,478885,absolute,the monitor in the middle of the other two
+refcocog-test,refcocog,test,38900,498729,absolute,"the side of the mattress , not the top of it , but the side showing how thick it is"
+refcocog-test,refcocog,test,56167,244846,absolute,donut bottom left
+refcocog-test,refcocog,test,58396,93786,relative,a giraffe in between 2 other giraffes eating from a tree limb
+refcocog-test,refcocog,test,68253,561582,absolute,the cat with its eyes closed on the right
+refcocog-test,refcocog,test,33085,264324,relative,a person near a tub a kid in tub
+refcocog-test,refcocog,test,53961,48665,absolute,the orange on the top left
+refcocog-test,refcocog,test,53556,78578,relative,a man to the left of the couple
+refcocog-test,refcocog,test,80627,345842,relative,there is one wooden chair near the table
+refcocog-test,refcocog,test,4182,557746,relative,the pizza in front of the man
+refcocog-test,refcocog,test,23930,398872,relative,person walking behind bus shelter
+refcocog-test,refcocog,test,97533,93793,relative,wine glass sitting on red tablecloth next to plate of food
+refcocog-test,refcocog,test,11551,370831,relative,"a large , leafy houseplant next to a television set"
+refcocog-test,refcocog,test,95421,118724,ordinal,the second giraffe from the left
+refcocog-test,refcocog,test,14461,389681,absolute,blue plane in upper picture an is blurry
+refcocog-test,refcocog,test,49595,206731,relative,a bear in front of all of the other bears
+refcocog-test,refcocog,test,96265,28974,absolute,the middle giraffe in the right hand picture
+refcocog-test,refcocog,test,44941,46612,relative,the little brown bear is laying under the birch trees for shade
+refcocog-test,refcocog,test,7860,526301,relative,the tan / gold car that is located directly behind and slightly to the right of the parking meter . it is next to both the red car and the van
+refcocog-test,refcocog,test,80498,307190,relative,a man is sitting besides a child wearing red t shirt
+refcocog-test,refcocog,test,38970,546046,relative,a blue bus between two other buses
+refcocog-test,refcocog,test,20263,239654,relative,the cat on the right with toilet roll in front of him
+refcocog-test,refcocog,test,37368,280873,relative,a computer keyboard in between another keyboard and a laptop
+refcocog-test,refcocog,test,76048,520092,relative,the vase to the left of the 3 smaller pictures
+refcocog-test,refcocog,test,31939,365659,relative,the glass of beer to the right of the basket of bread
+refcocog-test,refcocog,test,27248,507776,absolute,the crane arm going straight up without the person in the right hand picture
+refcocog-test,refcocog,test,29350,548136,relative,a man standing to the far right of a group of men
+refcocog-test,refcocog,test,49700,303471,absolute,female asian tennis player on left side
+refcocog-test,refcocog,test,47970,345388,relative,brown suitcase next to a dog
+refcocog-test,refcocog,test,8230,171120,absolute,the small left bag in the center
+refcocog-test,refcocog,test,35749,342130,relative,a black color chair in front of laptop and monitor
+refcocog-test,refcocog,test,66157,255203,relative,the body and extended arm of the person in black and white seated behind cupcakes
+refcocog-test,refcocog,test,37574,206196,relative,a sky chefs truck behind all the others
+refcocog-test,refcocog,test,94072,46997,relative,the half of the sandwich that is on the right of the dish
+refcocog-test,refcocog,test,86855,305106,absolute,the umbrella that the woman on the right is holding
+refcocog-test,refcocog,test,20508,495460,relative,a sandwich portion to the right of another sandwich portion
+refcocog-test,refcocog,test,53907,317537,relative,the two seater chair near the mirror
+refcocog-test,refcocog,test,45250,35964,relative,a woman in a plaid shirt to the right of two other women
+refcocog-test,refcocog,test,45388,243824,absolute,man on left
+refcocog-test,refcocog,test,78721,559618,absolute,keyboard of the laptop in the left side of the image
+refcocog-test,refcocog,test,78905,345062,absolute,the pizza in the left
+refcocog-test,refcocog,test,32561,171064,absolute,the surfer on the left in the right hand picture
+refcocog-test,refcocog,test,23297,317495,absolute,the man in the right hand picture
+refcocog-test,refcocog,test,98837,534292,ordinal,the boy on the far right
+refcocog-test,refcocog,test,42025,548136,ordinal,a tennis racket held by the man who is second from the left
+refcocog-test,refcocog,test,92310,506226,relative,"an older man with glasses , standing between another man and two women , cutting a cake"
+refcocog-test,refcocog,test,48024,217461,absolute,the girl in white on the right
+refcocog-test,refcocog,test,32335,99086,absolute,the zebra in the middle of the picture
+refcocog-test,refcocog,test,36945,528418,relative,a white duck or goose with its bill tucked under its wing
+refcocog-test,refcocog,test,33969,238238,relative,a fork sitting on a pizza near us
+refcocog-test,refcocog,test,73325,317391,ordinal,giraffe on far right
+refcocog-test,refcocog,test,10920,226460,relative,"an unoccupied boat , docked right next to an occupied boat"
+refcocog-test,refcocog,test,61825,39395,relative,a zebra next to a fence
+refcocog-test,refcocog,test,82267,278816,relative,the bed that is gentleman is going through his items on . it is to the right of the other bed
+refcocog-test,refcocog,test,86353,471966,relative,a catcher with a umpire behind him and a player in front of him
+refcocog-test,refcocog,test,95805,576157,relative,baby elephant closest to large elephant
+refcocog-test,refcocog,test,68012,65685,absolute,glass stand in the left side of the image
+refcocog-test,refcocog,test,101281,559271,absolute,"an african elephant standing in the right , eating"
+refcocog-test,refcocog,test,102739,27495,relative,a light brown horse standing behind the horse whose mouth is wide opened
+refcocog-test,refcocog,test,86649,376024,absolute,the front cow in the right hand picture
+refcocog-test,refcocog,test,89319,173056,absolute,the middle sized goat
+refcocog-test,refcocog,test,32057,128385,relative,the table in front of the two men in front
+refcocog-test,refcocog,test,67132,298306,relative,a young boy who has his tennis racket held up next to two girls
+refcocog-test,refcocog,test,76840,446303,absolute,toasted bread on the bottom
+refcocog-test,refcocog,test,18187,253796,absolute,the giraffe on the right side has his head where you can see all of it
+refcocog-test,refcocog,test,7418,105666,relative,a sweet and savory dessert next to three donut balls
+refcocog-test,refcocog,test,52593,329501,relative,man closest to the signs
+refcocog-test,refcocog,test,21007,508311,absolute,a bird touching its neck with its right feet
+refcocog-test,refcocog,test,43120,362699,absolute,"girl jumping up to swing her racket , as seen on the left side of duplicate image"
+refcocog-test,refcocog,test,4561,463702,relative,the vase on the near table
+refcocog-test,refcocog,test,19479,656,relative,a car parked behind a motorcycle
+refcocog-test,refcocog,test,38035,527073,absolute,the back of a stuffed bear ' s head can be seen in the middle of two others
+refcocog-test,refcocog,test,92696,246777,absolute,the baby on the right with its eyes closed
+refcocog-test,refcocog,test,33260,280257,absolute,a zebra standing in the center
+refcocog-test,refcocog,test,61152,375568,ordinal,the red chair that is second from the left
+refcocog-test,refcocog,test,96607,37847,absolute,a wine glass in the right hand of the lady
+refcocog-test,refcocog,test,24625,37698,absolute,man in the left side with white color speaker
+refcocog-test,refcocog,test,22312,347511,ordinal,the right most horse
+refcocog-test,refcocog,test,89712,260360,relative,screen to right of other screen
+refcocog-test,refcocog,test,64133,431947,relative,large canopy in the middle of two other canopys next to a tall orange flag
+refcocog-test,refcocog,test,11708,315961,relative,a baby giraffe standing near a fence
+refcocog-test,refcocog,test,14287,388171,relative,a ship in the near distance sailing to the shore
+refcocog-test,refcocog,test,60999,502679,relative,a green bike closest to camera
+refcocog-test,refcocog,test,20006,494382,relative,a brown duck standing in water next facing the camera next to two larger ducks
+refcocog-test,refcocog,test,39256,484307,absolute,a tennis shoe on a right foot
+refcocog-test,refcocog,test,79224,35265,absolute,batter on left
+refcocog-test,refcocog,test,33883,323734,relative,corner of white bread on far left of sandwich
+refcocog-test,refcocog,test,55699,434894,relative,part of metal tongs submerged underneath the food
+refcocog-test,refcocog,test,25070,274986,absolute,a part of motorcycle on the right
+refcocog-test,refcocog,test,59216,302216,relative,the cut apples to the furthest left under the cabbage
+refcocog-test,refcocog,test,1387,303471,absolute,the woman on the right
+refcocog-test,refcocog,test,50808,226840,absolute,the middle of the three zebras
+refcocog-test,refcocog,test,55698,434894,relative,a spoon in the snacks which is exactly under the fork
+refcocog-test,refcocog,test,20589,256930,relative,cream colored vase between green vase and blue vase
+refcocog-test,refcocog,test,70114,379564,relative,a silver knife next to the bowl
+refcocog-test,refcocog,test,59473,185474,relative,bathroom sink next to flowers in vase
+refcocog-test,refcocog,test,78413,367630,absolute,the top bunk
+refcocog-test,refcocog,test,98073,502114,relative,child under pink umbrella
+refcocog-test,refcocog,test,30365,338218,relative,a empty wooden chair near by man who sleeping table
+refcocog-test,refcocog,test,26907,221889,absolute,elephant on the left not directly facing camera
+refcocog-test,refcocog,test,70368,517144,absolute,the male tennis player on the right is starting to run
+refcocog-test,refcocog,test,5853,208724,relative,"the foremost zebra , in front of the others"
+refcocog-test,refcocog,test,25330,70415,ordinal,three fourth of a pizza on a silver pan
+refcocog-test,refcocog,test,84040,485940,relative,cream colored laundry bag hanging in front of the red bag
+refcocog-test,refcocog,test,63974,130339,relative,a giraffe to the right of three other giraffes looking away from the people
+refcocog-test,refcocog,test,36702,10179,absolute,the man on the left in the right hand picture
+refcocog-test,refcocog,test,44356,375996,absolute,a black color girl in middle of two white couple
+refcocog-test,refcocog,test,61083,180220,relative,the portion of the train to the right of the sign
+refcocog-test,refcocog,test,54726,203098,relative,a slice of pizza underneath another slice
+refcocog-test,refcocog,test,82313,445462,absolute,redluggage bottom left
+refcocog-test,refcocog,test,57869,136267,ordinal,the backpack of the last skier
+refcocog-test,refcocog,test,79753,569769,absolute,the cappuccino to the lower left hand side of the fruit and the cake
+refcocog-test,refcocog,test,950,377007,relative,an imac computer beside a computer monitor
+refcocog-test,refcocog,test,53580,153909,relative,the cup of coffee near the croissant
+refcocog-test,refcocog,test,4093,545351,relative,human with a yellow jacket standing on top of skiis
+refcocog-test,refcocog,test,80789,355621,relative,a woman sitting on a sofa behind two standing people
+refcocog-test,refcocog,test,49974,185447,relative,a motorcycle with a man standing next to it
+refcocog-test,refcocog,test,42607,330671,relative,the motorcycle that is parked in front of the blue truck
+refcocog-test,refcocog,test,97503,59079,absolute,the baby bear to the left
+refcocog-test,refcocog,test,5224,127657,relative,empty blue cot under a white tenet
+refcocog-test,refcocog,test,102555,152501,ordinal,the man on the far right
+refcocog-test,refcocog,test,84681,372121,relative,the boat that is directly behind the table
+refcocog-test,refcocog,test,39807,225124,relative,the girl in the blue shirt behind the rail
+refcocog-test,refcocog,test,8261,551607,relative,the suitcase under the white bag
+refcocog-test,refcocog,test,60723,399208,relative,half drink in glass in middle front behind french fry and food plate
+refcocog-test,refcocog,test,82622,270844,relative,dark green coat on a chair beside a smiling man
+refcocog-test,refcocog,test,63886,510418,ordinal,the last two planes going up in the air
+refcocog-test,refcocog,test,17910,219127,absolute,gray sheep farthest on left
+refcocog-test,refcocog,test,15213,244179,relative,a pink cow on top of another cow
+refcocog-test,refcocog,test,49995,427435,relative,"a man in a black raincoat and helmet , standing to the right of his bicycle"
+refcocog-test,refcocog,test,75613,433704,absolute,the batter in the right side a 6 in his jearsy
+refcocog-test,refcocog,test,62999,269605,ordinal,man third from left
+refcocog-test,refcocog,test,64852,224692,relative,the panda closest to the women in the green jacket
+refcocog-test,refcocog,test,40518,145180,relative,a man wearing a suit standing next to the fridge
+refcocog-test,refcocog,test,44870,375294,relative,a tablet between two other tablets
+refcocog-test,refcocog,test,17709,305106,absolute,a girl singing on stage by holding an umberalla on her right shoulder
+refcocog-test,refcocog,test,84138,352651,absolute,man wit grey color dress in the right side of the image
+refcocog-test,refcocog,test,44302,366480,relative,a man with a camera standing behind another man with a camera
+refcocog-test,refcocog,test,21163,556424,relative,an orange between a green leaf and another orange
+refcocog-test,refcocog,test,36263,369557,relative,the parked silver car closest to the raised fist and shoulder of the man in a brown tee shirt
+refcocog-test,refcocog,test,26771,35571,relative,the donut to the top right of the chocolate donut
+refcocog-test,refcocog,test,48528,503500,relative,a motorcycle on the far left that is behind two older gentlemen
+refcocog-test,refcocog,test,100407,183237,absolute,woman on left
+refcocog-test,refcocog,test,66178,396014,relative,a cow that is standing to the left of a cow that is sitting down
+refcocog-test,refcocog,test,33259,280257,absolute,the zebra in the middle with its head turned very slightly to the right
+refcocog-test,refcocog,test,13689,185258,relative,a long sitting chair near by two mens standing
+refcocog-test,refcocog,test,65800,425758,relative,a black topped table with a white rag on top of it
+refcocog-test,refcocog,test,64006,426478,relative,the hotdog to the right of another hotdog and chips
+refcocog-test,refcocog,test,57348,336267,absolute,bri facing the right

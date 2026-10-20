@@ -1,0 +1,5 @@
+benchmark,method,subset,n,box gIoU,box cIoU,box Acc@0.5,n mask,mask gIoU,mask cIoU,mask Acc@0.5,routed
+refl4-val,lvft-ordrel,spatial,10202,0.6227,0.4146,0.6479,6852,0.6026,0.4980,0.6741,0.4280
+refl4-val,lvft-ordrel,absolute,3551,0.6705,0.4965,0.7021,2474,0.6578,0.5572,0.7352,0.0000
+refl4-val,lvft-ordrel,ordinal,570,0.5319,0.3682,0.5456,425,0.5293,0.3742,0.5906,0.4877
+refl4-val,lvft-ordrel,relative,6081,0.6033,0.3662,0.6259,3953,0.5759,0.4677,0.6448,0.6723

@@ -9,6 +9,9 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 | n | 6518 | 4941 | 911 | 666 | 2801 | 2133 | 401 | 267 | 3667 | 2710 | 559 | 398 |
 | sam3 | 0.613 | 0.678 | 0.476 | 0.319 | 0.624 | 0.670 | 0.553 | 0.358 | 0.603 | 0.678 | 0.435 | 0.329 |
 | rules-rel | 0.616 | 0.678 | 0.476 | 0.351 | 0.623 | 0.670 | 0.553 | 0.349 | 0.608 | 0.678 | 0.435 | 0.371 |
+| sam3sp | 0.751 | 0.802 | 0.653 | 0.508 | 0.782 | 0.819 | 0.742 | 0.539 | 0.720 | 0.785 | 0.570 | 0.483 |
+| lvft-ordrel | 0.623 | 0.678 | 0.484 | 0.412 | 0.629 | 0.670 | 0.569 | 0.386 | 0.612 | 0.678 | 0.432 | 0.420 |
+| final | 0.750 | 0.802 | 0.653 | 0.498 | 0.782 | 0.819 | 0.742 | 0.547 | 0.720 | 0.785 | 0.570 | 0.487 |
 
 ## RefCOCO+ — gIoU
 
@@ -17,6 +20,9 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 | n | 1060 | 70 | 43 | 947 | 322 | 16 | 9 | 297 | 755 | 61 | 28 | 666 |
 | sam3 | 0.278 | 0.501 | 0.308 | 0.260 | 0.299 | 0.309 | 0.387 | 0.296 | 0.292 | 0.559 | 0.236 | 0.270 |
 | rules-rel | 0.334 | 0.501 | 0.308 | 0.323 | 0.336 | 0.309 | 0.387 | 0.336 | 0.360 | 0.559 | 0.236 | 0.347 |
+| sam3sp | 0.429 | 0.590 | 0.471 | 0.416 | 0.482 | 0.567 | 0.296 | 0.483 | 0.411 | 0.699 | 0.365 | 0.386 |
+| lvft-ordrel | 0.382 | 0.501 | 0.490 | 0.369 | 0.346 | 0.309 | 0.393 | 0.347 | 0.370 | 0.559 | 0.287 | 0.357 |
+| final | 0.464 | 0.590 | 0.471 | 0.455 | 0.500 | 0.567 | 0.296 | 0.502 | 0.453 | 0.699 | 0.365 | 0.434 |
 
 ## RefCOCOg — gIoU
 
@@ -25,6 +31,9 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 | n | 1512 | 503 | 89 | 920 | 2980 | 980 | 171 | 1829 |
 | sam3 | 0.549 | 0.656 | 0.458 | 0.500 | 0.541 | 0.646 | 0.442 | 0.495 |
 | rules-rel | 0.566 | 0.656 | 0.458 | 0.528 | 0.549 | 0.645 | 0.442 | 0.508 |
+| sam3sp | 0.669 | 0.743 | 0.562 | 0.639 | 0.674 | 0.726 | 0.602 | 0.653 |
+| lvft-ordrel | 0.575 | 0.656 | 0.503 | 0.538 | 0.575 | 0.645 | 0.470 | 0.547 |
+| final | 0.663 | 0.743 | 0.562 | 0.628 | 0.673 | 0.726 | 0.602 | 0.652 |
 
 ## Ref-L4 (box gIoU, all rows) — box gIoU
 
@@ -33,6 +42,9 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 | n | 10202 | 3551 | 570 | 6081 | 24364 | 8401 | 1399 | 14564 |
 | sam3 | 0.607 | 0.671 | 0.525 | 0.578 | 0.607 | 0.662 | 0.522 | 0.584 |
 | rules-rel | 0.601 | 0.671 | 0.525 | 0.567 | 0.602 | 0.663 | 0.522 | 0.575 |
+| sam3sp | 0.679 | 0.718 | 0.639 | 0.660 | 0.674 | 0.705 | 0.610 | 0.662 |
+| lvft-ordrel | 0.623 | 0.671 | 0.532 | 0.603 | 0.622 | 0.662 | 0.503 | 0.610 |
+| final | 0.661 | 0.718 | 0.639 | 0.629 | 0.657 | 0.705 | 0.610 | 0.634 |
 
 ## Ref-L4 (mask gIoU, COCO rows) — mask gIoU
 
@@ -41,6 +53,20 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 | n | 6852 | 2474 | 425 | 3953 | 16073 | 5618 | 1054 | 9401 |
 | sam3 | 0.573 | 0.658 | 0.487 | 0.530 | 0.574 | 0.642 | 0.491 | 0.543 |
 | rules-rel | 0.567 | 0.658 | 0.487 | 0.518 | 0.569 | 0.642 | 0.491 | 0.534 |
+| sam3sp | 0.713 | 0.765 | 0.651 | 0.687 | 0.711 | 0.761 | 0.633 | 0.689 |
+| lvft-ordrel | 0.603 | 0.658 | 0.529 | 0.576 | 0.598 | 0.642 | 0.487 | 0.584 |
+| final | 0.698 | 0.765 | 0.651 | 0.661 | 0.698 | 0.761 | 0.633 | 0.668 |
+
+## Other benchmarks — gIoU
+
+| method | geosynth-dev all | geosynth-dev abs | geosynth-dev ord | geosynth-dev rel | geosynth-test all | geosynth-test abs | geosynth-test ord | geosynth-test rel | custom all | custom abs | custom ord | custom rel |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| n | 3000 | 1000 | 1000 | 1000 | 3000 | 1000 | 1000 | 1000 | 211 | 70 | 61 | 80 |
+| sam3 | 0.548 | 0.672 | 0.531 | 0.439 | 0.554 | 0.684 | 0.535 | 0.443 | 0.467 | 0.536 | 0.517 | 0.368 |
+| rules-rel | 0.613 | 0.672 | 0.531 | 0.636 | 0.615 | 0.684 | 0.535 | 0.626 | 0.483 | 0.536 | 0.517 | 0.410 |
+| sam3sp | 0.621 | 0.686 | 0.577 | 0.599 | 0.628 | 0.689 | 0.614 | 0.582 | 0.487 | 0.534 | 0.463 | 0.463 |
+| lvft-ordrel | 0.589 | 0.672 | 0.525 | 0.570 | 0.608 | 0.684 | 0.560 | 0.581 | 0.422 | 0.536 | 0.362 | 0.368 |
+| final | 0.632 | 0.686 | 0.577 | 0.632 | 0.647 | 0.688 | 0.614 | 0.638 | 0.485 | 0.534 | 0.463 | 0.458 |
 
 ## A1b — ordinal + relative, union of all 8 RefCOCO/+/g splits (target: Δ ≥ +0.05)
 
@@ -48,12 +74,18 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 |---|---:|---:|---:|
 | sam3 | 8201 | 0.409 | +0.000 |
 | rules-rel | 8201 | 0.435 | +0.025 |
+| sam3sp | 8201 | 0.567 | +0.158 |
+| lvft-ordrel | 8201 | 0.463 | +0.054 |
+| final | 8201 | 0.574 | +0.165 |
 
 ## Latency (SPEC S2) — single stream, warm, 1 Tesla V100-PCIE-32GB, sample `data/latency_sample.csv`
 
 Per-stage means include zeros for expressions that skip a stage (e.g. `rules` on non-routed expressions); stage boundaries are CUDA-synchronized. Raw numbers: `results/official/latency_<method>.json`.
 
-| method | n | median (ms) | mean (ms) | p90 (ms) | load mean (ms) | parse mean (ms) | encode mean (ms) | ground mean (ms) | rules mean (ms) | postprocess mean (ms) | output mean (ms) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| sam3 | 300 | 203.9 | 203.8 | 205.2 | 3.0 | — | 135.7 | 64.5 | — | 0.3 | 0.1 |
-| rules-rel | 300 | 263.3 | 258.5 | 328.9 | 2.7 | 0.0 | 135.7 | 118.3 | 1.1 | 0.3 | 0.1 |
+| method | n | median (ms) | mean (ms) | p90 (ms) | load mean (ms) | parse mean (ms) | encode mean (ms) | ground mean (ms) | rules mean (ms) | render mean (ms) | rerank mean (ms) | postprocess mean (ms) | output mean (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| sam3 | 300 | 203.9 | 203.8 | 205.2 | 3.0 | — | 135.7 | 64.5 | — | — | — | 0.3 | 0.1 |
+| rules-rel | 300 | 263.3 | 258.5 | 328.9 | 2.7 | 0.0 | 135.7 | 118.3 | 1.1 | — | — | 0.3 | 0.1 |
+| sam3sp | 300 | 210.9 | 211.0 | 212.3 | 2.7 | — | 135.7 | 71.9 | — | — | — | 0.3 | 0.1 |
+| lvft-ordrel | 300 | 325.9 | 418.2 | 734.8 | 3.9 | 0.1 | 136.0 | 84.5 | — | 23.9 | 168.3 | 1.1 | 0.2 |
+| final | 300 | 212.3 | 250.0 | 347.7 | 2.7 | 0.0 | 135.7 | 94.7 | 16.3 | — | — | 0.3 | 0.1 |

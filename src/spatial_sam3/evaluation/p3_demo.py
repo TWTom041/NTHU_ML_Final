@@ -37,7 +37,7 @@ OUT_DIR = RESULTS_DIR / "official/p3_demo"
 DEMO_MAX_SIDE = 320
 GALLERY_CASES = 8
 GALLERY_TILE = 220
-METHODS = ("sam3", "rules", "rules-rel")
+METHODS = ("sam3", "rules", "rules-rel", "sam3sp", "lvft-ordrel", "final")
 
 
 def find_cases(coco: COCO) -> list[dict]:
