@@ -22,7 +22,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from spatial_sam3.experiments.lv_candidates import OUT_DIR as LV_DIR
+from spatial_sam3.experiments.lv_candidates import DEV_DIR as LV_DIR
 from spatial_sam3.experiments.lv_candidates import VARIANTS
 from spatial_sam3.paths import RESULTS_DIR
 

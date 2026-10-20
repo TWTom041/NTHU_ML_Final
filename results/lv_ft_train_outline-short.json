@@ -1,0 +1,183 @@
+{
+ "args": {
+  "run": "outline-short",
+  "variant": "outline",
+  "minutes": 10.0,
+  "freeze": "full",
+  "n_last": 4,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "lr_head": 0.0001,
+  "lr_backbone": 2e-05,
+  "warmup": 200,
+  "workers": 6
+ },
+ "n_train": 71341,
+ "n_val": 3524,
+ "train_positive_rate": 0.179041504884989,
+ "val_before": {
+  "ranking": {
+   "all": {
+    "pairwise_auc": 0.5968379446640316,
+    "selection_acc": 0.4013266998341625,
+    "n_expressions_with_positive": 603
+   },
+   "absolute": {
+    "pairwise_auc": 0.5675675675675675,
+    "selection_acc": 0.4429530201342282,
+    "n_expressions_with_positive": 149
+   },
+   "ordinal": {
+    "pairwise_auc": 0.5846456692913385,
+    "selection_acc": 0.310126582278481,
+    "n_expressions_with_positive": 158
+   },
+   "relative": {
+    "pairwise_auc": 0.6188951160928743,
+    "selection_acc": 0.42905405405405406,
+    "n_expressions_with_positive": 296
+   }
+  },
+  "noul_temperature_fitted": 10.0,
+  "metrics_checkpoint_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.39245175936435867,
+    "ece": 0.34606908065574526,
+    "nll": 1.0282859114801064
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.3436230706742486,
+    "ece": 0.36964810126976305,
+    "nll": 1.0477692840377264
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.3757142857142857,
+    "ece": 0.3731231909138816,
+    "nll": 1.0677553609971489
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.43753923414940366,
+    "ece": 0.31808141878544727,
+    "nll": 0.995886259075612
+   }
+  },
+  "metrics_fitted_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.39245175936435867,
+    "ece": 0.18981442638544982,
+    "nll": 0.7594935886147479
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.3436230706742486,
+    "ece": 0.22990397178090555,
+    "nll": 0.7716756854766177
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.3757142857142857,
+    "ece": 0.21036808201244903,
+    "nll": 0.7689037635922432
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.43753923414940366,
+    "ece": 0.15410503567350187,
+    "nll": 0.745944760164523
+   }
+  }
+ },
+ "steps": 3187,
+ "train_minutes": 10.000277376174926,
+ "examples_seen": 50992,
+ "passes": 0.7147643010330665,
+ "final_loss_avg200": 0.2351678460650146,
+ "val_after": {
+  "ranking": {
+   "all": {
+    "pairwise_auc": 0.8390226374416098,
+    "selection_acc": 0.6683250414593698,
+    "n_expressions_with_positive": 603
+   },
+   "absolute": {
+    "pairwise_auc": 0.8783783783783784,
+    "selection_acc": 0.8053691275167785,
+    "n_expressions_with_positive": 149
+   },
+   "ordinal": {
+    "pairwise_auc": 0.8976377952755905,
+    "selection_acc": 0.7025316455696202,
+    "n_expressions_with_positive": 158
+   },
+   "relative": {
+    "pairwise_auc": 0.7750200160128102,
+    "selection_acc": 0.581081081081081,
+    "n_expressions_with_positive": 296
+   }
+  },
+  "noul_temperature_fitted": 1.56199312210083,
+  "metrics_checkpoint_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.8569807037457434,
+    "ece": 0.10211762166862183,
+    "nll": 0.37661419293835807
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.9041429731925265,
+    "ece": 0.12005903302509548,
+    "nll": 0.3192670725764151
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.8771428571428571,
+    "ece": 0.1059696744169508,
+    "nll": 0.34789100846009596
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.8116760828625236,
+    "ece": 0.0897442527484834,
+    "nll": 0.4335511259580287
+   }
+  },
+  "metrics_fitted_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.8569807037457434,
+    "ece": 0.014989534551520873,
+    "nll": 0.3221377563690841
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.9041429731925265,
+    "ece": 0.022044898241540493,
+    "nll": 0.25044465935876054
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.8771428571428571,
+    "ece": 0.024999779122216348,
+    "nll": 0.2935245821239161
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.8116760828625236,
+    "ece": 0.031048467977946442,
+    "nll": 0.39011228517719826
+   }
+  }
+ },
+ "temperature": [
+  3.8573756217956543,
+  2.099752902984619,
+  1.56199312210083
+ ],
+ "variant": "outline"
+}

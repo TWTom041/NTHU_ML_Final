@@ -56,7 +56,7 @@ The headline targets (A1, S1) MAY be met by Track A, Track B, or a combination; 
 | **S2 [REQ]** | Latency reported for every method, including plain SAM3, with a per-stage breakdown. |
 | **B0 [REQ]** | SAM3-Sp (Track B) has gIoU strictly above SAM3 on every RefCOCO/+/g spatial split, regardless of which pipeline is final. |
 
-If running SAM3 Agent over a full split is infeasible on 2 V100s within the deadline, Agent numbers (and therefore $G$) MAY be computed on a fixed random sample of ≥ 1,000 spatial expressions per split. Sample IDs and seed are committed; all methods are evaluated on the identical sample for $G$.
+Running SAM3 Agent over full splits is infeasible on 2 shared V100s (~41 s of both GPUs per expression), so Agent numbers (and therefore $G$) are computed on a fixed random sample of **200** spatial expressions per split (amended 2026-10-20 from 1,000; decided with the user, ~18 h of GPU). Sample IDs and seed are committed; all methods are evaluated on the identical sample for $G$, and $G$ is reported with a bootstrap 95% interval. Pooled $G$ over all 8 splits is reported alongside the per-split values.
 
 ## 3. Method
 

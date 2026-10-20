@@ -1,0 +1,83 @@
+{
+  "plain": {
+    "top1 mask IoU": 0.5940701873098028,
+    "oracle mask IoU": 0.8503516729710237,
+    "best-box query mask IoU": 0.8212941729087526,
+    "positives mean mask IoU": 0.6264682411610747,
+    "positives per expression": 5.838896952104499,
+    "top1 is positive": 0.6705370101596516,
+    "top1 mask IoU when positive": 0.8489379330721262
+  },
+  "b1d_text": {
+    "top1 mask IoU": 0.6895342420179451,
+    "oracle mask IoU": 0.858317398946024,
+    "best-box query mask IoU": 0.8370433547425913,
+    "positives mean mask IoU": 0.6266456940353697,
+    "positives per expression": 6.802612481857765,
+    "top1 is positive": 0.7939042089985486,
+    "top1 mask IoU when positive": 0.851527827926375
+  },
+  "b1d_fusion": {
+    "top1 mask IoU": 0.6683595818791425,
+    "oracle mask IoU": 0.853870350667458,
+    "best-box query mask IoU": 0.8241543789246865,
+    "positives mean mask IoU": 0.6737205039623172,
+    "positives per expression": 24.53991291727141,
+    "top1 is positive": 0.7750362844702468,
+    "top1 mask IoU when positive": 0.8455336149014561
+  },
+  "sam3sp_v1:control": {
+    "top1 mask IoU": 0.560933514757466,
+    "oracle mask IoU": 0.724298316391338,
+    "best-box query mask IoU": 0.5802505030935422,
+    "positives mean mask IoU": 0.3945839038653985,
+    "positives per expression": 11.656023222060957,
+    "top1 is positive": 0.7706821480406386,
+    "top1 mask IoU when positive": 0.7037043356791134
+  },
+  "sam3sp:control": {
+    "top1 mask IoU": 0.7119687474058344,
+    "oracle mask IoU": 0.8768432717608133,
+    "best-box query mask IoU": 0.8670834521688683,
+    "positives mean mask IoU": 0.8564100950391578,
+    "positives per expression": 139.97822931785197,
+    "top1 is positive": 0.7910014513788098,
+    "top1 mask IoU when positive": 0.87635687081092
+  },
+  "sam3sp:bidir": {
+    "top1 mask IoU": 0.7264146155960421,
+    "oracle mask IoU": 0.8773881314303429,
+    "best-box query mask IoU": 0.8666761308450236,
+    "positives mean mask IoU": 0.859655946711321,
+    "positives per expression": 142.5820029027576,
+    "top1 is positive": 0.8127721335268505,
+    "top1 mask IoU when positive": 0.8764027717922415
+  },
+  "sam3sp:both": {
+    "top1 mask IoU": 0.6893271691343297,
+    "oracle mask IoU": 0.8728529884707744,
+    "best-box query mask IoU": 0.862546785474349,
+    "positives mean mask IoU": 0.8501562062552598,
+    "positives per expression": 132.08127721335268,
+    "top1 is positive": 0.7634252539912917,
+    "top1 mask IoU when positive": 0.8772492618955133
+  },
+  "sam3sp:bidir_hard": {
+    "top1 mask IoU": 0.5928822903686375,
+    "oracle mask IoU": 0.868618239336397,
+    "best-box query mask IoU": 0.8586550203414907,
+    "positives mean mask IoU": 0.843970896653002,
+    "positives per expression": 108.20754716981132,
+    "top1 is positive": 0.6661828737300436,
+    "top1 mask IoU when positive": 0.875493553922928
+  },
+  "sam3sp:coord": {
+    "top1 mask IoU": 0.7068051961026094,
+    "oracle mask IoU": 0.869204233657347,
+    "best-box query mask IoU": 0.8558881008791298,
+    "positives mean mask IoU": 0.8470306765008102,
+    "positives per expression": 137.8200290275762,
+    "top1 is positive": 0.7866473149492017,
+    "top1 mask IoU when positive": 0.877081315565813
+  }
+}

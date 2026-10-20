@@ -1,21 +1,26 @@
-"""LV-zs stage 1 (SAM3 side): candidate masks and per-candidate highlight renderings.
+"""LV stage 1 (SAM3 side): candidate masks and per-candidate highlight renderings.
 
-Expressions: every dev ordinal + relative expression of `baseline_dev.dev_expressions()`
-plus a fixed random 1,000 dev absolute expressions (seed 0). `SUBSET` (300, seed 0) of them
-is the variant-selection subset.
+`--split dev` (LV-zs / LV-ft evaluation): every dev ordinal + relative expression of
+`baseline_dev.dev_expressions()` plus a fixed random 1,000 dev absolute expressions (seed 0).
+`SUBSET` (300, seed 0) of them is the variant-selection subset.
+
+`--split train` (LV-ft training data): RefCOCO/+/g train-split spatial expressions in
+synth_pool images (never dev or evaluation images; asserted), stratified sample of
+`TRAIN_SAMPLE` per relation type (seed 0), oversampling ordinal/relative relative to the pool.
 
 Per expression: parse -> SAM3 on the parsed target phrase -> `rules.candidates` (score >= 0.3,
 de-duplicated, <= 20) -> full-resolution candidate masks (RLE) with IoU vs GT, and one
 rendering per candidate and variant (see `render`) for the Laya Vision reranker (stage 2,
-reranker/lv_score.py, separate uv env). Output under $ML_ROOT/lv/dev/:
+reranker/lv_score.py, separate uv env). Output under $ML_ROOT/lv/<split>/:
 
     cands/<image_id>.json            per-image records (resume: existing images are skipped)
     render/<variant>/<dataset>_<sent_id>_<k>.jpg
     candidates.jsonl                 all records, written at the end
 
-    CPUS=8 MEM=48G TIME=90 scripts/gpu_slot uv run python -W ignore -m spatial_sam3.experiments.lv_candidates
+    CPUS=8 MEM=48G TIME=90 scripts/gpu_slot uv run python -W ignore -m spatial_sam3.experiments.lv_candidates --split dev
 """
 
+import argparse
 import json
 
 import cv2
@@ -25,7 +30,7 @@ import torch
 from PIL import Image
 from pycocotools import mask as mask_utils
 
-from spatial_sam3.data import refcoco
+from spatial_sam3.data import refcoco, splits
 from spatial_sam3.experiments import baseline_dev
 from spatial_sam3.masks import upsample_mask_logits
 from spatial_sam3.parser import parse
@@ -36,9 +41,12 @@ from spatial_sam3.sam3_runner import Sam3Runner
 SEED = 0
 ABSOLUTE_SAMPLE = 1000
 SUBSET = 300
+TRAIN_SAMPLE = {"ordinal": 6000, "relative": 9000, "absolute": 5000}
 BATCH = 16
 VARIANTS = ("dim", "outline")
-OUT_DIR = ML_ROOT / "lv" / "dev"
+LV_ROOT = ML_ROOT / "lv"
+DEV_DIR = LV_ROOT / "dev"
+TRAIN_DIR = LV_ROOT / "train"
 RED = np.array([255, 0, 0], dtype=np.float32)
 
 
@@ -50,6 +58,21 @@ def eval_expressions() -> pd.DataFrame:
     out = pd.concat([ord_rel, absolute]).reset_index(drop=True)
     out["subset"] = False
     out.loc[out.sample(n=SUBSET, random_state=SEED).index, "subset"] = True
+    return out
+
+
+def train_expressions() -> pd.DataFrame:
+    """Train-split spatial expressions in synth_pool images, `TRAIN_SAMPLE` per relation (seed 0)."""
+    df = refcoco.load_expressions()
+    pool = splits.read_split("synth_pool")
+    forbidden = splits.read_split("dev") | splits.read_split("eval") | splits.eval_image_ids(df)
+    train = df[(df["split"] == "train") & df["image_id"].isin(pool) & df["relation"].notna()]
+    out = pd.concat(
+        [train[train["relation"] == rel].sample(n=n, random_state=SEED) for rel, n in TRAIN_SAMPLE.items()]
+    ).reset_index(drop=True)
+    leaked = set(out["image_id"].astype(int)) & forbidden
+    assert not leaked, f"{len(leaked)} training images are dev/eval images"
+    out["subset"] = False
     return out
 
 
@@ -83,7 +106,7 @@ def render(image: np.ndarray, mask: np.ndarray, variant: str) -> np.ndarray:
     return out
 
 
-def process_image(runner: Sam3Runner, rows: pd.DataFrame) -> list[dict]:
+def process_image(runner: Sam3Runner, rows: pd.DataFrame, out_dir) -> list[dict]:
     first = rows.iloc[0]
     h, w = int(first.height), int(first.width)
     pil = Image.open(refcoco.image_path(first.file_name)).convert("RGB")
@@ -114,9 +137,9 @@ def process_image(runner: Sam3Runner, rows: pd.DataFrame) -> list[dict]:
                 m_np = m.cpu().numpy()
                 paths = {}
                 for variant in VARIANTS:
-                    path = OUT_DIR / "render" / variant / f"{r.dataset}_{int(r.sent_id)}_{k}.jpg"
+                    path = out_dir / "render" / variant / f"{r.dataset}_{int(r.sent_id)}_{k}.jpg"
                     Image.fromarray(render(image, m_np, variant)).save(path, quality=92)
-                    paths[variant] = str(path.relative_to(OUT_DIR))
+                    paths[variant] = str(path.relative_to(out_dir))
                 cand_records.append(
                     {
                         "k": k,
@@ -154,25 +177,29 @@ def process_image(runner: Sam3Runner, rows: pd.DataFrame) -> list[dict]:
 
 
 def main() -> None:
-    expressions = eval_expressions()
-    (OUT_DIR / "cands").mkdir(parents=True, exist_ok=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=("dev", "train"), default="dev")
+    args = ap.parse_args()
+    expressions = eval_expressions() if args.split == "dev" else train_expressions()
+    out_dir = DEV_DIR if args.split == "dev" else TRAIN_DIR
+    (out_dir / "cands").mkdir(parents=True, exist_ok=True)
     for variant in VARIANTS:
-        (OUT_DIR / "render" / variant).mkdir(parents=True, exist_ok=True)
+        (out_dir / "render" / variant).mkdir(parents=True, exist_ok=True)
     groups = list(expressions.groupby("image_id"))
-    todo = [(i, rows) for i, rows in groups if not (OUT_DIR / "cands" / f"{i}.json").exists()]
+    todo = [(i, rows) for i, rows in groups if not (out_dir / "cands" / f"{i}.json").exists()]
     print(f"{len(expressions)} expressions, {len(groups)} images, {len(todo)} to do", flush=True)
     if todo:
         runner = Sam3Runner(amp_dtype=torch.float16)
         with torch.inference_mode():
             for n, (image_id, rows) in enumerate(todo):
-                records = process_image(runner, rows)
-                tmp = OUT_DIR / "cands" / f"{image_id}.json.tmp"
+                records = process_image(runner, rows, out_dir)
+                tmp = out_dir / "cands" / f"{image_id}.json.tmp"
                 tmp.write_text(json.dumps(records))
-                tmp.rename(OUT_DIR / "cands" / f"{image_id}.json")
+                tmp.rename(out_dir / "cands" / f"{image_id}.json")
                 if n % 200 == 0:
                     print(f"{n} / {len(todo)} images", flush=True)
-    records = [rec for image_id, _ in groups for rec in json.loads((OUT_DIR / "cands" / f"{image_id}.json").read_text())]
-    with open(OUT_DIR / "candidates.jsonl", "w") as f:
+    records = [rec for image_id, _ in groups for rec in json.loads((out_dir / "cands" / f"{image_id}.json").read_text())]
+    with open(out_dir / "candidates.jsonl", "w") as f:
         for rec in records:
             f.write(json.dumps(rec) + "\n")
     n_c = np.array([len(r["candidates"]) for r in records])

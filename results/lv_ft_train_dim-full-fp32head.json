@@ -1,0 +1,185 @@
+{
+ "args": {
+  "run": "dim-full-fp32head",
+  "variant": "dim",
+  "minutes": 45.0,
+  "freeze": "full",
+  "n_last": 4,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "lr_head": 0.0001,
+  "lr_backbone": 2e-05,
+  "warmup": 200,
+  "workers": 6,
+  "fp32_readout": true
+ },
+ "n_train": 71341,
+ "n_val": 3524,
+ "train_positive_rate": 0.179041504884989,
+ "val_before": {
+  "ranking": {
+   "all": {
+    "pairwise_auc": 0.5260510240747395,
+    "selection_acc": 0.4013266998341625,
+    "n_expressions_with_positive": 603
+   },
+   "absolute": {
+    "pairwise_auc": 0.5637065637065637,
+    "selection_acc": 0.5033557046979866,
+    "n_expressions_with_positive": 149
+   },
+   "ordinal": {
+    "pairwise_auc": 0.5255905511811023,
+    "selection_acc": 0.27848101265822783,
+    "n_expressions_with_positive": 158
+   },
+   "relative": {
+    "pairwise_auc": 0.510808646917534,
+    "selection_acc": 0.4155405405405405,
+    "n_expressions_with_positive": 296
+   }
+  },
+  "noul_temperature_fitted": 10.0,
+  "metrics_checkpoint_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.49375709421112374,
+    "ece": 0.23923016604243288,
+    "nll": 0.8761062830449774
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.479285134037368,
+    "ece": 0.22261342471639475,
+    "nll": 0.8480757937004758
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.4542857142857143,
+    "ece": 0.271154032264437,
+    "nll": 0.9300311379028218
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.5222849968612681,
+    "ece": 0.2380427851365635,
+    "nll": 0.8740712133541994
+   }
+  },
+  "metrics_fitted_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.49375709421112374,
+    "ece": 0.08808710413406713,
+    "nll": 0.7133488467514989
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.479285134037368,
+    "ece": 0.08910614126199247,
+    "nll": 0.7147177002180116
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.4542857142857143,
+    "ece": 0.12531893840857916,
+    "nll": 0.731951301566192
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.5222849968612681,
+    "ece": 0.07134327683445796,
+    "nll": 0.7041167205822819
+   }
+  }
+ },
+ "steps": 14204,
+ "train_minutes": 45.00031118392944,
+ "examples_seen": 227264,
+ "passes": 3.1856015474972317,
+ "final_loss_avg200": 0.525648696260032,
+ "skipped_steps": 14,
+ "val_after": {
+  "ranking": {
+   "all": {
+    "pairwise_auc": 0.897592526051024,
+    "selection_acc": 0.7628524046434494,
+    "n_expressions_with_positive": 603
+   },
+   "absolute": {
+    "pairwise_auc": 0.9594594594594594,
+    "selection_acc": 0.8926174496644296,
+    "n_expressions_with_positive": 149
+   },
+   "ordinal": {
+    "pairwise_auc": 0.9409448818897638,
+    "selection_acc": 0.7911392405063291,
+    "n_expressions_with_positive": 158
+   },
+   "relative": {
+    "pairwise_auc": 0.8366693354683747,
+    "selection_acc": 0.6824324324324325,
+    "n_expressions_with_positive": 296
+   }
+  },
+  "noul_temperature_fitted": 8.540596961975098,
+  "metrics_checkpoint_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.8813847900113507,
+    "ece": 0.10935805396311135,
+    "nll": 0.6345485913289817
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.9187652315190902,
+    "ece": 0.0773070219761951,
+    "nll": 0.45086795141694236
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.9157142857142857,
+    "ece": 0.08108556968825208,
+    "nll": 0.45687149442649183
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.837413684871312,
+    "ece": 0.14928567054057673,
+    "nll": 0.8545641817643008
+   }
+  },
+  "metrics_fitted_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.8813847900113507,
+    "ece": 0.011963170296623558,
+    "nll": 0.3439100518797299
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.9187652315190902,
+    "ece": 0.03441689868558233,
+    "nll": 0.27332824255566013
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.9157142857142857,
+    "ece": 0.03890113762446817,
+    "nll": 0.2759714885481766
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.837413684871312,
+    "ece": 0.04452846088427379,
+    "nll": 0.42830628641206964
+   }
+  }
+ },
+ "temperature": [
+  3.8573756217956543,
+  2.099752902984619,
+  8.540596961975098
+ ],
+ "variant": "dim"
+}
