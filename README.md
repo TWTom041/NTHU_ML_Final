@@ -4,7 +4,7 @@ Make SAM3 respect spatial language in text prompts — fast.
 
 ## Problem
 
-SAM3's promptable concept segmentation grounds the *noun phrase* well but largely ignores spatial qualifiers. Prompting `the tree on the left` on an image with two trees returns **both** trees.
+SAM3's promptable concept segmentation grounds the *noun phrase* well but struggles with spatial qualifiers: the motivating case is `the tree on the left` on an image with two trees. Measured on RefCOCO/+/g, absolute words ("left", "top") are mostly fine; **ordinal** (`second from the left`) and **relative** (`the cup next to the laptop`) expressions are the weak spot, where SAM3 picks the wrong instance or, at its 0.5 threshold, returns nothing.
 
 The official fix, [**SAM3 Agent**](https://github.com/facebookresearch/sam3/blob/main/sam3/agent/agent_core.py), wraps SAM3 in a tool-calling loop driven by an MLLM (default: Qwen3-VL-8B-Thinking). The MLLM rewrites the query into a simple noun phrase, calls SAM3, inspects numbered mask overlays (optionally one extra MLLM call per mask), and selects the referent. All spatial reasoning happens in the MLLM; SAM3 never sees the spatial words. It works, but costs several long generations per query.
 
@@ -115,8 +115,8 @@ Gates, failure buckets, and the symptom → probe → fix catalog are defined in
 |---|---|
 | RefCOCO / RefCOCO+ / RefCOCOg — spatial subset (official val/test) | Main benchmark |
 | Ref-L4 — spatial subset | Long, complex expressions |
-| Custom hand-labeled set | Curated cases where SAM3 visibly fails |
-| Synthetic (SAM3 Agent pseudo-labels) | Image-disjoint train / dev / test splits |
+| Custom set (D2): 211 expressions on 72 COCO images, assistant-drafted, user-verified | Curated multi-instance scenes where SAM3 fails |
+| Templated geometric set (D3, `geosynth`): 3,000 dev + 3,000 test expressions with exact COCO masks | Controlled absolute / ordinal / relative cases |
 | RefCOCO / RefCOCO+ / RefCOCOg train (eval-image-disjoint) | Track B fine-tuning (GT) |
 | Dev split (held-out RefCOCO-family train images, with GT) | All tuning, diagnosis, and gate checks |
 
@@ -135,13 +135,29 @@ Gates, failure buckets, and the symptom → probe → fix catalog are defined in
 ```bash
 CPUS=8 MEM=16G scripts/art2 uv sync                                          # environment
 scripts/art2 uv run python -m spatial_sam3.data.prepare                       # subsets, splits, leakage check
-GPUS=1 MEM=48G scripts/art2 uv run python -m spatial_sam3.experiments.g0_precision
-GPUS=1 MEM=48G scripts/art2 uv run python -m spatial_sam3.experiments.baseline_dev
+scripts/gpu_slot uv run spatial-sam3 segment IMG "the dog on the left" -o mask.png --overlay ov.png   # final pipeline
+scripts/eval_official.sh all final                                           # official benchmarks (resumable)
+scripts/latency.sh final                                                     # single-stream latency
 TIME=240 scripts/agent_job.sh --per-cell 3 --concurrency 4 --tag pilot      # SAM3 Agent (2 GPUs)
 ```
 
 SAM3 weights: `sam3.pt` from the ModelScope mirror of `facebook/sam3` (sha256 identical to Hugging Face); the Hugging Face repo is gated.
 
-## Status
+## Results
 
-Week 1 in progress: environment, data, plain-SAM3 baseline, and diagnosis experiment B1(a) done. Running log and findings: [experiments/LOG.md](experiments/LOG.md). Completion criteria: [SPEC.md](SPEC.md).
+**Diagnosis.** Instance discrimination by relation words flows entirely through the text → fusion-encoder path (activation patching), and capacity there helps most (component-isolated LoRA). The binding cause is SAM3's training objective: with identical capacity and data, a "refer to one" objective gains +0.148 dev gIoU on ordinal + relative expressions, while SAM3's own "detect every instance" objective loses 0.121. Two architectural redesigns (coordinate-aware fusion, gated bidirectional text encoder) were not used by the trained model and are reported as negative results.
+
+**Final pipeline** (`final`, CLI default): SAM3-Sp — SAM3 with LoRA on its text and fusion encoders trained with a referring objective plus localization loss — and geometry rules over SAM3-Sp's own candidates for "near"-type relative expressions. Selected on dev only.
+
+| spatial gIoU | plain SAM3 | final |
+|---|---:|---:|
+| RefCOCO val / testA / testB | 0.613 / 0.624 / 0.603 | 0.750 / 0.782 / 0.720 |
+| RefCOCO+ val / testA / testB | 0.278 / 0.299 / 0.292 | 0.464 / 0.500 / 0.453 |
+| RefCOCOg val / test | 0.549 / 0.541 | 0.663 / 0.673 |
+| Ref-L4 val / test (box) | 0.607 / 0.607 | 0.661 / 0.657 |
+| templated geometric test (D3) | 0.554 | 0.647 |
+| custom set (D2, n = 211) | 0.467 | 0.485 (not significant) |
+
+Ordinal + relative over the 8 RefCOCO/+/g splits: 0.409 → 0.574. Median latency 212 ms vs 204 ms for plain SAM3 on one V100. Pending: SAM3 Agent reference on the 200-per-split samples (gap closure $G$, SPEC A1) and its single-stream latency (S1).
+
+Full tables: `results/official/summary.md`; every experiment, gate, and fix: [experiments/LOG.md](experiments/LOG.md); completion criteria: [SPEC.md](SPEC.md); report draft: `report/main.pdf`.
