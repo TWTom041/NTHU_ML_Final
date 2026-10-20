@@ -55,6 +55,76 @@ coord usage = per fusion layer, mean token norm of coord_proj(query_pos) / mean 
 | coord | 1.20, 1.11, 1.32, 1.42, 1.64, 1.36 | — |
 | bidir | — | 0.04, 0.01, 0.01, 0.02, 0.02, 0.00, 0.04, -0.01, 0.04, -0.06, -0.05, 0.02, -0.02, -0.01, 0.02, -0.05, 0.01, -0.01, 0.02, 0.03, -0.01, -0.03, 0.05, 0.05 |
 | both | 1.12, 1.31, 1.49, 1.62, 1.53, 1.50 | 0.03, -0.01, 0.02, 0.01, -0.00, -0.06, 0.02, 0.03, 0.02, -0.07, -0.01, 0.02, 0.01, 0.02, 0.01, -0.03, -0.04, -0.00, -0.00, -0.03, -0.04, -0.05, 0.00, -0.01 |
+| coord_cf | 1.26, 1.30, 1.31, 1.93, 1.56, 0.77 | — |
+| bidir_cf | — | 0.02, -0.01, 0.00, 0.01, -0.03, -0.03, 0.02, 0.02, -0.00, -0.02, 0.01, 0.04, 0.01, 0.00, 0.00, -0.03, -0.03, 0.00, -0.00, 0.04, -0.01, -0.04, 0.02, 0.01 |
+| coord_staged | 1.81, 1.72, 1.96, 2.33, 2.40, 2.88 | — |
+| bidir_staged | — | 0.02, 0.00, -0.02, 0.02, -0.04, -0.07, 0.02, -0.03, 0.00, -0.13, -0.03, -0.02, 0.07, -0.01, 0.07, -0.02, 0.03, 0.04, 0.08, 0.03, -0.01, 0.07, 0.02, 0.18 |
+
+## B1(e) direct L4 test: referring vs exhaustive objective (same LoRA, data, steps, localization loss)
+
+Interpretation rule (fixed before the run): if the exhaustive objective gains little on ordinal + relative while the referring objective gains a lot, the objective (L4) is the binding constraint. 'top-1 on category' = top-1 is an instance of the referent's category (correct + wrong instance).
+
+| method | trainable params | final loss | ord+rel gIoU | ord+rel instance choice | absolute gIoU | non-spatial gIoU | all spatial gIoU | ord+rel top-1 on category |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain SAM3 | — | — | 0.415 | 0.600 | 0.656 | 0.578 | 0.557 | 0.769 |
+| control (referring) | 495,872 | 0.901 | 0.564 | 0.692 | 0.789 | 0.714 | 0.697 | 0.923 |
+| exhaustive (detect all) | 495,872 | 0.609 | 0.294 | 0.363 | 0.378 | 0.348 | 0.343 | 0.901 |
+
+| comparison | ordinal + relative | absolute | non-spatial |
+|---|---|---|---|
+| exhaustive (detect all) − plain SAM3 | -0.121 [-0.139, -0.104] | -0.278 [-0.292, -0.263] | -0.230 [-0.253, -0.207] |
+| control (referring) − plain SAM3 | +0.148 [+0.135, +0.162] | +0.133 [+0.124, +0.142] | +0.136 [+0.119, +0.152] |
+| control (referring) − exhaustive (detect all) | +0.270 [+0.253, +0.285] | +0.412 [+0.398, +0.425] | +0.366 [+0.344, +0.387] |
+
+| method | refcoco abs | refcoco ord | refcoco rel | refcoco non | refcoco+ abs | refcoco+ ord | refcoco+ rel | refcoco+ non | refcocog abs | refcocog ord | refcocog rel | refcocog non |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| n | 3961 | 771 | 497 | 449 | 62 | 33 | 755 | 1004 | 625 | 89 | 1072 | 547 |
+| plain SAM3 | 0.660 | 0.497 | 0.361 | 0.596 | 0.399 | 0.173 | 0.267 | 0.525 | 0.656 | 0.556 | 0.482 | 0.662 |
+| control (referring) | 0.801 | 0.659 | 0.518 | 0.760 | 0.537 | 0.232 | 0.418 | 0.679 | 0.736 | 0.642 | 0.623 | 0.740 |
+| exhaustive (detect all) | 0.371 | 0.306 | 0.185 | 0.318 | 0.328 | 0.323 | 0.221 | 0.313 | 0.424 | 0.308 | 0.386 | 0.438 |
+
+## B2 retry: counterfactual hard negatives (`*_cf`) and staged training (`*_staged`)
+
+`*_cf`: for expressions with left/right/top/bottom/upper/lower(-most) words whose referent's category has >= 2 instances, the swapped prompt gets an unlikelihood term -log(1 - p(original referent's queries)). `*_staged`: first 1,000 steps only the new parameters (LoRA frozen), then 2,000 joint steps with LoRA lr / 3. `*_ablated`: trained model evaluated with coord_proj and bidir gates zeroed.
+
+| method | trainable params | final loss | ord+rel gIoU | ord+rel instance choice | absolute gIoU | non-spatial gIoU | all spatial gIoU |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| plain SAM3 | — | — | 0.415 | 0.600 | 0.656 | 0.578 | 0.557 |
+| control | 495,872 | 0.901 | 0.564 | 0.692 | 0.789 | 0.714 | 0.697 |
+| control_cf | 495,872 | 1.126 | 0.558 | 0.687 | 0.778 | 0.710 | 0.688 |
+| coord_cf | 890,624 | 1.076 | 0.551 | 0.680 | 0.776 | 0.694 | 0.684 |
+| bidir_cf | 495,896 | 1.180 | 0.547 | 0.678 | 0.778 | 0.704 | 0.684 |
+| coord_staged | 890,624 | 1.051 | 0.511 | 0.637 | 0.759 | 0.653 | 0.657 |
+| bidir_staged | 495,896 | 1.049 | 0.525 | 0.653 | 0.772 | 0.677 | 0.671 |
+| coord_cf_ablated | 890,624 | 1.076 | 0.556 | 0.685 | 0.781 | 0.694 | 0.689 |
+| bidir_cf_ablated | 495,896 | 1.180 | 0.548 | 0.679 | 0.778 | 0.704 | 0.684 |
+| coord_staged_ablated | 890,624 | 1.051 | 0.505 | 0.639 | 0.737 | 0.638 | 0.642 |
+| bidir_staged_ablated | 495,896 | 1.049 | 0.523 | 0.651 | 0.772 | 0.677 | 0.670 |
+
+| comparison | ordinal + relative | absolute | non-spatial |
+|---|---|---|---|
+| control_cf − control | -0.006 [-0.016, +0.004] | -0.011 [-0.017, -0.005] | -0.004 [-0.014, +0.006] |
+| coord_cf − control | -0.013 [-0.024, -0.001] | -0.013 [-0.019, -0.006] | -0.020 [-0.032, -0.008] |
+| bidir_cf − control | -0.016 [-0.027, -0.006] | -0.011 [-0.017, -0.005] | -0.010 [-0.020, +0.001] |
+| coord_staged − control | -0.053 [-0.066, -0.040] | -0.030 [-0.037, -0.024] | -0.061 [-0.075, -0.047] |
+| bidir_staged − control | -0.039 [-0.049, -0.028] | -0.017 [-0.023, -0.012] | -0.037 [-0.048, -0.026] |
+| coord_cf − control_cf | -0.007 [-0.018, +0.005] | -0.002 [-0.007, +0.004] | -0.016 [-0.028, -0.004] |
+| bidir_cf − control_cf | -0.010 [-0.021, -0.000] | -0.000 [-0.005, +0.005] | -0.006 [-0.018, +0.005] |
+| coord_cf − coord_cf_ablated | -0.005 [-0.015, +0.005] | -0.005 [-0.011, +0.001] | -0.001 [-0.011, +0.010] |
+| bidir_cf − bidir_cf_ablated | -0.001 [-0.003, +0.001] | -0.000 [-0.001, +0.000] | -0.000 [-0.002, +0.002] |
+| coord_staged − coord_staged_ablated | +0.006 [-0.005, +0.018] | +0.022 [+0.015, +0.029] | +0.014 [+0.001, +0.027] |
+| bidir_staged − bidir_staged_ablated | +0.002 [-0.000, +0.004] | -0.000 [-0.002, +0.001] | -0.000 [-0.002, +0.002] |
+
+| method | refcoco abs | refcoco ord | refcoco rel | refcoco non | refcoco+ abs | refcoco+ ord | refcoco+ rel | refcoco+ non | refcocog abs | refcocog ord | refcocog rel | refcocog non |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| n | 3961 | 771 | 497 | 449 | 62 | 33 | 755 | 1004 | 625 | 89 | 1072 | 547 |
+| plain SAM3 | 0.660 | 0.497 | 0.361 | 0.596 | 0.399 | 0.173 | 0.267 | 0.525 | 0.656 | 0.556 | 0.482 | 0.662 |
+| control | 0.801 | 0.659 | 0.518 | 0.760 | 0.537 | 0.232 | 0.418 | 0.679 | 0.736 | 0.642 | 0.623 | 0.740 |
+| control_cf | 0.794 | 0.653 | 0.505 | 0.758 | 0.579 | 0.268 | 0.426 | 0.680 | 0.699 | 0.626 | 0.609 | 0.726 |
+| coord_cf | 0.790 | 0.622 | 0.518 | 0.752 | 0.538 | 0.192 | 0.416 | 0.660 | 0.713 | 0.655 | 0.612 | 0.708 |
+| bidir_cf | 0.793 | 0.635 | 0.499 | 0.749 | 0.557 | 0.227 | 0.409 | 0.677 | 0.704 | 0.638 | 0.606 | 0.716 |
+| coord_staged | 0.770 | 0.591 | 0.454 | 0.700 | 0.465 | 0.261 | 0.381 | 0.608 | 0.720 | 0.582 | 0.572 | 0.695 |
+| bidir_staged | 0.784 | 0.608 | 0.473 | 0.720 | 0.506 | 0.189 | 0.392 | 0.638 | 0.723 | 0.602 | 0.588 | 0.714 |
 
 ## Mask/box quality probe (150 dev images, spatial expressions; `sam3sp_mask_probe`)
 
@@ -69,6 +139,22 @@ coord usage = per fusion layer, mean token norm of coord_proj(query_pos) / mean 
 | sam3sp:both | 0.689 | 0.873 | 0.863 | 0.850 | 132.081 | 0.763 | 0.877 |
 | sam3sp:bidir_hard | 0.593 | 0.869 | 0.859 | 0.844 | 108.208 | 0.666 | 0.875 |
 | sam3sp:coord | 0.707 | 0.869 | 0.856 | 0.847 | 137.820 | 0.787 | 0.877 |
+| sam3sp:exhaustive | 0.350 | 0.864 | 0.857 | 0.853 | 71.366 | 0.392 | 0.879 |
+| sam3sp:coord_staged | 0.669 | 0.867 | 0.855 | 0.836 | 109.212 | 0.763 | 0.860 |
+| sam3sp:bidir_staged | 0.707 | 0.869 | 0.854 | 0.845 | 131.575 | 0.798 | 0.872 |
+
+## Counterfactual prompt sensitivity (`sam3sp_cf_probe`; 5345 dev expressions with a swappable direction word and >= 2 instances of the referent's category; box IoU >= 0.5)
+
+| model | original top-1 = referent | swapped top-1 = referent | swapped top-1 = other instance | flip | original correct |
+|---|---:|---:|---:|---:|
+| plain | 0.712 | 0.144 | 0.667 | 0.826 |
+| sam3sp:control | 0.857 | 0.120 | 0.774 | 0.877 |
+| sam3sp:control_cf | 0.842 | 0.042 | 0.806 | 0.970 |
+| sam3sp:coord_cf | 0.841 | 0.041 | 0.809 | 0.970 |
+| sam3sp:bidir_cf | 0.840 | 0.049 | 0.814 | 0.963 |
+| sam3sp:coord | 0.845 | 0.143 | 0.762 | 0.847 |
+| sam3sp:bidir | 0.860 | 0.123 | 0.777 | 0.874 |
+| sam3sp:exhaustive | 0.432 | 0.376 | 0.550 | 0.165 |
 
 ## First sweep (v1 protocol: referring loss only, bidir = hard swap) — superseded
 

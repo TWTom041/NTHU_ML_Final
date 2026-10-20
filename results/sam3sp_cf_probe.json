@@ -1,0 +1,58 @@
+{
+  "plain": {
+    "original top-1 = referent": 0.7122544434050514,
+    "swapped top-1 = referent": 0.14405986903648269,
+    "swapped top-1 = other instance": 0.6673526660430309,
+    "flip | original correct": 0.8263724717625427,
+    "n": 5345
+  },
+  "sam3sp:control": {
+    "original top-1 = referent": 0.8568755846585594,
+    "swapped top-1 = referent": 0.12029934518241348,
+    "swapped top-1 = other instance": 0.7741814780168381,
+    "flip | original correct": 0.8766375545851528,
+    "n": 5345
+  },
+  "sam3sp:control_cf": {
+    "original top-1 = referent": 0.8424695977549111,
+    "swapped top-1 = referent": 0.042282507015902714,
+    "swapped top-1 = other instance": 0.8059869036482694,
+    "flip | original correct": 0.9702420608483233,
+    "n": 5345
+  },
+  "sam3sp:coord_cf": {
+    "original top-1 = referent": 0.8405986903648269,
+    "swapped top-1 = referent": 0.04078578110383536,
+    "swapped top-1 = other instance": 0.8093545369504209,
+    "flip | original correct": 0.969953260627643,
+    "n": 5345
+  },
+  "sam3sp:bidir_cf": {
+    "original top-1 = referent": 0.8404115996258186,
+    "swapped top-1 = referent": 0.04864359214218896,
+    "swapped top-1 = other instance": 0.8142188961646398,
+    "flip | original correct": 0.9634906500445236,
+    "n": 5345
+  },
+  "sam3sp:coord": {
+    "original top-1 = referent": 0.8454630495790458,
+    "swapped top-1 = referent": 0.14275023386342375,
+    "swapped top-1 = other instance": 0.7616463985032741,
+    "flip | original correct": 0.8473113520690418,
+    "n": 5345
+  },
+  "sam3sp:bidir": {
+    "original top-1 = referent": 0.8596819457436857,
+    "swapped top-1 = referent": 0.12310570626753976,
+    "swapped top-1 = other instance": 0.7771749298409729,
+    "flip | original correct": 0.8737758433079434,
+    "n": 5345
+  },
+  "sam3sp:exhaustive": {
+    "original top-1 = referent": 0.4321796071094481,
+    "swapped top-1 = referent": 0.3762394761459308,
+    "swapped top-1 = other instance": 0.5498596819457436,
+    "flip | original correct": 0.16536796536796539,
+    "n": 5345
+  }
+}

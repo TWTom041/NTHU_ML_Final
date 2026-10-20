@@ -1,8 +1,9 @@
 """Summarize the SAM3-Sp B4 ablation on dev -> results/sam3sp_summary.md.
 
 Main table: plain SAM3, control (LoRA only), coord, bidir (gated), both (coord + gated bidir);
-plus bidir_hard (negative result), the first sweep (v1 protocol, referring loss only), and the
-mask-quality probe if it has been run.
+plus bidir_hard (negative result), B1(e) (referring vs exhaustive objective), the B2 retry
+(counterfactual hard negatives, staged training), the first sweep (v1 protocol, referring loss
+only), and the mask-quality probe if it has been run.
 
     python -m spatial_sam3.experiments.sam3sp_summary   (CPU only; reads results/)
 """
@@ -17,6 +18,8 @@ from spatial_sam3.experiments.b1d_summary import CELLS, instance_choice, weighte
 from spatial_sam3.paths import RESULTS_DIR
 
 CONDITIONS = ("control", "coord", "bidir", "both", "bidir_hard")
+RETRY = ("control_cf", "coord_cf", "bidir_cf", "coord_staged", "bidir_staged")
+USAGE = ("coord", "bidir", "both", "coord_cf", "bidir_cf", "coord_staged", "bidir_staged")
 V1_CONDITIONS = ("control", "coord", "bidir", "both")
 ORD_REL = {"ordinal", "relative"}
 SPATIAL = {"absolute", "ordinal", "relative"}
@@ -42,18 +45,30 @@ def safe_instance_choice(summary: list[dict]) -> float:
         return float("nan")
 
 
-def overview(runs: dict) -> list[str]:
-    lines = [
-        "| method | trainable params | final loss | ord+rel gIoU | ord+rel instance choice | absolute gIoU | non-spatial gIoU | all spatial gIoU |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
-    ]
+def overview(runs: dict, extra: bool = False) -> list[str]:
+    """`extra` adds 'top-1 on category' (correct + wrong instance) on ordinal + relative."""
+    head = "| method | trainable params | final loss | ord+rel gIoU | ord+rel instance choice | absolute gIoU | non-spatial gIoU | all spatial gIoU |"
+    lines = [head + (" ord+rel top-1 on category |" if extra else ""), "|---|---:|---:|---:|---:|---:|---:|---:|" + ("---:|" if extra else "")]
     for name, (run, _records, summary) in runs.items():
         params = f"{sum(run['trainable_params'].values()):,}" if run else "—"
         loss = f"{run['train']['final_loss']:.3f}" if run else "—"
-        lines.append(
+        row = (
             f"| {name} | {params} | {loss} | {weighted(summary, ORD_REL):.3f} | {safe_instance_choice(summary):.3f} | "
             f"{weighted(summary, {'absolute'}):.3f} | {weighted(summary, {'non-spatial'}):.3f} | {weighted(summary, SPATIAL):.3f} |"
         )
+        if extra:
+            on_cat = weighted(summary, ORD_REL, "top1: correct") + weighted(summary, ORD_REL, "top1: wrong instance")
+            row += f" {on_cat:.3f} |"
+        lines.append(row)
+    return lines
+
+
+def paired_rows(runs: dict, pairs: list[tuple[str, str]]) -> list[str]:
+    lines = []
+    for a, b in pairs:
+        if a in runs and b in runs:
+            vals = [paired_delta(runs[a][1], runs[b][1], rels) for rels in (ORD_REL, {"absolute"}, {"non-spatial"})]
+            lines.append(f"| {b} − {a} | " + " | ".join(f"{m:+.3f} [{lo:+.3f}, {hi:+.3f}]" for m, lo, hi in vals) + " |")
     return lines
 
 
@@ -107,16 +122,11 @@ def main() -> None:
     ]
     pairs = [("plain SAM3", c) for c in CONDITIONS] + [("control", c) for c in CONDITIONS[1:]] + [("bidir_hard", "bidir")]
     pairs += [(f"{c}_ablated", c) for c in ("coord", "bidir", "both")]
-    runs_and_ablated = {**runs, **ablated}
-    for a, b in pairs:
-        if a in runs_and_ablated and b in runs_and_ablated:
-            vals = [paired_delta(runs_and_ablated[a][1], runs_and_ablated[b][1], rels)
-                    for rels in (ORD_REL, {"absolute"}, {"non-spatial"})]
-            lines.append(f"| {b} − {a} | " + " | ".join(f"{m:+.3f} [{lo:+.3f}, {hi:+.3f}]" for m, lo, hi in vals) + " |")
+    lines += paired_rows({**runs, **ablated}, pairs)
 
     lines += ["", "## gIoU per dataset x relation", "", *per_cell(runs, n)]
 
-    used = [(c, runs[c][0]) for c in ("coord", "bidir", "both") if c in runs]
+    used = [(c, r[0]) for c, r in {**runs, **load("sam3sp_", RETRY)}.items() if c in USAGE]
     if used:
         lines += [
             "",
@@ -133,6 +143,48 @@ def main() -> None:
             gates = ", ".join(f"{x:.2f}" for x in run["train"].get("gates", [])) or "—"
             lines.append(f"| {c} | {ratio} | {gates} |")
 
+    retry = load("sam3sp_", RETRY + tuple(f"{c}_ablated" for c in RETRY if c != "control_cf"))
+    l4 = load("sam3sp_", ("exhaustive",))
+    if l4:
+        l4_runs = {**plain, "control (referring)": runs["control"], "exhaustive (detect all)": l4["exhaustive"]}
+        lines += [
+            "",
+            "## B1(e) direct L4 test: referring vs exhaustive objective (same LoRA, data, steps, localization loss)",
+            "",
+            "Interpretation rule (fixed before the run): if the exhaustive objective gains little on ordinal + relative "
+            "while the referring objective gains a lot, the objective (L4) is the binding constraint. "
+            "'top-1 on category' = top-1 is an instance of the referent's category (correct + wrong instance).",
+            "",
+            *overview(l4_runs, extra=True),
+            "",
+            "| comparison | ordinal + relative | absolute | non-spatial |",
+            "|---|---|---|---|",
+            *paired_rows(l4_runs, [("plain SAM3", "exhaustive (detect all)"), ("plain SAM3", "control (referring)"),
+                                   ("exhaustive (detect all)", "control (referring)")]),
+            "",
+            *per_cell(l4_runs, n),
+        ]
+    if retry:
+        r_runs = {**plain, "control": runs["control"], **retry}
+        lines += [
+            "",
+            "## B2 retry: counterfactual hard negatives (`*_cf`) and staged training (`*_staged`)",
+            "",
+            "`*_cf`: for expressions with left/right/top/bottom/upper/lower(-most) words whose referent's category has "
+            ">= 2 instances, the swapped prompt gets an unlikelihood term -log(1 - p(original referent's queries)). "
+            "`*_staged`: first 1,000 steps only the new parameters (LoRA frozen), then 2,000 joint steps with LoRA lr / 3. "
+            "`*_ablated`: trained model evaluated with coord_proj and bidir gates zeroed.",
+            "",
+            *overview(r_runs),
+            "",
+            "| comparison | ordinal + relative | absolute | non-spatial |",
+            "|---|---|---|---|",
+            *paired_rows(r_runs, [("control", c) for c in RETRY] + [("control_cf", c) for c in ("coord_cf", "bidir_cf")]
+                         + [(f"{c}_ablated", c) for c in RETRY if c != "control_cf"]),
+            "",
+            *per_cell({k: v for k, v in r_runs.items() if not k.endswith("_ablated")}, n),
+        ]
+
     probe_path = RESULTS_DIR / "sam3sp_mask_probe.json"
     if probe_path.exists():
         probe = json.loads(probe_path.read_text())
@@ -145,6 +197,20 @@ def main() -> None:
             "|---|" + "---:|" * len(keys),
         ]
         lines += [f"| {m} | " + " | ".join(f"{v[k]:.3f}" for k in keys) + " |" for m, v in probe.items()]
+
+    cf_path = RESULTS_DIR / "sam3sp_cf_probe.json"
+    if cf_path.exists():
+        cf = json.loads(cf_path.read_text())
+        keys = [k for k in next(iter(cf.values())) if k != "n"]
+        lines += [
+            "",
+            f"## Counterfactual prompt sensitivity (`sam3sp_cf_probe`; {next(iter(cf.values()))['n']} dev expressions with a "
+            "swappable direction word and >= 2 instances of the referent's category; box IoU >= 0.5)",
+            "",
+            "| model | " + " | ".join(keys) + " |",
+            "|---|" + "---:|" * len(keys),
+        ]
+        lines += [f"| {m} | " + " | ".join(f"{v[k]:.3f}" for k in keys) + " |" for m, v in cf.items()]
 
     v1 = load("sam3sp_v1_", V1_CONDITIONS)
     if v1:

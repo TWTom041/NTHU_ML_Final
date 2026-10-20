@@ -34,7 +34,13 @@ lane() {
   done
 }
 
-lane control coord coord_ablated &
-lane bidir both bidir_hard bidir_ablated both_ablated &
-wait
+# With arguments: run exactly those items in ONE lane (one GPU slot), e.g.
+#   scripts/sam3sp_sweep.sh exhaustive control_cf coord_cf coord_cf_ablated
+if [[ $# -gt 0 ]]; then
+  lane "$@"
+else
+  lane control coord coord_ablated &
+  lane bidir both bidir_hard bidir_ablated both_ablated &
+  wait
+fi
 CPUS=2 MEM=8G TIME=10 scripts/art2 uv run python -m spatial_sam3.experiments.sam3sp_summary

@@ -49,6 +49,8 @@ def main() -> None:
     parser.add_argument("--loss", choices=("single", "multi"), default="multi")
     parser.add_argument("--lr", type=float, default=LR)
     parser.add_argument("--budget", type=int, default=BUDGET)
+    parser.add_argument("--eval-limit", type=int, default=None, help="evaluate on the first ~N dev expressions only (smoke runs)")
+    parser.add_argument("--tag", default="", help="suffix for the result/checkpoint name (keeps smoke runs apart)")
     args = parser.parse_args()
 
     torch.manual_seed(SEED)
@@ -59,7 +61,7 @@ def main() -> None:
         p.requires_grad_(False)
     component = COMPONENTS[args.component](model)
     rank = rank_for_budget(component, args.budget)
-    run_name = f"{args.component}_{args.loss}_lr{args.lr:g}"
+    run_name = f"{args.component}_{args.loss}_lr{args.lr:g}{args.tag}"
     params = apply_lora(component, rank)
     num_trainable = sum(p.numel() for p in params)
     print(f"component={args.component} rank={rank} trainable={num_trainable}", flush=True)
@@ -98,7 +100,7 @@ def main() -> None:
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     torch.save([p.detach().cpu() for p in params], ckpt_dir / f"{run_name}.pt")
 
-    summary = baseline_dev.summarize(evaluate_dev(runner))
+    summary = baseline_dev.summarize(evaluate_dev(runner, limit=args.eval_limit))
     out = {
         "component": args.component,
         "loss": args.loss,
@@ -107,6 +109,7 @@ def main() -> None:
         "steps": args.steps,
         "lr": args.lr,
         "budget": args.budget,
+        "eval_limit": args.eval_limit,
         "train_seconds": time.perf_counter() - start,
         "final_loss": float(np.mean(losses[-100:])),
         "summary": summary.to_dict(orient="records"),

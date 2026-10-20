@@ -319,3 +319,41 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Routers (LV-ft on the named types, SAM3 elsewhere), dev overall gIoU: ord+rel **0.521** (best), relative only 0.513, SAM3 0.472, rules 0.473.
 - A-G4 (dev G ≥ 0.70 for the hybrid, no relation type below SAM3): router ord+rel has no type below SAM3, but G = 0.64 [95% bootstrap −0.05, 2.05] on the 150 ordinal + relative expressions of the Agent dev225 run → **FAIL**. G is too noisy to gate on: the three runs give 0.18 / 0.64 / 0.73 at ord+rel gIoU within 0.009, so runs were not selected on G. A1b-style check on dev: +0.064 on ordinal + relative (bar +0.05).
 - Decision: LV-ft on ordinal + relative is the Track A selector for the M4 hybrid; absolute stays with SAM3. Candidate recall (0.649) now caps the gain more than selection does; LV-ft over SAM3-Sp candidates is a natural combination. G is decided on the official-split Agent sample, not on dev.
+
+## 2026-10-21 · Track B · B1(e) direct L4 test (referring vs exhaustive objective) · B-G1 update
+
+- Config: `spatial_sam3.experiments.train_sam3sp --cond exhaustive` (via `scripts/sam3sp_sweep.sh`, one GPU lane). Identical to the v2 control (LoRA text r1 + fusion r9, same 3000-step sample sequence of all RefCOCO/+/g train expressions in synth_pool images, box/mask localization loss, fp16) except the classification objective: SAM3-style exhaustive concept detection, positives = all queries with box IoU ≥ 0.5 to ANY non-crowd COCO instance of the referent's category, sigmoid focal loss (α 0.25, γ 2) / #positives; box/mask loss on those instances. 41 min training.
+- Interpretation rule (fixed before the run): if the exhaustive objective gains little on ordinal + relative while the referring objective gains a lot, the objective (L4) is the binding constraint.
+- Result (dev; paired Δ with 95% bootstrap):
+
+  | method | ord+rel gIoU | ord+rel instance choice | ord+rel top-1 on category | absolute | non-spatial |
+  |---|---:|---:|---:|---:|---:|
+  | plain SAM3 | 0.415 | 0.600 | 0.769 | 0.656 | 0.578 |
+  | referring (v2 control) | 0.564 | 0.692 | 0.923 | 0.789 | 0.714 |
+  | exhaustive | 0.294 | 0.363 | 0.901 | 0.378 | 0.348 |
+
+  exhaustive − SAM3: ord+rel −0.121 [−0.139, −0.104], absolute −0.278, non-spatial −0.230; referring − exhaustive: ord+rel +0.270 [+0.253, +0.285].
+- Probes: localization is intact (oracle best-query mask IoU 0.864 vs SAM3 0.850, `sam3sp_mask_probe`); the exhaustive model detects the concept (top-1 on the referent's category 0.90) but loses the instance choice (0.363, near chance, below SAM3's 0.600). Counterfactual prompt sensitivity (`sam3sp_cf_probe`, 5,345 dev expressions with a swappable direction word and ≥ 2 same-category instances): after swapping left↔right / top↔bottom, the exhaustive model still returns the original referent 37.6% of the time (flip rate 0.165) vs control 12.0% (0.877) and SAM3 14.4% (0.826).
+- Verdict: same capacity and data, only "refer to one" vs "detect all" differs: +0.149 vs −0.121 ord+rel gIoU. **L4 (objective) is binding**, and the exhaustive objective actively erases SAM3's residual relation sensitivity. B-G1 diagnosis updated: **L1→L2 pathway (B1(c), B1(d)) + L4 objective (B1(e) gIoU and prompt sensitivity)**. Per SPEC B2, pure fine-tuning (control) now qualifies as SAM3-Sp.
+- Also: `b1d_component_ft` refactor smoke-checked (40 steps, step-0 loss 2.3976 identical to the B1(d) v2 log; a 20-step run crashes in OneCycleLR's zero-length warmup, pre-existing, irrelevant at 1,500 steps).
+
+## 2026-10-21 · Track B · B2 retry: counterfactual negatives and staged training · B-G2 Redesign **FAIL**
+
+- Hypothesis (§5.3 "SAM3-Sp ≈ fine-tuning only"): the LoRA absorbs the signal, so the redesigns are never exercised. Fixes tried on coord and gated bidir: (a) counterfactual hard negatives (`*_cf`): for expressions with left/right/top/bottom/upper/lower(-most) words (not "tank top") whose referent's category has ≥ 2 instances, the swapped prompt gets an unlikelihood term −log(1 − p(original referent's queries)), weight 1, separate backward pass; ~3,000 counterfactual prompts in ~1,300 of 3,000 steps; (b) staged (`*_staged`): 1,000 steps new parameters only (LoRA frozen), then 2,000 steps joint with LoRA lr / 3. Extra control `control_cf` (LoRA only + counterfactual term) isolates the term itself. Otherwise identical to the v2 protocol; 41–50 min training per condition; zero-ablation evaluation for every redesign run.
+- Result (dev; paired Δ with 95% bootstrap):
+
+  | method | ord+rel gIoU | instance choice | absolute | non-spatial | Δ ord+rel vs control | Δ vs own zero-ablation (ord+rel) |
+  |---|---:|---:|---:|---:|---|---|
+  | control | 0.564 | 0.692 | 0.789 | 0.714 | — | — |
+  | control_cf | 0.558 | 0.687 | 0.778 | 0.710 | −0.006 [−0.016, +0.004] | — |
+  | coord_cf | 0.551 | 0.680 | 0.776 | 0.694 | −0.013 [−0.024, −0.001] | −0.005 n.s. |
+  | bidir_cf | 0.547 | 0.678 | 0.778 | 0.704 | −0.016 [−0.027, −0.006] | −0.001 n.s. |
+  | coord_staged | 0.511 | 0.637 | 0.759 | 0.653 | −0.053 [−0.066, −0.040] | +0.006 n.s. (absolute +0.022 [+0.015, +0.029]) |
+  | bidir_staged | 0.525 | 0.653 | 0.772 | 0.677 | −0.039 [−0.049, −0.028] | +0.002 n.s. |
+
+- Findings:
+  1. The counterfactual term works on its own target: after swapping the direction word, the model still returns the original referent 4–5% of the time (control 12%, SAM3 14%; flip rate 0.96–0.97 vs 0.88). But accuracy on the original prompt does not improve (top-1 = referent 0.84 vs 0.857; absolute gIoU −0.011): the model learns to avoid the referent under the opposite word, not to find it better.
+  2. With the LoRA frozen, the new parameters alone do not reduce the loss (phase-1 loss stays ≈ 2.2 (coord) and 2.3–2.4 (bidir), the plain-SAM3 level; gates |tanh| ≤ 0.18). The redesigns have no useful capacity in isolation.
+  3. Only coord_staged depends on its redesign (zeroing coord costs −0.022 absolute), and it is −0.053 below control because of the lower LoRA lr.
+  4. Under the counterfactual term neither redesign is used (zero-ablation Δ ≤ 0.005, n.s.); coord/bidir remain ≤ control_cf.
+- Decision: B-G2 FAIL again for coord and gated bidir; no evidence that missing positional encoding in fusion cross-attention or the causal text mask limits spatial grounding once the objective is fixed. With B1(e) establishing L4, **SAM3-Sp = the referring-objective fine-tune** (control: LoRA text + fusion, multi-positive referring + localization loss), justified under SPEC B2's L4 clause; coord/bidir are reported as negative B2 ablations.
