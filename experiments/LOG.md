@@ -385,3 +385,18 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Review tool: `tools/review/` (static HTML/JS, 5.7 MB incl. 640 px thumbnails; opens from file://): target filled, other instances outlined and numbered, editable expression with live lexicon check, accept / reject / pick another instance (click) / add, localStorage autosave, export/import `verified.json`. Tested headless (load, accept, re-target by click, edit, add, reject, export download, import round trip; no JS errors).
 - Benchmark: `custom` in `evaluation/benchmarks.py` reads only `data/custom/verified.json` (accepted, lexicon-spatial items; id column `item_id`); refuses with a clear message while the file is missing, malformed, has pending items or no accepted items; `resolve("all")` skips it until then. Leakage: `splits.check_leakage` covers D2 (72 images) and passes.
 - Decision: D2 counts only after the user's review (`data/custom/README.md`); then `scripts/eval_official.sh custom sam3,sam3sp,rules-rel,lvft-ordrel` for A2.
+
+## 2026-10-21 · Shared · D2 verified; custom-set results · A2 (D2 part) point estimate **PASS**, not significant
+
+- Verification: the user reviewed the draft and confirmed all 211 items correct (chat, 2026-10-21); `data/custom/verified.json` was written from `draft.json` with every item accepted, none edited or rejected, reviewer recorded as the user. `custom status`: 211 accepted on 72 images (absolute 70, ordinal 61, relative 80). Leakage check passes with the verified set.
+- Eval: `scripts/eval_official.sh custom sam3,sam3sp,rules-rel,lvft-ordrel` (fp16, 1 V100; `final` row from the final-pipeline worker). Result `results/official/custom/table.md` (gIoU / Acc@0.5):
+
+  | method | all (211) | absolute (70) | ordinal (61) | relative (80) |
+  |---|---|---|---|---|
+  | sam3 | 0.467 / 0.512 | 0.536 / 0.571 | 0.517 / 0.557 | 0.368 / 0.425 |
+  | sam3sp | 0.487 / 0.555 | 0.534 / 0.600 | 0.463 / 0.508 | 0.463 / 0.550 |
+  | rules-rel | 0.483 / 0.526 | = sam3 | = sam3 | 0.410 / 0.463 |
+  | lvft-ordrel | 0.422 / 0.464 | = sam3 | 0.362 / 0.393 | 0.368 / 0.425 |
+
+- Paired sam3sp − sam3 (image-clustered bootstrap, 4,000 resamples): all +0.020 [−0.026, +0.066]; relative +0.095 [+0.029, +0.167]; ordinal −0.054 [−0.143, +0.037].
+- Findings: on human-checked hard scenes SAM3-Sp's gain is concentrated on relative expressions; ordinal is not improved here (unlike RefCOCO/+/g and geosynth), and LV-ft hurts ordinal (consistent with its geosynth ord-extreme regression). A2's D2 condition ("strictly above SAM3") holds on the point estimate but is not statistically significant at n = 211; reported as such.
