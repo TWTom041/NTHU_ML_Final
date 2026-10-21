@@ -48,7 +48,7 @@ The headline targets (A1, S1) MAY be met by Track A, Track B, or a combination; 
 
 | ID | Requirement |
 |---|---|
-| **A1 [REQ]** | The final pipeline reaches $G \ge 0.70$ on the RefCOCO, RefCOCO+, and RefCOCOg spatial subsets (each of `val`, `testA`, `testB`; `val`, `test` for RefCOCOg). |
+| **A1 [REQ]** | Gap closure on the RefCOCO, RefCOCO+, and RefCOCOg spatial subsets (each of `val`, `testA`, `testB`; `val`, `test` for RefCOCOg), computed on the fixed Agent sample: **pooled** $G \ge 0.70$ over all 8 splits, AND per split $G \ge 0.70$ wherever the Agent's gain over SAM3 on that split's sample exceeds 0.02; on splits where it does not ($G$ undefined or ill-conditioned), the final pipeline's gIoU must be ≥ the Agent's instead. (Amended 2026-10-22 with the user, after the 8B Agent did not beat SAM3 on RefCOCO val/testB.) |
 | **A1b [REQ]** | Absolute floor (added 2026-10-19 after the Agent pilot showed only ≈ +0.035 gIoU over SAM3 with Qwen3-VL-8B-Thinking): the final pipeline's gIoU is ≥ SAM3's + 0.05 on the union of **ordinal and relative** expressions across all RefCOCO/+/g evaluation splits. |
 | **A2 [REQ]** | The final pipeline has gIoU strictly above SAM3 on the Ref-L4 spatial subset, the custom set (D2), and the templated geometric test split (D3). |
 | **A3 [REQ]** | Per-relation-type breakdown (absolute / ordinal / relative) reported for every method on RefCOCO/+/g. |
