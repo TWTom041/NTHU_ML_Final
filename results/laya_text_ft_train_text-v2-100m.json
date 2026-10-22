@@ -1,0 +1,178 @@
+{
+ "args": {
+  "run": "text-v2-100m",
+  "minutes": 100.0,
+  "batch_size": 16,
+  "eval_batch_size": 64,
+  "lr_head": 0.0001,
+  "lr_backbone": 2e-05,
+  "warmup": 200,
+  "workers": 6,
+  "state_format": "v2"
+ },
+ "n_train": 71341,
+ "n_val": 3524,
+ "train_positive_rate": 0.179041504884989,
+ "checkpoint": "/var/tmp/twtom/ml_final/hf/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+ "val_before": {
+  "ranking": {
+   "all": {
+    "pairwise_auc": 0.49874236435501257,
+    "selection_acc": 0.3963515754560531,
+    "n_expressions_with_positive": 603
+   },
+   "absolute": {
+    "pairwise_auc": 0.5482625482625483,
+    "selection_acc": 0.4563758389261745,
+    "n_expressions_with_positive": 149
+   },
+   "ordinal": {
+    "pairwise_auc": 0.48326771653543305,
+    "selection_acc": 0.3037974683544304,
+    "n_expressions_with_positive": 158
+   },
+   "relative": {
+    "pairwise_auc": 0.49079263410728585,
+    "selection_acc": 0.4155405405405405,
+    "n_expressions_with_positive": 296
+   }
+  },
+  "noul_temperature_fitted": 10.0,
+  "metrics_checkpoint_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.20913734392735528,
+    "ece": 0.7557092317624206,
+    "nll": 4.315991596580593
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.15515840779853776,
+    "ece": 0.8151218863060375,
+    "nll": 4.6284548962103695
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.23714285714285716,
+    "ece": 0.7348404148646763,
+    "nll": 4.3788388799440305
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.23854362837413684,
+    "ece": 0.71945571558923,
+    "nll": 4.0469172587283255
+   }
+  },
+  "metrics_fitted_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.20913734392735528,
+    "ece": 0.5205064038074788,
+    "nll": 1.174744013185263
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.15515840779853776,
+    "ece": 0.5756180677638608,
+    "nll": 1.2356054496162312
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.23714285714285716,
+    "ece": 0.5051751402446201,
+    "nll": 1.1714788067447288
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.23854362837413684,
+    "ece": 0.4846554472247386,
+    "nll": 1.1291477898719247
+   }
+  }
+ },
+ "steps": 9534,
+ "train_minutes": 100.00767005681992,
+ "examples_seen": 152544,
+ "passes": 2.138237479149437,
+ "final_loss_avg200": 0.2696268061734736,
+ "skipped_steps": 9,
+ "val_after": {
+  "ranking": {
+   "all": {
+    "pairwise_auc": 0.8199784405318002,
+    "selection_acc": 0.5439469320066335,
+    "n_expressions_with_positive": 603
+   },
+   "absolute": {
+    "pairwise_auc": 0.8223938223938224,
+    "selection_acc": 0.5838926174496645,
+    "n_expressions_with_positive": 149
+   },
+   "ordinal": {
+    "pairwise_auc": 0.8218503937007874,
+    "selection_acc": 0.47468354430379744,
+    "n_expressions_with_positive": 158
+   },
+   "relative": {
+    "pairwise_auc": 0.8174539631705364,
+    "selection_acc": 0.5608108108108109,
+    "n_expressions_with_positive": 296
+   }
+  },
+  "noul_temperature_fitted": 1.800374984741211,
+  "metrics_checkpoint_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.8385357548240636,
+    "ece": 0.01687067035040167,
+    "nll": 0.3269631331880333
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.8651502843216897,
+    "ece": 0.03189825198206834,
+    "nll": 0.3001014790671728
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.8042857142857143,
+    "ece": 0.030371021117482862,
+    "nll": 0.3475826755764761
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.8330194601381042,
+    "ece": 0.013226236177553438,
+    "nll": 0.3386599420711903
+   }
+  },
+  "metrics_fitted_T": {
+   "all": {
+    "n": 3524,
+    "acc": 0.8385357548240636,
+    "ece": 0.012913282846484344,
+    "nll": 0.32613654824969585
+   },
+   "ordinal": {
+    "n": 1231,
+    "acc": 0.8651502843216897,
+    "ece": 0.03160773957288911,
+    "nll": 0.2973960776598466
+   },
+   "absolute": {
+    "n": 700,
+    "acc": 0.8042857142857143,
+    "ece": 0.023533633862222934,
+    "nll": 0.34465277833398433
+   },
+   "relative": {
+    "n": 1593,
+    "acc": 0.8330194601381042,
+    "ece": 0.015401869581992389,
+    "nll": 0.34020946616375886
+   }
+  }
+ },
+ "temperature_noul": 1.800374984741211
+}
