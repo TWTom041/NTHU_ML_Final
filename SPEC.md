@@ -95,7 +95,7 @@ Candidate failure locations:
 | | The diagnosis is **conclusive** when at least two independent experiments (of a–d) point to the same location(s). The conclusion and evidence go into the log and the report. |
 | **B2 [REQ]** | **Redesign** of the diagnosed component(s), justified by B1 evidence, starting from the catalog below. Pure fine-tuning without an architectural change counts only if B1 concludes L4. |
 | **B3 [REQ]** | **SAM3-Sp** checkpoint: SAM3 fine-tuned on spatial referring data (RefCOCO/+/g train GT in synthetic-pool images, image-disjoint per D4). Vision encoder MAY stay frozen. Amended 2026-10-22: because B1(e) concluded L4 and both redesigns failed B-G2 twice (LOG 2026-10-20/21), SAM3-Sp is the referring-objective fine-tune under B2's L4 clause, without a redesigned component. |
-| **B4 [REQ]** | Ablation within Track B: SAM3, SAM3 + fine-tuning only (same data, no redesign), SAM3-Sp — isolates the architectural contribution from the extra data. |
+| **B4 [REQ]** | Ablation within Track B: SAM3, SAM3 + fine-tuning only (same data, no redesign), and each redesign — isolates the architectural contribution from the extra data. Amended 2026-10-22: since SAM3-Sp is the fine-tuning-only model (B3), B4 is the control-vs-redesign table (coord, gated/hard bidir, counterfactual and staged variants with zero-ablation) plus the objective ablation B1(e) (referring vs exhaustive, same capacity and data). |
 
 Redesign catalog (starting point):
 

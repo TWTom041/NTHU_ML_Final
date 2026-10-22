@@ -3,6 +3,26 @@
 One entry per gate run and per fix attempt, including failed ones (SPEC E5).
 Fields: date · track · gate · commit · Slurm job · config · hypothesis · probe · fix · before → after · decision.
 
+**Commit index** (entries did not record commits as they were written; each logged result's code and result files are in the first commit at or after its entry date):
+
+| commit | entries covered |
+|---|---|
+| `9e15973` | G0 setup, data/splits, G0 SAM3 fp16, B1(a), plain-SAM3 dev baseline |
+| `e8fdc71` | Agent serving (G0), Agent pilot (G2), B1(b), B1(c) |
+| `bd6f342` | yield policy, B1(d) code, parser, geometry rules |
+| `9bc4ca8` | B1(d) v1, Agent dev225 |
+| `c4d77e2` / `f4c6b5d` | B1(d) v2 + B-G1, rules-only dev, sent_id fix |
+| `95bb7a4` | GPU slot gate |
+| `1e9e668` | LV-zs (G0 Laya, A-G3) |
+| `29dc079` | Ref-L4 data + baseline, srun `-n 1` fix |
+| `de3aec6` | official harness, latency, CLI, P3 |
+| `4c2948c` | B2/B4 ablation (B-G2), LV-ft (A-G4) |
+| `645d7f1` | B1(e), B2 retry |
+| `59e3b77` / `34a4ac4` | D3 geosynth, D2 draft + verification + results |
+| `20e48f6` | final pipeline selection |
+| `b1079cd` | Agent official sample, G table (A1), S1 |
+| `51e7d9d` | SPEC amendments, SAM3-Sp checkpoint, Qwen revision pin |
+
 ---
 
 ## 2026-10-19 · Shared · G0 Environment — setup findings
