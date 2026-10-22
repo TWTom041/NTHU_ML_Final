@@ -36,7 +36,7 @@ On image-disjoint development data from RefCOCO/+/g, \emph{absolute} expressions
 Ordinal (\emph{second from left}) and relative (\emph{next to the laptop}) expressions are 0.10--0.30 gIoU worse, and at \sam{}'s 0.5 threshold the dominant failure is returning nothing (45--69\%) or the wrong instance, not returning ``both'' (2--15\% on left/right prompts).
 Prompt sensitivity, linear probes, a $2{\times}2{\times}2$ activation-patching factorial and matched-budget component LoRA agree that instance discrimination by relation words travels through the text$\rightarrow$fusion-encoder pathway; a fifth experiment that changes only the training objective shows that \sam{}'s exhaustive ``detect all instances'' objective is the binding constraint (referring objective +0.148 ordinal+relative gIoU, exhaustive objective $-$0.121, same capacity and data).
 Our repair, \samsp{}, is therefore a referring-objective fine-tune of that pathway; architectural redesigns (coordinate-aware fusion, gated bidirectional text attention, also with counterfactual negatives or staged training) are never used by training.
-The final pipeline, \samsp{} plus geometry rules for \emph{near}-type relations, raises ordinal+relative gIoU over the eight RefCOCO/+/g evaluation splits from 0.409 to 0.574 at 212\,ms median latency on a V100 (\sam{}: 204\,ms).
+The final pipeline, \samsp{} plus geometry rules for \emph{near}-type relations, raises ordinal+relative gIoU over the eight RefCOCO/+/g evaluation splits from 0.409 to 0.574. On a 1{,}600-expression official-split sample it exceeds \sam{} Agent (Qwen3-VL-8B-Thinking) by +0.078 gIoU (gap closure $G=2.02$) at 212\,ms vs 74\,s median single-stream latency on a V100 (349$\times$ faster).
 \end{abstract}
 
 %=====================================================================
@@ -57,7 +57,7 @@ We consider four candidate locations (\cref{sec:model}): the text encoder (L1), 
 \item The real gap is ordinal and relative expressions, driven by picking the wrong instance of the right category (21--42\% of dev expressions; \cref{tab:baseline}).
 \item \emph{Where:} all instance discrimination by relation words flows through the text$\rightarrow$fusion route (\cref{sec:b1c}); LoRA on L1 or L2 gives $\sim$2$\times$ the gain of L3 at matched budget (\cref{sec:b1d}).
 \item \emph{Why:} with the same LoRA, data and steps, a referring objective gains +0.148 ordinal+relative dev gIoU while \sam{}'s exhaustive objective loses 0.121 and erases its residual relation sensitivity (\cref{sec:b1e}). The diagnosis is the L1$\rightarrow$L2 pathway \emph{plus} the L4 objective.
-\item \emph{Repair:} \samsp{} is the referring-objective fine-tune; coordinate-aware fusion and bidirectional text attention are negative results (\cref{sec:repair}). The final pipeline adds geometry rules for \emph{near} relations (\cref{sec:final}) and reaches $+$0.165 ordinal+relative gIoU over \sam{} on the official RefCOCO/+/g splits (\cref{sec:results}).
+\item \emph{Repair:} \samsp{} is the referring-objective fine-tune; coordinate-aware fusion and bidirectional text attention are negative results (\cref{sec:repair}). The final pipeline adds geometry rules for \emph{near} relations (\cref{sec:final}), reaches $+$0.165 ordinal+relative gIoU over \sam{} on the official RefCOCO/+/g splits, and beats the 8B-MLLM \sam{} Agent on the same sample at 1/349 of its latency (\cref{sec:results}).
 \end{enumerate}
 
 %=====================================================================
@@ -107,7 +107,8 @@ To test spatial relations without annotator style, we generate expressions from 
 \paragraph{Metrics.}
 A prediction is a set of masks scored by its union (empty $=$ IoU 0). We report gIoU (mean per-expression IoU, primary), cIoU (cumulative intersection over cumulative union) and Acc@0.5. Diagnostics: \emph{instance choice} $=$ correct$/$(correct $+$ wrong instance) for the top-1 query when it lands on an instance of the referent's category (the raw wrong-instance rate is misleading because it rises when misses turn into detections), and failure buckets (nothing returned, over-selection, wrong instance, \dots). The gap-closure metric
 $G = (\mathrm{gIoU}_\text{ours}-\mathrm{gIoU}_\text{SAM3}) / (\mathrm{gIoU}_\text{Agent}-\mathrm{gIoU}_\text{SAM3})$
-is reported with a 95\% bootstrap interval on a fixed 200-expression sample per official split. Paired differences between methods use a bootstrap over expressions (clustered by image on D2 and D3).
+is reported on a fixed sample of 200 spatial expressions per RefCOCO/+/g split (seed 0) with a paired 95\% bootstrap interval. Because the 8B Agent turned out not to beat \sam{} on two RefCOCO splits, which makes $G$ ill-defined there, the A1 rule was amended with the user on 2026-10-22: $G\geq0.70$ on every split where the Agent's gain over \sam{} exceeds 0.02, otherwise method gIoU $\geq$ Agent gIoU on that split, and pooled $G\geq0.70$. Paired differences between methods use a bootstrap over expressions (clustered by image on D2 and D3).
+% source: results/official/g_table.md (header: A1 amended SPEC section 2, 2026-10-22), experiments/LOG.md 2026-10-22 Agent official sample
 
 \paragraph{Hardware and precision.}
 Two shared V100-32GB GPUs (sm70: no bf16, no FlashAttention 2). \sam{} runs under fp16 autocast over fp32 weights: on 50 dev expressions fp16 vs fp32 masks agree at mean IoU 0.9995 (min 0.983), with the same top query in 100\% of cases and identical gIoU (0.6330), at 0.20 vs 0.60\,s per expression. \sam{}'s fused ViT MLP (\texttt{addmm\_act}) always runs in bf16 and raises under autograd; we replace \texttt{vitdet.Mlp.forward} with the mathematically identical unfused \texttt{fc2(act(fc1(x)))} in the ambient precision, which is also required for any fine-tuning through the ViT. Fine-tuning uses fp16 AMP with a GradScaler and a frozen vision encoder.
@@ -199,9 +200,10 @@ Using the B1(a) cases with prompts \emph{the X on the left/right} (\emph{at the 
 \label{sec:b1d}
 LoRA~\cite{hu2022lora} on only one component's linear layers, trained on RefCOCO/+/g train-split spatial expressions from synthetic-pool images (1{,}500 steps $\times\leq$8 expressions, fp16), evaluated on the same dev set.
 
-\paragraph{v1 and its flaws.} The first version (budget 131k, single-target cross-entropy over the 200 queries, lr $10^{-3}$) gave a misleading picture: (i) the single-target loss pits the referent's near-duplicate queries against each other (loss floor $\approx$2.0), so scoring/decoder LoRA gained by fewer misses, not fewer wrong instances; (ii) fusion LoRA collapsed (RefCOCO absolute gIoU 0.171), because the fused memory also feeds the box/mask heads, which a score-only loss leaves unconstrained; (iii) text LoRA used 1.9$\times$ the budget because rank 1 is the minimum.
+\paragraph{v1 and its flaws.} A first version (budget 131k, single-target cross-entropy, lr $10^{-3}$) was misleading: the single-target loss pits the referent's near-duplicate queries against each other (loss floor $\approx$2.0), fusion LoRA collapsed (RefCOCO absolute gIoU 0.171) because a score-only loss leaves the box/mask heads unconstrained, and text LoRA used 1.9$\times$ the budget (rank 1 is the minimum).
 
-\paragraph{v2.} A multi-positive loss (all queries with box IoU $\geq$0.5 to the referent), a 262{,}144-parameter budget for every component (247k--260k used), and a per-component learning-rate sweep $\{10^{-4},3\cdot10^{-4},10^{-3}\}$ selected on dev ordinal+relative gIoU. \Cref{fig:b1d} and \cref{tab:b1d}: text (L1) and fusion (L2) LoRA raise ordinal+relative gIoU by +0.082/+0.071, decoder and scoring (L3) by +0.032/+0.029; instance choice follows the same order. With the multi-positive loss fusion no longer collapses.
+\paragraph{v2.} A multi-positive loss (all queries with box IoU $\geq$0.5 to the referent), a 262{,}144-parameter budget for every component (247k--260k used), and a per-component learning-rate sweep $\{10^{-4},3\cdot10^{-4},10^{-3}\}$ selected on dev ordinal+relative gIoU (best: $3\cdot10^{-4}$ for text, $10^{-3}$ otherwise). \Cref{fig:b1d}: text (L1) and fusion (L2) LoRA raise ordinal+relative gIoU by +0.082/+0.071, decoder and scoring (L3) by +0.032/+0.029; instance choice follows the same order (0.640/0.646 vs 0.620/0.613; \sam{} 0.600), and so does every dataset's relative cell (e.g.\ RefCOCO ordinal 0.497$\rightarrow$0.621 with text LoRA vs 0.544 with scoring LoRA). With the multi-positive loss fusion no longer collapses.
+% source: results/b1d_summary.md (v2); v1 numbers in experiments/LOG.md (B1(d) v1)
 
 \begin{figure}[t]
 \centering
@@ -210,25 +212,6 @@ LoRA~\cite{hu2022lora} on only one component's linear layers, trained on RefCOCO
 \caption{B1(d) v2: matched-budget LoRA on one component. Capacity on the L1/L2 pathway (blue) helps about twice as much as on L3 (orange).}
 \label{fig:b1d}
 \end{figure}
-
-\begin{table}[t]
-\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
-% source: results/b1d_summary.md (v2); v1 numbers in experiments/LOG.md
-\caption{B1(d) v2, dev gIoU (ord+rel $n{=}3{,}217$). IC $=$ instance choice.}
-\label{tab:b1d}
-\begin{tabular}{lrrrrrrr}
-\toprule
-LoRA on & lr & ord+rel & IC & RC & RC & RC+ & RCg \\
- & & gIoU & & ord & rel & rel & rel \\
-\midrule
-none (\sam{}) & -- & 0.415 & 0.600 & 0.497 & 0.361 & 0.267 & 0.482 \\
-text (L1) & 3e-4 & \textbf{0.497} & 0.640 & \textbf{0.621} & \textbf{0.436} & 0.332 & \textbf{0.549} \\
-fusion (L2) & 1e-3 & 0.486 & \textbf{0.646} & 0.601 & 0.430 & \textbf{0.344} & 0.532 \\
-decoder (L3) & 1e-3 & 0.447 & 0.620 & 0.548 & 0.377 & 0.293 & 0.517 \\
-scoring (L3) & 1e-3 & 0.444 & 0.613 & 0.544 & 0.366 & 0.319 & 0.495 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection{B1(e) Objective: referring vs exhaustive}
 \label{sec:b1e}
@@ -261,9 +244,9 @@ B1(c) and B1(d) independently point to the \textbf{L1$\rightarrow$L2 pathway}: r
 
 \paragraph{\samsp{}.} LoRA on the text encoder (rank 1) and fusion encoder (rank 9), 495{,}872 trainable parameters, multi-positive referring loss plus box (L1 + GIoU) and mask (BCE + dice) loss on positive and best-IoU queries (weights 2/1/1/1); AdamW one-cycle (text $3\cdot10^{-4}$, fusion $10^{-3}$), 3{,}000 steps $\times\leq$8 expressions over all 264{,}290 RefCOCO/+/g train expressions (spatial and non-spatial) in the 22{,}407 synthetic-pool images; fp16, vision frozen, $\sim$42\,min on one V100. This is the B4 ``fine-tuning only'' control, and after B1(e) it is our \samsp{}.
 
-\paragraph{Protocol fix.} A first sweep with the referring loss only failed: the control's masks degraded (oracle best-query mask IoU 0.850$\rightarrow$0.724) and coord collapsed at step $\sim$1{,}400 (fusion output $\times$3, no query with box IoU $\geq$0.5, no gradient for 1{,}594 steps; dev gIoU 0). As in B1(d) v1, a score-only loss leaves box and mask outputs unconstrained while LoRA moves the memory. Adding the localization loss fixed it (oracle mask IoU 0.877, no divergence). Side effect: $\sim$140 of 200 queries now localize the referent (\sam{}: 5.8), i.e.\ \samsp{} is a referring model whose thresholded output contains many near-duplicates.
+\paragraph{Protocol fix.} A first sweep with the referring loss only failed: the control's masks degraded (oracle best-query mask IoU 0.850$\rightarrow$0.724) and coord collapsed (no query with box IoU $\geq$0.5 after step $\sim$1{,}400; dev gIoU 0), the same unconstrained-localization mechanism as in B1(d) v1. Adding the localization loss fixed it (oracle mask IoU 0.877). Side effect: $\sim$140 of 200 queries now localize the referent (\sam{}: 5.8), i.e.\ \samsp{} is a referring model.
 
-\paragraph{Redesigns (B2).} All are added on top of the \samsp{} LoRA and data. \textbf{coord} (L2, motivated by the missing positional term in fusion cross-attention): a zero-initialized linear map (256$\rightarrow$256) of the image positional encoding added to the cross-attention queries in all 6 layers. \textbf{bidir} (L1): gated bidirectional text attention, $a = a_\text{causal} + \tanh(g_l)(a_\text{full}-a_\text{causal})$, $g_l{=}0$ at init, keys after EOT masked. Both are exactly \sam{} at initialization (max $|\Delta|=0$ for logits, presence, boxes and mask logits on 8 dev images / 42 prompts, fp16 and fp32); padding isolation holds (valid-token features unchanged when padding is randomized; 5.2 without the mask, because token id 0 is also the BPE token ``!''). \textbf{bidir\_hard} replaces the causal mask outright (not identity: text features change by 118\%). The retry targets the failure mode ``the LoRA absorbs the signal'': \textbf{\_cf} adds a counterfactual unlikelihood term $-\log(1-p(\text{original referent}))$ on the direction-swapped prompt; \textbf{\_staged} trains only the new parameters for 1{,}000 steps (LoRA frozen), then jointly for 2{,}000 steps with LoRA lr$/3$. Every redesign run is also evaluated with its new parameters zeroed.
+\paragraph{Redesigns (B2).} All are added on top of the \samsp{} LoRA and data. \textbf{coord} (L2, motivated by the missing positional term in fusion cross-attention): a zero-initialized linear map (256$\rightarrow$256) of the image positional encoding added to the cross-attention queries in all 6 layers. \textbf{bidir} (L1): gated bidirectional text attention, $a = a_\text{causal} + \tanh(g_l)(a_\text{full}-a_\text{causal})$, $g_l{=}0$ at init, keys after EOT masked. Both are exactly \sam{} at initialization (max $|\Delta|=0$ for logits, presence, boxes and mask logits on 42 dev prompts, fp16 and fp32). \textbf{bidir\_hard} replaces the causal mask outright (text features change by 118\% at init). The retry targets ``the LoRA absorbs the signal'': \textbf{\_cf} adds a counterfactual unlikelihood term $-\log(1-p(\text{original referent}))$ on the direction-swapped prompt; \textbf{\_staged} trains only the new parameters for 1{,}000 steps, then jointly for 2{,}000 with LoRA lr$/3$. Every redesign run is also evaluated with its new parameters zeroed.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
@@ -291,19 +274,21 @@ bidir\_staged & 496k & 0.525 & 0.653 & 0.772 & 0.677 & $-$0.039 [$-$.049,$-$.028
 \end{tabular}}
 \end{table}
 
-\paragraph{Results (\cref{tab:sam3sp}).} \samsp{} gains +0.148 [+0.135, +0.162] ordinal+relative dev gIoU over \sam{} (RefCOCO ordinal 0.497$\rightarrow$0.659, relative 0.361$\rightarrow$0.518; RefCOCO+ relative 0.267$\rightarrow$0.418; RefCOCOg relative 0.482$\rightarrow$0.623) and +0.13 on absolute and non-spatial. No redesign beats it significantly, and none is \emph{used}: zeroing the new parameters changes ordinal+relative gIoU by at most 0.007, never significantly; the gated-bidir gates stay at $|\tanh g|\leq$0.07. The coord term is large (1.1--1.6$\times$ the content-query norm) yet unused, and training it leads to a worse LoRA solution. The retry does not change this. The counterfactual term works on its own target (the swapped prompt returns the original referent in 4--5\% of cases vs 12\% for \samsp{}) but does not improve the original prompt (top-1 $=$ referent 0.84 vs 0.857). Trained alone with the LoRA frozen, the new parameters do not reduce the loss below the plain-\sam{} level ($\approx$2.2 coord, 2.3--2.4 bidir): they carry no useful capacity in isolation. Only coord\_staged depends on its redesign (zeroing it costs 0.022 absolute gIoU), and it is 0.053 below \samsp{} because of the lower LoRA learning rate. The hard causal$\rightarrow$bidirectional swap is destructive at this budget. Our redesign gate (B-G2: beat both \sam{} and the fine-tuning-only control) \textbf{fails twice}: once the objective is fixed, we find no evidence that the missing positional term in fusion cross-attention or the causal text mask limits spatial grounding.
+\paragraph{Results (\cref{tab:sam3sp}).} \samsp{} gains +0.148 [+0.135, +0.162] ordinal+relative dev gIoU over \sam{} (e.g.\ RefCOCO ordinal 0.497$\rightarrow$0.659, RefCOCO+ relative 0.267$\rightarrow$0.418) and +0.13 on absolute and non-spatial. No redesign beats it significantly, and none is \emph{used}: zeroing the new parameters changes ordinal+relative gIoU by at most 0.007, never significantly; the bidir gates stay at $|\tanh g|\leq$0.07, and the coord term, though 1.1--1.6$\times$ the content-query norm, is unused and leads to a worse LoRA solution. The counterfactual term works on its own target (the swapped prompt returns the original referent in 4--5\% of cases vs 12\%) without improving the original prompt (top-1 $=$ referent 0.84 vs 0.857). Trained alone, the new parameters do not lower the loss below the plain-\sam{} level ($\approx$2.2--2.4). Only coord\_staged depends on its redesign (zeroing costs 0.022 absolute gIoU), and it trails \samsp{} by 0.053 because of the lower LoRA lr. Our redesign gate (B-G2: beat both \sam{} and the fine-tuning-only control) \textbf{fails twice}: once the objective is fixed, we find no evidence that the missing positional term in fusion cross-attention or the causal text mask limits spatial grounding.
 % source: experiments/LOG.md (2026-10-20 B2/B4; 2026-10-21 B2 retry), results/sam3sp_summary.md (Use of the new components; Mask/box quality probe; Counterfactual prompt sensitivity)
 
 %=====================================================================
 \section{Track A selectors and \sam{} Agent}
 \label{sec:reference}
 
-\paragraph{\sam{} Agent.} The official agent loop, unchanged, with Qwen3-VL-8B-Thinking~\cite{qwen3vl} served by vLLM~\cite{kwon2023vllm} 0.19.1 (vLLM $\geq$0.21 ships no sm70 kernels; Inductor disabled, decode-only CUDA graphs, fp16) on one V100 and \sam{} on the other. On 225 dev expressions (25 per dataset$\times$relation cell) the Agent reaches 0.527 gIoU vs 0.463 for \sam{} on the same expressions (Acc@0.5 0.600 vs 0.524). The gain is concentrated on relative expressions (0.546 vs 0.402), ordinal 0.477 vs 0.428, absolute none (0.559 both). 15\% of sessions fail because the 8B thinking model writes its analysis where the tool JSON or verdict belongs (counted as IoU 0); on the remaining 191 sessions the Agent reaches 0.621. It makes 3.08 MLLM calls and takes 163\,s (median) per query with 4 concurrent sessions. Its teacher precision (0.600) is far below our 0.85 expectation for pseudo-labels, so all training uses ground truth.
+\paragraph{\sam{} Agent.} The official agent loop, unchanged, with Qwen3-VL-8B-Thinking~\cite{qwen3vl} served by vLLM~\cite{kwon2023vllm} 0.19.1 (vLLM $\geq$0.21 ships no sm70 kernels; Inductor disabled, decode-only CUDA graphs, fp16). On 225 dev expressions it reaches 0.527 gIoU vs 0.463 for \sam{}, with the gain on relative expressions (0.546 vs 0.402); its teacher precision (0.600) is far below our 0.85 expectation for pseudo-labels, so all training uses ground truth.
 % source: results/agent_dev_dev225.json via experiments/LOG.md (SAM3 Agent on 225 dev expressions, after sent_id fix; G0 Agent serving)
+On the official-split sample (\cref{sec:results}; vLLM and \sam{} on one V100, $\sim$31\,h) the Agent reaches 0.550 pooled gIoU vs 0.475 for \sam{}, again only on ordinal (+0.118) and relative (+0.138) expressions; on absolute ones it is 0.019 below \sam{}. 17.2\% of sessions end in an error (malformed thinking output, IoU 0); 3.05 MLLM calls per query. The Agent is stochastic: on the 300 expressions it ran twice the mean gIoU agrees (0.563 vs 0.564) but only 72.7\% of expressions land on the same side of IoU 0.5.
+% source: results/official/agent_sample.md, experiments/LOG.md 2026-10-22 (SAM3 Agent on the official-split sample; finding 2)
 
 \paragraph{Parser + geometry rules.} A rule parser extracts target phrase, relation and anchor; candidates are \sam{} queries for the target phrase with score $\geq$0.3, de-duplicated at box IoU 0.7. Rules lose to \sam{} on absolute and RefCOCO ordinal (parsing discards attributes and context) but win every relative cell on dev, so \textbf{rules-rel} routes only relative expressions to rules: relative 0.386$\rightarrow$0.419, ordinal+relative 0.415$\rightarrow$0.439 on dev.
 
-\paragraph{Laya Vision reranker.} A $\sim$201M-parameter non-autoregressive decision model answers ``is the highlighted region the referent?'' per candidate. Zero-shot (\textbf{LV-zs}) it is below \sam{} everywhere (ordinal+relative 0.308 vs 0.415): it ranks a correct candidate above a wrong one in only 53.6\% of pairs. Fine-tuned on 20{,}000 train-split expressions with GT labels (\textbf{LV-ft}), pairwise AUC rises to 0.864 and ordinal+relative dev gIoU to 0.480 (+0.064); routing LV-ft on ordinal+relative and \sam{} elsewhere gives 0.521 overall dev gIoU vs 0.472. Candidate recall (0.649) now caps the gain more than selection.
+\paragraph{Laya Vision reranker.} A $\sim$201M-parameter decision model answers ``is the highlighted region the referent?'' per candidate. Zero-shot (\textbf{LV-zs}) it is below \sam{} everywhere (ordinal+relative 0.308 vs 0.415). Fine-tuned on 20{,}000 train-split expressions with GT labels (\textbf{LV-ft}), pairwise AUC rises to 0.864 and ordinal+relative dev gIoU to 0.480 (+0.064); candidate recall (0.649) then caps the gain more than selection.
 % source: experiments/LOG.md (Rules-only; LV-zs; LV-ft), results/rules_dev.md, results/lv_zs_dev.md, results/lv_ft_dev_dim-full-fp32head.md
 
 %=====================================================================
@@ -347,7 +332,7 @@ candidate & ord+rel & $\Delta$ sp & rel. & ord. & ms \\
 \begin{table*}[t]
 \centering\scriptsize\setlength{\tabcolsep}{2.4pt}
 % source: results/official/summary.md (all gIoU sections and A1b); rows generated by report/figs/make_figs.py into figs/official_table.tex
-\caption{Official spatial subsets, gIoU per relation type (Ref-L4: box gIoU on all rows). LV-ft o+r $=$ LV-ft on ordinal+relative, \sam{} elsewhere; final $=$ \samsp{} + rules for near relations. Bold: best per column group. Last row: ordinal+relative gIoU over the union of the 8 RefCOCO/+/g splits ($\Delta$ vs \sam{}; target $\geq$+0.05). Gap closure $G$ against \sam{} Agent: \pending{A1: $G$ on the 200-expression-per-split Agent sample}.}
+\caption{Official spatial subsets, gIoU per relation type (Ref-L4: box gIoU on all rows). LV-ft o+r $=$ LV-ft on ordinal+relative, \sam{} elsewhere; final $=$ \samsp{} + rules for near relations. Bold: best per column group. Last row: ordinal+relative gIoU over the union of the 8 RefCOCO/+/g splits ($\Delta$ vs \sam{}; target $\geq$+0.05). \sam{} Agent is evaluated on a 200-expression sample per split (\cref{tab:agent}).}
 \label{tab:official}
 \begin{tabular}{lr*{5}{cccc}}
 \toprule
@@ -371,7 +356,24 @@ split & $n$ & all & abs & ord & rel & all & abs & ord & rel & all & abs & ord & 
 \paragraph{RefCOCO/+/g.} The final pipeline improves the whole spatial subset of every split, by +0.12 to +0.16 gIoU on RefCOCO, +0.16 to +0.20 on RefCOCO+ and +0.11 to +0.13 on RefCOCOg. On the union of ordinal+relative expressions ($n{=}8{,}201$) it reaches 0.574 vs 0.409 (+0.165; vs \samsp{} +0.007 [+0.002, +0.012]), above our +0.05 target; \samsp{} alone gives +0.158 [+0.149, +0.167], LV-ft o+r +0.054 [+0.044, +0.063], rules-rel +0.025 [+0.019, +0.031]. \samsp{} is above \sam{} on every RefCOCO/+/g spatial split. Two small cells go the other way: RefCOCO+ testA ordinal ($n{=}9$, 0.296 vs 0.387) and the custom-set ordinal cell (below). The near-routing helps RefCOCO+ (all: +0.035 / +0.018 / +0.042 over \samsp{}) and is neutral to slightly negative elsewhere.
 % source: results/official/summary.md; results/official/g_table.md (A1b CIs); experiments/LOG.md 2026-10-21 M4/M5
 
-\paragraph{Ref-L4.} \samsp{} improves box gIoU on val+test by +0.068 [+0.064, +0.072] (mask gIoU on COCO rows +0.137). The final pipeline is lower than \samsp{} here ($-$0.019 / $-$0.017 box gIoU on val / test, about $-$0.03 on relative): routing near-type phrases in Ref-L4's long captions to the rule parser hurts, as it did for rules-rel. It remains well above \sam{} (0.661 / 0.657 vs 0.607 / 0.607); we did not act on this because no selection is made on Ref-L4.
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+% source: results/official/g_table.md (A1 gap closure table; Method - Agent table); rows generated by report/figs/make_figs.py into figs/agent_table.tex
+\caption{\sam{} Agent sample (200 spatial expressions per split, identical for all methods): gIoU, gap closure $G$ of the final pipeline and final $-$ Agent, with paired 95\% bootstrap intervals. $^\ddagger$ Agent $-$ \sam{} $\leq$0.02: A1 requires final $\geq$ Agent instead of $G$.}
+\label{tab:agent}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrll}
+\toprule
+split & \sam{} & Agent & rules-rel & LV-ft o+r & \samsp{} & final & $G$ final & final $-$ Agent \\
+\midrule
+\csname @@input\endcsname figs/agent_table.tex % primitive \input: expandable inside tabular
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Against \sam{} Agent (A1).} \Cref{tab:agent}. On RefCOCO val and testB the 8B Agent does not beat \sam{} (+0.009 / $-$0.034), so $G$ is ill-defined there and the fallback applies: final exceeds the Agent by +0.125 and +0.128. On the other six splits final's $G$ is 0.88--4.38 ($>1$ means it exceeds the Agent), and pooled $G=2.02$ [1.58, 2.83]; A1 holds for final and for \samsp{} (pooled 1.90 [1.49, 2.65], weakest RefCOCO+ testB 0.72 [0.31, 1.31]) but fails for LV-ft o+r (pooled 0.50) and rules-rel (0.28). Directly, final $-$ Agent is +0.078 [+0.056, +0.101] pooled and positive on 7 of 8 splits; the exception is RefCOCO+ testB ($-$0.017 [$-$0.090, +0.053]), where both are within noise.
+% source: results/official/g_table.md (A1 verdict; Method - Agent), experiments/LOG.md 2026-10-22
+
+\paragraph{Ref-L4.} \samsp{} improves box gIoU on val+test by +0.068 [+0.064, +0.072] (mask gIoU on COCO rows +0.137). The final pipeline is 0.019 / 0.017 below \samsp{} on val / test: routing near-type phrases in long captions to the rule parser hurts, as for rules-rel. It stays well above \sam{} (0.661 / 0.657 vs 0.607); no selection is made on Ref-L4.
 % source: results/official/g_table.md (A2 Ref-L4 part), results/official/summary.md, experiments/LOG.md 2026-10-21 M4/M5 (caveat)
 
 \paragraph{Geosynth (D3).} On geosynth-test the final pipeline reaches 0.647 vs 0.554 for \sam{} (\samsp{} +0.074 [+0.060, +0.089]). By template family, \samsp{} gains most on directional relative (\emph{left/right of}: +0.259) and \emph{second from} (+0.127) but barely on \emph{near} (+0.024, n.s.), where geometry rules win (+0.172 [+0.130, +0.214]); this complementary profile is what the near-routing exploits (selected on RefCOCO dev, not on D3). LV-ft o+r hurts the extreme-ordinal family ($-$0.057 [$-$0.093, $-$0.021]).
@@ -380,14 +382,15 @@ split & $n$ & all & abs & ord & rel & all & abs & ord & rel & all & abs & ord & 
 \paragraph{Custom set (D2).} On the 211 user-verified hard expressions, final scores 0.485 vs 0.467 for \sam{}: +0.018 [$-$0.031, +0.062], and \samsp{} +0.020 [$-$0.026, +0.066] (image-clustered bootstrap). The point estimates are above \sam{} but \textbf{not significant} at this size. The gain is on relative expressions (\samsp{} +0.095 [+0.029, +0.167]); ordinal drops ($-$0.054 [$-$0.143, +0.037]) and LV-ft hurts ordinal more (0.362 vs 0.517).
 % source: results/official/custom/table.md, experiments/LOG.md 2026-10-21 (D2 verified; M4/M5)
 
-\paragraph{Latency.} \Cref{tab:latency}: single stream, warm, on one V100, fixed 300-expression sample. \samsp{} costs 1.035$\times$ \sam{}'s median, and the final pipeline has nearly the same median (212.3\,ms); its p90 (347.7\,ms) comes from routed near-type expressions, which add anchor grounding and rules. LV-ft adds $\sim$50\,ms per candidate. \pending{S1: \sam{} Agent single-stream latency on the same sample; its median with 4 concurrent sessions was 163\,s on dev.}
+\paragraph{Latency (S1).} \Cref{tab:latency}: single stream, warm, on one V100, the same fixed 300 expressions for every method. \samsp{} costs 1.035$\times$ \sam{}'s median, and the final pipeline has nearly the same median (212.3\,ms); its p90 (347.7\,ms) comes from routed near-type expressions, which add anchor grounding and rules. LV-ft adds $\sim$50\,ms per candidate. \sam{} Agent takes 74.0\,s median (p90 263\,s), 99\% of it in the MLLM; final is 349$\times$ faster (target $\geq$5$\times$; \samsp{} 351$\times$, rules-rel 281$\times$, LV-ft o+r 227$\times$).
+% source: results/official/latency_sam3-agent.json, results/official/g_table.md (S1 / B-G3), experiments/LOG.md 2026-10-22 (S1)
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
 % source: results/official/summary.md (Latency) and results/official/latency_*.json; ratio vs SAM3 from results/official/g_table.md (S1 / B-G3)
 \caption{Latency (ms) per image--expression on 1 V100, $n{=}300$. Median and p90 are end-to-end; stage columns are means (zeros included for skipped stages).}
 \label{tab:latency}
-\begin{tabular}{lrrrrrrr}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrr}
 \toprule
 method & median & p90 & encode & ground & rules & rerank$^\dagger$ & other$^*$ \\
 \midrule
@@ -396,13 +399,13 @@ rules-rel & 263.3 & 328.9 & 135.7 & 118.3 & 1.1 & -- & 3.1 \\
 LV-ft o+r & 325.9 & 734.8 & 136.0 & 84.5 & -- & 192.2 & 5.3 \\
 \samsp{} & 210.9 & 212.3 & 135.7 & 71.9 & -- & -- & 3.1 \\
 \textbf{final} & 212.3 & 347.7 & 135.7 & 94.7 & 16.3 & -- & 3.1 \\
-\sam{} Agent & \multicolumn{7}{l}{\pending{single-stream timing}} \\
+\sam{} Agent$^\S$ & 74047 & 262577 & \multicolumn{5}{l}{MLLM 115153, \sam{} 631, other 335} \\
 \bottomrule
-\end{tabular}\\[2pt]
-{\scriptsize $^\dagger$ render + rerank. $^*$ load + parse + postprocess + output.}
+\end{tabular}}\\[2pt]
+{\scriptsize $^\dagger$ render + rerank. $^*$ load + parse + postprocess + output. $^\S$ Agent stage means: MLLM generation, \sam{} calls, other.}
 \end{table}
 
-\paragraph{The motivating example (P3).} COCO has no tree category, so we use 30 dev images with exactly two horizontally separated instances of one category and the prompt \emph{the X on the left/right}; a pass requires IoU $\geq$0.5 with the named instance and $<$10\% of the other covered. Pass rates (left / right): \sam{} 0.867 / 0.967, rules 0.767 / 0.833, \samsp{} and final 0.900 / 0.967. In this clean two-instance setting \sam{} usually \emph{does} pick one instance, consistent with B1(a); the final pipeline mainly improves mask quality (mean IoU 0.812 / 0.871 vs 0.760 / 0.838). On the demo image (\cref{fig:p3}) the CLI default returns only the named chair.
+\paragraph{The motivating example (P3).} COCO has no tree category, so we use 30 dev images with exactly two horizontally separated instances of one category and \emph{the X on the left/right}; a pass requires IoU $\geq$0.5 with the named instance and $<$10\% of the other covered. Pass rates (left / right): \sam{} 0.867 / 0.967, rules 0.767 / 0.833, \samsp{} and final 0.900 / 0.967, so in this clean setting \sam{} usually \emph{does} pick one instance (B1(a)); final mainly improves mask quality (mean IoU 0.812 / 0.871 vs 0.760 / 0.838). \Cref{fig:p3} shows the demo image.
 % source: results/official/p3_demo/p3.md
 
 \begin{figure}[t]
@@ -425,14 +428,14 @@ LV-ft o+r & 325.9 & 734.8 & 136.0 & 84.5 & -- & 192.2 & 5.3 \\
 \paragraph{Architecture or objective?} The objective. With the same capacity on the pathway that carries relation words, ``refer to one'' gains +0.148 and ``detect all'' loses 0.121, and architectural changes that give the fusion encoder explicit position or the text encoder bidirectional context are ignored by training, even when pushed with counterfactual negatives or trained alone first. \sam{}'s spatial weakness is mostly a consequence of what it was trained to do, not of a missing component. The price is that \samsp{} becomes a referring model (about 140 of 200 queries localize the referent); we did not measure how much of \sam{}'s exhaustive concept segmentation it retains.
 
 \paragraph{Limitations.}
-(i) $G$ is noisy and still pending: on dev the 8B Agent's gain over \sam{} is only +0.064 gIoU, and three LV-ft runs within 0.009 ordinal+relative gIoU gave $G$ = 0.18 / 0.64 / 0.73 (95\% interval of the chosen run $[-0.05, 2.05]$).
-(ii) The 8B thinking Agent is a weak reference (15\% malformed outputs, teacher precision 0.60); published Agent gains use larger MLLMs.
+(i) $G$ is noisy: the 8B Agent gains only +0.076 pooled gIoU over \sam{} on the official sample (nothing on two RefCOCO splits), so per-split intervals are wide (e.g.\ $[1.84, 13.78]$ on RefCOCO testA).
+(ii) The 8B thinking Agent is a weak and stochastic reference (17.2\% erroring sessions, teacher precision 0.60 on dev, 72.7\% same-side agreement between two runs); published Agent gains use larger MLLMs, and our ``beats the Agent'' results hold only for this configuration.
 (iii) Ref-L4 has box-only ground truth (mask IoU only on COCO rows), 36\% of its captions exceed \sam{}'s 32-token text context (in 295 val spatial captions every relation term is cut), and val and test caption the same objects.
 (iv) The custom set is small (211), drafted by the assistant (user-verified), and selected where \sam{} fails probe prompts; its intervals include zero. Geosynth is templated and only tests geometry.
 (v) All fine-tuning results are single-seed, and RefCOCO+ has very few absolute/ordinal expressions (e.g.\ 33 ordinal in dev), so those cells are noisy.
 
 \section{Conclusion}
-\sam{} does not ignore spatial words; it uses absolute ones reasonably, but ordinal and relative expressions fail by missing or picking the wrong instance. Four diagnostics locate the instance-discrimination signal on the text$\rightarrow$fusion pathway, and a fifth shows that \sam{}'s exhaustive objective is what keeps that pathway from using it. A referring-objective fine-tune of the pathway (\samsp{}), plus geometry rules for near relations, raises ordinal+relative gIoU on RefCOCO/+/g from 0.409 to 0.574 at essentially \sam{}'s latency; our architectural redesigns are negative results.
+\sam{} does not ignore spatial words; ordinal and relative expressions fail by missing or picking the wrong instance. Four diagnostics locate the instance-discrimination signal on the text$\rightarrow$fusion pathway, and a fifth shows that \sam{}'s exhaustive objective keeps that pathway from using it. A referring-objective fine-tune (\samsp{}) plus near-relation rules raises ordinal+relative gIoU on RefCOCO/+/g from 0.409 to 0.574 and beats an 8B-MLLM \sam{} Agent (pooled $G=2.02$) 349$\times$ faster; our architectural redesigns are negative results.
 
 {\small
 \bibliographystyle{ieeetr}
@@ -453,6 +456,7 @@ LV-ft o+r & 325.9 & 734.8 & 136.0 & 84.5 & -- & 192.2 & 5.3 \\
 \item \textbf{A-G3 LV-zs: FAIL} (selection accuracy 0.390 vs top-score 0.475). \textbf{A-G4 LV-ft: FAIL} on $G$ (0.64, CI $[-0.05,2.05]$) though +0.064 ordinal+relative. LV-ft training saturates its logits after $\sim$25\,min; the fp16-overflow hypothesis (fp32 head) was refuted.
 \item \textbf{B-G2 redesign: FAIL} twice. v1 sweep collapsed (score-only loss) $\Rightarrow$ localization loss; v2 redesigns unused; retry with counterfactual negatives and staged training also unused.
 \item \textbf{Final pipeline} selected on dev by a rule fixed in advance; official splits, Ref-L4, D2 and D3 evaluated afterwards only.
+\item \textbf{Agent official sample} (1{,}600 sessions, $\sim$31\,h, one external cancel, resumed without loss). The A1 rule was amended because the 8B Agent does not beat \sam{} on RefCOCO val/testB. \textbf{A1: PASS} (final, \samsp{}); \textbf{S1: PASS} (1/349).
 \end{itemize}
 
 \section{Reproducibility}
@@ -467,6 +471,8 @@ scripts/sam3sp_sweep.sh                  # SAM3-Sp, B1(e) exhaustive, B2 redesig
 uv run python -m spatial_sam3.experiments.final_select   # final-pipeline selection on dev
 uv run python -m spatial_sam3.data.geosynth build        # D3
 scripts/agent_job.sh --per-cell 25 --concurrency 4 --tag dev225
+scripts/agent_official.sh eval --concurrency 4   # Agent on the official-split sample
+scripts/agent_official.sh latency                # Agent single-stream latency (S1)
 scripts/eval_official.sh all all         # official splits, Ref-L4, geosynth, custom
 scripts/latency.sh <method>
 uv run spatial-sam3 segment IMG "the tree on the left" -o mask.png --overlay
