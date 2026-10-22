@@ -1,0 +1,121 @@
+dataset,sent_id,image_id,file_name,lexicon_relation,sentence,gold_target,gold_target_head,gold_relation,gold_directions,gold_index,gold_relation_phrase,gold_anchor,gold_anchor_head,confidence,note
+refcocog,42166,387421,COCO_train2014_000000387421.jpg,absolute,an open black lap top,open black lap top,lap top|laptop,none,,,,,,high,"""top"" is part of ""lap top"" (laptop); no spatial cue"
+refcoco,18050,509176,COCO_train2014_000000509176.jpg,absolute,the top one,,,absolute,top,,,,,high,"pronoun ""one"", no target noun"
+refcoco,115009,110371,COCO_train2014_000000110371.jpg,absolute,car on exttreme left partial car window showing,car,car,ordinal,left,1,,,,medium,"""exttreme left"" = extreme -> ordinal 1; ""partial car window showing"" is visibility, dropped"
+refcoco,13944,525813,COCO_train2014_000000525813.jpg,absolute,cow in middle,cow,cow,absolute,center,,,,,high,
+refcoco,50684,376839,COCO_train2014_000000376839.jpg,absolute,man left,man,man,absolute,left,,,,,high,
+refcoco,108585,136983,COCO_train2014_000000136983.jpg,absolute,left giraffe,giraffe,giraffe,absolute,left,,,,,high,
+refcoco,45323,398098,COCO_train2014_000000398098.jpg,absolute,woman blond most right,woman blond,woman,ordinal,right,1,,,,high,"""most right"" = rightmost -> ordinal 1"
+refcoco+,97225,184397,COCO_train2014_000000184397.jpg,absolute,middle white blue bike,white blue bike,bike,absolute,center,,,,,high,
+refcoco,62136,329055,COCO_train2014_000000329055.jpg,absolute,left girl blue shirt ponytail,girl blue shirt ponytail,girl,absolute,left,,,,,high,
+refcocog,10431,312379,COCO_train2014_000000312379.jpg,absolute,woamn in the red top,woamn in the red top,woamn|woman,none,,,,,,high,"""top"" is clothing (red top); typo kept"
+refcoco,60033,336286,COCO_train2014_000000336286.jpg,absolute,right lady,lady,lady,absolute,right,,,,,high,
+refcoco,91274,210683,COCO_train2014_000000210683.jpg,absolute,guy on left,guy,guy,absolute,left,,,,,high,
+refcoco,96118,190322,COCO_train2014_000000190322.jpg,absolute,right vase,vase,vase,absolute,right,,,,,high,
+refcoco,10631,539335,COCO_train2014_000000539335.jpg,absolute,guy on left,guy,guy,absolute,left,,,,,high,
+refcoco,73077,286382,COCO_train2014_000000286382.jpg,absolute,red center lady,red lady,lady,absolute,center,,,,,high,
+refcoco,1450,576430,COCO_train2014_000000576430.jpg,absolute,bottom middle donut,donut,donut,absolute,bottom|center,,,,,high,
+refcoco,47490,389615,COCO_train2014_000000389615.jpg,absolute,middle bananas,bananas,bananas,absolute,center,,,,,high,
+refcoco,112108,122780,COCO_train2014_000000122780.jpg,absolute,standing person to the left,standing person,person,absolute,left,,,,,high,
+refcocog,74824,526592,COCO_train2014_000000526592.jpg,absolute,the horse on the left,horse,horse,absolute,left,,,,,high,
+refcoco,77805,266242,COCO_train2014_000000266242.jpg,absolute,woman on left side,woman,woman,absolute,left,,,,,high,
+refcocog,47109,30739,COCO_train2014_000000030739.jpg,absolute,brown horse right side of of screen,brown horse,horse,absolute,right,,,,,high,"""side of of screen"" is part of the spatial phrase"
+refcoco,49836,380271,COCO_train2014_000000380271.jpg,absolute,partial picture of person holding cake plate in front right,person holding cake plate,person,absolute,right,,,,,medium,"""partial picture of"" frame dropped; ""front"" is depth, not a direction"
+refcoco,53215,364797,COCO_train2014_000000364797.jpg,absolute,the bananas dead center dead bottom,bananas,bananas,absolute,bottom|center,,,,,high,"""dead"" = intensifier"
+refcoco,98634,180169,COCO_train2014_000000180169.jpg,absolute,left blue shorts,blue shorts,shorts,absolute,left,,,,,high,clothing metonym; image: woman in blue shorts on the left
+refcoco,93056,203798,COCO_train2014_000000203798.jpg,absolute,the motorcycle of the rider on the right,motorcycle of the rider,motorcycle,absolute,right,,,,,medium,"direction attaches to the rider, which locates the motorcycle"
+refcocog,81744,343083,COCO_train2014_000000343083.jpg,absolute,the bike to the right in the reflection,bike in the reflection,bike,absolute,right,,,,,high,
+refcoco,112253,122352,COCO_train2014_000000122352.jpg,absolute,right sandwich,sandwich,sandwich,absolute,right,,,,,high,
+refcoco,66025,314565,COCO_train2014_000000314565.jpg,absolute,person on left,person,person,absolute,left,,,,,high,
+refcoco,4912,562936,COCO_train2014_000000562936.jpg,absolute,left woman,woman,woman,absolute,left,,,,,high,
+refcocog,39434,444952,COCO_train2014_000000444952.jpg,absolute,"the right strap on a man ' s backpack , coming around his shoulder",strap on a man ' s backpack coming around his shoulder,strap,absolute,right,,,,,medium,"""right"" selects one strap but in the wearer's frame (image: strap on image-left)"
+refcocog,32772,352813,COCO_train2014_000000352813.jpg,absolute,a sandwich held in someone ' s left hand,sandwich held in someone ' s left hand,sandwich,none,,,,,,medium,"""left"" is the body side of the hand, does not position the sandwich in the image"
+refcoco,96116,190322,COCO_train2014_000000190322.jpg,absolute,vase on the left,vase,vase,absolute,left,,,,,high,
+refcoco,76919,269738,COCO_train2014_000000269738.jpg,absolute,top burrito,burrito,burrito,absolute,top,,,,,high,
+refcoco,121411,83875,COCO_train2014_000000083875.jpg,absolute,man on the right,man,man,absolute,right,,,,,high,
+refcoco,19268,504154,COCO_train2014_000000504154.jpg,absolute,the legs of the person on the left side of the photo,legs of the person,legs|person,absolute,left,,,,,high,"""side of the photo"" is part of the spatial phrase"
+refcoco,105783,148858,COCO_train2014_000000148858.jpg,absolute,glass of wine on left closer to the front,glass of wine,glass,absolute,left,,,,,high,"""closer to the front"" is depth, dropped"
+refcoco,105244,151016,COCO_train2014_000000151016.jpg,absolute,left leg in background not the mirror,leg,leg,absolute,left,,,,,low,"image: referent is legs at top-right behind glass, ""left"" does not hold in image frame; ""in background"" depth and ""not the mirror"" negation dropped"
+refcocog,70558,340185,COCO_train2014_000000340185.jpg,absolute,giraffe on the right that we can see all of,giraffe that we can see all of,giraffe,absolute,right,,,,,high,visibility clause kept as a modifier
+refcoco,85424,235532,COCO_train2014_000000235532.jpg,absolute,right orange,orange,orange,absolute,right,,,,,high,
+refcoco,43958,403746,COCO_train2014_000000403746.jpg,absolute,plant right off bench in front,plant,plant,relative,,,right off,bench,bench,medium,"""right off"" = just off (intensifier ""right""); image: plant immediately beside the bench, in front"
+refcoco,94422,197689,COCO_train2014_000000197689.jpg,ordinal,far right bread slice,bread slice,slice|bread slice|bread,ordinal,right,1,,,,high,
+refcoco,121065,85179,COCO_train2014_000000085179.jpg,ordinal,third from left,,,ordinal,left,3,,,,high,no target noun
+refcoco,54894,357244,COCO_train2014_000000357244.jpg,ordinal,top far right partial animal,partial animal,animal,ordinal,top|right,1,,,,medium,"""top far right"": extreme to the right, upper row"
+refcoco,7187,553487,COCO_train2014_000000553487.jpg,ordinal,bottle on far left,bottle,bottle,ordinal,left,1,,,,high,
+refcoco,48050,387421,COCO_train2014_000000387421.jpg,ordinal,the screen to the far right,screen,screen,ordinal,right,1,,,,high,
+refcoco,57375,347111,COCO_train2014_000000347111.jpg,ordinal,second to bottom left elephant,elephant,elephant,ordinal,bottom|left,2,,,,medium,"image: second elephant from the bottom, on the left"
+refcoco,63290,324952,COCO_train2014_000000324952.jpg,ordinal,second girl from right,girl,girl,ordinal,right,2,,,,high,
+refcoco,58953,340226,COCO_train2014_000000340226.jpg,ordinal,second bike from bottom,bike,bike,ordinal,bottom,2,,,,high,
+refcoco,74341,281127,COCO_train2014_000000281127.jpg,ordinal,brown cow far right front,brown cow,cow,ordinal,right,1,,,,high,"""front"" is depth, dropped"
+refcocog,4048,80562,COCO_train2014_000000080562.jpg,ordinal,the rightmost bag,bag,bag,ordinal,right,1,,,,high,
+refcoco,93826,200339,COCO_train2014_000000200339.jpg,ordinal,rightmost bowl,bowl,bowl,ordinal,right,1,,,,high,
+refcoco,98988,178821,COCO_train2014_000000178821.jpg,ordinal,guy far right,guy,guy,ordinal,right,1,,,,high,
+refcoco,34691,442531,COCO_train2014_000000442531.jpg,ordinal,third person in from bottom wearing hat,person wearing hat,person,ordinal,bottom,3,,,,high,"""in from"" = counted from"
+refcoco,94340,198072,COCO_train2014_000000198072.jpg,ordinal,third yellow license plate top,yellow license plate,plate|license plate,ordinal,top,3,,,,high,
+refcoco,58559,341947,COCO_train2014_000000341947.jpg,ordinal,far right,,,ordinal,right,1,,,,high,no target noun
+refcoco,4127,565652,COCO_train2014_000000565652.jpg,ordinal,far left zebra,zebra,zebra,ordinal,left,1,,,,high,
+refcoco,65783,315743,COCO_train2014_000000315743.jpg,ordinal,second hotdog from bottom left,hotdog,hotdog,ordinal,bottom|left,2,,,,medium,counted from the bottom-left corner
+refcoco,28322,467300,COCO_train2014_000000467300.jpg,ordinal,green palm tree far right,green palm tree,tree|palm tree,ordinal,right,1,,,,high,
+refcoco,117715,98413,COCO_train2014_000000098413.jpg,ordinal,white item on far left,white item,item,ordinal,left,1,,,,high,
+refcocog,2061,461326,COCO_train2014_000000461326.jpg,ordinal,a zebra eats from the right end of a trough,zebra,zebra,relative,,,right end of,trough,trough,medium,"lexicon fires on ""from the right""; image: single zebra eating at the right end of the trough, so the cue relates zebra to trough"
+refcoco,27679,470055,COCO_train2014_000000470055.jpg,ordinal,first pizza,pizza,pizza,ordinal,,1,,,,high,no direction stated
+refcoco,132255,41123,COCO_train2014_000000041123.jpg,ordinal,tall bottleglass in back far left,tall bottleglass,bottleglass,ordinal,left,1,,,,high,"""in back"" is depth, dropped"
+refcocog,26829,455405,COCO_train2014_000000455405.jpg,ordinal,the seagull on the far right,seagull,seagull,ordinal,right,1,,,,high,
+refcoco,50466,377496,COCO_train2014_000000377496.jpg,ordinal,pointer in back second from left,pointer,pointer,ordinal,left,2,,,,high,"pointer = dog breed; ""in back"" depth dropped"
+refcoco,66936,311988,COCO_train2014_000000311988.jpg,ordinal,far left chair,chair,chair,ordinal,left,1,,,,high,
+refcoco,58954,340226,COCO_train2014_000000340226.jpg,ordinal,second bike up from bottom,bike,bike,ordinal,bottom,2,,,,high,"""up from bottom"" = counted from bottom"
+refcoco,102831,161597,COCO_train2014_000000161597.jpg,ordinal,fifth vase from right,vase,vase,ordinal,right,5,,,,high,
+refcoco,27410,471348,COCO_train2014_000000471348.jpg,ordinal,far left white drink,white drink,drink,ordinal,left,1,,,,high,
+refcocog,100271,297695,COCO_train2014_000000297695.jpg,ordinal,second bag from top,bag,bag,ordinal,top,2,,,,high,
+refcoco,120007,89631,COCO_train2014_000000089631.jpg,ordinal,rightmost plant,plant,plant,ordinal,right,1,,,,high,
+refcoco,55403,355122,COCO_train2014_000000355122.jpg,ordinal,second guy from right,guy,guy,ordinal,right,2,,,,high,
+refcoco,84714,238212,COCO_train2014_000000238212.jpg,ordinal,second sheep frm left,sheep,sheep,ordinal,left,2,,,,high,"""frm"" = from (typo)"
+refcoco,35939,436932,COCO_train2014_000000436932.jpg,ordinal,white shirt far left,white shirt,shirt,ordinal,left,1,,,,high,clothing metonym for the person
+refcoco,9978,542180,COCO_train2014_000000542180.jpg,ordinal,kid with backpack far right side,kid with backpack,kid,ordinal,right,1,,,,high,
+refcoco,89165,219565,COCO_train2014_000000219565.jpg,ordinal,person second from left,person,person,ordinal,left,2,,,,high,
+refcoco,90507,214133,COCO_train2014_000000214133.jpg,ordinal,oven door far right,oven door,door|oven door,ordinal,right,1,,,,high,
+refcocog,45317,268986,COCO_train2014_000000268986.jpg,ordinal,the scissors to the far left,scissors,scissors,ordinal,left,1,,,,high,
+refcoco,121927,81239,COCO_train2014_000000081239.jpg,ordinal,second from left glass,glass,glass,ordinal,left,2,,,,high,
+refcoco,122654,78642,COCO_train2014_000000078642.jpg,ordinal,rightmost child,child,child,ordinal,right,1,,,,high,
+refcoco,58952,340226,COCO_train2014_000000340226.jpg,ordinal,third cycle from front,cycle,cycle,ordinal,,3,,,,medium,"""from front"" is depth (image: front = bottom of the frame), no direction in vocabulary"
+refcocog,98227,560704,COCO_train2014_000000560704.jpg,relative,a bench underneath a man,bench,bench,relative,,,underneath,man,man,high,
+refcoco+,11021,537417,COCO_train2014_000000537417.jpg,relative,chair closest to biggest window,chair,chair,relative,,,closest to,biggest window,window,high,
+refcoco+,58761,340226,COCO_train2014_000000340226.jpg,relative,motorcycle next to the one with green tire,motorcycle,motorcycle,relative,,,next to,one with green tire,motorcycle|one,high,"pronoun anchor ""one"" = another motorcycle"
+refcocog,10170,270166,COCO_train2014_000000270166.jpg,relative,a baby giraffe standing behind an adult giraffe,baby giraffe standing,giraffe,relative,,,behind,adult giraffe,giraffe,high,
+refcoco+,11972,533784,COCO_train2014_000000533784.jpg,relative,board closest to us,board,board,none,,,,,,medium,"""closest to us"" = viewer depth (out of scope), no in-image anchor"
+refcocog,21192,45828,COCO_train2014_000000045828.jpg,relative,sheep closest to red fence,sheep,sheep,relative,,,closest to,red fence,fence,high,
+refcoco+,115684,105389,COCO_train2014_000000105389.jpg,relative,chair behind the woman in a shiny tank,chair,chair,relative,,,behind,woman in a shiny tank,woman,high,
+refcoco+,125028,66822,COCO_train2014_000000066822.jpg,relative,dark couch near plant,dark couch,couch,relative,,,near,plant,plant,high,
+refcocog,97236,9878,COCO_train2014_000000009878.jpg,relative,white tablecloth under the giant cake,white tablecloth,tablecloth,relative,,,under,giant cake,cake,high,
+refcocog,11670,405934,COCO_train2014_000000405934.jpg,relative,this is the tail of a dog next to a black and white dog,tail of a dog,tail|dog,relative,,,next to,black and white dog,dog,high,"""this is the"" frame dropped"
+refcoco,37683,429289,COCO_train2014_000000429289.jpg,relative,person above white sheep,person,person,relative,,,above,white sheep,sheep,high,
+refcocog,65555,399181,COCO_train2014_000000399181.jpg,relative,the dog inside the house,dog,dog,relative,,,inside,house,house,high,
+refcocog,16587,439855,COCO_train2014_000000439855.jpg,relative,a pile of broccoli behind a pile of cauliflower,pile of broccoli,broccoli|pile,relative,,,behind,pile of cauliflower,cauliflower|pile,high,
+refcocog,19965,556752,COCO_train2014_000000556752.jpg,relative,a lady standing inside the counter of a food court,lady standing,lady,relative,,,inside,counter of a food court,counter,high,
+refcoco+,20655,498436,COCO_train2014_000000498436.jpg,relative,empty glass closest to drink with straw,empty glass,glass,relative,,,closest to,drink with straw,drink,high,
+refcoco+,30873,456500,COCO_train2014_000000456500.jpg,relative,the woman behind the cake in the red black and white shirt,woman in the red black and white shirt,woman,relative,,,behind,cake,cake,high,"shirt clause modifies the woman, placed after the anchor"
+refcoco+,6579,555673,COCO_train2014_000000555673.jpg,relative,cut off elephant standing closest to full shown elephant,cut off elephant standing,elephant,relative,,,closest to,full shown elephant,elephant,high,
+refcocog,4016,360126,COCO_train2014_000000360126.jpg,relative,a salad on a plate next to a sandwich,salad on a plate,salad,relative,,,next to,sandwich,sandwich,high,
+refcoco+,102890,159346,COCO_train2014_000000159346.jpg,relative,black patterened pants black tshirt under white,black patterened pants black tshirt under white,pants|tshirt,none,,,,,,high,"""under white"" = clothing layering (tshirt under white robe); image: person in red/black pants"
+refcoco,19363,503886,COCO_train2014_000000503886.jpg,relative,u were on edge too much was her though blurry black blob above sitting guy,blurry black blob,blob,relative,,,above,sitting guy,guy,low,garbled annotator text before the description
+refcoco+,115705,105257,COCO_train2014_000000105257.jpg,relative,duck closest to camera,duck,duck,none,,,,,,medium,"""closest to camera"" = viewer depth, no in-image anchor"
+refcocog,95053,56784,COCO_train2014_000000056784.jpg,relative,banana in front of other bananas,banana,banana,relative,,,in front of,bananas,bananas,high,"""other"" treated as determiner"
+refcoco,35826,437605,COCO_train2014_000000437605.jpg,relative,to the right of person sitting,,,relative,,,right of,person sitting,person,high,no target noun
+refcocog,74154,497736,COCO_train2014_000000497736.jpg,relative,adult elephant beside baby,adult elephant,elephant,relative,,,beside,baby,baby|elephant,high,
+refcocog,31427,377496,COCO_train2014_000000377496.jpg,relative,the plate in front of the woman in red who is holding her hand over one eye,plate,plate,relative,,,in front of,woman in red who is holding her hand over one eye,woman,high,
+refcoco+,108060,137386,COCO_train2014_000000137386.jpg,relative,the apples between the stacks of green ones on each side,apples,apples,relative,,,between,stacks of green ones,stacks|ones|apples,high,"""on each side"" dropped from the anchor (spatial)"
+refcocog,2295,470055,COCO_train2014_000000470055.jpg,relative,a utensil with a wooden handle sitting to the right of a pizza,utensil with a wooden handle sitting,utensil,relative,,,right of,pizza,pizza,high,
+refcoco+,15303,519610,COCO_train2014_000000519610.jpg,relative,black shirt guy next to end of guitar,black shirt guy,guy,relative,,,next to,end of guitar,guitar|end,high,
+refcoco,18477,507278,COCO_train2014_000000507278.jpg,relative,sheep behind sheep not black one,sheep,sheep,relative,,,behind,sheep,sheep,medium,"""not black one"" = negation on the target, dropped"
+refcocog,15830,500634,COCO_train2014_000000500634.jpg,relative,a set of cutlery sitting next to a glass of wine,set of cutlery sitting,cutlery|set,relative,,,next to,glass of wine,glass|wine,high,
+refcocog,45912,233926,COCO_train2014_000000233926.jpg,relative,the bear next to the tree trunk,bear,bear,relative,,,next to,tree trunk,trunk|tree trunk,high,
+refcocog,12647,571451,COCO_train2014_000000571451.jpg,relative,a roll of bread to the right of another roll to the right of another plate of food,roll of bread,roll|bread,relative,,,right of,roll,roll,high,"chained relation: first relation and nearest anchor; ""another"" treated as determiner"
+refcocog,64921,359180,COCO_train2014_000000359180.jpg,relative,a man bent over in front of the mirror,man bent over,man,relative,,,in front of,mirror,mirror,high,
+refcoco,109829,131343,COCO_train2014_000000131343.jpg,relative,pizza closest to us select the topright side,pizza,pizza,none,,,,,,low,"""closest to us"" = viewer depth; ""select the topright side"" is annotator noise (image: referent is the nearest pizza, bottom)"
+refcoco+,131688,41094,COCO_train2014_000000041094.jpg,relative,monk standing black bowl hair behind kid in pink,monk standing black bowl hair,monk,relative,,,behind,kid in pink,kid,high,
+refcocog,4117,500076,COCO_train2014_000000500076.jpg,relative,the black horse directly next to the tan horse,black horse,horse,relative,,,next to,tan horse,horse,high,"""directly"" = intensifier of the relation"
+refcoco+,69094,302168,COCO_train2014_000000302168.jpg,relative,player in blue closest to us,player in blue,player,none,,,,,,medium,"""closest to us"" = viewer depth, no in-image anchor"
+refcoco+,47142,390499,COCO_train2014_000000390499.jpg,relative,woman next to closest woman,woman,woman,relative,,,next to,woman,woman,medium,"anchor ""closest woman"": depth qualifier dropped like in targets"
+refcocog,67971,320478,COCO_train2014_000000320478.jpg,relative,a picture of legs that are strapped to a snow board standing next to a woman sitting,legs that are strapped to a snow board standing,legs,relative,,,next to,woman sitting,woman,medium,"""a picture of"" frame dropped"
+refcoco,108454,137386,COCO_train2014_000000137386.jpg,relative,group of red apples left of the green ones in front,group of red apples,apples|group,relative,,,left of,green ones,ones|apples,high,"""in front"" depth dropped"
