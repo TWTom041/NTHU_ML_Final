@@ -158,6 +158,8 @@ SAM3 weights: `sam3.pt` from the ModelScope mirror of `facebook/sam3` (sha256 id
 | templated geometric test (D3) | 0.554 | 0.647 |
 | custom set (D2, n = 211) | 0.467 | 0.485 (not significant) |
 
-Ordinal + relative over the 8 RefCOCO/+/g splits: 0.409 → 0.574. Median latency 212 ms vs 204 ms for plain SAM3 on one V100. Pending: SAM3 Agent reference on the 200-per-split samples (gap closure $G$, SPEC A1) and its single-stream latency (S1).
+Ordinal + relative over the 8 RefCOCO/+/g splits: 0.409 → 0.574. Median latency 212 ms vs 204 ms for plain SAM3 on one V100.
+
+**Against SAM3 Agent** (Qwen3-VL-8B-Thinking, 200 spatial expressions per RefCOCO/+/g split): the Agent reaches 0.550 pooled gIoU vs SAM3's 0.475 on the same sample; `final` reaches 0.628 — gap closure $G$ = 2.02 [1.58, 2.83], +0.078 gIoU above the Agent itself. Single-stream on the same 300 expressions the Agent's median is 74.0 s per query vs 212 ms for `final` (349× faster). Per-split $G$ and the rule for splits where the 8B Agent does not beat SAM3: `results/official/g_table.md`.
 
 Full tables: `results/official/summary.md`; every experiment, gate, and fix: [experiments/LOG.md](experiments/LOG.md); completion criteria: [SPEC.md](SPEC.md); report draft: `report/main.pdf`.
