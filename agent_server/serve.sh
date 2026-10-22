@@ -8,7 +8,9 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 source "$here/../scripts/env.sh"
 cd "$here"
+# Revision = the snapshot used for every Agent result in experiments/LOG.md.
 exec env UV_PROJECT_ENVIRONMENT="$AGENT_VENV" uv run vllm serve "${MODEL:-Qwen/Qwen3-VL-8B-Thinking}" \
+  --revision "${MODEL_REVISION:-92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b}" \
   --dtype float16 \
   --tensor-parallel-size "${TP:-1}" \
   --max-model-len "${MAX_LEN:-32768}" \

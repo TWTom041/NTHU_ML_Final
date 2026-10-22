@@ -37,7 +37,7 @@ The headline targets (A1, S1) MAY be met by Track A, Track B, or a combination; 
   - **Prompt sensitivity**: on images with ≥ 2 instances of the target noun, fraction of opposite-relation prompt pairs (`X on the left` / `X on the right`) whose top-1 output differs.
 - **Baselines**:
   - **SAM3**: plain SAM3 on the full prompt; prediction = highest-scoring mask.
-  - **SAM3 Agent**: official agent pipeline; MLLM (default Qwen3-VL-8B-Thinking), serving setup, and settings pinned in `configs/`.
+  - **SAM3 Agent**: official agent pipeline (`sam3.agent.agent_core`, unchanged); MLLM Qwen3-VL-8B-Thinking at a pinned revision, served by vLLM 0.19.1 — serving setup and settings pinned in `agent_server/serve.sh` and `src/spatial_sam3/agent_runner.py` (amended 2026-10-22: there is no `configs/` directory).
 - **Gap closure** on a split:
 
   $$G = \frac{\text{gIoU}_{\text{ours}} - \text{gIoU}_{\text{SAM3}}}{\text{gIoU}_{\text{Agent}} - \text{gIoU}_{\text{SAM3}}}$$
@@ -66,7 +66,7 @@ Running SAM3 Agent over full splits is infeasible on 2 shared V100s (~41 s of bo
 |---|---|
 | **M1 [REQ]** | Expression parser extracting target phrase, relation type, and optional anchor phrase. Parser accuracy measured on ≥ 100 hand-checked dev expressions. |
 | **M2 [REQ]** | Geometry-rule selector for absolute and ordinal relations over SAM3 candidate masks. |
-| **M3 [REQ]** | **Laya Vision** reranker (`thaitea/laya-vision`): one `noul` question per candidate (“is mask *i* the referent?”), candidates kept above a threshold tuned on dev. Two variants: **LV-zs** (off-the-shelf) and **LV-ft** (fine-tuned on the synthetic train split with the Laya training objective and temperature calibration). |
+| **M3 [REQ]** | **Laya Vision** reranker (`thaitea/laya-vision`): one `noul` question per candidate (“is mask *i* the referent?”); the selected candidate is the **argmax** P(true) (amended 2026-10-22: a dev-tuned threshold was not used — every expression has exactly one referent). Two variants: **LV-zs** (off-the-shelf) and **LV-ft** (fine-tuned with the Laya training objective and temperature calibration on candidate sets from RefCOCO/+/g **train ground truth** in synthetic-pool images — amended: Agent pseudo-labels were dropped after G2 failed, LOG 2026-10-19). |
 | **M4 [REQ]** | Hybrid router combining M2 and M3. |
 | **M6** | Input-format comparison for the reranker on dev (numbered overlay vs. per-candidate highlight vs. highlight + geometry text). |
 
@@ -94,7 +94,7 @@ Candidate failure locations:
 | | (d) *Component-isolated fine-tuning*: LoRA with a matched trainable-parameter budget on only L1 / only L2 / only L3, and on all with the objective changed (L4), same data and steps; compare dev gIoU gains. |
 | | The diagnosis is **conclusive** when at least two independent experiments (of a–d) point to the same location(s). The conclusion and evidence go into the log and the report. |
 | **B2 [REQ]** | **Redesign** of the diagnosed component(s), justified by B1 evidence, starting from the catalog below. Pure fine-tuning without an architectural change counts only if B1 concludes L4. |
-| **B3 [REQ]** | **SAM3-Sp** checkpoint: SAM3 with the redesigned component, fine-tuned on spatial referring data (RefCOCO/+/g train GT, image-disjoint per D4, plus synthetic train). Vision encoder MAY stay frozen. |
+| **B3 [REQ]** | **SAM3-Sp** checkpoint: SAM3 fine-tuned on spatial referring data (RefCOCO/+/g train GT in synthetic-pool images, image-disjoint per D4). Vision encoder MAY stay frozen. Amended 2026-10-22: because B1(e) concluded L4 and both redesigns failed B-G2 twice (LOG 2026-10-20/21), SAM3-Sp is the referring-objective fine-tune under B2's L4 clause, without a redesigned component. |
 | **B4 [REQ]** | Ablation within Track B: SAM3, SAM3 + fine-tuning only (same data, no redesign), SAM3-Sp — isolates the architectural contribution from the extra data. |
 
 Redesign catalog (starting point):
@@ -119,8 +119,8 @@ Redesign catalog (starting point):
 | **D1 [REQ]** | Scripts that build spatial subsets for RefCOCO/+/g and Ref-L4 from official annotations. |
 | **D2 [REQ]** | Custom set: ≥ 50 images, ≥ 100 spatial expressions with masks, focused on multi-instance scenes where SAM3 fails. Amended 2026-10-21 (with the user): expressions are drafted by the assistant on COCO train2014 images used by no RefCOCO/+/g or Ref-L4 split (image id ≡ 0 mod 10), with COCO instance masks as GT, then **verified and corrected by the user** in a local review tool; only user-verified items count. Format, image sources and review status documented. |
 | **D3 [REQ]** | Templated geometric set (amended 2026-10-21 with the user; replaces the Agent-generated set, whose labels were 60% precise — LOG 2026-10-19): expressions generated from COCO instance geometry (absolute, ordinal, relative-to-anchor templates) on COCO train2014 images used by no RefCOCO/+/g, Ref-L4 or D2 split (image id ≢ 0 mod 10), exact COCO masks as GT, split **by image ID** into dev / test with no overlap. No training on it. |
-| **D4 [REQ]** | No leakage: images used for any training (synthetic train, RefCOCO/+/g train for Track B) or dev MUST NOT appear in any evaluation split (RefCOCO/+/g val/test of *all three* datasets — they share COCO images —, Ref-L4, custom, synthetic test). A check script asserts this. |
-| **D5 [REQ]** | Dev split: image-disjoint held-out RefCOCO-family train images with GT, plus synthetic dev. All tuning, threshold/checkpoint selection, diagnosis experiments, and gate checks use dev only. |
+| **D4 [REQ]** | No leakage: images used for any training (RefCOCO/+/g train for Track B and LV-ft) or dev MUST NOT appear in any evaluation split (RefCOCO/+/g val/test of *all three* datasets — they share COCO images —, Ref-L4, custom D2, geosynth D3). A check script asserts this. |
+| **D5 [REQ]** | Dev split: image-disjoint held-out RefCOCO-family train images with GT (geosynth-dev is reported for reference only). All tuning, threshold/checkpoint selection, diagnosis experiments, and gate checks use dev only. |
 | **D6** | Generation prompts/templates, Agent config, label counts per relation type, and measured teacher precision documented. |
 
 ## 5. Development workflow
@@ -134,7 +134,7 @@ Each track proceeds through its gates in order. Each gate has an initial expecta
 | Gate | Checks | Initial expectation |
 |---|---|---|
 | **G0 Environment** | SAM3, Laya Vision, SAM3 Agent run on a V100; fp16 vs fp32 compared on 50 dev samples; SAM3 fine-tuning step fits in memory on ≤ 2 V100s | fp16 mask IoU vs fp32 ≥ 0.99 mean; reranker decision agreement ≥ 98% |
-| **G2 Teacher** | SAM3 Agent teacher precision on synthetic dev | ≥ 85% |
+| **G2 Teacher** | SAM3 Agent teacher precision on RefCOCO-family dev expressions with GT (amended 2026-10-22: there is no synthetic dev) | ≥ 85% |
 
 **Track A**
 
@@ -203,12 +203,12 @@ Official val/test splits are evaluated only after a gate passes, never used for 
 | **P2 [REQ]** | CLI: given an image path and a prompt, writes the selected mask (PNG) and optionally an overlay; `--method` selects the pipeline (default: final pipeline). Example: `uv run spatial-sam3 segment img.jpg "the tree on the left" -o mask.png`. |
 | **P3 [REQ]** | On the motivating example (two trees, `the tree on the left`), the CLI's default method returns only the left tree. |
 | **E1 [REQ]** | One command per benchmark that runs all methods and writes a results table (CSV + Markdown) with gIoU, cIoU, Acc@0.5, latency. |
-| **E2 [REQ]** | Slurm `sbatch` scripts for every GPU job, running via `uv run`, respecting the cluster limit (≤ 2 GPUs on `art2`). |
-| **E3 [REQ]** | Seeds, checkpoints (LV-ft, SAM3-Sp; or download instructions), and configs committed so results reproduce within ±0.5 gIoU. |
+| **E2 [REQ]** | Slurm job wrappers for every GPU job, running via `uv run`, respecting the cluster limit (≤ 2 GPUs on `art2`). Amended 2026-10-22 with the user: `srun` wrappers (`scripts/art2`, `scripts/gpu_slot`, `scripts/agent_job.sh`, `scripts/agent_official.sh`) instead of `sbatch`, because the shared 2-slot GPU gate (flock on art1) and the yield-to-other-users watcher only work for jobs started through them. |
+| **E3 [REQ]** | Seeds, checkpoints (LV-ft, SAM3-Sp; or download/regeneration instructions with hashes), and configs committed so results reproduce within ±0.5 gIoU. |
 | **E4 [REQ]** | Diagnosis script implementing §5.2 steps 1–3 (buckets, slices, failure gallery) for both tracks. |
 | **E5 [REQ]** | `experiments/LOG.md` with an entry for every gate run and every fix attempt, including failed ones. |
 | **E6 [REQ]** | B1 diagnosis experiments as reproducible scripts with their figures/tables. |
-| **R1 [REQ]** | Conference-style LaTeX report (e.g. CVPR template, 4–8 pages) in `report/`, compiled PDF included: problem, both tracks, diagnosis findings, datasets, results, ablations, latency, failure analysis, and development findings from the log. |
+| **R1 [REQ]** | Conference-style LaTeX report in `report/`, compiled PDF included: problem, both tracks, diagnosis findings, datasets, results, ablations, latency, failure analysis, and development findings from the log. Length (amended 2026-10-22): ≤ 8 pages of body, plus references and a ≤ 2-page appendix. |
 
 ## 7. Environment and constraints
 
