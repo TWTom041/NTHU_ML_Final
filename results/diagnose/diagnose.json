@@ -1,0 +1,1797 @@
+{
+ "config": {
+  "fail_iou": 0.5,
+  "cover": 0.5,
+  "partial_iou": 0.1,
+  "masks": "/var/tmp/twtom/ml_final/runs/diagnose/masks.jsonl",
+  "expressions": 9865,
+  "spatial": 7865
+ },
+ "consistency": {
+  "sam3-top1": {
+   "n": 9865,
+   "max |\u0394 IoU| vs record": 0.0,
+   "share |\u0394| > 0.01": 0.0,
+   "pass/fail flips": 0,
+   "gIoU dump / record": [
+    0.5615993071258433,
+    0.5615993071258433
+   ]
+  },
+  "final": {
+   "n": 9865,
+   "max |\u0394 IoU| vs record": 4.999999999999449e-05,
+   "share |\u0394| > 0.01": 0.0,
+   "pass/fail flips": 0,
+   "gIoU dump / record": [
+    0.7035317022975514,
+    0.7035312214901167
+   ]
+  }
+ },
+ "track_b": {
+  "sam3-top1": {
+   "gIoU spatial": 0.5574164957643712,
+   "all": [
+    {
+     "slice": "all",
+     "value": "all",
+     "n": 7865,
+     "fail": 2963,
+     "over-selection": 223,
+     "wrong instance": 1687,
+     "miss": 627,
+     "mask quality": 426
+    }
+   ],
+   "slices": [
+    {
+     "slice": "relation",
+     "value": "absolute",
+     "n": 4648,
+     "fail": 1231,
+     "over-selection": 94,
+     "wrong instance": 570,
+     "miss": 251,
+     "mask quality": 316
+    },
+    {
+     "slice": "relation",
+     "value": "ordinal",
+     "n": 893,
+     "fail": 409,
+     "over-selection": 46,
+     "wrong instance": 285,
+     "miss": 41,
+     "mask quality": 37
+    },
+    {
+     "slice": "relation",
+     "value": "relative",
+     "n": 2324,
+     "fail": 1323,
+     "over-selection": 83,
+     "wrong instance": 832,
+     "miss": 335,
+     "mask quality": 73
+    },
+    {
+     "slice": "relation",
+     "value": "non-spatial",
+     "n": 2000,
+     "fail": 741,
+     "over-selection": 19,
+     "wrong instance": 382,
+     "miss": 101,
+     "mask quality": 239
+    },
+    {
+     "slice": "same_bin",
+     "value": "2",
+     "n": 2730,
+     "fail": 761,
+     "over-selection": 49,
+     "wrong instance": 333,
+     "miss": 234,
+     "mask quality": 145
+    },
+    {
+     "slice": "same_bin",
+     "value": "3-4",
+     "n": 2519,
+     "fail": 962,
+     "over-selection": 68,
+     "wrong instance": 565,
+     "miss": 195,
+     "mask quality": 134
+    },
+    {
+     "slice": "same_bin",
+     "value": "5+",
+     "n": 2616,
+     "fail": 1240,
+     "over-selection": 106,
+     "wrong instance": 789,
+     "miss": 198,
+     "mask quality": 147
+    },
+    {
+     "slice": "area_bin",
+     "value": "small (< 5%)",
+     "n": 2158,
+     "fail": 1054,
+     "over-selection": 90,
+     "wrong instance": 663,
+     "miss": 198,
+     "mask quality": 103
+    },
+    {
+     "slice": "area_bin",
+     "value": "medium (5-10%)",
+     "n": 3190,
+     "fail": 1238,
+     "over-selection": 92,
+     "wrong instance": 695,
+     "miss": 292,
+     "mask quality": 159
+    },
+    {
+     "slice": "area_bin",
+     "value": "large (\u2265 10%)",
+     "n": 2517,
+     "fail": 671,
+     "over-selection": 41,
+     "wrong instance": 329,
+     "miss": 137,
+     "mask quality": 164
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco",
+     "n": 5229,
+     "fail": 1680,
+     "over-selection": 125,
+     "wrong instance": 873,
+     "miss": 347,
+     "mask quality": 335
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco+",
+     "n": 850,
+     "fail": 592,
+     "over-selection": 33,
+     "wrong instance": 403,
+     "miss": 137,
+     "mask quality": 19
+    },
+    {
+     "slice": "dataset",
+     "value": "refcocog",
+     "n": 1786,
+     "fail": 691,
+     "over-selection": 65,
+     "wrong instance": 411,
+     "miss": 143,
+     "mask quality": 72
+    },
+    {
+     "slice": "length_bin",
+     "value": "1-2",
+     "n": 1353,
+     "fail": 258,
+     "over-selection": 15,
+     "wrong instance": 125,
+     "miss": 64,
+     "mask quality": 54
+    },
+    {
+     "slice": "length_bin",
+     "value": "3-4",
+     "n": 2721,
+     "fail": 889,
+     "over-selection": 53,
+     "wrong instance": 454,
+     "miss": 200,
+     "mask quality": 182
+    },
+    {
+     "slice": "length_bin",
+     "value": "5-7",
+     "n": 2121,
+     "fail": 1011,
+     "over-selection": 79,
+     "wrong instance": 595,
+     "miss": 213,
+     "mask quality": 124
+    },
+    {
+     "slice": "length_bin",
+     "value": "8+",
+     "n": 1670,
+     "fail": 805,
+     "over-selection": 76,
+     "wrong instance": 513,
+     "miss": 150,
+     "mask quality": 66
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "anchor repeats the target noun / other / another",
+     "n": 475,
+     "fail": 293,
+     "over-selection": 22,
+     "wrong instance": 237,
+     "miss": 29,
+     "mask quality": 5
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "different anchor",
+     "n": 1777,
+     "fail": 1001,
+     "over-selection": 60,
+     "wrong instance": 577,
+     "miss": 301,
+     "mask quality": 63
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "no anchor parsed",
+     "n": 72,
+     "fail": 29,
+     "over-selection": 1,
+     "wrong instance": 18,
+     "miss": 5,
+     "mask quality": 5
+    }
+   ],
+   "sub": [
+    [
+     "mask quality",
+     "mask too large",
+     54
+    ],
+    [
+     "mask quality",
+     "partial mask",
+     372
+    ],
+    [
+     "miss",
+     "background / unannotated",
+     274
+    ],
+    [
+     "miss",
+     "nothing returned",
+     5
+    ],
+    [
+     "miss",
+     "other category",
+     348
+    ],
+    [
+     "over-selection",
+     "all instances",
+     115
+    ],
+    [
+     "over-selection",
+     "some instances",
+     108
+    ],
+    [
+     "wrong instance",
+     "",
+     1687
+    ]
+   ]
+  },
+  "sam3-thr": {
+   "gIoU spatial": 0.3055311214519601,
+   "all": [
+    {
+     "slice": "all",
+     "value": "all",
+     "n": 7865,
+     "fail": 5336,
+     "over-selection": 793,
+     "wrong instance": 240,
+     "miss": 4178,
+     "mask quality": 125
+    }
+   ],
+   "slices": [
+    {
+     "slice": "relation",
+     "value": "absolute",
+     "n": 4648,
+     "fail": 2672,
+     "over-selection": 363,
+     "wrong instance": 73,
+     "miss": 2136,
+     "mask quality": 100
+    },
+    {
+     "slice": "relation",
+     "value": "ordinal",
+     "n": 893,
+     "fail": 670,
+     "over-selection": 64,
+     "wrong instance": 42,
+     "miss": 554,
+     "mask quality": 10
+    },
+    {
+     "slice": "relation",
+     "value": "relative",
+     "n": 2324,
+     "fail": 1994,
+     "over-selection": 366,
+     "wrong instance": 125,
+     "miss": 1488,
+     "mask quality": 15
+    },
+    {
+     "slice": "relation",
+     "value": "non-spatial",
+     "n": 2000,
+     "fail": 1325,
+     "over-selection": 195,
+     "wrong instance": 29,
+     "miss": 974,
+     "mask quality": 127
+    },
+    {
+     "slice": "same_bin",
+     "value": "2",
+     "n": 2730,
+     "fail": 1586,
+     "over-selection": 211,
+     "wrong instance": 47,
+     "miss": 1279,
+     "mask quality": 49
+    },
+    {
+     "slice": "same_bin",
+     "value": "3-4",
+     "n": 2519,
+     "fail": 1710,
+     "over-selection": 339,
+     "wrong instance": 83,
+     "miss": 1248,
+     "mask quality": 40
+    },
+    {
+     "slice": "same_bin",
+     "value": "5+",
+     "n": 2616,
+     "fail": 2040,
+     "over-selection": 243,
+     "wrong instance": 110,
+     "miss": 1651,
+     "mask quality": 36
+    },
+    {
+     "slice": "area_bin",
+     "value": "small (< 5%)",
+     "n": 2158,
+     "fail": 1696,
+     "over-selection": 295,
+     "wrong instance": 105,
+     "miss": 1268,
+     "mask quality": 28
+    },
+    {
+     "slice": "area_bin",
+     "value": "medium (5-10%)",
+     "n": 3190,
+     "fail": 2217,
+     "over-selection": 345,
+     "wrong instance": 85,
+     "miss": 1742,
+     "mask quality": 45
+    },
+    {
+     "slice": "area_bin",
+     "value": "large (\u2265 10%)",
+     "n": 2517,
+     "fail": 1423,
+     "over-selection": 153,
+     "wrong instance": 50,
+     "miss": 1168,
+     "mask quality": 52
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco",
+     "n": 5229,
+     "fail": 3250,
+     "over-selection": 372,
+     "wrong instance": 132,
+     "miss": 2641,
+     "mask quality": 105
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco+",
+     "n": 850,
+     "fail": 791,
+     "over-selection": 136,
+     "wrong instance": 55,
+     "miss": 595,
+     "mask quality": 5
+    },
+    {
+     "slice": "dataset",
+     "value": "refcocog",
+     "n": 1786,
+     "fail": 1295,
+     "over-selection": 285,
+     "wrong instance": 53,
+     "miss": 942,
+     "mask quality": 15
+    },
+    {
+     "slice": "length_bin",
+     "value": "1-2",
+     "n": 1353,
+     "fail": 632,
+     "over-selection": 134,
+     "wrong instance": 17,
+     "miss": 463,
+     "mask quality": 18
+    },
+    {
+     "slice": "length_bin",
+     "value": "3-4",
+     "n": 2721,
+     "fail": 1710,
+     "over-selection": 180,
+     "wrong instance": 79,
+     "miss": 1384,
+     "mask quality": 67
+    },
+    {
+     "slice": "length_bin",
+     "value": "5-7",
+     "n": 2121,
+     "fail": 1632,
+     "over-selection": 253,
+     "wrong instance": 80,
+     "miss": 1271,
+     "mask quality": 28
+    },
+    {
+     "slice": "length_bin",
+     "value": "8+",
+     "n": 1670,
+     "fail": 1362,
+     "over-selection": 226,
+     "wrong instance": 64,
+     "miss": 1060,
+     "mask quality": 12
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "anchor repeats the target noun / other / another",
+     "n": 475,
+     "fail": 403,
+     "over-selection": 139,
+     "wrong instance": 40,
+     "miss": 224,
+     "mask quality": 0
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "different anchor",
+     "n": 1777,
+     "fail": 1530,
+     "over-selection": 214,
+     "wrong instance": 83,
+     "miss": 1218,
+     "mask quality": 15
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "no anchor parsed",
+     "n": 72,
+     "fail": 61,
+     "over-selection": 13,
+     "wrong instance": 2,
+     "miss": 46,
+     "mask quality": 0
+    }
+   ],
+   "sub": [
+    [
+     "mask quality",
+     "mask too large",
+     26
+    ],
+    [
+     "mask quality",
+     "partial mask",
+     99
+    ],
+    [
+     "miss",
+     "background / unannotated",
+     30
+    ],
+    [
+     "miss",
+     "nothing returned",
+     4099
+    ],
+    [
+     "miss",
+     "other category",
+     49
+    ],
+    [
+     "over-selection",
+     "all instances",
+     412
+    ],
+    [
+     "over-selection",
+     "some instances",
+     381
+    ],
+    [
+     "wrong instance",
+     "",
+     240
+    ]
+   ]
+  },
+  "final": {
+   "gIoU spatial": 0.7009131804398415,
+   "all": [
+    {
+     "slice": "all",
+     "value": "all",
+     "n": 7865,
+     "fail": 1661,
+     "over-selection": 79,
+     "wrong instance": 1233,
+     "miss": 151,
+     "mask quality": 198
+    }
+   ],
+   "slices": [
+    {
+     "slice": "relation",
+     "value": "absolute",
+     "n": 4648,
+     "fail": 538,
+     "over-selection": 29,
+     "wrong instance": 317,
+     "miss": 59,
+     "mask quality": 133
+    },
+    {
+     "slice": "relation",
+     "value": "ordinal",
+     "n": 893,
+     "fail": 247,
+     "over-selection": 7,
+     "wrong instance": 218,
+     "miss": 7,
+     "mask quality": 15
+    },
+    {
+     "slice": "relation",
+     "value": "relative",
+     "n": 2324,
+     "fail": 876,
+     "over-selection": 43,
+     "wrong instance": 698,
+     "miss": 85,
+     "mask quality": 50
+    },
+    {
+     "slice": "relation",
+     "value": "non-spatial",
+     "n": 2000,
+     "fail": 408,
+     "over-selection": 18,
+     "wrong instance": 298,
+     "miss": 40,
+     "mask quality": 52
+    },
+    {
+     "slice": "same_bin",
+     "value": "2",
+     "n": 2730,
+     "fail": 386,
+     "over-selection": 28,
+     "wrong instance": 207,
+     "miss": 74,
+     "mask quality": 77
+    },
+    {
+     "slice": "same_bin",
+     "value": "3-4",
+     "n": 2519,
+     "fail": 565,
+     "over-selection": 21,
+     "wrong instance": 412,
+     "miss": 48,
+     "mask quality": 84
+    },
+    {
+     "slice": "same_bin",
+     "value": "5+",
+     "n": 2616,
+     "fail": 710,
+     "over-selection": 30,
+     "wrong instance": 614,
+     "miss": 29,
+     "mask quality": 37
+    },
+    {
+     "slice": "area_bin",
+     "value": "small (< 5%)",
+     "n": 2158,
+     "fail": 638,
+     "over-selection": 40,
+     "wrong instance": 498,
+     "miss": 53,
+     "mask quality": 47
+    },
+    {
+     "slice": "area_bin",
+     "value": "medium (5-10%)",
+     "n": 3190,
+     "fail": 634,
+     "over-selection": 26,
+     "wrong instance": 484,
+     "miss": 62,
+     "mask quality": 62
+    },
+    {
+     "slice": "area_bin",
+     "value": "large (\u2265 10%)",
+     "n": 2517,
+     "fail": 389,
+     "over-selection": 13,
+     "wrong instance": 251,
+     "miss": 36,
+     "mask quality": 89
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco",
+     "n": 5229,
+     "fail": 806,
+     "over-selection": 38,
+     "wrong instance": 557,
+     "miss": 83,
+     "mask quality": 128
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco+",
+     "n": 850,
+     "fail": 419,
+     "over-selection": 11,
+     "wrong instance": 369,
+     "miss": 27,
+     "mask quality": 12
+    },
+    {
+     "slice": "dataset",
+     "value": "refcocog",
+     "n": 1786,
+     "fail": 436,
+     "over-selection": 30,
+     "wrong instance": 307,
+     "miss": 41,
+     "mask quality": 58
+    },
+    {
+     "slice": "length_bin",
+     "value": "1-2",
+     "n": 1353,
+     "fail": 98,
+     "over-selection": 2,
+     "wrong instance": 53,
+     "miss": 19,
+     "mask quality": 24
+    },
+    {
+     "slice": "length_bin",
+     "value": "3-4",
+     "n": 2721,
+     "fail": 444,
+     "over-selection": 18,
+     "wrong instance": 324,
+     "miss": 31,
+     "mask quality": 71
+    },
+    {
+     "slice": "length_bin",
+     "value": "5-7",
+     "n": 2121,
+     "fail": 609,
+     "over-selection": 30,
+     "wrong instance": 475,
+     "miss": 39,
+     "mask quality": 65
+    },
+    {
+     "slice": "length_bin",
+     "value": "8+",
+     "n": 1670,
+     "fail": 510,
+     "over-selection": 29,
+     "wrong instance": 381,
+     "miss": 62,
+     "mask quality": 38
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "anchor repeats the target noun / other / another",
+     "n": 475,
+     "fail": 208,
+     "over-selection": 4,
+     "wrong instance": 183,
+     "miss": 19,
+     "mask quality": 2
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "different anchor",
+     "n": 1777,
+     "fail": 648,
+     "over-selection": 39,
+     "wrong instance": 500,
+     "miss": 62,
+     "mask quality": 47
+    },
+    {
+     "slice": "anchor_kind",
+     "value": "no anchor parsed",
+     "n": 72,
+     "fail": 20,
+     "over-selection": 0,
+     "wrong instance": 15,
+     "miss": 4,
+     "mask quality": 1
+    }
+   ],
+   "sub": [
+    [
+     "mask quality",
+     "mask too large",
+     51
+    ],
+    [
+     "mask quality",
+     "partial mask",
+     147
+    ],
+    [
+     "miss",
+     "background / unannotated",
+     64
+    ],
+    [
+     "miss",
+     "other category",
+     87
+    ],
+    [
+     "over-selection",
+     "all instances",
+     38
+    ],
+    [
+     "over-selection",
+     "some instances",
+     41
+    ],
+    [
+     "wrong instance",
+     "",
+     1233
+    ]
+   ]
+  }
+ },
+ "track_a": {
+  "rules": {
+   "gIoU": 0.47318162137439157,
+   "fail": 1998,
+   "parser": 8,
+   "candidate recall": 1006,
+   "selection": 910,
+   "threshold": 0,
+   "mask quality": 74,
+   "slices": [
+    {
+     "slice": "relation",
+     "value": "absolute",
+     "n": 1000,
+     "fail": 337,
+     "parser": 3,
+     "candidate recall": 191,
+     "selection": 114,
+     "threshold": 0,
+     "mask quality": 29
+    },
+    {
+     "slice": "relation",
+     "value": "ordinal",
+     "n": 893,
+     "fail": 430,
+     "parser": 0,
+     "candidate recall": 232,
+     "selection": 173,
+     "threshold": 0,
+     "mask quality": 25
+    },
+    {
+     "slice": "relation",
+     "value": "relative",
+     "n": 2324,
+     "fail": 1231,
+     "parser": 5,
+     "candidate recall": 583,
+     "selection": 623,
+     "threshold": 0,
+     "mask quality": 20
+    },
+    {
+     "slice": "same_bin",
+     "value": "2",
+     "n": 1347,
+     "fail": 464,
+     "parser": 1,
+     "candidate recall": 258,
+     "selection": 183,
+     "threshold": 0,
+     "mask quality": 22
+    },
+    {
+     "slice": "same_bin",
+     "value": "3-4",
+     "n": 1447,
+     "fail": 654,
+     "parser": 2,
+     "candidate recall": 296,
+     "selection": 323,
+     "threshold": 0,
+     "mask quality": 33
+    },
+    {
+     "slice": "same_bin",
+     "value": "5+",
+     "n": 1423,
+     "fail": 880,
+     "parser": 5,
+     "candidate recall": 452,
+     "selection": 404,
+     "threshold": 0,
+     "mask quality": 19
+    },
+    {
+     "slice": "area_bin",
+     "value": "small (< 5%)",
+     "n": 1367,
+     "fail": 766,
+     "parser": 3,
+     "candidate recall": 387,
+     "selection": 357,
+     "threshold": 0,
+     "mask quality": 19
+    },
+    {
+     "slice": "area_bin",
+     "value": "medium (5-10%)",
+     "n": 1708,
+     "fail": 797,
+     "parser": 4,
+     "candidate recall": 412,
+     "selection": 356,
+     "threshold": 0,
+     "mask quality": 25
+    },
+    {
+     "slice": "area_bin",
+     "value": "large (\u2265 10%)",
+     "n": 1142,
+     "fail": 435,
+     "parser": 1,
+     "candidate recall": 207,
+     "selection": 197,
+     "threshold": 0,
+     "mask quality": 30
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco",
+     "n": 2124,
+     "fail": 948,
+     "parser": 4,
+     "candidate recall": 506,
+     "selection": 396,
+     "threshold": 0,
+     "mask quality": 42
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco+",
+     "n": 801,
+     "fail": 513,
+     "parser": 3,
+     "candidate recall": 247,
+     "selection": 252,
+     "threshold": 0,
+     "mask quality": 11
+    },
+    {
+     "slice": "dataset",
+     "value": "refcocog",
+     "n": 1292,
+     "fail": 537,
+     "parser": 1,
+     "candidate recall": 253,
+     "selection": 262,
+     "threshold": 0,
+     "mask quality": 21
+    },
+    {
+     "slice": "length_bin",
+     "value": "1-2",
+     "n": 354,
+     "fail": 107,
+     "parser": 0,
+     "candidate recall": 43,
+     "selection": 50,
+     "threshold": 0,
+     "mask quality": 14
+    },
+    {
+     "slice": "length_bin",
+     "value": "3-4",
+     "n": 1246,
+     "fail": 527,
+     "parser": 1,
+     "candidate recall": 235,
+     "selection": 260,
+     "threshold": 0,
+     "mask quality": 31
+    },
+    {
+     "slice": "length_bin",
+     "value": "5-7",
+     "n": 1313,
+     "fail": 709,
+     "parser": 3,
+     "candidate recall": 375,
+     "selection": 314,
+     "threshold": 0,
+     "mask quality": 17
+    },
+    {
+     "slice": "length_bin",
+     "value": "8+",
+     "n": 1304,
+     "fail": 655,
+     "parser": 4,
+     "candidate recall": 353,
+     "selection": 286,
+     "threshold": 0,
+     "mask quality": 12
+    }
+   ]
+  },
+  "LV-zs": {
+   "gIoU": 0.3286974340678063,
+   "fail": 2692,
+   "parser": 10,
+   "candidate recall": 1018,
+   "selection": 1593,
+   "threshold": 0,
+   "mask quality": 71,
+   "slices": [
+    {
+     "slice": "relation",
+     "value": "absolute",
+     "n": 1000,
+     "fail": 568,
+     "parser": 3,
+     "candidate recall": 191,
+     "selection": 360,
+     "threshold": 0,
+     "mask quality": 14
+    },
+    {
+     "slice": "relation",
+     "value": "ordinal",
+     "n": 893,
+     "fail": 630,
+     "parser": 0,
+     "candidate recall": 232,
+     "selection": 390,
+     "threshold": 0,
+     "mask quality": 8
+    },
+    {
+     "slice": "relation",
+     "value": "relative",
+     "n": 2324,
+     "fail": 1494,
+     "parser": 7,
+     "candidate recall": 595,
+     "selection": 843,
+     "threshold": 0,
+     "mask quality": 49
+    },
+    {
+     "slice": "same_bin",
+     "value": "2",
+     "n": 1347,
+     "fail": 686,
+     "parser": 1,
+     "candidate recall": 264,
+     "selection": 389,
+     "threshold": 0,
+     "mask quality": 32
+    },
+    {
+     "slice": "same_bin",
+     "value": "3-4",
+     "n": 1447,
+     "fail": 936,
+     "parser": 3,
+     "candidate recall": 299,
+     "selection": 603,
+     "threshold": 0,
+     "mask quality": 31
+    },
+    {
+     "slice": "same_bin",
+     "value": "5+",
+     "n": 1423,
+     "fail": 1070,
+     "parser": 6,
+     "candidate recall": 455,
+     "selection": 601,
+     "threshold": 0,
+     "mask quality": 8
+    },
+    {
+     "slice": "area_bin",
+     "value": "small (< 5%)",
+     "n": 1367,
+     "fail": 938,
+     "parser": 3,
+     "candidate recall": 389,
+     "selection": 533,
+     "threshold": 0,
+     "mask quality": 13
+    },
+    {
+     "slice": "area_bin",
+     "value": "medium (5-10%)",
+     "n": 1708,
+     "fail": 1111,
+     "parser": 4,
+     "candidate recall": 415,
+     "selection": 658,
+     "threshold": 0,
+     "mask quality": 34
+    },
+    {
+     "slice": "area_bin",
+     "value": "large (\u2265 10%)",
+     "n": 1142,
+     "fail": 643,
+     "parser": 3,
+     "candidate recall": 214,
+     "selection": 402,
+     "threshold": 0,
+     "mask quality": 24
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco",
+     "n": 2124,
+     "fail": 1376,
+     "parser": 4,
+     "candidate recall": 508,
+     "selection": 835,
+     "threshold": 0,
+     "mask quality": 29
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco+",
+     "n": 801,
+     "fail": 593,
+     "parser": 5,
+     "candidate recall": 250,
+     "selection": 323,
+     "threshold": 0,
+     "mask quality": 15
+    },
+    {
+     "slice": "dataset",
+     "value": "refcocog",
+     "n": 1292,
+     "fail": 723,
+     "parser": 1,
+     "candidate recall": 260,
+     "selection": 435,
+     "threshold": 0,
+     "mask quality": 27
+    },
+    {
+     "slice": "length_bin",
+     "value": "1-2",
+     "n": 354,
+     "fail": 210,
+     "parser": 0,
+     "candidate recall": 43,
+     "selection": 165,
+     "threshold": 0,
+     "mask quality": 2
+    },
+    {
+     "slice": "length_bin",
+     "value": "3-4",
+     "n": 1246,
+     "fail": 813,
+     "parser": 2,
+     "candidate recall": 237,
+     "selection": 549,
+     "threshold": 0,
+     "mask quality": 25
+    },
+    {
+     "slice": "length_bin",
+     "value": "5-7",
+     "n": 1313,
+     "fail": 897,
+     "parser": 4,
+     "candidate recall": 378,
+     "selection": 493,
+     "threshold": 0,
+     "mask quality": 22
+    },
+    {
+     "slice": "length_bin",
+     "value": "8+",
+     "n": 1304,
+     "fail": 772,
+     "parser": 4,
+     "candidate recall": 360,
+     "selection": 386,
+     "threshold": 0,
+     "mask quality": 22
+    }
+   ]
+  },
+  "LV-ft": {
+   "gIoU": 0.5192904719586396,
+   "fail": 1764,
+   "parser": 9,
+   "candidate recall": 1018,
+   "selection": 677,
+   "threshold": 0,
+   "mask quality": 60,
+   "slices": [
+    {
+     "slice": "relation",
+     "value": "absolute",
+     "n": 1000,
+     "fail": 274,
+     "parser": 3,
+     "candidate recall": 191,
+     "selection": 74,
+     "threshold": 0,
+     "mask quality": 6
+    },
+    {
+     "slice": "relation",
+     "value": "ordinal",
+     "n": 893,
+     "fail": 371,
+     "parser": 0,
+     "candidate recall": 232,
+     "selection": 127,
+     "threshold": 0,
+     "mask quality": 12
+    },
+    {
+     "slice": "relation",
+     "value": "relative",
+     "n": 2324,
+     "fail": 1119,
+     "parser": 6,
+     "candidate recall": 595,
+     "selection": 476,
+     "threshold": 0,
+     "mask quality": 42
+    },
+    {
+     "slice": "same_bin",
+     "value": "2",
+     "n": 1347,
+     "fail": 441,
+     "parser": 1,
+     "candidate recall": 264,
+     "selection": 155,
+     "threshold": 0,
+     "mask quality": 21
+    },
+    {
+     "slice": "same_bin",
+     "value": "3-4",
+     "n": 1447,
+     "fail": 584,
+     "parser": 3,
+     "candidate recall": 299,
+     "selection": 249,
+     "threshold": 0,
+     "mask quality": 33
+    },
+    {
+     "slice": "same_bin",
+     "value": "5+",
+     "n": 1423,
+     "fail": 739,
+     "parser": 5,
+     "candidate recall": 455,
+     "selection": 273,
+     "threshold": 0,
+     "mask quality": 6
+    },
+    {
+     "slice": "area_bin",
+     "value": "small (< 5%)",
+     "n": 1367,
+     "fail": 696,
+     "parser": 3,
+     "candidate recall": 389,
+     "selection": 289,
+     "threshold": 0,
+     "mask quality": 15
+    },
+    {
+     "slice": "area_bin",
+     "value": "medium (5-10%)",
+     "n": 1708,
+     "fail": 731,
+     "parser": 4,
+     "candidate recall": 415,
+     "selection": 285,
+     "threshold": 0,
+     "mask quality": 27
+    },
+    {
+     "slice": "area_bin",
+     "value": "large (\u2265 10%)",
+     "n": 1142,
+     "fail": 337,
+     "parser": 2,
+     "candidate recall": 214,
+     "selection": 103,
+     "threshold": 0,
+     "mask quality": 18
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco",
+     "n": 2124,
+     "fail": 793,
+     "parser": 4,
+     "candidate recall": 508,
+     "selection": 263,
+     "threshold": 0,
+     "mask quality": 18
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco+",
+     "n": 801,
+     "fail": 472,
+     "parser": 4,
+     "candidate recall": 250,
+     "selection": 204,
+     "threshold": 0,
+     "mask quality": 14
+    },
+    {
+     "slice": "dataset",
+     "value": "refcocog",
+     "n": 1292,
+     "fail": 499,
+     "parser": 1,
+     "candidate recall": 260,
+     "selection": 210,
+     "threshold": 0,
+     "mask quality": 28
+    },
+    {
+     "slice": "length_bin",
+     "value": "1-2",
+     "n": 354,
+     "fail": 82,
+     "parser": 0,
+     "candidate recall": 43,
+     "selection": 36,
+     "threshold": 0,
+     "mask quality": 3
+    },
+    {
+     "slice": "length_bin",
+     "value": "3-4",
+     "n": 1246,
+     "fail": 448,
+     "parser": 1,
+     "candidate recall": 237,
+     "selection": 191,
+     "threshold": 0,
+     "mask quality": 19
+    },
+    {
+     "slice": "length_bin",
+     "value": "5-7",
+     "n": 1313,
+     "fail": 651,
+     "parser": 4,
+     "candidate recall": 378,
+     "selection": 250,
+     "threshold": 0,
+     "mask quality": 19
+    },
+    {
+     "slice": "length_bin",
+     "value": "8+",
+     "n": 1304,
+     "fail": 583,
+     "parser": 4,
+     "candidate recall": 360,
+     "selection": 200,
+     "threshold": 0,
+     "mask quality": 19
+    }
+   ]
+  },
+  "top-score": {
+   "gIoU": 0.3775205822126612,
+   "fail": 2459,
+   "parser": 7,
+   "candidate recall": 1018,
+   "selection": 1399,
+   "threshold": 0,
+   "mask quality": 35,
+   "slices": [
+    {
+     "slice": "relation",
+     "value": "absolute",
+     "n": 1000,
+     "fail": 519,
+     "parser": 3,
+     "candidate recall": 191,
+     "selection": 316,
+     "threshold": 0,
+     "mask quality": 9
+    },
+    {
+     "slice": "relation",
+     "value": "ordinal",
+     "n": 893,
+     "fail": 601,
+     "parser": 0,
+     "candidate recall": 232,
+     "selection": 362,
+     "threshold": 0,
+     "mask quality": 7
+    },
+    {
+     "slice": "relation",
+     "value": "relative",
+     "n": 2324,
+     "fail": 1339,
+     "parser": 4,
+     "candidate recall": 595,
+     "selection": 721,
+     "threshold": 0,
+     "mask quality": 19
+    },
+    {
+     "slice": "same_bin",
+     "value": "2",
+     "n": 1347,
+     "fail": 634,
+     "parser": 1,
+     "candidate recall": 264,
+     "selection": 353,
+     "threshold": 0,
+     "mask quality": 16
+    },
+    {
+     "slice": "same_bin",
+     "value": "3-4",
+     "n": 1447,
+     "fail": 842,
+     "parser": 2,
+     "candidate recall": 299,
+     "selection": 528,
+     "threshold": 0,
+     "mask quality": 13
+    },
+    {
+     "slice": "same_bin",
+     "value": "5+",
+     "n": 1423,
+     "fail": 983,
+     "parser": 4,
+     "candidate recall": 455,
+     "selection": 518,
+     "threshold": 0,
+     "mask quality": 6
+    },
+    {
+     "slice": "area_bin",
+     "value": "small (< 5%)",
+     "n": 1367,
+     "fail": 920,
+     "parser": 3,
+     "candidate recall": 389,
+     "selection": 521,
+     "threshold": 0,
+     "mask quality": 7
+    },
+    {
+     "slice": "area_bin",
+     "value": "medium (5-10%)",
+     "n": 1708,
+     "fail": 1026,
+     "parser": 3,
+     "candidate recall": 415,
+     "selection": 593,
+     "threshold": 0,
+     "mask quality": 15
+    },
+    {
+     "slice": "area_bin",
+     "value": "large (\u2265 10%)",
+     "n": 1142,
+     "fail": 513,
+     "parser": 1,
+     "candidate recall": 214,
+     "selection": 285,
+     "threshold": 0,
+     "mask quality": 13
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco",
+     "n": 2124,
+     "fail": 1295,
+     "parser": 3,
+     "candidate recall": 508,
+     "selection": 767,
+     "threshold": 0,
+     "mask quality": 17
+    },
+    {
+     "slice": "dataset",
+     "value": "refcoco+",
+     "n": 801,
+     "fail": 551,
+     "parser": 3,
+     "candidate recall": 250,
+     "selection": 294,
+     "threshold": 0,
+     "mask quality": 4
+    },
+    {
+     "slice": "dataset",
+     "value": "refcocog",
+     "n": 1292,
+     "fail": 613,
+     "parser": 1,
+     "candidate recall": 260,
+     "selection": 338,
+     "threshold": 0,
+     "mask quality": 14
+    },
+    {
+     "slice": "length_bin",
+     "value": "1-2",
+     "n": 354,
+     "fail": 191,
+     "parser": 0,
+     "candidate recall": 43,
+     "selection": 144,
+     "threshold": 0,
+     "mask quality": 4
+    },
+    {
+     "slice": "length_bin",
+     "value": "3-4",
+     "n": 1246,
+     "fail": 747,
+     "parser": 0,
+     "candidate recall": 237,
+     "selection": 502,
+     "threshold": 0,
+     "mask quality": 8
+    },
+    {
+     "slice": "length_bin",
+     "value": "5-7",
+     "n": 1313,
+     "fail": 833,
+     "parser": 4,
+     "candidate recall": 378,
+     "selection": 439,
+     "threshold": 0,
+     "mask quality": 12
+    },
+    {
+     "slice": "length_bin",
+     "value": "8+",
+     "n": 1304,
+     "fail": 688,
+     "parser": 3,
+     "candidate recall": 360,
+     "selection": 314,
+     "threshold": 0,
+     "mask quality": 11
+    }
+   ]
+  },
+  "final NEAR": [
+   {
+    "slice": "all",
+    "value": "all",
+    "n": 979,
+    "fail": 350,
+    "parser": 4,
+    "candidate recall": 85,
+    "selection": 257,
+    "threshold": 0,
+    "mask quality": 4
+   }
+  ]
+ },
+ "galleries": {
+  "plain_sam3": {
+   "bucket": "wrong instance",
+   "file": "gallery_plain_sam3_wrong_instance.jpg",
+   "n_bucket": 1687,
+   "items": [
+    [
+     "refcoco",
+     141861
+    ],
+    [
+     "refcocog",
+     8422
+    ],
+    [
+     "refcoco",
+     137101
+    ],
+    [
+     "refcoco",
+     132267
+    ],
+    [
+     "refcoco",
+     117465
+    ],
+    [
+     "refcoco+",
+     104107
+    ],
+    [
+     "refcoco",
+     102926
+    ],
+    [
+     "refcocog",
+     8568
+    ],
+    [
+     "refcoco+",
+     72137
+    ],
+    [
+     "refcoco",
+     71940
+    ],
+    [
+     "refcoco",
+     67569
+    ],
+    [
+     "refcoco+",
+     64761
+    ],
+    [
+     "refcoco",
+     58954
+    ],
+    [
+     "refcoco",
+     56268
+    ],
+    [
+     "refcocog",
+     11504
+    ],
+    [
+     "refcocog",
+     37094
+    ],
+    [
+     "refcoco",
+     49178
+    ],
+    [
+     "refcocog",
+     72311
+    ],
+    [
+     "refcoco",
+     27669
+    ],
+    [
+     "refcoco",
+     26853
+    ],
+    [
+     "refcoco",
+     22335
+    ],
+    [
+     "refcoco",
+     11665
+    ],
+    [
+     "refcoco",
+     8343
+    ],
+    [
+     "refcoco+",
+     4892
+    ]
+   ]
+  },
+  "final": {
+   "bucket": "wrong instance",
+   "file": "gallery_final_wrong_instance.jpg",
+   "n_bucket": 1233,
+   "items": [
+    [
+     "refcoco+",
+     123568
+    ],
+    [
+     "refcoco",
+     105791
+    ],
+    [
+     "refcoco",
+     87820
+    ],
+    [
+     "refcoco",
+     87742
+    ],
+    [
+     "refcoco",
+     86513
+    ],
+    [
+     "refcoco+",
+     77545
+    ],
+    [
+     "refcoco+",
+     69330
+    ],
+    [
+     "refcoco",
+     62041
+    ],
+    [
+     "refcoco",
+     58114
+    ],
+    [
+     "refcocog",
+     37442
+    ],
+    [
+     "refcocog",
+     37094
+    ],
+    [
+     "refcoco",
+     47487
+    ],
+    [
+     "refcoco",
+     46839
+    ],
+    [
+     "refcoco+",
+     43639
+    ],
+    [
+     "refcoco+",
+     37494
+    ],
+    [
+     "refcoco",
+     32565
+    ],
+    [
+     "refcoco+",
+     27394
+    ],
+    [
+     "refcoco+",
+     20654
+    ],
+    [
+     "refcoco",
+     19363
+    ],
+    [
+     "refcocog",
+     88137
+    ],
+    [
+     "refcoco+",
+     7233
+    ],
+    [
+     "refcoco+",
+     3869
+    ],
+    [
+     "refcoco+",
+     1692
+    ],
+    [
+     "refcocog",
+     58897
+    ]
+   ]
+  }
+ },
+ "teacher_noise": {
+  "teacher precision": 0.6,
+  "n": 225,
+  "buckets": {
+   "": 135,
+   "agent error": 34,
+   "wrong instance": 28,
+   "miss": 12,
+   "over-selection": 9,
+   "mask quality": 7
+  },
+  "sam3-top1": {
+   "both wrong": 57,
+   "method wrong": 107
+  },
+  "final": {
+   "both wrong": 43,
+   "method wrong": 74
+  }
+ }
+}

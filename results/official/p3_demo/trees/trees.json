@@ -1,0 +1,130 @@
+{
+ "sources": {
+  "two_trees_a": {
+   "title": "Field with two trees (geograph.org.uk 7163349)",
+   "author": "John H Darch",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Field_with_two_trees_-_geograph.org.uk_-_7163349.jpg"
+  },
+  "two_trees_b": {
+   "title": "Two trees in field (geograph.org.uk 5992204)",
+   "author": "Trevor Littlewood",
+   "license": "CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Two_trees_in_field_-_geograph.org.uk_-_5992204.jpg"
+  }
+ },
+ "tree_boxes": {
+  "two_trees_a": {
+   "left": [
+    160,
+    218,
+    312,
+    352
+   ],
+   "right": [
+    678,
+    196,
+    857,
+    352
+   ]
+  },
+  "two_trees_b": {
+   "left": [
+    115,
+    110,
+    450,
+    342
+   ],
+   "right": [
+    528,
+    58,
+    868,
+    410
+   ]
+  }
+ },
+ "only_share": 0.9,
+ "other_share": 0.05,
+ "results": [
+  {
+   "image": "two_trees_a",
+   "prompt": "the tree on the left",
+   "method": "final",
+   "area_px": 9341,
+   "share in left tree box": 1.0,
+   "share in right tree box": 0.0,
+   "only the left tree (box check)": true,
+   "cli": "method=final route=sam3 masks=1 scores=[0.854] area=9341px time=0.485s -> results/official/p3_demo/trees/two_trees_a_left_final_mask.png"
+  },
+  {
+   "image": "two_trees_a",
+   "prompt": "the tree on the left",
+   "method": "sam3",
+   "area_px": 9135,
+   "share in left tree box": 1.0,
+   "share in right tree box": 0.0,
+   "only the left tree (box check)": true,
+   "cli": "method=sam3 route=sam3 masks=1 scores=[0.966] area=9135px time=0.465s -> results/official/p3_demo/trees/two_trees_a_left_sam3_mask.png"
+  },
+  {
+   "image": "two_trees_a",
+   "prompt": "the tree on the right",
+   "method": "final",
+   "area_px": 15299,
+   "share in left tree box": 0.0,
+   "share in right tree box": 1.0,
+   "only the right tree (box check)": true,
+   "cli": "method=final route=sam3 masks=1 scores=[0.854] area=15299px time=0.475s -> results/official/p3_demo/trees/two_trees_a_right_final_mask.png"
+  },
+  {
+   "image": "two_trees_a",
+   "prompt": "the tree on the right",
+   "method": "sam3",
+   "area_px": 15076,
+   "share in left tree box": 0.0,
+   "share in right tree box": 1.0,
+   "only the right tree (box check)": true,
+   "cli": "method=sam3 route=sam3 masks=1 scores=[0.974] area=15076px time=0.464s -> results/official/p3_demo/trees/two_trees_a_right_sam3_mask.png"
+  },
+  {
+   "image": "two_trees_b",
+   "prompt": "the tree on the left",
+   "method": "final",
+   "area_px": 46309,
+   "share in left tree box": 1.0,
+   "share in right tree box": 0.0,
+   "only the left tree (box check)": true,
+   "cli": "method=final route=sam3 masks=1 scores=[0.836] area=46309px time=0.482s -> results/official/p3_demo/trees/two_trees_b_left_final_mask.png"
+  },
+  {
+   "image": "two_trees_b",
+   "prompt": "the tree on the left",
+   "method": "sam3",
+   "area_px": 43021,
+   "share in left tree box": 1.0,
+   "share in right tree box": 0.0,
+   "only the left tree (box check)": true,
+   "cli": "method=sam3 route=sam3 masks=1 scores=[0.907] area=43021px time=0.468s -> results/official/p3_demo/trees/two_trees_b_left_sam3_mask.png"
+  },
+  {
+   "image": "two_trees_b",
+   "prompt": "the tree on the right",
+   "method": "final",
+   "area_px": 65455,
+   "share in left tree box": 0.0,
+   "share in right tree box": 1.0,
+   "only the right tree (box check)": true,
+   "cli": "method=final route=sam3 masks=1 scores=[0.819] area=65455px time=0.490s -> results/official/p3_demo/trees/two_trees_b_right_final_mask.png"
+  },
+  {
+   "image": "two_trees_b",
+   "prompt": "the tree on the right",
+   "method": "sam3",
+   "area_px": 61148,
+   "share in left tree box": 0.0,
+   "share in right tree box": 1.0,
+   "only the right tree (box check)": true,
+   "cli": "method=sam3 route=sam3 masks=1 scores=[0.955] area=61148px time=0.474s -> results/official/p3_demo/trees/two_trees_b_right_sam3_mask.png"
+  }
+ ]
+}
