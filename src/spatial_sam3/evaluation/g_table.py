@@ -7,6 +7,8 @@ split, seed 0; only expressions with a finished Agent session), per split and po
 paired bootstrap over expressions (2,000 resamples, seed 0; pooled rows resample within each
 split); G resamples whose denominator is <= 0.01 are dropped and their share is reported.
 
+  A1   (amended SPEC §2, 2026-10-22) per split: G >= 0.70 where the Agent's gain over SAM3 on the
+       split sample is > 0.02, otherwise method gIoU >= Agent gIoU on that sample; and pooled G >= 0.70
   A1b  gIoU on ordinal + relative expressions, union of the 8 full RefCOCO/+/g splits: Δ vs SAM3 >= +0.05
   A2   Ref-L4 spatial subset (val + test): box gIoU strictly above SAM3 (mask gIoU on COCO rows secondary)
   S1   median single-stream latency on data/latency_sample.csv: Agent / method >= 5
@@ -34,6 +36,17 @@ N_BOOT = 2000
 SEED = 0
 MIN_DEN = 0.01
 G_TARGET, A1B_TARGET, S1_TARGET, BG3_LIMIT = 0.70, 0.05, 5.0, 1.5
+AGENT_GAIN_MIN = 0.02  # amended A1: below this Agent gain over SAM3, compare with the Agent directly
+
+
+def _fmt_check(c: dict) -> str:
+    if math.isnan(c["value"]):
+        value = "n/a"
+    elif c["rule"].startswith("method"):
+        value = f"Δ vs Agent {c['value']:+.3f}"
+    else:
+        value = f"G {c['value']:.2f}"
+    return f"{value} {'PASS' if c['pass'] else 'FAIL'}"
 
 
 def method_records(bench: str, method: str) -> pd.DataFrame | None:
@@ -139,9 +152,24 @@ def main() -> None:
                 strata = [(g[m].to_numpy(), g[BASE].to_numpy(), g[AGENT].to_numpy()) for _, g in sub.groupby("benchmark")]
                 per[f"pooled {rel_name}"] = gap_closure(strata, rng)
             out["G"][m] = per
-            splits = [per[b.name] for b in REFCOCO_BENCHMARKS if b.name in per]
-            verdict[m] = len(splits) == len(REFCOCO_BENCHMARKS) and all(g["G"] >= G_TARGET for g in splits)
-        out["A1 pass"] = verdict
+            # Amended A1 (SPEC §2, user ruling 2026-10-22): per split, G >= 0.70 where the Agent's gain
+            # over SAM3 on the split sample is > AGENT_GAIN_MIN, else method gIoU >= Agent gIoU;
+            # and pooled G >= 0.70.
+            checks = {}
+            for b in REFCOCO_BENCHMARKS:
+                g = per.get(b.name)
+                if g is None:
+                    checks[b.name] = {"rule": "no Agent data", "value": math.nan, "pass": False}
+                elif g["Agent − SAM3"] > AGENT_GAIN_MIN:
+                    checks[b.name] = {"rule": f"G ≥ {G_TARGET}", "value": g["G"], "pass": g["G"] >= G_TARGET}
+                else:
+                    diff = g["method gIoU"] - g["Agent gIoU"]
+                    checks[b.name] = {"rule": "method ≥ Agent (Agent gain ≤ 0.02)", "value": diff, "pass": diff >= 0}
+            pooled = per["pooled"]
+            checks["pooled"] = {"rule": f"pooled G ≥ {G_TARGET}", "value": pooled["G"], "pass": pooled["G"] >= G_TARGET}
+            verdict[m] = checks
+        out["A1 checks"] = verdict
+        out["A1 pass"] = {m: all(c["pass"] for c in checks.values()) for m, checks in verdict.items()}
 
         rows = []
         for key in [b.name for b in REFCOCO_BENCHMARKS] + ["pooled", "pooled absolute", "pooled ordinal",
@@ -158,9 +186,31 @@ def main() -> None:
             rows.append(row)
         total = int(done.sum())
         md += [f"## A1 — gap closure on the Agent sample ({total} / {200 * len(REFCOCO_BENCHMARKS)} sessions)", "",
-               f"gIoU on the sample; G target ≥ {G_TARGET} on every split.", "",
+               "gIoU on the sample (identical expressions for every method), G per split and pooled; "
+               "the amended A1 rule is applied in the verdict table below.", "",
                render_table(pd.DataFrame(rows, dtype=object)),
-               "A1 verdict: " + ", ".join(f"{m} {'PASS' if v else 'FAIL'}" for m, v in verdict.items()), ""]
+               "### A1 verdict (amended SPEC §2: per split G ≥ 0.70 where the Agent's gain over SAM3 is > 0.02, "
+               "otherwise method gIoU ≥ Agent gIoU; and pooled G ≥ 0.70)", "",
+               render_table(pd.DataFrame(
+                   [{"check": key, "rule": next(iter(verdict.values()))[key]["rule"],
+                     **{m: _fmt_check(c[key]) for m, c in verdict.items()}}
+                    for key in [b.name for b in REFCOCO_BENCHMARKS] + ["pooled"]]
+                   + [{"check": "A1 overall", "rule": "all checks",
+                       **{m: "PASS" if out["A1 pass"][m] else "FAIL" for m in verdict}}],
+                   dtype=object)),
+               ""]
+        # Where Agent ≤ SAM3 (G undefined), the informative comparison is method vs Agent directly.
+        vs_rows = []
+        out["vs Agent"] = {}
+        for key, sub in [(b.name, df[df["benchmark"] == b.name]) for b in REFCOCO_BENCHMARKS] + [("pooled", df)]:
+            row = {"split": key, "n": len(sub)}
+            for m in methods:
+                d = paired_delta(sub[m].to_numpy(), sub[AGENT].to_numpy(), rng)
+                out["vs Agent"].setdefault(m, {})[key] = d
+                row[f"{m} − Agent [95% CI]"] = f"{d['Δ']:+.3f} [{d['Δ 95% CI'][0]:+.3f}, {d['Δ 95% CI'][1]:+.3f}]"
+            vs_rows.append(row)
+        md += ["### Method − Agent gIoU on the same sample (paired bootstrap)", "",
+               render_table(pd.DataFrame(vs_rows, dtype=object)), ""]
 
     # A1b: full splits, ordinal + relative union
     a1b_rows = []
@@ -239,7 +289,8 @@ def main() -> None:
             keys = lat[AGENT].index.intersection(lat[m].index)
             ratio = float(lat[AGENT].loc[keys].median() / lat[m].loc[keys].median())
             row.update({"n (both timed)": len(keys), "Agent median (s)": float(lat[AGENT].loc[keys].median()),
-                        "speed-up (Agent / method)": ratio, "S1 (≥ 5×)": "PASS" if ratio >= S1_TARGET else "FAIL"})
+                        "method / Agent": 1 / ratio, "speed-up (Agent / method)": ratio,
+                        "S1 (≤ 1/5)": "PASS" if ratio >= S1_TARGET else "FAIL"})
         out["S1"][m] = row
         s1_rows.append(row)
     if s1_rows:

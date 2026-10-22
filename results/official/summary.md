@@ -82,10 +82,11 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 
 Per-stage means include zeros for expressions that skip a stage (e.g. `rules` on non-routed expressions); stage boundaries are CUDA-synchronized. Raw numbers: `results/official/latency_<method>.json`.
 
-| method | n | median (ms) | mean (ms) | p90 (ms) | load mean (ms) | parse mean (ms) | encode mean (ms) | ground mean (ms) | rules mean (ms) | render mean (ms) | rerank mean (ms) | postprocess mean (ms) | output mean (ms) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| sam3 | 300 | 203.9 | 203.8 | 205.2 | 3.0 | — | 135.7 | 64.5 | — | — | — | 0.3 | 0.1 |
-| rules-rel | 300 | 263.3 | 258.5 | 328.9 | 2.7 | 0.0 | 135.7 | 118.3 | 1.1 | — | — | 0.3 | 0.1 |
-| sam3sp | 300 | 210.9 | 211.0 | 212.3 | 2.7 | — | 135.7 | 71.9 | — | — | — | 0.3 | 0.1 |
-| lvft-ordrel | 300 | 325.9 | 418.2 | 734.8 | 3.9 | 0.1 | 136.0 | 84.5 | — | 23.9 | 168.3 | 1.1 | 0.2 |
-| final | 300 | 212.3 | 250.0 | 347.7 | 2.7 | 0.0 | 135.7 | 94.7 | 16.3 | — | — | 0.3 | 0.1 |
+| method | n | median (ms) | mean (ms) | p90 (ms) | load mean (ms) | parse mean (ms) | encode mean (ms) | ground mean (ms) | rules mean (ms) | render mean (ms) | rerank mean (ms) | postprocess mean (ms) | output mean (ms) | mllm mean (ms) | sam3 mean (ms) | other mean (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| sam3 | 300 | 203.9 | 203.8 | 205.2 | 3.0 | — | 135.7 | 64.5 | — | — | — | 0.3 | 0.1 | — | — | — |
+| rules-rel | 300 | 263.3 | 258.5 | 328.9 | 2.7 | 0.0 | 135.7 | 118.3 | 1.1 | — | — | 0.3 | 0.1 | — | — | — |
+| sam3sp | 300 | 210.9 | 211.0 | 212.3 | 2.7 | — | 135.7 | 71.9 | — | — | — | 0.3 | 0.1 | — | — | — |
+| lvft-ordrel | 300 | 325.9 | 418.2 | 734.8 | 3.9 | 0.1 | 136.0 | 84.5 | — | 23.9 | 168.3 | 1.1 | 0.2 | — | — | — |
+| final | 300 | 212.3 | 250.0 | 347.7 | 2.7 | 0.0 | 135.7 | 94.7 | 16.3 | — | — | 0.3 | 0.1 | — | — | — |
+| sam3-agent | 300 | 74047.0 | 116119.4 | 262577.3 | — | — | — | — | — | — | — | — | — | 115152.9 | 631.1 | 335.4 |
