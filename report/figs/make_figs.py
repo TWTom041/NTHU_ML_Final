@@ -185,13 +185,16 @@ def bucket_table():
 
 
 def appendix_images():
-    """Downscaled copies of the failure gallery and the two-tree P3 sheet (originals in results/)."""
+    """Downscaled copies of the failure galleries and the two-tree P3 sheet (originals in results/)."""
     from PIL import Image
 
     for src, dst, width in [
         ("results/diagnose/gallery_final_wrong_instance.jpg", "gallery_final_wrong_instance.jpg", 1400),
+        ("results/diagnose/gallery_trackA_lvft_candidate_recall.jpg", "gallery_trackA_lvft_candidate_recall.jpg", 1400),
         ("results/official/p3_demo/trees/sheet.jpg", "p3_trees_sheet.jpg", 1600),
     ]:
+        if not (ROOT / src).exists():  # Track A gallery is produced separately by the E4 diagnosis script
+            continue
         im = Image.open(ROOT / src).convert("RGB")
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
         im.save(OUT / dst, quality=82, optimize=True)
