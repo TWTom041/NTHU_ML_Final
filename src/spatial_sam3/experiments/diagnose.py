@@ -288,9 +288,14 @@ def length_bin(n: int) -> str:
     return "1-2" if n <= 2 else "3-4" if n <= 4 else "5-7" if n <= 7 else "8+"
 
 
-SLICES = {  # column -> (title, value order)
+def cand_bin(n: int) -> str:
+    return "0" if n == 0 else "1" if n == 1 else "2-3" if n <= 3 else "4-6" if n <= 6 else "7+"
+
+
+SLICES = {  # column -> (title, value order); Track A only: cand_bin (frames with `n_candidates`)
     "relation": ("relation type", ["absolute", "ordinal", "relative", "non-spatial"]),
     "same_bin": ("same-category COCO instances in the image (≥ 2 for every RefCOCO-family referent)", ["2", "3-4", "5+"]),
+    "cand_bin": ("number of candidates (target-phrase queries, score ≥ 0.3, dedup 0.7)", ["0", "1", "2-3", "4-6", "7+"]),
     "area_bin": ("GT mask area (share of the image)", ["small (< 5%)", "medium (5-10%)", "large (≥ 10%)"]),
     "dataset": ("dataset", ["refcoco", "refcoco+", "refcocog"]),
     "length_bin": ("expression length (words)", ["1-2", "3-4", "5-7", "8+"]),
@@ -302,6 +307,8 @@ def add_slices(df: pd.DataFrame) -> pd.DataFrame:
     df["same_bin"] = df["num_same_category"].map(same_bin)
     df["area_bin"] = df["gt_frac"].map(area_bin)
     df["length_bin"] = df["n_words"].map(length_bin)
+    if "n_candidates" in df:
+        df["cand_bin"] = df["n_candidates"].astype(int).map(cand_bin)
     return df
 
 
@@ -336,6 +343,8 @@ def slice_section(df: pd.DataFrame, buckets: tuple[str, ...], spatial_only: bool
     lines, rows = [], []
     base = df[df["relation"] != "non-spatial"] if spatial_only else df
     for col, (title, order) in SLICES.items():
+        if col not in df:
+            continue
         data = df if col == "relation" else base
         t, r = bucket_table(data, col, order, buckets)
         lines += [f"**By {title}**" + ("" if col == "relation" or not spatial_only else " (spatial expressions)") + ":", "", *t, ""]
@@ -361,15 +370,17 @@ def _edge(mask: np.ndarray, width: int) -> np.ndarray:
     return (np.asarray(m.filter(ImageFilter.MaxFilter(k))) > 0) & ~(np.asarray(m.filter(ImageFilter.MinFilter(k))) > 0)
 
 
-def render_tile(image: Image.Image, gt: np.ndarray, pred: np.ndarray, others: list[np.ndarray], caption: str, info: str) -> Image.Image:
+def render_tile(image: Image.Image, gt: np.ndarray, pred: np.ndarray, others: list[np.ndarray], caption: str, info: str,
+                 others_color: tuple[int, int, int] = (255, 220, 0)) -> Image.Image:
+    """GT green outline, prediction red fill + outline, `others` thin outlines (default yellow)."""
     scale = GALLERY_SIDE / max(image.size)
     size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
     small = lambda m: np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize(size, Image.NEAREST)) > 0
     rgb = np.asarray(image.resize(size, Image.BILINEAR), dtype=np.float32)
     p = small(pred)
     rgb[p] = 0.55 * rgb[p] + 0.45 * np.array([255, 30, 30])
-    for o in others:  # other instances of the referent's category: thin yellow
-        rgb[_edge(small(o), 1)] = [255, 220, 0]
+    for o in others:
+        rgb[_edge(small(o), 1)] = others_color
     rgb[_edge(p, 1)] = [255, 30, 30]
     rgb[_edge(small(gt), 1)] = [0, 230, 0]
     font = _font(12)
@@ -382,17 +393,7 @@ def render_tile(image: Image.Image, gt: np.ndarray, pred: np.ndarray, others: li
     return tile
 
 
-def gallery(rows: pd.DataFrame, mask_col: str, coco: COCO, title: str, path) -> None:
-    tiles = []
-    for r in rows.itertuples(index=False):
-        h, w = int(r.height), int(r.width)
-        image = Image.open(refcoco.image_path(r.file_name)).convert("RGB")
-        gt = refcoco.decode_mask(r.segmentation, h, w)
-        anns = coco.loadAnns(coco.getAnnIds(imgIds=[int(r.image_id)]))
-        others = [coco.annToMask(a).astype(bool) for a in anns if a["category_id"] == r.category_id and a["id"] != r.ann_id]
-        pred = unrle(getattr(r, mask_col), h, w)
-        info = f"{r.dataset} · {r.relation} · IoU {r.iou:.2f} · {r.sub or r.bucket}"
-        tiles.append(render_tile(image, gt, pred, others, f'"{r.sentence}"', info))
+def contact_sheet(tiles: list[Image.Image], title: str, path) -> None:
     cols = GALLERY_COLS
     rows_ = [tiles[i : i + cols] for i in range(0, len(tiles), cols)]
     heights = [max(t.height for t in row) + 6 for row in rows_]
@@ -405,7 +406,52 @@ def gallery(rows: pd.DataFrame, mask_col: str, coco: COCO, title: str, path) -> 
     for i, row in enumerate(rows_):
         for j, t in enumerate(row):
             sheet.paste(t, (6 + j * (GALLERY_SIDE + 6), top + sum(heights[:i])))
-    sheet.save(path, quality=82, optimize=True)
+    sheet.save(path, quality=80, optimize=True)
+
+
+def gallery(rows: pd.DataFrame, mask_col: str, coco: COCO, title: str, path) -> None:
+    """Track B: the method's prediction; other COCO instances of the GT category in yellow."""
+    tiles = []
+    for r in rows.itertuples(index=False):
+        h, w = int(r.height), int(r.width)
+        image = Image.open(refcoco.image_path(r.file_name)).convert("RGB")
+        gt = refcoco.decode_mask(r.segmentation, h, w)
+        anns = coco.loadAnns(coco.getAnnIds(imgIds=[int(r.image_id)]))
+        others = [coco.annToMask(a).astype(bool) for a in anns if a["category_id"] == r.category_id and a["id"] != r.ann_id]
+        pred = unrle(getattr(r, mask_col), h, w)
+        info = f"{r.dataset} · {r.relation} · IoU {r.iou:.2f} · {r.sub or r.bucket}"
+        tiles.append(render_tile(image, gt, pred, others, f'"{r.sentence}"', info))
+    contact_sheet(tiles, title, path)
+
+
+def lv_picks(run: str) -> dict:
+    """(dataset, sent_id) -> index of the argmax-P(true) candidate (ties by logit margin, as in lv_zs_dev)."""
+    out = {}
+    for rec in read_jsonl(LV_DIR / f"scores_ft-{run}_fp16.jsonl"):
+        best = max(rec["scores"], key=lambda s: (s["p_true"], s["margin"]))
+        out[(rec["dataset"], int(rec["sent_id"]))] = int(best["k"])
+    return out
+
+
+def gallery_track_a(rows: pd.DataFrame, cands: dict, picks: dict, masks: dict, title: str, path) -> None:
+    """Track A: every stored candidate (cyan outline), the selector's pick (red; plain-SAM3 top-1
+    fallback when there is no candidate), GT (green)."""
+    tiles = []
+    for r in rows.itertuples(index=False):
+        key = (r.dataset, int(r.sent_id))
+        h, w = int(r.height), int(r.width)
+        image = Image.open(refcoco.image_path(r.file_name)).convert("RGB")
+        gt = refcoco.decode_mask(r.segmentation, h, w)
+        c = cands[key]
+        cl = c["candidates"]
+        cmasks = [unrle(k["rle"]["counts"] if isinstance(k["rle"], dict) else k["rle"], h, w) for k in cl]
+        if cl:
+            pred, what = cmasks[picks[key]], f"{len(cl)} cand (best {max(k['iou'] for k in cl):.2f})"
+        else:
+            pred, what = unrle(masks[key]["sam3_top1"]["rle"], h, w), "0 cand → SAM3 top-1"
+        info = f"{r.dataset} · {r.relation[:3]} · IoU {r.iou:.2f} · {what}"
+        tiles.append(render_tile(image, gt, pred, cmasks, f'"{r.sentence}" → target "{c["target"]}"', info, others_color=(0, 200, 255)))
+    contact_sheet(tiles, title, path)
 
 
 # ----------------------------------------------------------------------------- analyze
@@ -457,14 +503,14 @@ def candidate_landing(inst: ImageInstances, cands: list[dict], h: int, w: int, r
     return out
 
 
-def track_a_frame(dev: pd.DataFrame, coco: COCO, gold: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def track_a_frame(dev: pd.DataFrame, coco: COCO, gold: pd.DataFrame, cands: dict, ft_picks: dict) -> tuple[pd.DataFrame, dict]:
+    """`cands`: lv_candidates records by (dataset, sent_id); `ft_picks`: LV-ft's pick per expression."""
     ft = pd.DataFrame(load_results(f"lv_ft_dev_{LV_FT_RUN}.json")["records"])
     zs = pd.DataFrame(load_results("lv_zs_dev.json")["records"])[["dataset", "sent_id", "lv_pick"]]
     ru = pd.DataFrame(load_results("rules_dev.json")["records"])[["dataset", "sent_id", "resolved"]]
     df = ft.merge(zs, on=["dataset", "sent_id"], validate="one_to_one").merge(ru, on=["dataset", "sent_id"], validate="one_to_one")
     df = df.merge(dev[["dataset", "sent_id", "ann_id", "category_id", "image_id", "num_same_category", "gt_frac", "n_words"]],
                   on=["dataset", "sent_id"], validate="one_to_one")
-    cands = {(c["dataset"], int(c["sent_id"])): c for c in read_jsonl(LV_DIR / "candidates.jsonl")}
     gold_bad = {(d, s) for d, s, ok in zip(gold["dataset"], gold["sent_id"], gold["parse_ok"]) if not ok}
     gold_keys = set(zip(gold["dataset"], gold["sent_id"]))
     out, stats = [], {"rules pick matched by IoU": 0, "rules pick not in candidate set": 0}
@@ -495,7 +541,8 @@ def track_a_frame(dev: pd.DataFrame, coco: COCO, gold: pd.DataFrame) -> tuple[pd
                     elif sel == "LV-zs":
                         pick = int(r["lv_pick"])
                     elif sel == "LV-ft":
-                        pick = nearest
+                        pick = ft_picks[key]
+                        assert abs(cl[pick]["iou"] - iou) < 1e-6, f"LV-ft pick of {key} does not match its record"
                     elif sel == "rules" and r["resolved"]:
                         matched = abs(cl[nearest]["iou"] - iou) < 1e-3
                         pick = nearest if matched else "outside"
@@ -546,7 +593,7 @@ def near_track_a(dev: pd.DataFrame, tb: pd.DataFrame, gold: pd.DataFrame) -> pd.
             b, s = "selection", f"rule picked: {r.bucket}"
         buckets.append(b)
         subs.append(s)
-    x = x.assign(bucket=buckets, sub=subs)
+    x = x.assign(bucket=buckets, sub=subs, n_candidates=x["sp_n_cands"].astype(int))
     return x.merge(dev[["dataset", "sent_id", "relation", "num_same_category", "gt_frac", "n_words"]], on=["dataset", "sent_id"])
 
 
@@ -678,7 +725,9 @@ def analyze() -> None:
     js["galleries"] = galleries
 
     # -- Track A selectors
-    ta, ta_stats = track_a_frame(dev, coco, gold)
+    cands = {(c["dataset"], int(c["sent_id"])): c for c in read_jsonl(LV_DIR / "candidates.jsonl")}
+    ft_picks = lv_picks(LV_FT_RUN)
+    ta, ta_stats = track_a_frame(dev, coco, gold, cands, ft_picks)
     ta = add_slices(ta)
     na = add_slices(near_track_a(dev, tb, gold))
     lines = ["# §5.2 failure attribution on dev — Track A selectors", "",
@@ -708,13 +757,33 @@ def analyze() -> None:
                   f"Hand-checked subset: {len(g)} rows, {int(g['fail'].sum())} failures, {int((g['bucket'] == 'parser').sum())} attributed to the parser.", "",
                   *sl]
         js["track_a"][sel]["slices"] = r_sl
+    # gallery: largest bucket of LV-ft, the Track A selector of the M4 hybrid (`lvft-ordrel`)
+    d = ta[(ta["selector"] == "LV-ft") & ta["fail"]]
+    largest = d["bucket"].value_counts().idxmax()
+    pool = d[d["bucket"] == largest].merge(dev[["dataset", "sent_id", "file_name", "height", "width", "segmentation", "sentence"]],
+                                           on=["dataset", "sent_id"], validate="one_to_one")
+    pick = pool.iloc[np.sort(np.random.default_rng(SEED).choice(len(pool), size=min(GALLERY_N, len(pool)), replace=False))]
+    name = f"gallery_trackA_lvft_{largest.replace(' ', '_')}.jpg"
+    gallery_track_a(pick, cands, ft_picks, masks,
+                    f"LV-ft over plain-SAM3 target-phrase candidates — largest bucket: {largest} ({len(pool)} of {len(d)} failures); "
+                    f"{len(pick)} random (seed {SEED}). Green = GT, cyan = every candidate, red = LV-ft's pick (plain SAM3 top-1 "
+                    "fallback when there is no candidate); caption: expression → parsed target phrase.", OUT_DIR / name)
+    js["galleries"]["track_a LV-ft"] = {"bucket": largest, "file": name, "n_bucket": len(pool),
+                                        "items": pick[["dataset", "sent_id"]].values.tolist(),
+                                        "sub": pick["sub"].value_counts().to_dict()}
+    lines += ["## Gallery (§5.2 step 3)", "",
+              (f"Largest bucket of LV-ft: **{largest}** ({len(pool)} of {len(d)} failures). `{name}`: {len(pick)} random members "
+               f"(seed {SEED}; sub-buckets {pick['sub'].value_counts().to_dict()}); green = GT outline, cyan = every stored candidate, "
+               "red = LV-ft's pick (plain SAM3 top-1 fallback when there is no candidate)."), "", f"![gallery]({name})", ""]
     d = na[na["relation"] == "relative"]
     t, r_near = bucket_table(d, None, [], TRACK_A)
     lines += ["## `final`: NEAR-routed relative expressions (rules over SAM3-Sp candidates)", "",
               f"{len(d)} relative dev expressions with a NEAR relation phrase; candidates = SAM3-Sp target-phrase queries "
               "(`final_select` records, `lv-target:recall`); pick bucket from the dumped `final` mask.", "", *t, "",
               *sub_table(d, TRACK_A), ""]
-    js["track_a"]["final NEAR"] = r_near
+    t_c, r_c = bucket_table(d, "cand_bin", SLICES["cand_bin"][1], TRACK_A)
+    lines += ["**By number of SAM3-Sp candidates** (`lv-target:n_cands`):", "", *t_c, ""]
+    js["track_a"]["final NEAR"] = r_near + r_c
     agent_lines, js["teacher_noise"] = agent_noise(dev, tb, coco)
     lines += ["## Teacher noise: SAM3 Agent (dev225) vs GT", "", *agent_lines, ""]
     path = OUT_DIR / "track_a.md"

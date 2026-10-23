@@ -880,6 +880,61 @@
      "mask quality": 19
     },
     {
+     "slice": "cand_bin",
+     "value": "0",
+     "n": 1111,
+     "fail": 652,
+     "parser": 2,
+     "candidate recall": 650,
+     "selection": 0,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "1",
+     "n": 351,
+     "fail": 114,
+     "parser": 1,
+     "candidate recall": 109,
+     "selection": 4,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "2-3",
+     "n": 1325,
+     "fail": 424,
+     "parser": 2,
+     "candidate recall": 121,
+     "selection": 287,
+     "threshold": 0,
+     "mask quality": 14
+    },
+    {
+     "slice": "cand_bin",
+     "value": "4-6",
+     "n": 747,
+     "fail": 342,
+     "parser": 1,
+     "candidate recall": 70,
+     "selection": 242,
+     "threshold": 0,
+     "mask quality": 29
+    },
+    {
+     "slice": "cand_bin",
+     "value": "7+",
+     "n": 683,
+     "fail": 466,
+     "parser": 2,
+     "candidate recall": 56,
+     "selection": 377,
+     "threshold": 0,
+     "mask quality": 31
+    },
+    {
      "slice": "area_bin",
      "value": "small (< 5%)",
      "n": 1367,
@@ -1065,6 +1120,61 @@
      "selection": 601,
      "threshold": 0,
      "mask quality": 8
+    },
+    {
+     "slice": "cand_bin",
+     "value": "0",
+     "n": 1111,
+     "fail": 652,
+     "parser": 2,
+     "candidate recall": 650,
+     "selection": 0,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "1",
+     "n": 351,
+     "fail": 114,
+     "parser": 1,
+     "candidate recall": 113,
+     "selection": 0,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "2-3",
+     "n": 1325,
+     "fail": 782,
+     "parser": 3,
+     "candidate recall": 125,
+     "selection": 633,
+     "threshold": 0,
+     "mask quality": 21
+    },
+    {
+     "slice": "cand_bin",
+     "value": "4-6",
+     "n": 747,
+     "fail": 570,
+     "parser": 2,
+     "candidate recall": 72,
+     "selection": 468,
+     "threshold": 0,
+     "mask quality": 28
+    },
+    {
+     "slice": "cand_bin",
+     "value": "7+",
+     "n": 683,
+     "fail": 574,
+     "parser": 2,
+     "candidate recall": 58,
+     "selection": 492,
+     "threshold": 0,
+     "mask quality": 22
     },
     {
      "slice": "area_bin",
@@ -1254,6 +1364,61 @@
      "mask quality": 6
     },
     {
+     "slice": "cand_bin",
+     "value": "0",
+     "n": 1111,
+     "fail": 652,
+     "parser": 2,
+     "candidate recall": 650,
+     "selection": 0,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "1",
+     "n": 351,
+     "fail": 114,
+     "parser": 1,
+     "candidate recall": 113,
+     "selection": 0,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "2-3",
+     "n": 1325,
+     "fail": 374,
+     "parser": 3,
+     "candidate recall": 125,
+     "selection": 235,
+     "threshold": 0,
+     "mask quality": 11
+    },
+    {
+     "slice": "cand_bin",
+     "value": "4-6",
+     "n": 747,
+     "fail": 308,
+     "parser": 1,
+     "candidate recall": 72,
+     "selection": 207,
+     "threshold": 0,
+     "mask quality": 28
+    },
+    {
+     "slice": "cand_bin",
+     "value": "7+",
+     "n": 683,
+     "fail": 316,
+     "parser": 2,
+     "candidate recall": 58,
+     "selection": 235,
+     "threshold": 0,
+     "mask quality": 21
+    },
+    {
      "slice": "area_bin",
      "value": "small (< 5%)",
      "n": 1367,
@@ -1441,6 +1606,61 @@
      "mask quality": 6
     },
     {
+     "slice": "cand_bin",
+     "value": "0",
+     "n": 1111,
+     "fail": 652,
+     "parser": 2,
+     "candidate recall": 650,
+     "selection": 0,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "1",
+     "n": 351,
+     "fail": 114,
+     "parser": 1,
+     "candidate recall": 113,
+     "selection": 0,
+     "threshold": 0,
+     "mask quality": 0
+    },
+    {
+     "slice": "cand_bin",
+     "value": "2-3",
+     "n": 1325,
+     "fail": 695,
+     "parser": 2,
+     "candidate recall": 125,
+     "selection": 560,
+     "threshold": 0,
+     "mask quality": 8
+    },
+    {
+     "slice": "cand_bin",
+     "value": "4-6",
+     "n": 747,
+     "fail": 489,
+     "parser": 1,
+     "candidate recall": 72,
+     "selection": 403,
+     "threshold": 0,
+     "mask quality": 13
+    },
+    {
+     "slice": "cand_bin",
+     "value": "7+",
+     "n": 683,
+     "fail": 509,
+     "parser": 1,
+     "candidate recall": 58,
+     "selection": 436,
+     "threshold": 0,
+     "mask quality": 14
+    },
+    {
      "slice": "area_bin",
      "value": "small (< 5%)",
      "n": 1367,
@@ -1563,6 +1783,61 @@
     "selection": 257,
     "threshold": 0,
     "mask quality": 4
+   },
+   {
+    "slice": "cand_bin",
+    "value": "0",
+    "n": 27,
+    "fail": 14,
+    "parser": 0,
+    "candidate recall": 14,
+    "selection": 0,
+    "threshold": 0,
+    "mask quality": 0
+   },
+   {
+    "slice": "cand_bin",
+    "value": "1",
+    "n": 164,
+    "fail": 27,
+    "parser": 0,
+    "candidate recall": 27,
+    "selection": 0,
+    "threshold": 0,
+    "mask quality": 0
+   },
+   {
+    "slice": "cand_bin",
+    "value": "2-3",
+    "n": 416,
+    "fail": 130,
+    "parser": 2,
+    "candidate recall": 24,
+    "selection": 103,
+    "threshold": 0,
+    "mask quality": 1
+   },
+   {
+    "slice": "cand_bin",
+    "value": "4-6",
+    "n": 238,
+    "fail": 104,
+    "parser": 0,
+    "candidate recall": 15,
+    "selection": 87,
+    "threshold": 0,
+    "mask quality": 2
+   },
+   {
+    "slice": "cand_bin",
+    "value": "7+",
+    "n": 134,
+    "fail": 75,
+    "parser": 2,
+    "candidate recall": 5,
+    "selection": 67,
+    "threshold": 0,
+    "mask quality": 1
    }
   ]
  },
@@ -1772,6 +2047,114 @@
      58897
     ]
    ]
+  },
+  "track_a LV-ft": {
+   "bucket": "candidate recall",
+   "file": "gallery_trackA_lvft_candidate_recall.jpg",
+   "n_bucket": 1018,
+   "items": [
+    [
+     "refcoco",
+     141463
+    ],
+    [
+     "refcoco+",
+     138406
+    ],
+    [
+     "refcocog",
+     69234
+    ],
+    [
+     "refcoco",
+     132276
+    ],
+    [
+     "refcocog",
+     33521
+    ],
+    [
+     "refcoco",
+     105792
+    ],
+    [
+     "refcoco",
+     104040
+    ],
+    [
+     "refcoco",
+     100398
+    ],
+    [
+     "refcoco+",
+     69325
+    ],
+    [
+     "refcoco",
+     69532
+    ],
+    [
+     "refcoco",
+     64156
+    ],
+    [
+     "refcoco+",
+     61501
+    ],
+    [
+     "refcoco",
+     55407
+    ],
+    [
+     "refcoco",
+     50452
+    ],
+    [
+     "refcocog",
+     9791
+    ],
+    [
+     "refcoco",
+     49184
+    ],
+    [
+     "refcocog",
+     62642
+    ],
+    [
+     "refcoco",
+     35885
+    ],
+    [
+     "refcoco",
+     25654
+    ],
+    [
+     "refcoco",
+     23543
+    ],
+    [
+     "refcocog",
+     38475
+    ],
+    [
+     "refcoco+",
+     15080
+    ],
+    [
+     "refcoco",
+     8272
+    ],
+    [
+     "refcoco",
+     5673
+    ]
+   ],
+   "sub": {
+    "no candidates": 16,
+    "referent among candidates, best IoU < 0.5": 5,
+    "referent not among candidates": 3
+   }
   }
  },
  "teacher_noise": {

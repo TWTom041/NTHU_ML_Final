@@ -12610,7 +12610,7 @@ refcoco,139307,rules,0.0000,selection,picked another same-category instance
 refcoco,139307,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,139306,top-score,0.0000,selection,picked another same-category instance
 refcoco,139185,rules,0.0000,selection,picked another same-category instance
-refcoco,139185,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,139185,LV-ft,0.0000,selection,picked another object
 refcoco+,138460,rules,0.2567,candidate recall,"referent among candidates, best IoU < 0.5"
 refcoco+,138460,LV-zs,0.2522,candidate recall,"referent among candidates, best IoU < 0.5"
 refcoco+,138460,LV-ft,0.2522,candidate recall,"referent among candidates, best IoU < 0.5"
@@ -12622,7 +12622,7 @@ refcoco+,138406,top-score,0.3301,candidate recall,"referent among candidates, be
 refcoco+,138349,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,138854,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcoco,138854,LV-zs,0.0000,selection,picked another object
-refcoco,138854,LV-ft,0.0000,selection,picked another object
+refcoco,138854,LV-ft,0.0000,selection,picked another same-category instance
 refcoco,138854,top-score,0.0014,selection,picked another same-category instance
 refcoco,138855,rules,0.4283,candidate recall,"referent among candidates, best IoU < 0.5"
 refcoco,138855,LV-zs,0.0000,candidate recall,"referent among candidates, best IoU < 0.5"
@@ -12634,7 +12634,7 @@ refcoco,138857,LV-ft,0.4330,candidate recall,"referent among candidates, best Io
 refcoco,138857,top-score,0.4330,candidate recall,"referent among candidates, best IoU < 0.5"
 refcoco+,138218,rules,0.0018,selection,rule unresolved -> SAM3 fallback
 refcoco+,138218,LV-zs,0.0000,selection,picked another object
-refcoco+,138218,LV-ft,0.0000,selection,picked another object
+refcoco+,138218,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,138218,top-score,0.0014,selection,picked another same-category instance
 refcocog,97445,rules,0.2370,candidate recall,"referent among candidates, best IoU < 0.5"
 refcocog,97445,LV-zs,0.2370,candidate recall,"referent among candidates, best IoU < 0.5"
@@ -12889,7 +12889,7 @@ refcoco+,135501,top-score,0.0018,candidate recall,referent not among candidates
 refcoco,135649,LV-zs,0.0000,selection,picked another object
 refcoco,135649,top-score,0.0000,selection,picked another same-category instance
 refcoco+,135075,LV-zs,0.0000,selection,picked another same-category instance
-refcoco+,135075,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,135075,LV-ft,0.0000,selection,picked another object
 refcoco+,135075,top-score,0.0000,selection,picked another same-category instance
 refcoco,135646,rules,0.0000,selection,picked another same-category instance
 refcoco,135646,LV-zs,0.0000,selection,picked another same-category instance
@@ -13211,7 +13211,7 @@ refcoco,130458,rules,0.3906,mask quality,
 refcoco,130458,top-score,0.0000,selection,picked another same-category instance
 refcoco+,129911,rules,0.0000,selection,picked another same-category instance
 refcoco+,129911,LV-zs,0.0000,selection,picked another object
-refcoco+,129911,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,129911,LV-ft,0.0000,selection,picked another object
 refcoco+,129911,top-score,0.0000,selection,picked another same-category instance
 refcoco+,129915,rules,0.0000,candidate recall,no candidates
 refcoco+,129915,LV-zs,0.0000,candidate recall,no candidates
@@ -13725,14 +13725,14 @@ refcoco,121933,top-score,0.0000,candidate recall,no candidates
 refcoco+,121480,LV-zs,0.0000,selection,picked another same-category instance
 refcoco+,121480,top-score,0.0005,selection,picked another same-category instance
 refcoco+,121484,rules,0.0000,selection,rule unresolved -> SAM3 fallback
-refcoco+,121484,LV-ft,0.0000,selection,picked another object
+refcoco+,121484,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,121484,top-score,0.0000,selection,picked another object
 refcoco+,121485,rules,0.0000,selection,rule unresolved -> SAM3 fallback
-refcoco+,121485,LV-ft,0.0000,selection,picked another object
+refcoco+,121485,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,121485,top-score,0.0000,selection,picked another object
 refcoco+,121489,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcoco+,121489,LV-zs,0.0049,selection,picked another same-category instance
-refcoco+,121489,LV-ft,0.0000,selection,picked another object
+refcoco+,121489,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,121489,top-score,0.0000,selection,picked another object
 refcocog,20388,LV-zs,0.0000,selection,picked another same-category instance
 refcocog,51553,LV-zs,0.0000,selection,picked another same-category instance
@@ -13941,7 +13941,7 @@ refcoco,118274,top-score,0.0000,selection,picked another same-category instance
 refcoco,118284,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,118276,top-score,0.0000,selection,picked another same-category instance
 refcoco+,117731,LV-zs,0.0000,selection,picked another object
-refcoco+,117731,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,117731,LV-ft,0.0000,selection,picked another object
 refcocog,72725,LV-zs,0.0000,selection,picked another object
 refcocog,70048,rules,0.4755,candidate recall,no candidates
 refcocog,70048,LV-zs,0.4755,candidate recall,no candidates
@@ -14342,7 +14342,7 @@ refcoco,112866,LV-ft,0.0364,candidate recall,referent not among candidates
 refcoco,112866,top-score,0.0364,candidate recall,referent not among candidates
 refcoco,112865,rules,0.0000,selection,picked another object
 refcoco,112865,LV-zs,0.3815,mask quality,
-refcoco,112865,LV-ft,0.0000,selection,picked another object
+refcoco,112865,LV-ft,0.0000,selection,picked another same-category instance
 refcoco,112865,top-score,0.2333,mask quality,
 refcoco+,111816,top-score,0.0000,selection,picked another same-category instance
 refcoco+,111817,LV-ft,0.0000,selection,picked another same-category instance
@@ -14577,7 +14577,7 @@ refcoco,107925,rules,0.0000,selection,picked another same-category instance
 refcoco,107925,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,107925,top-score,0.0000,selection,picked another same-category instance
 refcocog,45159,LV-zs,0.0000,selection,picked another same-category instance
-refcocog,45159,LV-ft,0.0000,selection,picked another object
+refcocog,45159,LV-ft,0.0000,selection,picked another same-category instance
 refcoco,107926,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,107926,top-score,0.0000,selection,picked another same-category instance
 refcoco,107919,rules,0.0002,selection,picked another same-category instance
@@ -14841,7 +14841,7 @@ refcoco,104501,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,104502,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,104502,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,104101,rules,0.0000,selection,rule unresolved -> SAM3 fallback
-refcoco+,104101,LV-ft,0.0000,selection,picked another object
+refcoco+,104101,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,104101,top-score,0.0000,selection,picked another object
 refcoco+,104107,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcoco+,104107,LV-zs,0.0013,selection,picked another object
@@ -15014,7 +15014,7 @@ refcoco,102825,LV-ft,0.0859,candidate recall,no candidates
 refcoco,102825,top-score,0.0859,candidate recall,no candidates
 refcoco,102827,rules,0.0000,selection,picked another same-category instance
 refcoco,102827,LV-zs,0.0001,selection,picked another same-category instance
-refcoco,102827,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,102827,LV-ft,0.0000,selection,picked another object
 refcoco,102827,top-score,0.0000,selection,picked another same-category instance
 refcoco,102828,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcoco,102828,top-score,0.0005,selection,picked another same-category instance
@@ -15370,7 +15370,7 @@ refcoco,96393,LV-ft,0.0078,candidate recall,no candidates
 refcoco,96393,top-score,0.0078,candidate recall,no candidates
 refcoco,96402,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcoco,96402,LV-zs,0.0000,selection,picked another same-category instance
-refcoco,96402,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,96402,LV-ft,0.0000,selection,picked another object
 refcoco,96402,top-score,0.0000,selection,picked another same-category instance
 refcoco,96403,rules,0.0000,candidate recall,"referent among candidates, best IoU < 0.5"
 refcoco,96403,LV-zs,0.0000,candidate recall,"referent among candidates, best IoU < 0.5"
@@ -15384,7 +15384,7 @@ refcoco+,96062,LV-zs,0.0000,selection,picked another object
 refcoco+,96062,top-score,0.0000,selection,picked another same-category instance
 refcoco+,96072,rules,0.0000,selection,picked another same-category instance
 refcoco+,96072,LV-zs,0.0000,selection,picked another same-category instance
-refcoco+,96072,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,96072,LV-ft,0.0000,selection,picked another object
 refcoco+,96072,top-score,0.0000,selection,picked another same-category instance
 refcoco,96118,rules,0.4651,mask quality,
 refcoco,96118,LV-zs,0.0000,selection,picked another same-category instance
@@ -15490,7 +15490,7 @@ refcoco,94479,top-score,0.0008,selection,picked another same-category instance
 refcocog,22029,LV-zs,0.0017,selection,picked another same-category instance
 refcoco+,94091,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcoco+,94091,LV-zs,0.0000,selection,picked another same-category instance
-refcoco+,94091,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,94091,LV-ft,0.0000,selection,picked another object
 refcoco+,94091,top-score,0.0000,selection,picked another same-category instance
 refcoco+,94093,LV-zs,0.0000,selection,picked another same-category instance
 refcoco+,94093,LV-ft,0.0000,selection,picked another same-category instance
@@ -16048,7 +16048,7 @@ refcoco,83499,LV-ft,0.0015,candidate recall,no candidates
 refcoco,83499,top-score,0.0015,candidate recall,no candidates
 refcoco+,83180,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcocog,10314,LV-zs,0.0000,selection,picked another same-category instance
-refcocog,28507,LV-ft,0.0000,selection,picked another object
+refcocog,28507,LV-ft,0.0000,selection,picked another same-category instance
 refcocog,28507,top-score,0.0000,selection,picked another object
 refcoco,83396,rules,0.0000,selection,picked another same-category instance
 refcoco,83396,LV-zs,0.0000,selection,picked another same-category instance
@@ -17193,7 +17193,7 @@ refcocog,19567,rules,0.0000,selection,picked another same-category instance
 refcocog,19567,LV-ft,0.1849,mask quality,
 refcocog,19567,top-score,0.0000,selection,picked another same-category instance
 refcocog,60263,rules,0.0111,selection,rule unresolved -> SAM3 fallback
-refcocog,60263,LV-ft,0.0000,selection,picked another same-category instance
+refcocog,60263,LV-ft,0.0000,selection,picked another object
 refcocog,60263,top-score,0.0000,selection,picked another same-category instance
 refcocog,32890,LV-zs,0.0000,selection,picked another same-category instance
 refcocog,70325,LV-zs,0.0000,selection,picked another same-category instance
@@ -17201,7 +17201,7 @@ refcocog,70325,top-score,0.0000,selection,picked another same-category instance
 refcoco,66935,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,66935,top-score,0.0000,selection,picked another same-category instance
 refcoco+,66574,LV-zs,0.0000,selection,picked another same-category instance
-refcoco+,66574,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,66574,LV-ft,0.0000,selection,picked another object
 refcoco+,66574,top-score,0.0000,selection,picked another same-category instance
 refcoco+,66576,rules,0.0001,candidate recall,"referent among candidates, best IoU < 0.5"
 refcoco+,66576,LV-zs,0.0000,candidate recall,"referent among candidates, best IoU < 0.5"
@@ -17391,7 +17391,7 @@ refcoco+,63898,rules,0.0000,selection,picked another same-category instance
 refcoco+,63898,LV-zs,0.0000,selection,picked another same-category instance
 refcoco+,63898,top-score,0.0046,selection,picked another same-category instance
 refcoco+,63902,LV-zs,0.0002,selection,picked another same-category instance
-refcoco+,63902,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,63902,LV-ft,0.0000,selection,picked another object
 refcoco,64108,rules,0.0002,selection,picked another same-category instance
 refcoco,64108,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,64091,LV-zs,0.0000,selection,picked another same-category instance
@@ -18676,7 +18676,7 @@ refcoco+,41158,top-score,0.0000,selection,picked another same-category instance
 refcocog,73662,LV-zs,0.0000,selection,picked another same-category instance
 refcocog,73662,LV-ft,0.0000,selection,picked another same-category instance
 refcoco,41358,rules,0.0000,selection,picked another same-category instance
-refcoco,41358,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,41358,LV-ft,0.0000,selection,picked another object
 refcoco,41361,LV-ft,0.0001,selection,picked another same-category instance
 refcoco,41361,top-score,0.0001,selection,picked another same-category instance
 refcocog,67585,rules,0.0000,candidate recall,no candidates
@@ -18720,7 +18720,7 @@ refcocog,52240,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcocog,52240,top-score,0.1940,mask quality,
 refcoco,40268,rules,0.0000,selection,picked another same-category instance
 refcoco,40268,LV-zs,0.0000,selection,picked another object
-refcoco,40268,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,40268,LV-ft,0.0000,selection,picked another object
 refcoco,40268,top-score,0.0000,selection,picked another same-category instance
 refcocog,72311,rules,0.0000,candidate recall,no candidates
 refcocog,72311,LV-zs,0.0000,candidate recall,no candidates
@@ -19070,7 +19070,7 @@ refcocog,81492,LV-zs,0.0010,selection,picked another same-category instance
 refcocog,2486,top-score,0.0000,selection,picked another same-category instance
 refcocog,2487,top-score,0.0000,selection,picked another same-category instance
 refcocog,17451,LV-zs,0.0000,selection,picked another same-category instance
-refcocog,17451,LV-ft,0.0000,selection,picked another same-category instance
+refcocog,17451,LV-ft,0.0000,selection,picked another object
 refcoco,33822,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,33822,top-score,0.0000,selection,picked another same-category instance
 refcoco,33823,LV-zs,0.0000,selection,picked another same-category instance
@@ -19122,7 +19122,7 @@ refcoco+,32917,LV-zs,0.0000,selection,picked another same-category instance
 refcoco+,32917,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,32917,top-score,0.0000,selection,picked another same-category instance
 refcoco,33032,LV-zs,0.0000,selection,picked another object
-refcoco,33032,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,33032,LV-ft,0.0000,selection,picked another object
 refcocog,66191,rules,0.0000,candidate recall,referent not among candidates
 refcocog,66191,LV-zs,0.0000,candidate recall,referent not among candidates
 refcocog,66191,LV-ft,0.0000,candidate recall,referent not among candidates
@@ -19179,7 +19179,7 @@ refcoco,32368,LV-ft,0.0000,selection,picked another same-category instance
 refcoco,32368,top-score,0.0000,selection,picked another same-category instance
 refcoco,32370,rules,0.0000,selection,picked another same-category instance
 refcoco,32370,LV-zs,0.3541,mask quality,
-refcoco,32370,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,32370,LV-ft,0.0000,selection,picked another object
 refcoco,32371,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,32371,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,32210,LV-zs,0.0000,selection,picked another same-category instance
@@ -19903,7 +19903,7 @@ refcoco+,21516,LV-ft,0.1747,candidate recall,no candidates
 refcoco+,21516,top-score,0.1747,candidate recall,no candidates
 refcoco+,21523,rules,0.4834,selection,rule unresolved -> SAM3 fallback
 refcoco+,21523,LV-zs,0.0000,selection,picked another object
-refcoco+,21523,LV-ft,0.0000,selection,picked another same-category instance
+refcoco+,21523,LV-ft,0.0000,selection,picked another object
 refcoco+,21523,top-score,0.0000,selection,picked another same-category instance
 refcoco,21611,rules,0.1714,mask quality,
 refcoco,21611,LV-zs,0.1714,mask quality,
@@ -20181,7 +20181,7 @@ refcoco,18917,LV-ft,0.0005,candidate recall,no candidates
 refcoco,18917,top-score,0.0005,candidate recall,no candidates
 refcoco,18918,rules,0.0000,selection,picked another same-category instance
 refcoco,18918,LV-zs,0.0000,selection,picked another same-category instance
-refcoco,18918,LV-ft,0.0000,selection,picked another same-category instance
+refcoco,18918,LV-ft,0.0000,selection,picked another object
 refcoco,18918,top-score,0.0000,selection,picked another same-category instance
 refcoco,18921,rules,0.0000,selection,picked another same-category instance
 refcoco,18921,LV-zs,0.0000,selection,picked another same-category instance
@@ -20354,7 +20354,7 @@ refcoco,16008,top-score,0.0002,selection,picked another same-category instance
 refcoco+,15952,LV-zs,0.0000,selection,picked another object
 refcoco+,15953,rules,0.0002,selection,rule unresolved -> SAM3 fallback
 refcoco+,15953,LV-zs,0.0002,selection,picked another same-category instance
-refcoco+,15953,LV-ft,0.0000,selection,picked another object
+refcoco+,15953,LV-ft,0.0000,selection,picked another same-category instance
 refcoco+,15953,top-score,0.0002,selection,picked another same-category instance
 refcocog,5803,LV-zs,0.0061,selection,picked another same-category instance
 refcocog,8943,top-score,0.0002,selection,picked another same-category instance
@@ -20424,7 +20424,7 @@ refcoco,14769,LV-zs,0.0000,selection,picked another same-category instance
 refcoco,14769,top-score,0.0000,selection,picked another same-category instance
 refcoco,14629,rules,0.0026,selection,picked another object
 refcoco,14629,LV-zs,0.0000,selection,picked another object
-refcoco,14629,LV-ft,0.0000,selection,picked another object
+refcoco,14629,LV-ft,0.0000,selection,picked another same-category instance
 refcoco,14629,top-score,0.4870,mask quality,
 refcoco,14631,rules,0.0026,selection,picked another object
 refcoco,14631,LV-zs,0.0000,selection,picked another object

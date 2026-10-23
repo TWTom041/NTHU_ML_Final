@@ -48,6 +48,16 @@ Hand-checked subset: 120 rows, 56 failures, 8 attributed to the parser.
 | 3-4 | 1447 | 654 | 0.452 | 2 (0%) | 296 (45%) | 323 (49%) | 0 (0%) | 33 (5%) |
 | 5+ | 1423 | 880 | 0.618 | 5 (1%) | 452 (51%) | 404 (46%) | 0 (0%) | 19 (2%) |
 
+**By number of candidates (target-phrase queries, score ≥ 0.3, dedup 0.7)** (spatial expressions):
+
+| cand_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1111 | 652 | 0.587 | 2 (0%) | 650 (100%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 1 | 351 | 114 | 0.325 | 1 (1%) | 109 (96%) | 4 (4%) | 0 (0%) | 0 (0%) |
+| 2-3 | 1325 | 424 | 0.320 | 2 (0%) | 121 (29%) | 287 (68%) | 0 (0%) | 14 (3%) |
+| 4-6 | 747 | 342 | 0.458 | 1 (0%) | 70 (20%) | 242 (71%) | 0 (0%) | 29 (8%) |
+| 7+ | 683 | 466 | 0.682 | 2 (0%) | 56 (12%) | 377 (81%) | 0 (0%) | 31 (7%) |
+
 **By GT mask area (share of the image)** (spatial expressions):
 
 | area_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
@@ -105,6 +115,16 @@ Hand-checked subset: 120 rows, 84 failures, 10 attributed to the parser.
 | 3-4 | 1447 | 936 | 0.647 | 3 (0%) | 299 (32%) | 603 (64%) | 0 (0%) | 31 (3%) |
 | 5+ | 1423 | 1070 | 0.752 | 6 (1%) | 455 (43%) | 601 (56%) | 0 (0%) | 8 (1%) |
 
+**By number of candidates (target-phrase queries, score ≥ 0.3, dedup 0.7)** (spatial expressions):
+
+| cand_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1111 | 652 | 0.587 | 2 (0%) | 650 (100%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 1 | 351 | 114 | 0.325 | 1 (1%) | 113 (99%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 2-3 | 1325 | 782 | 0.590 | 3 (0%) | 125 (16%) | 633 (81%) | 0 (0%) | 21 (3%) |
+| 4-6 | 747 | 570 | 0.763 | 2 (0%) | 72 (13%) | 468 (82%) | 0 (0%) | 28 (5%) |
+| 7+ | 683 | 574 | 0.840 | 2 (0%) | 58 (10%) | 492 (86%) | 0 (0%) | 22 (4%) |
+
 **By GT mask area (share of the image)** (spatial expressions):
 
 | area_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
@@ -140,8 +160,8 @@ Sub-buckets:
 | candidate recall | no candidates | 650 | 0.368 |
 | candidate recall | referent among candidates, best IoU < 0.5 | 258 | 0.146 |
 | candidate recall | referent not among candidates | 110 | 0.062 |
-| selection | picked another same-category instance | 646 | 0.366 |
-| selection | picked another object | 31 | 0.018 |
+| selection | picked another same-category instance | 639 | 0.362 |
+| selection | picked another object | 38 | 0.022 |
 | mask quality | — | 60 | 0.034 |
 
 Hand-checked subset: 120 rows, 60 failures, 9 attributed to the parser.
@@ -161,6 +181,16 @@ Hand-checked subset: 120 rows, 60 failures, 9 attributed to the parser.
 | 2 | 1347 | 441 | 0.327 | 1 (0%) | 264 (60%) | 155 (35%) | 0 (0%) | 21 (5%) |
 | 3-4 | 1447 | 584 | 0.404 | 3 (1%) | 299 (51%) | 249 (43%) | 0 (0%) | 33 (6%) |
 | 5+ | 1423 | 739 | 0.519 | 5 (1%) | 455 (62%) | 273 (37%) | 0 (0%) | 6 (1%) |
+
+**By number of candidates (target-phrase queries, score ≥ 0.3, dedup 0.7)** (spatial expressions):
+
+| cand_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1111 | 652 | 0.587 | 2 (0%) | 650 (100%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 1 | 351 | 114 | 0.325 | 1 (1%) | 113 (99%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 2-3 | 1325 | 374 | 0.282 | 3 (1%) | 125 (33%) | 235 (63%) | 0 (0%) | 11 (3%) |
+| 4-6 | 747 | 308 | 0.412 | 1 (0%) | 72 (23%) | 207 (67%) | 0 (0%) | 28 (9%) |
+| 7+ | 683 | 316 | 0.463 | 2 (1%) | 58 (18%) | 235 (74%) | 0 (0%) | 21 (7%) |
 
 **By GT mask area (share of the image)** (spatial expressions):
 
@@ -219,6 +249,16 @@ Hand-checked subset: 120 rows, 69 failures, 7 attributed to the parser.
 | 3-4 | 1447 | 842 | 0.582 | 2 (0%) | 299 (36%) | 528 (63%) | 0 (0%) | 13 (2%) |
 | 5+ | 1423 | 983 | 0.691 | 4 (0%) | 455 (46%) | 518 (53%) | 0 (0%) | 6 (1%) |
 
+**By number of candidates (target-phrase queries, score ≥ 0.3, dedup 0.7)** (spatial expressions):
+
+| cand_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1111 | 652 | 0.587 | 2 (0%) | 650 (100%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 1 | 351 | 114 | 0.325 | 1 (1%) | 113 (99%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 2-3 | 1325 | 695 | 0.525 | 2 (0%) | 125 (18%) | 560 (81%) | 0 (0%) | 8 (1%) |
+| 4-6 | 747 | 489 | 0.655 | 1 (0%) | 72 (15%) | 403 (82%) | 0 (0%) | 13 (3%) |
+| 7+ | 683 | 509 | 0.745 | 1 (0%) | 58 (11%) | 436 (86%) | 0 (0%) | 14 (3%) |
+
 **By GT mask area (share of the image)** (spatial expressions):
 
 | area_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
@@ -244,6 +284,12 @@ Hand-checked subset: 120 rows, 69 failures, 7 attributed to the parser.
 | 5-7 | 1313 | 833 | 0.634 | 4 (0%) | 378 (45%) | 439 (53%) | 0 (0%) | 12 (1%) |
 | 8+ | 1304 | 688 | 0.528 | 3 (0%) | 360 (52%) | 314 (46%) | 0 (0%) | 11 (2%) |
 
+## Gallery (§5.2 step 3)
+
+Largest bucket of LV-ft: **candidate recall** (1018 of 1764 failures). `gallery_trackA_lvft_candidate_recall.jpg`: 24 random members (seed 0; sub-buckets {'no candidates': 16, 'referent among candidates, best IoU < 0.5': 5, 'referent not among candidates': 3}); green = GT outline, cyan = every stored candidate, red = LV-ft's pick (plain SAM3 top-1 fallback when there is no candidate).
+
+![gallery](gallery_trackA_lvft_candidate_recall.jpg)
+
 ## `final`: NEAR-routed relative expressions (rules over SAM3-Sp candidates)
 
 979 relative dev expressions with a NEAR relation phrase; candidates = SAM3-Sp target-phrase queries (`final_select` records, `lv-target:recall`); pick bucket from the dumped `final` mask.
@@ -262,6 +308,16 @@ Hand-checked subset: 120 rows, 69 failures, 7 attributed to the parser.
 | selection | rule picked: over-selection | 16 | 0.046 |
 | selection | rule picked: miss | 6 | 0.017 |
 | mask quality | — | 4 | 0.011 |
+
+**By number of SAM3-Sp candidates** (`lv-target:n_cands`):
+
+| cand_bin | n | fail | fail rate | parser | candidate recall | selection | threshold | mask quality |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 27 | 14 | 0.519 | 0 (0%) | 14 (100%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 1 | 164 | 27 | 0.165 | 0 (0%) | 27 (100%) | 0 (0%) | 0 (0%) | 0 (0%) |
+| 2-3 | 416 | 130 | 0.312 | 2 (2%) | 24 (18%) | 103 (79%) | 0 (0%) | 1 (1%) |
+| 4-6 | 238 | 104 | 0.437 | 0 (0%) | 15 (14%) | 87 (84%) | 0 (0%) | 2 (2%) |
+| 7+ | 134 | 75 | 0.560 | 2 (3%) | 5 (7%) | 67 (89%) | 0 (0%) | 1 (1%) |
 
 ## Teacher noise: SAM3 Agent (dev225) vs GT
 
@@ -290,8 +346,10 @@ Of `final`'s 74 failures here, 43 are also Agent failures; none can be teacher n
 ## Observations (§5.2 step 3; written 2026-10-22)
 
 - **Candidate recall caps every plain-SAM3-candidate selector.** 1,018 of the 4,217 expressions have no candidate with IoU ≥ 0.5. For 650 of them SAM3 returns no candidate at all for the parsed target phrase (score ≥ 0.3), so the full-sentence fallback has to succeed. For 258 the referent is among the candidates but its best mask is below IoU 0.5. For 110 it is not among them. For LV-ft this is the largest bucket (58% of its failures); for LV-zs and the top-score candidate, selection dominates (57–59%). This matches LOG 2026-10-20 (recall 0.649).
-- **Selection failures pick another instance of the same category** (646 of LV-ft's 677, 1,428 of LV-zs's 1,593). For rules, 391 of 910 selection failures are expressions the rule could not resolve, where the plain-SAM3 fallback also failed.
+- **Selection failures pick another instance of the same category** (639 of LV-ft's 677, 1,428 of LV-zs's 1,593; LV-ft sub-buckets now use its actual argmax pick from the score file, which moved 7 tie cases from "same-category instance" to "another object"). For rules, 391 of 910 selection failures are expressions the rule could not resolve, where the plain-SAM3 fallback also failed.
+- **Number of candidates** (added 2026-10-24): with 0 candidates (1,111 expressions, 26%) every failure is candidate recall (fail rate 0.587 for all selectors; it is the plain-SAM3 full-sentence fallback). With 1 candidate, recall is again ~all of the failures (fail 0.325). From 2 candidates up, selection takes over and grows with the pool: LV-ft fails 0.282 / 0.412 / 0.463 for 2–3 / 4–6 / 7+ candidates (selection 63% / 67% / 74% of failures); LV-zs 0.590 / 0.763 / 0.840; top-score 0.525 / 0.655 / 0.745. LV-ft's advantage over the other selectors is entirely in the ≥ 2-candidate rows. `final`'s NEAR rows show the same shape over SAM3-Sp candidates (fail 0.165 with 1 candidate → 0.560 with 7+, 89% selection).
 - Threshold = 0 for every evaluated selector (each is an argmax without a score cutoff), so a threshold bucket can only appear in a future accept/reject variant.
 - **Parser**: 106 / 120 hand-checked parses are correct (relation type 0.900 is the weakest field). On the hand-checked rows, parse errors explain 7–10 of each selector's 56–84 failures (10–15%). On the remaining expressions the parser bucket cannot be assigned and is counted under later buckets [INFERENCE: roughly 1 in 8 failures there would be parser errors if the subset is representative].
 - `final`'s NEAR routing (rules over SAM3-Sp candidates): with SAM3-Sp as generator, candidate recall is no longer the cap (24% of the 350 failures). Selection is (73%): the rule picks another instance (129) or cannot resolve the expression (106).
 - **Teacher noise**: the Agent disagrees with GT on 90 of 225 dev expressions (precision 0.600). 34 of those are malformed MLLM sessions with no output; the rest are wrong instance (28), miss (12), over-selection (9) and mask quality (7). `final` is correct on 47 of the 90 Agent failures. 43 of `final`'s 74 failures on these 225 are also Agent failures (shared hard items). No deployed model trains on Agent labels, so the teacher-noise bucket is empty for all of them.
+- **Track A gallery** (`gallery_trackA_lvft_candidate_recall.jpg`, 24 random LV-ft candidate-recall failures, seed 0: 16 no candidates, 5 referent among candidates below IoU 0.5, 3 referent not among candidates). The no-candidate cases are mostly **parser residue as the target phrase**: once the spatial words are stripped, the phrase is not a noun SAM3 can ground at ≥ 0.3 ("far left" → "far left", "last one was my fault i met left in this …" → "was my fault i met this man", "second row no robe" → "row no robe", "front row second from right" → "front row", "head looking at us behind black bar" → "head looking us", "black thing behind child" → "black thing", "the middle part of an inflatable ice cream cone" → "inflatable ice cream cone" for a part GT). Typos and attribute-heavy phrases also fail ("yellow babnanas", "woman errings", "sandwhich front", "guy dark shirt"). In several of these the plain-SAM3 fallback on the full sentence returns a speckled, scene-wide mask (red noise over the background) rather than an object. Among the 8 with candidates: 3 ground the wrong head noun, so every candidate is of another category than the GT ("the chair holding a woman …" → target "chair holding woman" → candidates are the women, GT the chair; "under white and black umbrella" → umbrellas, GT the person; "second from left on bench" → the bench, GT a person); 5 have the referent only as a partial mask or not separated from its neighbours (best IoU 0.24–0.48: "bottom half of bed …", "person bottom right striped shirt", "gray pants kid next to black hoodie", "bowl next to bananas …", "the plate in front of the woman …"). Hypothesis for step 4: a head-noun fallback (last noun of the parsed target, or SAM3 at a lower threshold) would recover most no-candidate cases; probe = candidate recall with the head noun vs the parsed phrase (§5.3 "Low candidate recall").
