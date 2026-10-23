@@ -27,7 +27,7 @@ Goal (SPEC): recover the Agent's accuracy on spatial expressions at ≥ 5× lowe
 
 Ordinal + relative over the 8 RefCOCO/+/g splits: 0.409 → 0.574. Median latency 212 ms vs 204 ms for plain SAM3 on one V100.
 
-**Against SAM3 Agent** (200 spatial expressions per RefCOCO/+/g split): the Agent reaches 0.550 pooled gIoU vs SAM3's 0.475 on the same sample; `final` reaches 0.628 — gap closure $G$ = 2.02 [1.58, 2.83], +0.078 gIoU above the Agent itself. Single-stream on the same 300 expressions the Agent's median is 74.0 s per query vs 212 ms for `final` (349× faster). Per-split $G$ and the rule for splits where the 8B Agent does not beat SAM3: `results/official/g_table.md`.
+**Against SAM3 Agent** (200 spatial expressions per RefCOCO/+/g split): the Agent reaches 0.550 pooled gIoU vs SAM3's 0.475 on the same sample; `final` reaches 0.628 — gap closure $G$ = 2.02 [1.58, 2.82], +0.078 gIoU above the Agent itself. Single-stream on the same 300 expressions the Agent's median is 74.0 s per query vs 212 ms for `final` (349× faster). Per-split $G$ and the rule for splits where the 8B Agent does not beat SAM3: `results/official/g_table.md`.
 
 Full tables: `results/official/summary.md`; every experiment, gate, and fix: [experiments/LOG.md](experiments/LOG.md); completion criteria: [SPEC.md](SPEC.md); report: `report/main.pdf`.
 
