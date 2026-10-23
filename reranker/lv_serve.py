@@ -30,8 +30,11 @@ def main() -> None:
         out.write(struct.pack("<I", len(data)) + data)
         out.flush()
 
-    variant = json.loads((CKPT_DIR / run / "lv_ft.json").read_text())["variant"]
-    agent = load_agent(run=run)
+    if run.startswith("zs-"):  # zero-shot published checkpoint (LV-zs), rendering variant after the prefix
+        variant, agent = run.removeprefix("zs-"), load_agent(run=None)
+    else:
+        variant = json.loads((CKPT_DIR / run / "lv_ft.json").read_text())["variant"]
+        agent = load_agent(run=run)
     send({"ready": True, "variant": variant, "gpu": torch.cuda.get_device_name()})
     while True:
         head = inp.read(4)

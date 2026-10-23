@@ -211,6 +211,23 @@ def main() -> None:
             vs_rows.append(row)
         md += ["### Method − Agent gIoU on the same sample (paired bootstrap)", "",
                render_table(pd.DataFrame(vs_rows, dtype=object)), ""]
+        # A3 on the Agent sample: every method incl. SAM3 and the Agent, pooled per relation type.
+        a3_rows = []
+        out["A3 sample"] = {}
+        for m in (BASE, *methods, AGENT):
+            row = {"method": m}
+            for rel in ("spatial", "absolute", "ordinal", "relative"):
+                sub = df if rel == "spatial" else df[df["relation"] == rel]
+                row[f"pooled {rel}"] = float(sub[m].mean())
+            for b in REFCOCO_BENCHMARKS:
+                row[b.name] = float(df.loc[df["benchmark"] == b.name, m].mean())
+            out["A3 sample"][m] = row
+            a3_rows.append(row)
+        sizes = {"method": "n", **{f"pooled {rel}": int(len(df) if rel == "spatial" else (df["relation"] == rel).sum())
+                                   for rel in ("spatial", "absolute", "ordinal", "relative")},
+                 **{b.name: int((df["benchmark"] == b.name).sum()) for b in REFCOCO_BENCHMARKS}}
+        md += ["### A3 — gIoU per relation type on the Agent sample (all methods, identical expressions)", "",
+               render_table(pd.DataFrame([sizes, *a3_rows], dtype=object)), ""]
 
     # A1b: full splits, ordinal + relative union
     a1b_rows = []

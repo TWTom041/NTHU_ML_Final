@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+refcoco+-testA,hybrid,spatial,322,0.3437,0.2582,0.3944,0.6832
+refcoco+-testA,hybrid,absolute,16,0.2554,0.2678,0.3125,0.4375
+refcoco+-testA,hybrid,ordinal,9,0.3925,0.1863,0.4444,0.3333
+refcoco+-testA,hybrid,relative,297,0.3469,0.2631,0.3973,0.7071

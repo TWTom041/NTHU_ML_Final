@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+geosynth-dev,laya-text-ft,spatial,3000,0.5370,0.4545,0.6153,0.6517
+geosynth-dev,laya-text-ft,absolute,1000,0.6725,0.6081,0.7740,0.0000
+geosynth-dev,laya-text-ft,ordinal,1000,0.4218,0.3472,0.4770,0.9850
+geosynth-dev,laya-text-ft,relative,1000,0.5167,0.4445,0.5950,0.9700

@@ -29,7 +29,8 @@ from PIL import Image
 from spatial_sam3.masks import upsample_mask_logits
 from spatial_sam3.parser import parse
 from spatial_sam3.paths import ML_ROOT
-from spatial_sam3.rules import NEAR, candidates, select
+from spatial_sam3.rules import NEAR, candidates
+from spatial_sam3.rules import select as rule_select
 from spatial_sam3.sam3_runner import Sam3Runner
 
 SAM3_BATCH = 8  # prompts per SAM3 grounding call
@@ -172,15 +173,21 @@ class RulesMethod(Method):
 
     @torch.inference_mode()
     def predict_batch(self, image, sentences, timer=None):
-        w, h = image.size
         with _stage(timer, "parse"):
             parsed = [parse(s) for s in sentences]
+        with _stage(timer, "encode"):
+            features = self.runner.encode_image(image)
+        preds = self.select(image, features, sentences, parsed, timer)
+        return fill_fallback(self.runner, features, image, sentences, preds, timer)
+
+    def select(self, image, features, sentences, parsed, timer=None) -> list["Prediction | None"]:
+        """Rule selections for the routed expressions; None = not routed or unresolved."""
+        w, h = image.size
+        with _stage(timer, "parse"):
             routed = [self.routes(p) for p in parsed]
             prompts = sorted(
                 {p.target for p, r in zip(parsed, routed) if r} | {p.anchor for p, r in zip(parsed, routed) if r and p.anchor}
             )
-        with _stage(timer, "encode"):
-            features = self.runner.encode_image(image)
         preds: list[Prediction | None] = [None] * len(sentences)
         if prompts:
             with _stage(timer, "ground"):
@@ -200,7 +207,7 @@ class RulesMethod(Method):
                 with _stage(timer, "rules"):
                     cands = candidates(scores[t], boxes[t])
                     anchors = candidates(scores[index[p.anchor]], boxes[index[p.anchor]]) if p.anchor else []
-                    chosen = select(p, cands, anchors)
+                    chosen = rule_select(p, cands, anchors)
                 if chosen is None:
                     continue
                 with _stage(timer, "postprocess"):
@@ -211,10 +218,6 @@ class RulesMethod(Method):
                         torch.tensor([chosen.score], device=mask.device),
                         "rules",
                     )
-        fallback = [i for i, pred in enumerate(preds) if pred is None]
-        if fallback:
-            for i, pred in zip(fallback, sam3_top1(self.runner, features, image, [sentences[i] for i in fallback], timer)):
-                preds[i] = pred
         return preds
 
 
@@ -288,6 +291,11 @@ class LVRerankMethod(Method):
             parsed = [parse(s) for s in sentences]
         with _stage(timer, "encode"):
             features = self.runner.encode_image(image)
+        preds = self.select(image, features, sentences, parsed, timer)
+        return fill_fallback(self.runner, features, image, sentences, preds, timer)
+
+    def select(self, image, features, sentences, parsed, timer=None) -> list["Prediction | None"]:
+        """Reranker picks for the routed expressions with >= 1 candidate; None otherwise."""
         preds: list[Prediction | None] = [None] * len(sentences)
         scale = _pixel_scale(image, self.runner.device)
         pixels = None
@@ -295,24 +303,63 @@ class LVRerankMethod(Method):
             if cand_set is None:
                 continue
             cands, masks = cand_set
-            with _stage(timer, "render"):
-                if pixels is None:
-                    pixels = np.asarray(image)
-                jpegs = [self._jpeg(pixels, m) for m in masks.cpu().numpy()]
-            with _stage(timer, "rerank"):
-                p_true, margin = self.reranker.score(sentences[i], jpegs)
+            if self.reranker.input == "geometry":  # text-only reranker: candidate geometry, no rendering
+                with _stage(timer, "rerank"):
+                    w, h = image.size
+                    area = (masks.flatten(1).sum(1).float() / (w * h)).tolist()
+                    geometry = [{"box_xyxy": [float(v) for v in c.box], "area_frac": a, "score": c.score}
+                                for c, a in zip(cands, area)]
+                    p_true, margin = self.reranker.score_geometry(sentences[i], w, h, geometry)
+                route = "text"
+            else:
+                with _stage(timer, "render"):
+                    if pixels is None:
+                        pixels = np.asarray(image)
+                    jpegs = [self._jpeg(pixels, m) for m in masks.cpu().numpy()]
+                with _stage(timer, "rerank"):
+                    p_true, margin = self.reranker.score(sentences[i], jpegs)
+                route = "lv"
             k = max(range(len(cands)), key=lambda j: (p_true[j], margin[j]))
             preds[i] = Prediction(
                 masks[k : k + 1],
                 (cands[k].box * scale)[None],
                 torch.tensor([p_true[k]], device=masks.device),
-                "lv",
+                route,
             )
-        fallback = [i for i, pred in enumerate(preds) if pred is None]
-        if fallback:
-            for i, pred in zip(fallback, sam3_top1(self.runner, features, image, [sentences[i] for i in fallback], timer)):
-                preds[i] = pred
         return preds
+
+
+class CompositeMethod(Method):
+    """Several selectors (RulesMethod / LVRerankMethod with disjoint relation types) on one
+    image encoding: each expression takes the first selector's pick for its type; expressions
+    no selector resolves fall back to `runner` on the full sentence, top-1 query."""
+
+    def __init__(self, runner: Sam3Runner, selectors: list[Method]):
+        assert all(s.runner is runner for s in selectors), "selectors must share the composite's runner"
+        self.runner = runner
+        self.selectors = selectors
+
+    @torch.inference_mode()
+    def predict_batch(self, image, sentences, timer=None):
+        with _stage(timer, "parse"):
+            parsed = [parse(s) for s in sentences]
+        with _stage(timer, "encode"):
+            features = self.runner.encode_image(image)
+        preds: list[Prediction | None] = [None] * len(sentences)
+        for selector in self.selectors:
+            for i, pred in enumerate(selector.select(image, features, sentences, parsed, timer)):
+                if preds[i] is None:
+                    preds[i] = pred
+        return fill_fallback(self.runner, features, image, sentences, preds, timer)
+
+
+def fill_fallback(runner, features, image, sentences, preds, timer) -> list[Prediction]:
+    """Replace unselected (None) predictions by plain top-1 of `runner` on the full sentence."""
+    fallback = [i for i, pred in enumerate(preds) if pred is None]
+    if fallback:
+        for i, pred in zip(fallback, sam3_top1(runner, features, image, [sentences[i] for i in fallback], timer)):
+            preds[i] = pred
+    return preds
 
 
 @cache
@@ -335,9 +382,17 @@ def sam3sp_runner(name: str) -> Sam3Runner:
 
 @cache
 def lv_reranker(run: str):
+    """Laya Vision over the bridge: LV-ft run name, or `zs-<variant>` for the published checkpoint."""
     from spatial_sam3.lv_bridge import LayaVisionReranker
 
     return LayaVisionReranker(run)
+
+
+@cache
+def laya_text_reranker(run: str):
+    from spatial_sam3.lv_bridge import LayaTextReranker
+
+    return LayaTextReranker(run)
 
 
 @dataclass(frozen=True)
@@ -359,13 +414,31 @@ REGISTRY: dict[str, MethodSpec] = {
         "geometry rules for relative expressions only, plain SAM3 otherwise",
         lambda: RulesMethod(plain_sam3_runner(), frozenset({"relative"})),
     ),
-    "sam3sp": MethodSpec(
-        "SAM3-Sp v2 control (B4: LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
-        lambda: Sam3Method(sam3sp_runner("control")),
+    "lv-zs": MethodSpec(
+        "LV-zs: zero-shot Laya Vision (thaitea/laya-vision, `dim` rendering) argmax over SAM3 target-phrase "
+        "candidates for ordinal + relative, plain SAM3 otherwise",
+        lambda: LVRerankMethod(plain_sam3_runner(), lv_reranker("zs-dim"), frozenset({"ordinal", "relative"})),
     ),
     "lvft-ordrel": MethodSpec(
         "Track A hybrid: LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise",
         lambda: LVRerankMethod(plain_sam3_runner(), lv_reranker("dim-full-fp32head"), frozenset({"ordinal", "relative"})),
+    ),
+    "laya-text-ft": MethodSpec(
+        "Laya-text-ft (M5 ablation): text-only Laya (run text-v2-100m) on candidate geometry (box, area, SAM3 score) "
+        "over SAM3 target-phrase candidates for ordinal + relative, plain SAM3 otherwise",
+        lambda: LVRerankMethod(plain_sam3_runner(), laya_text_reranker("text-v2-100m"), frozenset({"ordinal", "relative"})),
+    ),
+    "hybrid": MethodSpec(
+        "Track A hybrid as worded in SPEC M4: geometry rules (M2) for absolute + ordinal, LV-ft (M3) for relative, "
+        "plain SAM3 when unresolved / no candidates",
+        lambda: CompositeMethod(plain_sam3_runner(), [
+            RulesMethod(plain_sam3_runner(), frozenset({"absolute", "ordinal"})),
+            LVRerankMethod(plain_sam3_runner(), lv_reranker("dim-full-fp32head"), frozenset({"relative"})),
+        ]),
+    ),
+    "sam3sp": MethodSpec(
+        "SAM3-Sp v2 control (B4: LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
+        lambda: Sam3Method(sam3sp_runner("control")),
     ),
     "final": MethodSpec(
         "final pipeline (M4, results/final_select_dev.md): SAM3-Sp full sentence top-1; geometry rules over SAM3-Sp "

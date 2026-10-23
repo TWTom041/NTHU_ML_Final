@@ -1,0 +1,5 @@
+benchmark,method,subset,n,box gIoU,box cIoU,box Acc@0.5,n mask,mask gIoU,mask cIoU,mask Acc@0.5,routed
+refl4-test,laya-text-ft,spatial,24364,0.5996,0.4150,0.6223,16073,0.5629,0.4524,0.6291,0.4230
+refl4-test,laya-text-ft,absolute,8401,0.6622,0.5011,0.6927,5618,0.6421,0.5531,0.7164,0.0000
+refl4-test,laya-text-ft,ordinal,1399,0.4341,0.2791,0.4332,1054,0.4073,0.2633,0.4507,0.4789
+refl4-test,laya-text-ft,relative,14564,0.5795,0.3751,0.5999,9401,0.5331,0.4063,0.5969,0.6616

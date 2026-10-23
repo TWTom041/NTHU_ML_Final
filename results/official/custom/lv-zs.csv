@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+custom,lv-zs,spatial,211,0.3679,0.2146,0.4028,0.4408
+custom,lv-zs,absolute,70,0.5364,0.3321,0.5714,0.0000
+custom,lv-zs,ordinal,61,0.2705,0.0978,0.2951,0.5738
+custom,lv-zs,relative,80,0.2947,0.1874,0.3375,0.7250

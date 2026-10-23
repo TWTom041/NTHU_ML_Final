@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+refcocog-val,lv-zs,spatial,1512,0.4788,0.4025,0.5317,0.5344
+refcocog-val,lv-zs,absolute,503,0.6556,0.6030,0.7237,0.0000
+refcocog-val,lv-zs,ordinal,89,0.2565,0.1783,0.2809,0.8090
+refcocog-val,lv-zs,relative,920,0.4036,0.3273,0.4511,0.8000

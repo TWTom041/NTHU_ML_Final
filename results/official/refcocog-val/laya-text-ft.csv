@@ -1,0 +1,5 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+refcocog-val,laya-text-ft,spatial,1512,0.5529,0.4563,0.6157,0.5344
+refcocog-val,laya-text-ft,absolute,503,0.6556,0.6030,0.7237,0.0000
+refcocog-val,laya-text-ft,ordinal,89,0.3379,0.2188,0.3708,0.8090
+refcocog-val,laya-text-ft,relative,920,0.5176,0.4077,0.5804,0.8000
