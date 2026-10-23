@@ -404,8 +404,8 @@ method & median & p90 & encode & ground & rules & rerank$^\dagger$ & other$^*$ \
 
 \subsection{Failure analysis}
 \label{sec:failures}
-Every failing dev expression (IoU $<$0.5) is assigned to one bucket in pipeline order (\cref{tab:buckets}). \sam{}'s native thresholded output fails 68\% of spatial expressions, mostly by returning nothing; when it answers wrongly it over-selects (15\%) more often than it picks one wrong instance (4\%). The final pipeline fails 21\% (absolute / ordinal / relative 0.116 / 0.277 / 0.377 vs 0.265 / 0.458 / 0.569 for \sam{} top-1): misses and over-selection largely disappear and \textbf{wrong instance} is 74\% of what remains, rising with the number of same-category instances (54\% / 73\% / 86\% with 2 / 3--4 / 5+). In 24 random wrong-instance failures (\cref{fig:gallery}, appendix), 8 return a same-kind anchor instead of the target (``a zebra standing in front of another zebra''); relative expressions whose anchor repeats the target noun fail at 0.438 vs 0.365. \textbf{Future work}: probe whether \samsp{} separates target and same-noun anchor (swap the relation, measure top-1 flips) and train on such pairs as hard negatives. For Track A, recall is LV-ft's largest bucket (1{,}018 of 1{,}764 failures) and selection LV-zs's (1{,}593 of 2{,}692).
-% source: results/diagnose/{plain_sam3,final,track_a}.md, experiments/LOG.md 2026-10-22 E4 diagnosis
+Every failing dev expression (IoU $<$0.5) is assigned to one bucket in pipeline order (\cref{tab:buckets}). \sam{}'s native thresholded output fails 68\% of spatial expressions, mostly by returning nothing; when it answers wrongly it over-selects (15\%) more often than it picks one wrong instance (4\%). The final pipeline fails 21\% (absolute / ordinal / relative 0.116 / 0.277 / 0.377 vs 0.265 / 0.458 / 0.569 for \sam{} top-1): misses and over-selection largely disappear and \textbf{wrong instance} is 74\% of what remains, rising with the number of same-category instances (54\% / 73\% / 86\% with 2 / 3--4 / 5+). In 24 random wrong-instance failures (\cref{fig:gallery}a, appendix), 8 return a same-kind anchor instead of the target (``a zebra standing in front of another zebra''); relative expressions whose anchor repeats the target noun fail at 0.438 vs 0.365. \textbf{Future work}: probe whether \samsp{} separates target and same-noun anchor (swap the relation, measure top-1 flips) and train on such pairs as hard negatives. For Track A, candidate recall is LV-ft's largest bucket (1{,}018 of 1{,}764 failures; \cref{fig:gallery}b: 16 of 24 sampled failures have no candidate, mostly because the parsed target is parser residue or a typo), and from 2 candidates on selection takes over: LV-ft fails 0.282 / 0.412 / 0.463 of expressions with 2--3 / 4--6 / 7+ candidates, so its whole gain over the other selectors comes from multi-candidate expressions.
+% source: results/diagnose/{plain_sam3,final,track_a}.md, experiments/LOG.md 2026-10-22 E4 diagnosis and 2026-10-24 (E4 update: #candidates slice, Track A gallery)
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -467,9 +467,16 @@ Every failing dev expression (IoU $<$0.5) is assigned to one bucket in pipeline 
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.66\linewidth]{figs/gallery_final_wrong_instance.jpg}
-% source: results/diagnose/gallery_final_wrong_instance.jpg (downscaled by report/figs/make_figs.py)
-\caption{24 random wrong-instance failures of the final pipeline on dev (seed 0). Green: ground truth; red: prediction; yellow: other instances of the referent's category. Eight return a same-kind anchor instead of the target (e.g.\ ``a zebra standing in front of another zebra'', ``bottle behind other bottle'').}
+\begin{minipage}[t]{0.495\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/gallery_final_wrong_instance.jpg}\\
+{\footnotesize (a) final: wrong instance}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/gallery_trackA_lvft_candidate_recall.jpg}\\
+{\footnotesize (b) Track A, LV-ft: candidate recall}
+\end{minipage}
+% source: results/diagnose/gallery_final_wrong_instance.jpg, results/diagnose/gallery_trackA_lvft_candidate_recall.jpg (downscaled by report/figs/make_figs.py); observations: results/diagnose/final.md, experiments/LOG.md 2026-10-24 (E4 update)
+\caption{Largest failure bucket of each track on dev, 24 random members each (seed 0); green: ground truth. (a) Final pipeline, wrong instance (red: prediction; yellow: other instances of the category): 8 of 24 return a same-kind anchor instead of the target (``a zebra standing in front of another zebra'', ``bottle behind other bottle''). (b) LV-ft over plain-\sam{} target-phrase candidates, candidate recall (cyan: all candidates; red: LV-ft pick or \sam{} fallback): 16 of 24 have no candidate, mostly because the parsed target phrase is parser residue (``far left'', ``was my fault i met this man'') or has typos (``yellow babnanas''); 3 ground the wrong head noun; 5 cover the referent only partially.}
 \label{fig:gallery}
 \end{figure}
 
