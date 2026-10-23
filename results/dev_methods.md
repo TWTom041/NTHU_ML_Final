@@ -20,6 +20,29 @@ existing methods (same expressions, joined on (dataset, sent_id)):
 |---|---|---|---|---|---:|
 | hybrid | +0.049 [+0.035, +0.063] | -0.015 [-0.022, -0.008] | -0.099 [-0.115, -0.083] | -0.109 [-0.126, -0.093] | 0.738 |
 
+## A-G4 — dev G on the SAM3 Agent dev225 ordinal + relative rows (as experiments/lv_ft_dev.gap_closure)
+
+A-G4: dev G ≥ 0.70 and no relation type (pooled full dev: absolute / ordinal / relative) below SAM3. lv-zs / lvft-ordrel / laya-text-ft absolute = the 1,000-expression dev sample of their runs.
+
+| method | n | gIoU (ours / SAM3 / Agent) | dev G [95% CI] | relation types below SAM3 (full dev) | A-G4 |
+|---|---:|---|---|---|---|
+| rules | 150 | 0.457 / 0.415 / 0.511 | 0.44 [-0.15, 1.57] | absolute, ordinal | FAIL |
+| lv-zs | 150 | 0.302 / 0.415 / 0.511 | -1.16 [-4.75, -0.29] | ordinal, relative | FAIL |
+| lvft-ordrel | 150 | 0.477 / 0.415 / 0.511 | 0.64 [-0.05, 2.05] | none | FAIL |
+| laya-text-ft | 150 | 0.408 / 0.415 / 0.511 | -0.07 [-1.49, 0.57] | ordinal | FAIL |
+| hybrid | 150 | 0.490 / 0.415 / 0.511 | 0.78 [0.05, 2.48] | absolute, ordinal | FAIL |
+| sam3sp | 150 | 0.572 / 0.415 / 0.511 | 1.63 [0.88, 5.20] | none | PASS |
+| final | 150 | 0.558 / 0.415 / 0.511 | 1.48 [0.76, 4.73] | none | PASS |
+
+### gIoU per relation type on the 225 Agent dev rows
+
+| relation | n | sam3-agent | sam3 | rules | lv-zs | lvft-ordrel | laya-text-ft | hybrid | sam3sp | final |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| absolute | 75 | 0.559 | 0.559 | 0.563 | — | — | — | 0.563 | 0.654 | 0.654 |
+| ordinal | 75 | 0.477 | 0.428 | 0.469 | 0.301 | 0.442 | 0.394 | 0.469 | 0.527 | 0.527 |
+| relative | 75 | 0.546 | 0.402 | 0.445 | 0.304 | 0.511 | 0.422 | 0.511 | 0.617 | 0.589 |
+| ordinal+relative | 150 | 0.511 | 0.415 | 0.457 | 0.302 | 0.477 | 0.408 | 0.490 | 0.572 | 0.558 |
+
 ## gIoU by dataset × relation
 
 | dataset | relation | n | sam3 | rules | lv-zs | lvft-ordrel | laya-text-ft | hybrid | sam3sp | final |

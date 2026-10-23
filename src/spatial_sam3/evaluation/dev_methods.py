@@ -102,6 +102,40 @@ def _ci(m: np.ndarray, s: np.ndarray, rng) -> str:
     return f"{m.mean() - s.mean():+.3f} [{lo:+.3f}, {hi:+.3f}]"
 
 
+def agent_dev_gap(table: pd.DataFrame, method: str) -> dict:
+    """A-G4 dev G on the ordinal + relative rows of the SAM3 Agent dev225 run, computed exactly as
+    experiments/lv_ft_dev.gap_closure (Agent row order, bootstrap seed 0, 2,000 resamples, resamples
+    with Agent − SAM3 <= 0.01 dropped), so routers evaluated there and here are comparable."""
+    agent = pd.DataFrame(json.loads((RESULTS_DIR / "agent_dev_dev225.json").read_text())["records"])
+    agent = agent[agent["relation"].isin(["ordinal", "relative"])].set_index(KEY)
+    keys = [k for k in agent.index if k in table.index]
+    ours, sam3 = table.loc[keys, method].to_numpy(), table.loc[keys, "sam3"].to_numpy()
+    ag = agent.loc[keys, "iou"].to_numpy()
+    rng = np.random.default_rng(0)
+    boot = []
+    for _ in range(N_BOOT):
+        i = rng.integers(0, len(keys), len(keys))
+        den = ag[i].mean() - sam3[i].mean()
+        if den > 0.01:
+            boot.append((ours[i].mean() - sam3[i].mean()) / den)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    return {"n": len(keys), "method gIoU": float(ours.mean()), "SAM3 gIoU": float(sam3.mean()),
+            "Agent gIoU": float(ag.mean()), "G": float((ours.mean() - sam3.mean()) / (ag.mean() - sam3.mean())),
+            "G 95% CI": [float(lo), float(hi)]}
+
+
+def agent_rows_by_relation(table: pd.DataFrame, methods_: list[str]) -> list[dict]:
+    """gIoU per relation type on all 225 Agent dev rows (methods with full coverage there)."""
+    agent = pd.DataFrame(json.loads((RESULTS_DIR / "agent_dev_dev225.json").read_text())["records"]).set_index(KEY)
+    sub = table.loc[[k for k in agent.index if k in table.index]].assign(agent=agent["iou"])
+    rows = []
+    for rel in ("absolute", "ordinal", "relative", "ordinal+relative"):
+        g = sub[sub["relation"].isin(rel.split("+"))]
+        rows.append({"relation": rel, "n": len(g), "sam3-agent": float(g["agent"].mean()),
+                     **{m: float(g[m].mean()) if g[m].notna().all() else None for m in methods_}})
+    return rows
+
+
 def summary() -> None:
     expressions = baseline_dev.dev_expressions().set_index(KEY)
     cols = reference_frames()
@@ -140,13 +174,35 @@ def summary() -> None:
                 row[f"Δ vs {ref} (ord+rel)"] = _ci(ordrel[m].to_numpy(), ordrel[ref].to_numpy(), rng)
         row["routed (ord+rel)"] = float((routed[m].reindex(ordrel.index) != "sam3").mean())
         deltas.append(row)
+    # A-G4: dev G (Agent dev225 ord+rel rows) for every method covering those rows, and relation-type check.
+    agent_keys = pd.DataFrame(json.loads((RESULTS_DIR / "agent_dev_dev225.json").read_text())["records"]).set_index(KEY).index
+    covered = [m for m in order if m != "sam3" and table.loc[[k for k in agent_keys if k in table.index]].query(
+        "relation in ['ordinal', 'relative']")[m].notna().all()]
+    gaps = {m: agent_dev_gap(table, m) for m in covered}
+    pooled = {r["relation"]: r for r in rows}
+    ag4 = []
+    for m, g in gaps.items():
+        below = [rel for rel in ("absolute", "ordinal", "relative")
+                 if isinstance(pooled[rel][m], float) and pooled[rel][m] < pooled[rel]["sam3"]]
+        ag4.append({"method": m, "n": g["n"], "gIoU (ours / SAM3 / Agent)":
+                    f"{g['method gIoU']:.3f} / {g['SAM3 gIoU']:.3f} / {g['Agent gIoU']:.3f}",
+                    "dev G [95% CI]": f"{g['G']:.2f} [{g['G 95% CI'][0]:.2f}, {g['G 95% CI'][1]:.2f}]",
+                    "relation types below SAM3 (full dev)": ", ".join(below) or "none",
+                    "A-G4": "PASS" if g["G"] >= 0.70 and not below else "FAIL"})
+    on_agent_rows = agent_rows_by_relation(table, order)
     OUT_JSON.write_text(json.dumps({"by_relation": rows, "by_cell": per_cell, "deltas": deltas,
+                                    "agent_dev_gap": gaps, "agent_rows_by_relation": on_agent_rows,
                                     "run_methods": run_methods, "records": {m: str(records_path(m)) for m in run_methods}},
                                    default=str))
     OUT_MD.write_text(
         "# Registered methods on dev (baseline_dev set, pooled RefCOCO/+/g)\n\n" + (__doc__.split("\n\n")[0]) + "\n\n"
         "## gIoU by relation type\n\n" + render_table(pd.DataFrame(rows, dtype=object))
         + "\n## Paired Δ on ordinal + relative (95% bootstrap)\n\n" + render_table(pd.DataFrame(deltas, dtype=object))
+        + "\n## A-G4 — dev G on the SAM3 Agent dev225 ordinal + relative rows (as experiments/lv_ft_dev.gap_closure)\n\n"
+        "A-G4: dev G ≥ 0.70 and no relation type (pooled full dev: absolute / ordinal / relative) below SAM3. "
+        "lv-zs / lvft-ordrel / laya-text-ft absolute = the 1,000-expression dev sample of their runs.\n\n"
+        + render_table(pd.DataFrame(ag4, dtype=object))
+        + "\n### gIoU per relation type on the 225 Agent dev rows\n\n" + render_table(pd.DataFrame(on_agent_rows, dtype=object))
         + "\n## gIoU by dataset × relation\n\n" + render_table(pd.DataFrame(per_cell, dtype=object))
     )
     print(OUT_MD.read_text())
