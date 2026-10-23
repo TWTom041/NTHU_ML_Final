@@ -24,7 +24,7 @@ Rules stated before running: (1) LV candidate source = higher gIoU on the ordina
 | sp+lv-sentence (not in pool) | 0.558 | 0.617 | +0.142 [+0.127, +0.158] | -0.006 [-0.020, +0.009] | 0.789 | 0.623 | 0.533 | 0.714 | 0.694 | 0.995 | 513.0 | 630.1 |
 
 
-Latency: `results/final_select_latency.json` (single stream, 300-expression `data/latency_sample.csv`, Tesla V100-PCIE-32GB). S1 bound vs the Agent's 163 s median (4 concurrent sessions; single-stream timing pending): ≤ 32600 ms.
+Latency: `results/final_select_latency.json` (single stream, 300-expression `data/latency_sample.csv`, Tesla V100-PCIE-32GB). S1 bound at selection time, from the Agent's 163 s median under 4 concurrent sessions: ≤ 32600 ms. The Agent's single-stream median measured later is 74.0 s (bound ≤ 14800 ms); `final` at 212 ms meets both (`results/official/latency_sam3-agent.json`, LOG 2026-10-22).
 
 ## Per dataset × relation type (gIoU / Acc@0.5; Δ gIoU with 95% CI)
 

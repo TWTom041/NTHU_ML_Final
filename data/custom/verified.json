@@ -1,7 +1,7 @@
 {
  "format": "spatial_sam3 D2 verified v1",
  "draft_version": "2026-10-21",
- "exported_at": "2026-10-20T14:51:25.642871+00:00",
+ "exported_at": "2026-10-20T17:25:31+00:00",
  "reviewer": "user (confirmed in chat 2026-10-21 that all 211 drafted items are correct; written by the assistant from draft.json)",
  "counts": {
   "accepted": 211,
