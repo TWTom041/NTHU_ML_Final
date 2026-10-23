@@ -105,7 +105,7 @@ scripts/art2 uv run python -m spatial_sam3.evaluation.g_table                 # 
 | weights | where | sha256 |
 |---|---|---|
 | SAM3 `sam3.pt` | ModelScope mirror of `facebook/sam3` (identical to the gated Hugging Face file) → `$ML_ROOT/ckpt/sam3/sam3.pt` | `9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e` |
-| SAM3-Sp LoRA (`control`) | **committed**: `checkpoints/sam3sp_control.pt` (2 MB) → copy to `$ML_ROOT/ckpt/sam3sp/control.pt` | `683a7790d2e8c0dcc37baa2da08db03d6e53d1f0d73643632205e97707ef9af1` |
+| SAM3-Sp LoRA (`control`) | **committed**: `checkpoints/sam3sp_control.pt` (2 MB); used automatically when `$ML_ROOT/ckpt/sam3sp/control.pt` (the training output) is absent | `683a7790d2e8c0dcc37baa2da08db03d6e53d1f0d73643632205e97707ef9af1` |
 | LV-ft (`dim-full-fp32head`) | not committed (771 MB); regenerate with `lv_candidates --split train`, `--split dev`, then `scripts/gpu_slot reranker/lv_ft_job.sh` → `$ML_ROOT/lv/ckpt/dim-full-fp32head/final` | reference `model.safetensors`: `97bf1b821574fd54f10ee00db1290b9fdf5c2cd0406eb4ad5ec7e2e52bcc0d50` |
 | Qwen3-VL-8B-Thinking | Hugging Face, revision `92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b` (pinned in `agent_server/serve.sh`) | — |
 | Laya Vision | `thaitea/laya-vision` revision `f2fe3c1`, laya git `9e1e241` (pinned in `reranker/`) | — |

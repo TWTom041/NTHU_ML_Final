@@ -8,7 +8,7 @@
 #   scripts/eval_official.sh all sam3,rules-rel
 #   scripts/eval_official.sh refl4-val all          # every registered method
 # Benchmarks: refcoco-{val,testA,testB} refcoco+-{val,testA,testB} refcocog-{val,test}
-#             refl4-{val,test}, or all.
+#             refl4-{val,test} geosynth-{dev,test} custom, or all.
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 if [[ $# -lt 1 || $# -gt 2 ]]; then

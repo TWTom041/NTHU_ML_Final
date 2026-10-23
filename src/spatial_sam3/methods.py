@@ -28,7 +28,7 @@ from PIL import Image
 
 from spatial_sam3.masks import upsample_mask_logits
 from spatial_sam3.parser import parse
-from spatial_sam3.paths import ML_ROOT
+from spatial_sam3.paths import ML_ROOT, REPO_ROOT
 from spatial_sam3.rules import NEAR, candidates
 from spatial_sam3.rules import select as rule_select
 from spatial_sam3.sam3_runner import Sam3Runner
@@ -370,12 +370,16 @@ def plain_sam3_runner() -> Sam3Runner:
 
 @cache
 def sam3sp_runner(name: str) -> Sam3Runner:
-    """SAM3 patched and loaded with the SAM3-Sp checkpoint `$ML_ROOT/ckpt/sam3sp/<name>.pt`
-    (one instance per checkpoint and process, shared by the methods that use it)."""
+    """SAM3 patched and loaded with the SAM3-Sp checkpoint `$ML_ROOT/ckpt/sam3sp/<name>.pt`, or the
+    committed copy `checkpoints/sam3sp_<name>.pt` when the training output is absent (one instance per
+    checkpoint and process, shared by the methods that use it)."""
     from spatial_sam3 import sam3sp
 
+    ckpt = SAM3SP_CKPT_DIR / f"{name}.pt"
+    if not ckpt.exists():
+        ckpt = REPO_ROOT / "checkpoints" / f"sam3sp_{name}.pt"
     runner = Sam3Runner(amp_dtype=torch.float16)
-    sam3sp.load(runner.model, SAM3SP_CKPT_DIR / f"{name}.pt")
+    sam3sp.load(runner.model, ckpt)
     runner.model.eval()
     return runner
 
