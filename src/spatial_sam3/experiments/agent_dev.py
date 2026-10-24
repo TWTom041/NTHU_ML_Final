@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from spatial_sam3.agent_runner import AgentRunner, decode_final_masks
+from spatial_sam3.agent_runner import DEFAULT_MODEL, AgentRunner, decode_final_masks
 from spatial_sam3.data import refcoco, splits
 from spatial_sam3.masks import iou
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
@@ -67,6 +67,7 @@ def main() -> None:
     parser.add_argument("--per-cell", type=int, help="expressions per dataset x relation cell")
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--server-url", default="http://127.0.0.1:8001/v1")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="model name served by agent_server (MODEL=...)")
     parser.add_argument("--tag", required=True)
     parser.add_argument(
         "--resummarize", action="store_true", help="recompute sam3_iou and the summary of saved records only"
@@ -86,7 +87,7 @@ def main() -> None:
         return
 
     sample = stratified_sample(args.per_cell)
-    agent = AgentRunner(Sam3Runner(amp_dtype=torch.float16), args.server_url)
+    agent = AgentRunner(Sam3Runner(amp_dtype=torch.float16), args.server_url, args.model)
     run_dir = ML_ROOT / "agent_runs" / args.tag
 
     def evaluate(r) -> dict:

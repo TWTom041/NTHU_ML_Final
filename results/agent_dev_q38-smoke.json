@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "n": 9,
+    "ok_rate": 1.0,
+    "agent_gIoU": 0.8275209026380125,
+    "sam3_gIoU_same_expressions": 0.5070483495071757,
+    "agent_acc@0.5 (teacher precision)": 0.8888888888888888,
+    "sam3_acc@0.5_same_expressions": 0.5555555555555556,
+    "mean_mllm_calls": 2.0,
+    "median_seconds_concurrent": 102.95238688774407,
+    "concurrency": 4,
+    "by_relation": {
+      "absolute": {
+        "n": 3,
+        "agent_gIoU": 0.695904431330198,
+        "sam3_gIoU": 0.6078389084088164
+      },
+      "ordinal": {
+        "n": 3,
+        "agent_gIoU": 0.9021649032322786,
+        "sam3_gIoU": 0.6253661178553451
+      },
+      "relative": {
+        "n": 3,
+        "agent_gIoU": 0.8844933733515606,
+        "sam3_gIoU": 0.2879400222573654
+      }
+    },
+    "errors": {}
+  },
+  "records": [
+    {
+      "sent_id": 109827,
+      "dataset": "refcoco",
+      "relation": "absolute",
+      "sentence": "pizza right",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.9387773667293348,
+      "sam3_iou": 0.9399180700955849,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 153.12040520645678,
+      "seconds": 154.75207292847335
+    },
+    {
+      "sent_id": 7784,
+      "dataset": "refcoco+",
+      "relation": "relative",
+      "sentence": "hot dog closest to veggies",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.9383595284872298,
+      "sam3_iou": 0.0,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 177.79172543808818,
+      "seconds": 178.58666038606316
+    },
+    {
+      "sent_id": 18343,
+      "dataset": "refcocog",
+      "relation": "relative",
+      "sentence": "a chair behind the guy in yellow hoodie",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.8504079782411604,
+      "sam3_iou": 0.0,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 174.36314145103097,
+      "seconds": 175.25346583593637
+    },
+    {
+      "sent_id": 58198,
+      "dataset": "refcocog",
+      "relation": "ordinal",
+      "sentence": "the last giraffe in line",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.8292846372926789,
+      "sam3_iou": 0.0,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 158.00466789398342,
+      "seconds": 158.95200011041015
+    },
+    {
+      "sent_id": 63797,
+      "dataset": "refcoco",
+      "relation": "relative",
+      "sentence": "guy sitting next to driver",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.8647126133262917,
+      "sam3_iou": 0.8638200667720963,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 98.06434516701847,
+      "seconds": 99.20656633842736
+    },
+    {
+      "sent_id": 4910,
+      "dataset": "refcoco",
+      "relation": "ordinal",
+      "sentence": "far right guy",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.9253959321488866,
+      "sam3_iou": 0.9257413806959737,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 85.17628106288612,
+      "seconds": 87.15997793991119
+    },
+    {
+      "sent_id": 90111,
+      "dataset": "refcocog",
+      "relation": "absolute",
+      "sentence": "the player in the red top",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.8832676382309333,
+      "sam3_iou": 0.8835821974764091,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 85.89177948143333,
+      "seconds": 86.66947208438069
+    },
+    {
+      "sent_id": 123568,
+      "dataset": "refcoco+",
+      "relation": "absolute",
+      "sentence": "upper bunk facing me",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.26566828903032574,
+      "sam3_iou": 1.645765445508706e-05,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 102.06924841087312,
+      "seconds": 102.95238688774407
+    },
+    {
+      "sent_id": 22406,
+      "dataset": "refcoco+",
+      "relation": "ordinal",
+      "sentence": "the third portapotty on the cart",
+      "status": "ok",
+      "num_masks": 1,
+      "iou": 0.9518141402552703,
+      "sam3_iou": 0.9503569728700618,
+      "num_mllm_calls": 2,
+      "mllm_seconds": 101.09386046044528,
+      "seconds": 102.00646646972746
+    }
+  ]
+}
