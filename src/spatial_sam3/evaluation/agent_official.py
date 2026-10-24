@@ -3,23 +3,26 @@ per RefCOCO/+/g split, seed 0) and its single-stream latency (S1).
 
 Single-GPU mode (`scripts/agent_official.sh`): vLLM (agent_server/serve.sh, reduced
 --gpu-memory-utilization) and SAM3 share one V100 inside one gpu_slot job. Official
-`sam3.agent.agent_core` loop, unchanged, via `spatial_sam3.agent_runner` (Qwen3-VL-8B-Thinking,
-fp16, max_tokens 4096, prefix caching), as in the dev runs.
+`sam3.agent.agent_core` loop, unchanged, via `spatial_sam3.agent_runner` (fp16, max_tokens
+4096, prefix caching), as in the dev runs. Two MLLMs (`--agent`, see AGENTS): `sam3-agent`
+(Qwen3-VL-8B-Thinking, the SPEC baseline) and `sam3-agent-27b` (Qwen3.8-27B, 4-bit GPTQ);
+each has its own run directories and output files.
 
   eval      the sample `data/agent_sample.csv` (created once, then committed), interleaved
             across splits so partial runs stay balanced; `--concurrency` sessions share vLLM.
             Resumable: one record.json per (dataset, sent_id) under
-            $ML_ROOT/agent_runs/official/<dataset>/<sent_id>/. Agent errors (malformed MLLM
+            $ML_ROOT/agent_runs/<run>/<dataset>/<sent_id>/. Agent errors (malformed MLLM
             output) count as an empty prediction (IoU 0), as the official loop raises.
   latency   `data/latency_sample.csv` (the sample every method is timed on), one session at a
             time after WARMUP untimed sessions; record.json per expression under
-            $ML_ROOT/agent_runs/latency/. Writes results/official/latency_sam3-agent.json in the
+            $ML_ROOT/agent_runs/<latency run>/. Writes results/official/latency_<agent>.json in the
             format of evaluation.latency (stages: mllm = generation calls, sam3 = SAM3 tool
             calls, other = agent loop, overlays, JSON).
-  summarize results/official/agent_sample.{json,md} from the eval records (partial runs too).
+  summarize results/official/<agent sample out>.{json,md} from the eval records (partial runs too).
 
     scripts/agent_official.sh eval --concurrency 4
     scripts/agent_official.sh latency
+    AGENT=sam3-agent-27b scripts/agent_official.sh eval --concurrency 4
     python -m spatial_sam3.evaluation.agent_official summarize
 """
 
@@ -28,6 +31,7 @@ import json
 import os
 import platform
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -42,10 +46,25 @@ from spatial_sam3.paths import DERIVED_DIR, ML_ROOT, REPO_ROOT, RESULTS_DIR
 SAMPLE_PATH = DERIVED_DIR / "agent_sample.csv"
 SEED = 0
 PER_SPLIT = 200
-RUN_DIR = ML_ROOT / "agent_runs/official"
-LATENCY_DIR = ML_ROOT / "agent_runs/latency"
 OUT_DIR = RESULTS_DIR / "official"
-METHOD = "sam3-agent"
+
+
+@dataclass(frozen=True)
+class AgentSpec:
+    model: str  # name served by agent_server (scripts/agent_official.sh sets the matching serve options)
+    label: str
+    run: str  # $ML_ROOT/agent_runs/<run> (eval records)
+    latency_run: str  # $ML_ROOT/agent_runs/<latency_run>
+    sample_out: str  # results/official/<sample_out>.{json,md}
+
+
+AGENTS = {
+    "sam3-agent": AgentSpec("Qwen/Qwen3-VL-8B-Thinking", "Qwen3-VL-8B-Thinking, vLLM 0.19.1 fp16",
+                            "official", "latency", "agent_sample"),
+    "sam3-agent-27b": AgentSpec("palmfuture/Qwen3.8-27B-GPTQ-Int4",
+                                "Qwen3.8-27B, 4-bit GPTQ community quant (palmfuture, rev d85a556), vLLM 0.19.1 fp16 activations",
+                                "official-27b", "latency-27b", "agent_sample_27b"),
+}
 WARMUP = 2
 MATCH_IOU = 0.5
 SUBSETS = ("spatial", "absolute", "ordinal", "relative")
@@ -77,13 +96,13 @@ def _interleave(sample: pd.DataFrame) -> pd.DataFrame:
     return sample.assign(_rank=rank).sort_values(["_rank", "benchmark"], kind="stable").drop(columns="_rank")
 
 
-def _agent(server_url: str):
+def _agent(server_url: str, spec: AgentSpec):
     import torch
 
     from spatial_sam3.agent_runner import AgentRunner
     from spatial_sam3.sam3_runner import Sam3Runner
 
-    return AgentRunner(Sam3Runner(amp_dtype=torch.float16), server_url)
+    return AgentRunner(Sam3Runner(amp_dtype=torch.float16), server_url, spec.model)
 
 
 def _session(agent, r, run_dir: Path) -> dict:
@@ -126,13 +145,14 @@ def load_records(run_dir: Path, sample: pd.DataFrame) -> pd.DataFrame:
 
 
 def run_eval(args) -> None:
+    spec, run_dir = AGENTS[args.agent], ML_ROOT / "agent_runs" / AGENTS[args.agent].run
     sample = _interleave(_with_annotations(load_sample()))
-    done = load_records(RUN_DIR, sample)
-    print(f"{len(done)} / {len(sample)} agent sessions done", flush=True)
-    agent = _agent(args.server_url)
+    done = load_records(run_dir, sample)
+    print(f"{args.agent}: {len(done)} / {len(sample)} agent sessions done", flush=True)
+    agent = _agent(args.server_url, spec)
     with ThreadPoolExecutor(args.concurrency) as pool:
-        list(pool.map(lambda r: _session(agent, r, RUN_DIR), sample.itertuples(index=False)))
-    summarize()
+        list(pool.map(lambda r: _session(agent, r, run_dir), sample.itertuples(index=False)))
+    summarize(args.agent)
 
 
 def _metrics(g: pd.DataFrame) -> dict:
@@ -147,11 +167,12 @@ def _metrics(g: pd.DataFrame) -> dict:
     }
 
 
-def summarize() -> dict:
+def summarize(name: str = "sam3-agent") -> dict:
     from spatial_sam3.evaluation.summary import render_table
 
+    spec = AGENTS[name]
     sample = load_sample()
-    df = load_records(RUN_DIR, sample)
+    df = load_records(ML_ROOT / "agent_runs" / spec.run, sample)
     rows = []
     for b in REFCOCO_BENCHMARKS:
         g = df[df["benchmark"] == b.name] if len(df) else df
@@ -164,13 +185,13 @@ def summarize() -> dict:
     rows.append({"benchmark": "pooled", "subset": "spatial", "sample n": len(sample), **_metrics(df)})
     errors = df.loc[df["status"] != "ok", "status"].str.split(":").str[:2].str.join(":").value_counts().to_dict() if len(df) else {}
     out = {
-        "method": METHOD,
+        "method": name,
         "sample": str(SAMPLE_PATH.relative_to(REPO_ROOT)),
         "sample_seed": SEED,
         "sample_join_key": ["dataset", "sent_id"],
         "done": len(df),
         "total": len(sample),
-        "config": {"mllm": "Qwen/Qwen3-VL-8B-Thinking, vLLM 0.19.1 fp16, prefix caching, max_tokens 4096",
+        "config": {"mllm": f"{spec.label}, prefix caching, max_tokens 4096",
                    "layout": "single GPU: vLLM + SAM3 (fp16) on one V100", "loop": "sam3.agent.agent_core, unchanged",
                    "errors": "agent errors count as IoU 0"},
         "summary": rows,
@@ -178,13 +199,13 @@ def summarize() -> dict:
         "records": df.round(5).to_dict(orient="list") if len(df) else {},
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "agent_sample.json").write_text(json.dumps(out))
-    (OUT_DIR / "agent_sample.md").write_text(
-        f"# SAM3 Agent on the official-split sample ({len(df)} / {len(sample)} sessions done)\n\n"
+    (OUT_DIR / f"{spec.sample_out}.json").write_text(json.dumps(out))
+    (OUT_DIR / f"{spec.sample_out}.md").write_text(
+        f"# SAM3 Agent ({spec.label}) on the official-split sample ({len(df)} / {len(sample)} sessions done)\n\n"
         f"Sample `{out['sample']}`: {PER_SPLIT} spatial expressions per RefCOCO/+/g split, seed {SEED}. "
-        "Official agent loop, Qwen3-VL-8B-Thinking (vLLM fp16) and SAM3 on one V100; agent errors count as IoU 0. "
+        "Official agent loop, MLLM (vLLM) and SAM3 (fp16) on one V100; agent errors count as IoU 0. "
         "`median s (concurrent)` is per session with several sessions sharing the GPU; single-stream latency "
-        "is in `latency_sam3-agent.json`.\n\n"
+        f"is in `latency_{name}.json`.\n\n"
         + render_table(pd.DataFrame(rows))
         + "\nErrors: " + (", ".join(f"{k} × {v}" for k, v in errors.items()) or "none") + "\n"
     )
@@ -202,23 +223,24 @@ def run_latency(args) -> None:
 
     from spatial_sam3.evaluation import summary
 
+    spec, latency_dir = AGENTS[args.agent], ML_ROOT / "agent_runs" / AGENTS[args.agent].latency_run
     sample = load_latency_sample()
     ann = refcoco.load_expressions()[["dataset", "sent_id", "split", "segmentation"]]
     sample = sample.merge(ann, on=["dataset", "sent_id", "split"], how="left", validate="one_to_one")
-    agent = _agent(args.server_url)
+    agent = _agent(args.server_url, spec)
     todo = [r for r in sample.itertuples(index=False)
-            if not (LATENCY_DIR / r.dataset / str(int(r.sent_id)) / "record.json").exists()]
+            if not (latency_dir / r.dataset / str(int(r.sent_id)) / "record.json").exists()]
     print(f"{len(sample) - len(todo)} / {len(sample)} latency sessions done", flush=True)
     if todo:
         for k, r in enumerate(sample.head(WARMUP).itertuples(index=False)):  # untimed, outside the record dirs
-            agent.run(str(refcoco.image_path(r.file_name)), r.sentence, LATENCY_DIR / "_warmup" / str(k))
+            agent.run(str(refcoco.image_path(r.file_name)), r.sentence, latency_dir / "_warmup" / str(k))
         for r in todo:
-            _session(agent, r, LATENCY_DIR)
-    df = load_records(LATENCY_DIR, sample)
+            _session(agent, r, latency_dir)
+    df = load_records(latency_dir, sample)
     df["other"] = df["seconds"] - df["mllm_seconds"] - df["sam3_seconds"]
     result = {
-        "method": METHOD,
-        "description": "SAM3 Agent (official agent_core loop, Qwen3-VL-8B-Thinking via vLLM fp16 + SAM3 fp16, one V100)",
+        "method": args.agent,
+        "description": f"SAM3 Agent (official agent_core loop, {spec.label} + SAM3 fp16, one V100)",
         "sample": str(LATENCY_SAMPLE_PATH.relative_to(REPO_ROOT)),
         "sample_seed": 0,
         "sample_join_key": ["dataset", "sent_id"],
@@ -238,7 +260,7 @@ def run_latency(args) -> None:
         "by_relation": {rel: {"n": len(g), **_stats(g["seconds"])} for rel, g in df.groupby("relation")},
         "records": df.drop(columns=["sentence"]).round(4).to_dict(orient="records"),
     }
-    (OUT_DIR / f"latency_{METHOD}.json").write_text(json.dumps(result, indent=1))
+    (OUT_DIR / f"latency_{args.agent}.json").write_text(json.dumps(result, indent=1))
     summary.write_all()
     print(json.dumps({k: result[k] for k in ("n", "total", "stages", "mllm_calls", "error_rate")}, indent=1))
 
@@ -248,6 +270,7 @@ def main() -> None:
     ap.add_argument("mode", choices=("eval", "latency", "summarize", "sample"))
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--server-url", default="http://127.0.0.1:8001/v1")
+    ap.add_argument("--agent", choices=list(AGENTS), default="sam3-agent")
     args = ap.parse_args()
     if args.mode == "sample":
         s = load_sample()
@@ -257,8 +280,8 @@ def main() -> None:
     elif args.mode == "latency":
         run_latency(args)
     else:
-        out = summarize()
-        print((OUT_DIR / "agent_sample.md").read_text(), out["done"])
+        out = summarize(args.agent)
+        print((OUT_DIR / f"{AGENTS[args.agent].sample_out}.md").read_text(), out["done"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-# SAM3 Agent on the official-split sample (1600 / 1600 sessions done)
+# SAM3 Agent (Qwen3-VL-8B-Thinking, vLLM 0.19.1 fp16) on the official-split sample (1600 / 1600 sessions done)
 
-Sample `data/agent_sample.csv`: 200 spatial expressions per RefCOCO/+/g split, seed 0. Official agent loop, Qwen3-VL-8B-Thinking (vLLM fp16) and SAM3 on one V100; agent errors count as IoU 0. `median s (concurrent)` is per session with several sessions sharing the GPU; single-stream latency is in `latency_sam3-agent.json`.
+Sample `data/agent_sample.csv`: 200 spatial expressions per RefCOCO/+/g split, seed 0. Official agent loop, MLLM (vLLM) and SAM3 (fp16) on one V100; agent errors count as IoU 0. `median s (concurrent)` is per session with several sessions sharing the GPU; single-stream latency is in `latency_sam3-agent.json`.
 
 | benchmark | subset | sample n | n | gIoU | cIoU | Acc@0.5 | error rate | MLLM calls | median s (concurrent) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
