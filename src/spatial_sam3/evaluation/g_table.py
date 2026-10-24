@@ -31,7 +31,7 @@ from spatial_sam3.evaluation.summary import _method_order, render_table
 from spatial_sam3.paths import RESULTS_DIR
 
 OUT_DIR = RESULTS_DIR / "official"
-BASE, AGENT = "sam3", "sam3-agent"
+BASE, AGENT, AGENT27 = "sam3", "sam3-agent", "sam3-agent-27b"
 N_BOOT = 2000
 SEED = 0
 MIN_DEN = 0.01
@@ -313,9 +313,65 @@ def main() -> None:
     if s1_rows:
         md += ["## S1 / B-G3 — median single-stream latency on `data/latency_sample.csv` (1 V100)", "",
                render_table(pd.DataFrame(s1_rows, dtype=object)), ""]
+    if agent is not None:
+        sa_md, sa_out = stronger_agent_section(df, methods, lat)
+        md += sa_md
+        if sa_out:
+            out["stronger Agent"] = sa_out
     (OUT_DIR / "g_table.json").write_text(json.dumps(out, indent=1))
     (OUT_DIR / "g_table.md").write_text("\n".join(md))
     print("\n".join(md))
+
+
+def stronger_agent_section(df: pd.DataFrame, methods: list[str], lat: dict) -> tuple[list[str], dict]:
+    """G and method − Agent against the Qwen3.8-27B Agent (`agent_sample_27b.json`) on the expressions
+    it has finished. Informational: A1 above stays judged against the SPEC Agent (8B). Own RNG
+    (seed SEED), so adding this section leaves every CI above unchanged."""
+    path = OUT_DIR / "agent_sample_27b.json"
+    if not path.exists():
+        return [], {}
+    rec = pd.DataFrame(json.loads(path.read_text())["records"])
+    if rec.empty:
+        return [], {}
+    rng = np.random.default_rng(SEED)
+    strong = rec[["benchmark", "sent_id", "iou"]].rename(columns={"iou": AGENT27})
+    d = df.merge(strong, on=["benchmark", "sent_id"], how="inner", validate="one_to_one")
+    out: dict = {"sessions": int(len(d)), "G": {}, "vs Agent": {}}
+    keys = [(b.name, d[d["benchmark"] == b.name]) for b in REFCOCO_BENCHMARKS]
+    keys += [("pooled", d)] + [(f"pooled {r}", d[d["relation"].isin(rels)]) for r, rels in
+                               (("absolute", ("absolute",)), ("ordinal", ("ordinal",)), ("relative", ("relative",)),
+                                ("ordinal+relative", ("ordinal", "relative")))]
+    rows = []
+    for key, sub in keys:
+        if not len(sub):
+            continue
+        row = {"split": key, "n": len(sub), "SAM3": float(sub[BASE].mean()), "Agent 8B": float(sub[AGENT].mean()),
+               "Agent 27B": float(sub[AGENT27].mean())}
+        for m in methods:
+            strata = [(g[m].to_numpy(), g[BASE].to_numpy(), g[AGENT27].to_numpy()) for _, g in sub.groupby("benchmark")]
+            g = gap_closure(strata, rng)
+            delta = paired_delta(sub[m].to_numpy(), sub[AGENT27].to_numpy(), rng)
+            out["G"].setdefault(m, {})[key] = g
+            out["vs Agent"].setdefault(m, {})[key] = delta
+            row[f"G {m} [95% CI]"] = _fmt_g(g)
+            row[f"{m} − Agent 27B"] = f"{delta['Δ']:+.3f} [{delta['Δ 95% CI'][0]:+.3f}, {delta['Δ 95% CI'][1]:+.3f}]"
+        rows.append(row)
+    md = [f"## Stronger Agent: Qwen3.8-27B (4-bit) on the same sample ({len(d)} / {len(df)} sessions)", "",
+          "Informational (A1 above is judged against the SPEC Agent, Qwen3-VL-8B-Thinking). G = (method − SAM3) / "
+          "(Agent 27B − SAM3) on the expressions the 27B Agent has finished; same bootstrap as above, own RNG.", "",
+          render_table(pd.DataFrame(rows, dtype=object)), ""]
+    if AGENT27 in lat:
+        s1 = []
+        for m in methods:
+            if m not in lat:
+                continue
+            both = lat[AGENT27].index.intersection(lat[m].index)
+            ratio = float(lat[AGENT27].loc[both].median() / lat[m].loc[both].median())
+            s1.append({"method": m, "n (both timed)": len(both), "method median (ms)": 1000 * float(lat[m].loc[both].median()),
+                       "Agent 27B median (s)": float(lat[AGENT27].loc[both].median()), "speed-up (Agent 27B / method)": ratio})
+        out["S1"] = s1
+        md += ["### Single-stream latency vs the 27B Agent (`data/latency_sample.csv`)", "", render_table(pd.DataFrame(s1, dtype=object)), ""]
+    return md, out
 
 
 if __name__ == "__main__":
