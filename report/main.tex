@@ -9,6 +9,7 @@
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{caption}
+\usepackage{float}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
@@ -38,7 +39,7 @@ We test this claim and locate where, and why, spatial information is lost inside
 On image-disjoint RefCOCO/+/g development data, \emph{absolute} expressions (\emph{left}, \emph{top}) are not the weak spot; ordinal and relative expressions are 0.10--0.30 gIoU worse, and at \sam{}'s 0.5 threshold the dominant failure is returning nothing, not returning ``both''.
 Prompt sensitivity, linear probes, activation patching and matched-budget component LoRA agree that instance discrimination by relation words travels through the text$\rightarrow$fusion-encoder pathway; changing only the training objective shows that \sam{}'s exhaustive ``detect all'' objective is the binding constraint (referring +0.148 vs exhaustive $-$0.121 ordinal+relative gIoU).
 Our repair, \samsp{}, is a referring-objective fine-tune of that pathway; architectural redesigns (coordinate-aware fusion, bidirectional text attention) are never used by training.
-The final pipeline, \samsp{} plus geometry rules for \emph{near} relations, raises ordinal+relative gIoU on the RefCOCO/+/g evaluation splits from 0.409 to 0.574 and exceeds \sam{} Agent (Qwen3-VL-8B-Thinking) by +0.078 gIoU (gap closure $G=2.02$) at 212\,ms vs 74\,s median latency on a V100.
+The final pipeline, \samsp{} plus geometry rules for \emph{near} relations, raises ordinal+relative gIoU on the RefCOCO/+/g evaluation splits from 0.409 to 0.574. It beats the specified \sam{} Agent (Qwen3-VL-8B-Thinking; gap closure $G=2.02$) and closes about 60\% of the gap to a much stronger 27B-MLLM Agent ($G=0.62$) at $\sim$250$\times$ lower latency on a V100 (212\,ms vs 52.8\,s); the remaining gap is relative expressions and RefCOCO+.
 \end{abstract}
 
 %=====================================================================
@@ -57,7 +58,7 @@ We consider four candidate locations (\cref{sec:model}): the text encoder (L1), 
 \begin{enumerate}
 \item The user-facing claim is only partly right: on absolute prompts \sam{} returns both instances in only 2--15\% of cases and mostly returns \emph{nothing}, because a relation lowers the presence score (\cref{sec:b1a}). The real gap is ordinal and relative expressions, driven by the wrong instance of the right category (\cref{tab:baseline}).
 \item \emph{Where:} instance discrimination by relation words flows through the text$\rightarrow$fusion route (\cref{sec:b1c}); LoRA on L1 or L2 gives $\sim$2$\times$ the gain of L3 (\cref{sec:b1d}). \emph{Why:} with the same LoRA and data, a referring objective gains +0.148 ordinal+relative dev gIoU and \sam{}'s exhaustive objective loses 0.121 (\cref{sec:b1e}).
-\item \emph{Repair:} \samsp{} is the referring-objective fine-tune; positional fusion and bidirectional text attention are negative results (\cref{sec:repair}). Parser + rules and Laya Vision rerankers over frozen \sam{} reach at most +0.054 on the official splits (\cref{sec:reference}). The final pipeline (\cref{sec:final}) gains +0.165 on the official splits and beats the 8B-MLLM Agent at 1/349 of its latency (\cref{sec:results}).
+\item \emph{Repair:} \samsp{} is the referring-objective fine-tune; positional fusion and bidirectional text attention are negative results (\cref{sec:repair}). Parser + rules and Laya Vision rerankers over frozen \sam{} reach at most +0.054 on the official splits (\cref{sec:reference}). The final pipeline (\cref{sec:final}) gains +0.165 on the official splits, beats the specified 8B-MLLM Agent, and closes 62\% of the gap to a 27B-MLLM Agent at 1/249 of its latency (\cref{sec:results}).
 \end{enumerate}
 
 %=====================================================================
@@ -279,15 +280,13 @@ bidir\_staged & 496k & 0.525 & 0.653 & 0.772 & 0.677 & $-$0.039 [$-$.049,$-$.028
 \section{Track A selectors and \sam{} Agent}
 \label{sec:reference}
 
-\paragraph{\sam{} Agent.} The official agent loop, unchanged, with Qwen3-VL-8B-Thinking~\cite{qwen3vl} served by vLLM~\cite{kwon2023vllm} 0.19.1 (vLLM $\geq$0.21 ships no sm70 kernels; Inductor disabled, decode-only CUDA graphs, fp16). On 225 dev expressions it reaches 0.527 gIoU vs 0.463 for \sam{}, with the gain on relative expressions (0.546 vs 0.402); its teacher precision (0.600) is far below our 0.85 expectation for pseudo-labels, so all training uses ground truth.
-% source: results/agent_dev_dev225.json via experiments/LOG.md (SAM3 Agent on 225 dev expressions, after sent_id fix; G0 Agent serving)
-On the official-split sample (\cref{sec:results}; vLLM and \sam{} on one V100, $\sim$31\,h) the Agent reaches 0.550 pooled gIoU vs 0.475 for \sam{}, again only on ordinal and relative expressions (absolute: 0.019 below \sam{}); 17.2\% of sessions error out (malformed thinking output, IoU 0). It is stochastic: on 300 expressions run twice, mean gIoU agrees (0.563 vs 0.564) but only 72.7\% of expressions land on the same side of IoU 0.5.
-% source: results/official/agent_sample.md, experiments/LOG.md 2026-10-22 (SAM3 Agent on the official-split sample; finding 2)
+\paragraph{\sam{} Agents.} The official agent loop, unchanged, with two MLLMs served by vLLM~\cite{kwon2023vllm} 0.19.1 (vLLM $\geq$0.21 has no sm70 kernels). \textbf{8B} (the specified Agent): Qwen3-VL-8B-Thinking~\cite{qwen3vl}, fp16. Its dev teacher precision (0.600) is far below our 0.85 expectation for pseudo-labels, so all training uses ground truth. On the official sample it reaches 0.550 pooled gIoU vs 0.475 for \sam{}, only on ordinal and relative expressions; 17.2\% of sessions error out (malformed thinking output, IoU 0), and on 300 expressions run twice only 72.7\% land on the same side of IoU 0.5. \textbf{27B}: a 4-bit GPTQ community quantization of Qwen3.8-27B (\texttt{palmfuture/Qwen3.8-27B-GPTQ-Int4}), which fits one V100 with \sam{} (serving details in the appendix). It reaches 0.693 vs 0.527 for the 8B on the 225 dev expressions and 0.720 pooled gIoU on the official sample, gaining on every relation type with 4.4\% erroring sessions. A1 stays judged against the specified 8B Agent; the 27B comparison is reported alongside.
+% source: results/agent_dev_dev225.json, results/official/agent_sample.md, results/official/agent_sample_27b.md; experiments/LOG.md 2026-10-19 (Agent dev225), 2026-10-22 (official sample; finding 2), 2026-10-24 (27B pilot, dev225), 2026-10-26 (27B official sample)
 
 \paragraph{Parser + geometry rules (M1/M2).} A rule parser extracts target phrase, relation and anchor; candidates are \sam{} queries for the target phrase with score $\geq$0.3, de-duplicated at box IoU 0.7. On 120 dev expressions whose gold parses were \emph{written by the assistant and not verified by the user}, the parse is correct for 0.883 [Wilson 0.814, 0.929], with errors mostly lexicon false positives (clothing ``top'', viewer-depth ``closest to us''). Candidate recall is only 0.649 on ordinal+relative, so the Track A candidate gate (A-G1: parser and recall $\geq$0.90) fails, bound by recall rather than the parser. Rules on every expression (\textbf{rules}) lose to \sam{} on absolute and RefCOCO ordinal (parsing discards attributes) but win every relative cell, so \textbf{rules-rel} routes only relative expressions to rules (dev ordinal+relative 0.415$\rightarrow$0.439).
 % source: experiments/LOG.md (2026-10-19 Rules-only; 2026-10-22 M1 parser accuracy / A-G1), results/parser_eval.md
 
-\paragraph{Laya Vision rerankers (M3, M5).} The Laya Vision decision model (\texttt{thaitea/laya-vision}) answers ``is the highlighted region the referent?'' per candidate, on ordinal+relative expressions (\sam{} elsewhere). Zero-shot (\textbf{LV-zs}) it is below \sam{} everywhere (dev ordinal+relative 0.308 vs 0.415). Fine-tuned on 20{,}000 train-split expressions with GT labels (\textbf{LV-ft o+r}; 114.7M trained parameters, everything but the vision tower), pairwise AUC rises to 0.864 and ordinal+relative dev gIoU to 0.480. To ask \emph{what pixels add}, \textbf{Laya-text-ft} fine-tunes the text-only Laya (421M) with identical candidates, labels and loss but sees only the candidates' geometry as JSON: it reaches 0.392, and LV-ft $-$ Laya-text-ft is +0.088 [+0.074, +0.103] on ordinal+relative dev gIoU (ordinal +0.183, relative +0.051). This is an upper bound on the pixel contribution, since the text model reads geometry worse than the hand rules (ordinal 0.347 vs 0.476).
+\paragraph{Laya Vision rerankers (M3, M5).} The Laya Vision decision model (\texttt{thaitea/laya-vision}) answers ``is the highlighted region the referent?'' per candidate, on ordinal+relative expressions (\sam{} elsewhere). Zero-shot (\textbf{LV-zs}) it is below \sam{} everywhere (dev ordinal+relative 0.308 vs 0.415). Fine-tuned on 20{,}000 train-split expressions with GT labels (\textbf{LV-ft o+r}; 114.7M trained parameters), it reaches 0.480. \textbf{Laya-text-ft} fine-tunes the text-only Laya (421M) identically but sees only candidate geometry as JSON (0.392); LV-ft $-$ Laya-text-ft is +0.088 [+0.074, +0.103] on ordinal+relative, an upper bound on what pixels add since the text model reads geometry worse than the hand rules (ordinal 0.347 vs 0.476).
 % source: experiments/LOG.md (2026-10-20 LV-zs; LV-ft; 2026-10-22 M5 Laya-text-ft)
 
 \paragraph{Track A hybrid (M4).} As specified, rules for absolute+ordinal and LV-ft for relative (\sam{} when unresolved). On dev it reaches 0.464 ordinal+relative gIoU (+0.049 [+0.035, +0.063] over \sam{}, but $-$0.015 below LV-ft o+r because rules lose on ordinal) and $G=0.78$ [0.05, 2.48] on the 150 ordinal+relative rows of the dev Agent run (\samsp{} 1.63, final 1.48 on the same rows); yet it is below \sam{} on full-dev absolute (0.599 vs 0.656) and ordinal (0.476 vs 0.491), so its gate (A-G4: dev $G\geq0.70$ and no relation type below \sam{}) \textbf{fails}.
@@ -360,32 +359,37 @@ method & val & testA & testB & val & testA & testB & val & test & val & test & t
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2pt}
-% source: results/official/g_table.md (A3; A1 pooled G; Method - Agent pooled; A1 verdict); rows generated by report/figs/make_figs.py into figs/agent_table.tex
-\caption{\sam{} Agent sample (200 spatial expressions per RefCOCO/+/g split, 1{,}600 in total: absolute 618, ordinal 132, relative 850; identical for all methods): pooled gIoU per relation type, pooled gap closure $G$, method $-$ Agent gIoU, and the A1 verdict (amended rule, \cref{sec:setup}). Per split, final's $G$ interval straddles 0.70 only on RefCOCO+ testB (0.88 [0.49, 1.59]).}
+% source: results/official/g_table.md (A3; A1 pooled G; Method - Agent pooled; A1 verdict; Stronger Agent pooled rows); rows generated by report/figs/make_figs.py into figs/agent_table.tex
+\caption{\sam{} Agent sample (200 spatial expressions per RefCOCO/+/g split, 1{,}600 in total: absolute 618, ordinal 132, relative 850; identical for all methods): pooled gIoU per relation type; pooled gap closure $G$ and method $-$ Agent gIoU against the specified 8B Agent (with the A1 verdict, amended rule, \cref{sec:setup}) and against the 27B Agent. Per split, final's 8B-$G$ interval straddles 0.70 only on RefCOCO+ testB (0.88 [0.49, 1.59]).}
 \label{tab:agent}
-\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrlll}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrllrll}
 \toprule
-method & all & abs & ord & rel & pooled $G$ & $-$ Agent & A1 \\
+ & \multicolumn{4}{c}{gIoU} & \multicolumn{3}{c}{vs Agent 8B (SPEC)} & \multicolumn{2}{c}{vs Agent 27B} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+method & all & abs & ord & rel & pooled $G$ & $\Delta$ & A1 & pooled $G$ & $\Delta$ \\
 \midrule
 \csname @@input\endcsname figs/agent_table.tex % primitive \input: expandable inside tabular
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\paragraph{Against \sam{} Agent (A1).} \Cref{tab:agent}. On RefCOCO val and testB the 8B Agent does not beat \sam{} (+0.009 / $-$0.034), so $G$ is ill-defined there and the fallback applies: final exceeds the Agent by +0.125 [+0.072, +0.176] and +0.128 [+0.071, +0.182]. On the other six splits final's $G$ is 0.88--4.38 ($>1$ means it exceeds the Agent) and pooled $G=2.02$ [1.58, 2.82]. A1 holds only for final and \samsp{} (pooled 1.90 [1.50, 2.65]); the best Track A selector, LV-ft o+r, reaches 0.50 [0.31, 0.76]. The weakest split is RefCOCO+ testB, where both point estimates pass but the intervals straddle the 0.70 bar (final 0.88 [0.49, 1.59], \samsp{} 0.72 [0.35, 1.27]) and final $-$ Agent is $-$0.017 [$-$0.087, +0.057], the only split where final is below the Agent. Pooled, final $-$ Agent is +0.078 [+0.056, +0.101]; by relation type, final beats the Agent on absolute (0.780 vs 0.647), ordinal (0.645 vs 0.590) and relative (0.514 vs 0.474) expressions.
+\paragraph{Against \sam{} Agent (A1).} \Cref{tab:agent}. On RefCOCO val and testB the 8B Agent does not beat \sam{} (+0.009 / $-$0.034), so the fallback applies: final exceeds it by +0.125 [+0.072, +0.176] and +0.128 [+0.071, +0.182]. On the other six splits final's $G$ is 0.88--4.38, pooled $G=2.02$ [1.58, 2.82]. A1 holds only for final and \samsp{} (1.90 [1.50, 2.65]); the best Track A selector, LV-ft o+r, reaches 0.50. On RefCOCO+ testB both intervals straddle 0.70 (final 0.88 [0.49, 1.59], \samsp{} 0.72 [0.35, 1.27]).
 % source: results/official/g_table.md (A1 table; A1 verdict; Method - Agent; A3), experiments/LOG.md 2026-10-22 and 2026-10-23 M4/M5
+
+\paragraph{Against the 27B Agent.} The stronger Agent changes the picture: final closes 62\% of its gap over \sam{} (pooled $G=0.62$ [0.56, 0.69]) and stays 0.092 [0.073, 0.112] gIoU below it, so with the 27B Agent as reference the amended A1 rule would \textbf{fail}. By relation type final is on par on absolute expressions ($G=1.09$, +0.009 [$-$0.018, +0.034]), closes 0.64 on ordinal and only 0.52 on relative ($-$0.166 [$-$0.195, $-$0.136]). By split it matches the Agent on RefCOCO ($G$ 0.79 / 0.96 / 1.00; within 0.04 gIoU, intervals include 0) but not on RefCOCOg (0.70 / 0.61; 0.06 / 0.09 below) and least on RefCOCO+ (0.53 / 0.55 / 0.39; 0.16--0.20 below), whose expressions avoid location words and lean on appearance and context. \samsp{} alone reaches $G=0.59$, the best Track A selector (LV-ft o+r) 0.15. The dev estimate on 225 expressions agreed ($G=0.55$ [0.36, 0.74]).
+% source: results/official/g_table.md (Stronger Agent), experiments/LOG.md 2026-10-24 (dev225) and 2026-10-26 (official sample)
 
 \paragraph{Ref-L4.} \samsp{} improves box gIoU on val+test by +0.068 [+0.064, +0.072]. The final pipeline is lower (0.661 / 0.657 on val / test vs 0.679 / 0.674 for \samsp{}) because near-type phrases in long captions confuse the rule parser, but stays above \sam{} (+0.051 [+0.047, +0.056]). Of Track A, only LV-ft o+r (+0.015) and hybrid (+0.008) beat \sam{}.
 % source: results/official/g_table.md (A2 Ref-L4 part), results/official/summary.md, experiments/LOG.md 2026-10-21 M4/M5 (caveat)
 
-\paragraph{Geosynth (D3).} On geosynth-test final reaches 0.647 vs 0.554 for \sam{} (+0.093 [+0.077, +0.107]; \samsp{} +0.074 [+0.059, +0.089]; rules +0.066 [+0.050, +0.082]). \samsp{} gains most on directional relative (\emph{left/right of}: +0.259) and \emph{second from} (+0.127) but barely on \emph{near} (+0.024, n.s.), where rules win (+0.172), the complementary profile the near-routing exploits. LV-ft o+r hurts the extreme-ordinal family ($-$0.057 [$-$0.093, $-$0.021]).
+\paragraph{Geosynth (D3).} On geosynth-test final reaches 0.647 vs 0.554 for \sam{} (+0.093 [+0.077, +0.107]; rules +0.066 [+0.050, +0.082]). \samsp{} gains most on directional relative (\emph{left/right of}: +0.259) but barely on \emph{near} (+0.024, n.s.), where rules win (+0.172), the profile the near-routing exploits. LV-ft o+r hurts the extreme-ordinal family ($-$0.057 [$-$0.093, $-$0.021]).
 % source: results/official/g_table.md (A2 other sets); experiments/LOG.md 2026-10-21 D3 (family deltas), 2026-10-23 M4/M5
 
 \paragraph{Custom set (D2).} On the 211 hard expressions (user-confirmed in bulk), final scores 0.485 vs 0.467 for \sam{} (+0.018 [$-$0.027, +0.063]; \samsp{} +0.020 [$-$0.024, +0.063]): above \sam{} but \textbf{not significant}. The gain is on relative expressions (\samsp{} +0.095 [+0.029, +0.167]); ordinal drops ($-$0.054 [$-$0.143, +0.037]). Every Track A selector except rules-rel is below \sam{} here.
 % source: results/official/g_table.md (A2 other sets), experiments/LOG.md 2026-10-21 (D2 verified: per-type CIs, image-clustered)
 
-\paragraph{Latency (S1, S2).} \Cref{tab:latency} (single stream, warm, one V100, the same 300 expressions). \samsp{} costs 1.035$\times$ \sam{}'s median and final has nearly the same median (212.3\,ms); its p90 comes from routed near-type expressions. \sam{} Agent takes 74.0\,s median, 99\% of it in the MLLM; final is 349$\times$ faster (target $\geq$5$\times$), and every method is at least 227$\times$ faster.
-% source: results/official/latency_*.json, results/official/g_table.md (S1 / B-G3), experiments/LOG.md 2026-10-22 (S1), 2026-10-23 Gate closure (A-G5)
+\paragraph{Latency (S1, S2).} \Cref{tab:latency} (single stream, warm, one V100, same 300 expressions). \samsp{} costs 1.035$\times$ \sam{}'s median and final 212.3\,ms. The 8B Agent takes 74.0\,s median and the 27B Agent 52.8\,s (fewer, shorter MLLM rounds); final is 349$\times$ and 249$\times$ faster (target $\geq$5$\times$), every method at least 227$\times$ / 162$\times$.
+% source: results/official/latency_sam3-agent.json, results/official/latency_sam3-agent-27b.json, results/official/g_table.md (S1 / B-G3; Stronger Agent latency), experiments/LOG.md 2026-10-22 (S1), 2026-10-26 (27B latency)
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
@@ -421,24 +425,24 @@ Every failing dev expression (IoU $<$0.5) is assigned to one bucket in pipeline 
 \end{tabular}}
 \end{table}
 
-\paragraph{The motivating example (P3).} On two Wikimedia Commons photos with exactly two trees, \emph{the tree on the left/right} via the CLI returns only the named tree in all 4 cases for final \emph{and} for plain \sam{} (\cref{fig:trees}, appendix): the literal motivating example does not separate them, consistent with absolute left/right not being \sam{}'s weak spot. On 30 dev images with two horizontally separated same-category instances, pass rates (IoU $\geq$0.5 with the named instance, $<$10\% of the other covered; left / right) are 0.867 / 0.967 for \sam{} and 0.900 / 0.967 for final.
+\paragraph{The motivating example (P3).} On two Wikimedia Commons photos with exactly two trees, \emph{the tree on the left/right} via the CLI returns only the named tree in all 4 cases for final \emph{and} for plain \sam{} (\cref{fig:trees}, appendix): the literal example does not separate them. On 30 dev images with two same-category instances, pass rates (left / right) are 0.867 / 0.967 for \sam{} and 0.900 / 0.967 for final.
 % source: results/official/p3_demo/trees/ (trees.json, cli_log.txt), results/official/p3_demo/p3.md, experiments/LOG.md 2026-10-22 (P3 literal)
 
 %=====================================================================
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-\paragraph{Architecture or objective?} The objective. With the same capacity on the pathway that carries relation words, ``refer to one'' gains +0.148 and ``detect all'' loses 0.121, while explicit position in fusion or bidirectional text context is ignored by training, even when forced. \sam{}'s spatial weakness is mostly a consequence of what it was trained to do. The price is that \samsp{} becomes a referring model; we did not measure how much exhaustive concept segmentation it retains.
+\paragraph{Architecture or objective?} The objective: with the same capacity on the relation pathway, ``refer to one'' gains +0.148 and ``detect all'' loses 0.121, while explicit position or bidirectional text context is ignored by training. The price is that \samsp{} becomes a referring model; we did not measure how much exhaustive concept segmentation it retains.
 
 \paragraph{Limitations.}
-(i) $G$ is noisy: the 8B Agent gains only +0.076 pooled gIoU over \sam{} (nothing on two RefCOCO splits), so per-split intervals are wide (final: $[1.93, 13.58]$ on RefCOCO testA).
-(ii) The 8B thinking Agent is a weak, stochastic reference (17.2\% erroring sessions, 72.7\% same-side agreement between two runs); ``beats the Agent'' holds only for this configuration.
-(iii) Ref-L4 has box-only ground truth, and 36\% of its captions exceed \sam{}'s 32-token text context.
-(iv) The custom set is small (211), selected where \sam{} fails, drafted by the assistant and confirmed by the user in bulk rather than item by item; parser gold labels are assistant-written and unverified; geosynth only tests geometry.
-(v) All fine-tuning results are single-seed.
+(i) Against the specified 8B Agent, $G$ is noisy and flattering: it gains only +0.076 over \sam{}, so per-split intervals are wide and $G>1$ mostly reflects a weak reference.
+(ii) The 27B Agent is a community 4-bit quantization and, like the 8B, stochastic; full precision may be stronger.
+(iii) Ref-L4 has box-only ground truth; 36\% of its captions exceed \sam{}'s 32-token context.
+(iv) The custom set is small, selected where \sam{} fails and confirmed in bulk; parser gold labels are unverified.
+(v) Fine-tuning results are single-seed.
 
 \section{Conclusion}
-\sam{} does not ignore spatial words; it fails ordinal and relative expressions by missing or picking the wrong instance. The relation signal travels through the text$\rightarrow$fusion pathway, and \sam{}'s exhaustive objective keeps that pathway from using it. A referring-objective fine-tune plus near-relation rules raises ordinal+relative gIoU from 0.409 to 0.574 and beats an 8B-MLLM \sam{} Agent 349$\times$ faster; architectural redesigns are negative results.
+\sam{} does not ignore spatial words; it fails ordinal and relative expressions by missing or picking the wrong instance. The relation signal travels through the text$\rightarrow$fusion pathway, and the exhaustive objective keeps that pathway from using it. A referring fine-tune plus near-relation rules beats the specified 8B Agent and closes about 60\% of the gap to a 27B Agent at $\sim$250$\times$ lower latency; relative expressions and RefCOCO+ remain.
 
 {\small
 \bibliographystyle{ieeetr}
@@ -460,18 +464,19 @@ Every failing dev expression (IoU $<$0.5) is assigned to one bucket in pipeline 
 \item \textbf{B-G2 redesign: FAIL} twice. v1 sweep collapsed (score-only loss) $\Rightarrow$ localization loss; v2 redesigns unused; retry with counterfactual negatives and staged training also unused.
 \item \textbf{Final pipeline} selected on dev by a rule fixed in advance; official splits, Ref-L4, D2 and D3 evaluated afterwards only.
 \item \textbf{Agent official sample} (1{,}600 sessions, $\sim$31\,h, one external cancel, resumed without loss). The A1 rule was amended because the 8B Agent does not beat \sam{} on RefCOCO val/testB. \textbf{A1: PASS} (final, \samsp{}); \textbf{S1: PASS} (1/349).
+\item \textbf{Stronger Agent (27B).} 4-bit GPTQ Qwen3.8-27B (\texttt{palmfuture}, rev.\ \texttt{d85a556}) on vLLM 0.19.1 needed eager GemmaRMSNorm (Inductor fails without \texttt{nvcc}) and \texttt{--max-num-seqs 8} (OOM with 256 sequence slots); 19.0\,GiB weights, fits one V100 with \sam{}. Pilot, dev225 (final $G$ 0.55), then the official sample: final $G=0.62$, so A1 would fail against this Agent; A1 stays judged against the specified 8B Agent (user decision).
 \item \textbf{Track A gates.} A-G1 FAIL (parser 0.883 on assistant-labeled, unverified gold; candidate recall 0.649); Laya-text-ft needed a second state format (v1 fell back on the \sam{}-score rank: Spearman 0.87); M4 hybrid A-G4 FAIL (dev $G$ 0.78 but absolute and ordinal below \sam{}); A-G5 speed PASS for every Track A method ($\geq$227$\times$ faster than the Agent). \textbf{G0} fine-tuning memory PASS (peak 12.1\,GiB on one V100).
 \item \textbf{Diagnosis script (E4).} Re-dumped masks reproduce the stored records exactly (max $|\Delta$IoU$|$ 0); a full-disk incident on art1 during the official runs lost no work (per-expression records are resumable).
 \end{itemize}
-% source: experiments/LOG.md 2026-10-22 (M1, E4, M5 Laya-text-ft), 2026-10-23 (M4/M5 operations, Gate closure)
+% source: experiments/LOG.md 2026-10-22 (M1, E4, M5 Laya-text-ft), 2026-10-23 (M4/M5 operations, Gate closure), 2026-10-24 and 2026-10-26 (27B Agent)
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
-\begin{minipage}[t]{0.495\linewidth}\centering
+\begin{minipage}[t]{0.42\linewidth}\centering
 \includegraphics[width=\linewidth]{figs/gallery_final_wrong_instance.jpg}\\
 {\footnotesize (a) final: wrong instance}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.495\linewidth}\centering
+\begin{minipage}[t]{0.42\linewidth}\centering
 \includegraphics[width=\linewidth]{figs/gallery_trackA_lvft_candidate_recall.jpg}\\
 {\footnotesize (b) Track A, LV-ft: candidate recall}
 \end{minipage}
@@ -480,15 +485,15 @@ Every failing dev expression (IoU $<$0.5) is assigned to one bucket in pipeline 
 \label{fig:gallery}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.7\linewidth]{figs/p3_trees_sheet.jpg}
+\includegraphics[width=0.55\linewidth]{figs/p3_trees_sheet.jpg}
 % source: results/official/p3_demo/trees/sheet.jpg (downscaled), trees.json, cli_log.txt
 \caption{P3, the literal motivating example: \emph{the tree on the left / right} through the CLI, final and plain \sam{}. Both return only the named tree in all four cases (mask entirely inside that tree's box). Photos: ``Field with two trees'' by John H Darch and ``Two trees in field'' by Trevor Littlewood, geograph.org.uk via Wikimedia Commons, CC BY-SA 2.0.}
 \label{fig:trees}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\tiny\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.92}
 % source: results/official/summary.md (gIoU sections); rows generated by report/figs/make_figs.py into figs/relation_table.tex
 \caption{Per-relation gIoU of every method on all official benchmarks (A3; Ref-L4: box gIoU). Bold: best per row.}
@@ -517,6 +522,7 @@ uv run python -m spatial_sam3.data.geosynth build        # D3
 scripts/agent_job.sh --per-cell 25 --concurrency 4 --tag dev225
 scripts/agent_official.sh eval --concurrency 4   # Agent on the official-split sample
 scripts/agent_official.sh latency                # Agent single-stream latency (S1)
+AGENT=sam3-agent-27b scripts/agent_official.sh eval --concurrency 4   # 27B Agent (and: latency)
 scripts/eval_official.sh all all         # official splits, Ref-L4, geosynth, custom
 scripts/latency.sh <method>
 uv run python -m spatial_sam3.experiments.parser_eval      # M1 parser accuracy (CPU)

@@ -119,7 +119,11 @@ def relation_table():
 
 
 def agent_table():
-    """figs/agent_table.tex: rows = methods + Agent on the Agent sample; A3 gIoU, pooled G, method - Agent, A1 (g_table.md)."""
+    """figs/agent_table.tex: rows = methods + both Agents on the Agent sample (g_table.md).
+
+    Columns: A3 pooled gIoU (all / abs / ord / rel); vs the SPEC Agent (8B): pooled G, method - Agent, A1 verdict;
+    vs the stronger Agent (27B, section "Stronger Agent"): pooled G, method - Agent.
+    """
     tables = md_section_tables("results/official/g_table.md")
     head, *body = tables[next(k for k in tables if k.startswith("A3"))]
     a3 = {r[0]: dict(zip(head, r)) for r in body}
@@ -129,22 +133,28 @@ def agent_table():
     diff = dict(zip(head, next(r for r in body if r[0] == "pooled")))
     head, *body = tables[next(k for k in tables if k.startswith("A1 verdict"))]
     verdict = dict(zip(head, next(r for r in body if r[0] == "A1 overall")))
+    head, *body = tables[next(k for k in tables if k.startswith("Stronger Agent"))]
+    strong = {r[0]: dict(zip(head, r)) for r in body}
+    rel_rows = ["pooled", "pooled absolute", "pooled ordinal", "pooled relative"]
+    a3["sam3-agent-27b"] = {c: strong[r]["Agent 27B"] for c, r in zip(["pooled spatial", "pooled absolute", "pooled ordinal", "pooled relative"], rel_rows)}
     fmt = lambda s: s.replace("-", "$-$").replace(" [", " {\\tiny[").replace("]", "]}")  # noqa: E731
+    point = lambda s: s.split(" [")[0].replace("-", "$-$")  # noqa: E731
     rel_cols = ["pooled spatial", "pooled absolute", "pooled ordinal", "pooled relative"]
-    order = METHODS + [("sam3-agent", "\\sam{} Agent")]
+    order = METHODS + [("sam3-agent", "\\sam{} Agent 8B"), ("sam3-agent-27b", "\\sam{} Agent 27B")]
     cells = list(zip(*[bold_best([a3[m][c] for m, _ in order]) for c in rel_cols]))
     lines = []
     for i, (m, label) in enumerate(order):
         if m in ("sam3sp", "sam3-agent"):
             lines.append("\\midrule")
-        if m in ("sam3", "sam3-agent"):
-            g = d = v = "--"
+        if m in ("sam3", "sam3-agent", "sam3-agent-27b"):
+            rest = "-- & -- & -- & -- & --"
         else:
-            g = fmt(pooled[f"G {m} [95% CI]"])
-            d = fmt(diff[f"{m} − Agent [95% CI]"])
-            v = verdict[m]
-        lines.append(f"{label} & " + " & ".join(cells[i]) + f" & {g} & {d} & {v} \\\\")
-    (OUT / "agent_table.tex").write_text(HEADER.format("results/official/g_table.md (A3, A1, Method - Agent, A1 verdict)") + "\n".join(lines) + "\n")
+            p27 = strong["pooled"]
+            rest = (f"{fmt(pooled[f'G {m} [95% CI]'])} & {point(diff[f'{m} − Agent [95% CI]'])} & {verdict[m]} & "
+                    f"{fmt(p27[f'G {m} [95% CI]'])} & {point(p27[f'{m} − Agent 27B'])}")
+        lines.append(f"{label} & " + " & ".join(cells[i]) + f" & {rest} \\\\")
+    src = "results/official/g_table.md (A3, A1, Method - Agent, A1 verdict, Stronger Agent)"
+    (OUT / "agent_table.tex").write_text(HEADER.format(src) + "\n".join(lines) + "\n")
 
 
 def latency_table():
@@ -161,10 +171,11 @@ def latency_table():
         rules = r["rules mean (ms)"] if r["rules mean (ms)"] != "—" else "--"
         lines.append(f"{label} & {r['median (ms)']} & {r['p90 (ms)']} & {r['encode mean (ms)']} & {r['ground mean (ms)']} & {rules} & "
                      + (f"{rerank:.1f}" if rerank else "--") + f" & {other:.1f} \\\\")
-    a = rows["sam3-agent"]
     lines.append("\\midrule")
-    lines.append(f"\\sam{{}} Agent$^\\S$ & {float(a['median (ms)']):.0f} & {float(a['p90 (ms)']):.0f} & \\multicolumn{{5}}{{l}}"
-                 f"{{MLLM {float(a['mllm mean (ms)']):.0f}, \\sam{{}} {float(a['sam3 mean (ms)']):.0f}, other {float(a['other mean (ms)']):.0f}}} \\\\")
+    for m, label in [("sam3-agent", "\\sam{} Agent 8B$^\\S$"), ("sam3-agent-27b", "\\sam{} Agent 27B$^\\S$")]:
+        a = rows[m]
+        lines.append(f"{label} & {float(a['median (ms)']):.0f} & {float(a['p90 (ms)']):.0f} & \\multicolumn{{5}}{{l}}"
+                     f"{{MLLM {float(a['mllm mean (ms)']):.0f}, \\sam{{}} {float(a['sam3 mean (ms)']):.0f}, other {float(a['other mean (ms)']):.0f}}} \\\\")
     (OUT / "latency_table.tex").write_text(HEADER.format("results/official/summary.md (Latency)") + "\n".join(lines) + "\n")
 
 
