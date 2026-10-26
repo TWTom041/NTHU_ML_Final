@@ -6078,6 +6078,64 @@
      ]
     }
    }
-  }
+  },
+  "S1": [
+   {
+    "method": "rules",
+    "n (both timed)": 300,
+    "method median (ms)": 266.5729999999999,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 198.20668259726233
+   },
+   {
+    "method": "rules-rel",
+    "n (both timed)": 300,
+    "method median (ms)": 263.26550000000003,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 200.69682506822957
+   },
+   {
+    "method": "lv-zs",
+    "n (both timed)": 300,
+    "method median (ms)": 322.1365,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 164.0191347456746
+   },
+   {
+    "method": "lvft-ordrel",
+    "n (both timed)": 300,
+    "method median (ms)": 325.897,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 162.12653077506084
+   },
+   {
+    "method": "laya-text-ft",
+    "n (both timed)": 300,
+    "method median (ms)": 238.394,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 221.63540189769878
+   },
+   {
+    "method": "hybrid",
+    "n (both timed)": 300,
+    "method median (ms)": 283.993,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 186.048775850109
+   },
+   {
+    "method": "sam3sp",
+    "n (both timed)": 300,
+    "method median (ms)": 210.94050000000001,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 250.48082279126106
+   },
+   {
+    "method": "final",
+    "n (both timed)": 300,
+    "method median (ms)": 212.2645,
+    "Agent 27B median (s)": 52.83655,
+    "speed-up (Agent 27B / method)": 248.91844844521813
+   }
+  ]
  }
 }
