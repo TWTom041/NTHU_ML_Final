@@ -6,7 +6,7 @@ Where does SAM3 lose "left" — and how do we get it back, fast?
 
 SAM3's promptable concept segmentation grounds the *noun phrase* well but struggles with spatial qualifiers: the motivating case is `the tree on the left` on an image with two trees. Measured on RefCOCO/+/g, absolute words ("left", "top") are mostly fine; **ordinal** (`second from the left`) and **relative** (`the cup next to the laptop`) expressions are the weak spot, where SAM3 picks the wrong instance or, at its 0.5 threshold, returns nothing.
 
-The official fix, [**SAM3 Agent**](https://github.com/facebookresearch/sam3/blob/main/sam3/agent/agent_core.py), wraps SAM3 in a tool-calling loop driven by an MLLM (Qwen3-VL-8B-Thinking here). It works on relative expressions but costs ~74 s per query on our V100 and fails on 17% of queries with malformed output.
+The official fix, [**SAM3 Agent**](https://github.com/facebookresearch/sam3/blob/main/sam3/agent/agent_core.py), wraps SAM3 in a tool-calling loop driven by an MLLM. We run it with two MLLMs on our V100: Qwen3-VL-8B-Thinking (the SPEC baseline; ~74 s per query, 17% malformed sessions) and Qwen3.8-27B in 4-bit (much stronger; ~53 s per query, 4% malformed).
 
 Goal (SPEC): recover the Agent's accuracy on spatial expressions at ≥ 5× lower latency, and explain *where* inside SAM3 the failure sits.
 
@@ -27,7 +27,19 @@ Goal (SPEC): recover the Agent's accuracy on spatial expressions at ≥ 5× lowe
 
 Ordinal + relative over the 8 RefCOCO/+/g splits: 0.409 → 0.574. Median latency 212 ms vs 204 ms for plain SAM3 on one V100.
 
-**Against SAM3 Agent** (200 spatial expressions per RefCOCO/+/g split): the Agent reaches 0.550 pooled gIoU vs SAM3's 0.475 on the same sample; `final` reaches 0.628 — gap closure $G$ = 2.02 [1.58, 2.82], +0.078 gIoU above the Agent itself. Single-stream on the same 300 expressions the Agent's median is 74.0 s per query vs 212 ms for `final` (349× faster). Per-split $G$ and the rule for splits where the 8B Agent does not beat SAM3: `results/official/g_table.md`.
+**Against SAM3 Agent** (identical 200 spatial expressions per RefCOCO/+/g split, official agent loop, one V100):
+
+| on the Agent sample | SAM3 | `final` | Agent 8B (SPEC) | Agent 27B (4-bit) |
+|---|---:|---:|---:|---:|
+| pooled gIoU | 0.475 | 0.628 | 0.550 | 0.720 |
+| gap closure $G$ of `final` [95% CI] | — | — | 2.02 [1.58, 2.82] | 0.62 [0.56, 0.69] |
+| `final` − Agent | — | — | +0.078 | −0.092 |
+| single-stream median latency | 204 ms | 212 ms | 74.0 s | 52.8 s |
+
+- Against the SPEC Agent (8B), `final` exceeds the Agent itself, at 349× lower latency; SPEC A1 passes.
+- Against the 27B Agent, `final` closes about 60% of the gap at 249× lower latency. It matches that Agent on absolute expressions (G 1.09) and on the RefCOCO splits (G 0.79–1.00). The remaining gap is on relative expressions (G 0.52) and on RefCOCO+ (G 0.39–0.55), whose expressions rely on appearance rather than location words.
+
+Per-split $G$, the rule for splits where the 8B Agent does not beat SAM3, and the 27B comparison: `results/official/g_table.md`.
 
 Full tables: `results/official/summary.md`; every experiment, gate, and fix: [experiments/LOG.md](experiments/LOG.md); completion criteria: [SPEC.md](SPEC.md); report: `report/main.pdf`.
 
@@ -97,6 +109,8 @@ scripts/eval_official.sh all final                                           # o
 scripts/latency.sh final                                                     # single-stream latency
 scripts/agent_official.sh eval --concurrency 4                               # SAM3 Agent on the 200/split sample
 scripts/agent_official.sh latency                                            # Agent single-stream latency
+AGENT=sam3-agent-27b scripts/agent_official.sh eval --concurrency 4          # same with Qwen3.8-27B (4-bit)
+AGENT=sam3-agent-27b scripts/agent_official.sh latency
 scripts/art2 uv run python -m spatial_sam3.evaluation.g_table                 # A1 G table
 ```
 
@@ -108,6 +122,7 @@ scripts/art2 uv run python -m spatial_sam3.evaluation.g_table                 # 
 | SAM3-Sp LoRA (`control`) | **committed**: `checkpoints/sam3sp_control.pt` (2 MB); used automatically when `$ML_ROOT/ckpt/sam3sp/control.pt` (the training output) is absent | `683a7790d2e8c0dcc37baa2da08db03d6e53d1f0d73643632205e97707ef9af1` |
 | LV-ft (`dim-full-fp32head`) | not committed (771 MB); regenerate with `lv_candidates --split train`, `--split dev`, then `scripts/gpu_slot reranker/lv_ft_job.sh` → `$ML_ROOT/lv/ckpt/dim-full-fp32head/final` | reference `model.safetensors`: `97bf1b821574fd54f10ee00db1290b9fdf5c2cd0406eb4ad5ec7e2e52bcc0d50` |
 | Qwen3-VL-8B-Thinking | Hugging Face, revision `92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b` (pinned in `agent_server/serve.sh`) | — |
+| Qwen3.8-27B, 4-bit GPTQ (community quant) | Hugging Face `palmfuture/Qwen3.8-27B-GPTQ-Int4`, revision `d85a556c59b2959d083d685a8d1db100f4aeb88d` (pinned in `scripts/agent_official.sh`) | — |
 | Laya Vision | `thaitea/laya-vision` revision `f2fe3c1`, laya git `9e1e241` (pinned in `reranker/`) | — |
 
 Regeneration is not bit-exact (fp16 kernels); expected dev ordinal + relative gIoU: SAM3-Sp 0.564 (`scripts/sam3sp_sweep.sh control`), LV-ft 0.480. All seeds are 0 and fixed in code.
