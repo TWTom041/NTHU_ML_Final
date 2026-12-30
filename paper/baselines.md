@@ -1,3 +1,102 @@
+# New since October 2026
+
+## eSAM (`esam`): closest overlap, must be cited
+
+Wang, Zhou, Hu, Liu, Ding (Fudan / SUFE), *eSAM: Editing SAM3 Attention for Training-Free Referring Segmentation*, NeurIPS 2026 poster. https://openreview.net/forum?id=If1BheAYFE, code https://github.com/FudanCVL/eSAM
+
+**The PDF was NOT read.** OpenReview answers with a human-verification page, and no copy was found on arXiv or in the NeurIPS proceedings. A person can open the forum link in a browser. No section, table or figure numbers can be given until then. Source labels used below:
+- **[A]** official abstract (NeurIPS poster page, OpenReview record)
+- **[R]** authors' public rebuttal comments, only 3 of them seen: "aMwj (3/4)", "KZVW (1/3)", "k4r3 (3/3)"
+- **[C]** released code, read in full
+- **[3rd]** AI-written third-party summaries (scime atlas, lacuna). Leads only; **do not cite numbers from these**.
+
+**1. Why SAM 3 fails, according to them.** An attention sink. [A]: "We trace this gap to an attention sink in its multimodal fusion encoder, where the start-of-text token absorbs a substantial portion of each image patch's cross-attention mass, limiting the influence of content tokens." An earlier abstract (paperswithcode.co copy) gives 54.8% on average. Evidence seen: attention mass, plus interventions (editing attention improves the score) [A, R]. The KZVW rebuttal also announces "causal analyses", in a part we could not read. No probe, and no distinction between *which instance is encoded* and *which is chosen*, appears in the sources we read; **this does not show the paper lacks them**.
+
+**2. Method [C].** Frozen SAM 3, one edit in the second fusion-encoder layer (index 1), image-to-text cross-attention.
+- Attention logits: -10h for the start token, +5h for the content tokens. Values: x0.7 and x1.5.
+- h is a 72x72 heatmap from **CLIPSeg**, a second model given the same expression. No LLM.
+- The top-scoring mask above confidence 0.15 is returned. If none, it retries with the first noun (spaCy), so one or two text passes.
+- Hyperparameters were chosen on RefCOCO val [3rd].
+- Latency 0.146 s to 0.170 s per image; CLIPSeg adds 0.15B parameters [R].
+
+**3. Numbers (oIoU = cIoU).**
+
+| Split | SAM 3, their run | eSAM | eSAM without CLIPSeg | Source |
+|---|---|---|---|---|
+| RefCOCO val | 47.23 | 53.62 | 51.95 | [R] |
+| RefCOCOg (split not named in the comment) | 44.43 | 54.44 | – | [R] |
+| RefCOCO testA/testB, RefCOCO+, other RefCOCOg split | not obtained | not obtained | – | needs the PDF |
+
+- mIoU on RefCOCO val: 58.56 for eSAM [3rd].
+- EVOL-SAM3 plus eSAM on RefCOCO val: 68.7 to 69.4 oIoU [R].
+- **Their plain SAM 3 protocol is not stated in what we read**, and the released code has no plain-SAM 3 mode. 2605.13122 reports 38.77 oIoU for plain SAM 3 on the same split, so protocols clearly differ between papers.
+- **Not comparable to our best-query numbers:** eSAM can return an empty mask, our best-query protocol cannot. A fair comparison means running eSAM ourselves, scored both ways.
+
+**4. Subsets and training.** Spatial, ordinal or relative subsets: not found in the sources read. Third-party pages mention multi-target and negation subsets of gRefCOCO only. Training or training-objective analysis: not found; the method is training-free. "All instances" training: not found. All three need checking in the PDF.
+
+**5. Dates.** Submitted 2026-04-22; accepted 2026-09-24; OpenReview record public since 2026-11-18; poster 2026-12-08. The NeurIPS page metadata says 2026-09-25. GitHub repository created 2026-11-03, but its only commit ("code release") is dated 2026-12-30. No arXiv version found. Our experiments (Oct 19-26) are unpublished, so eSAM is prior work for this paper.
+
+**6. Can we run it?** Probably, not tested.
+- **Licence: none in the repository**, so there is no explicit permission to reuse the code. Do not copy it into ours or redistribute it. The edit is small enough to reimplement from the README's description; say so in the paper.
+- Needs plain `sam3.pt`, `CIDAS/clipseg-rd64-refined` (603 MB per weight file) and spaCy `en_core_web_sm`. Input is one image and one expression.
+- It pins SAM 3 commit 2ec3c07. `model/encoder.py` differs from 7f473cf only in lint comments and line wrapping, so the hook should fit our version.
+- It requires BF16. Our V100s run FP16 autocast, so change the autocast dtype; `evaluate.py` otherwise refuses GPUs without BF16 support.
+- Steps: (a) CLIPSeg logits for (image, expression), sigmoid, min-max scale, bilinear resize to 72x72; (b) pre-hook on `transformer.encoder.layers[1].cross_attn_image` adding the bias to `attn_mask` and scaling `value`, start token at index 0, content tokens after it; (c) normal text-prompt inference; (d) score twice: best query without threshold (our protocol), and threshold 0.15 with the noun retry (theirs).
+
+**What remains ours (conservative).** We measure, on the same expressions, how often the intended instance can be read from SAM 3's frozen decoder queries and how often SAM 3's own score picks it. We compare training objectives with parameters, images and steps held fixed, and find that counting one correct answer helps while counting all instances does not. We report where this works and where it does not (order and direction versus nearness), which we have not found in eSAM's accessible text.
+
+**What we must concede.** eSAM already argues that SAM 3 has unused referring ability, places the bottleneck in the fusion encoder, and recovers part of it with no training at all. Its explanation (attention sink) competes with ours (training objective); we have not tested one against the other.
+
+## Sweep of Oct 20 - Dec 31, 2026
+
+Sources: arXiv API by date and keyword, GitHub, Hugging Face, web search. arXiv PDFs were opened unless marked. OpenReview is behind a human check, so **ICLR 2027 submissions were not searched**.
+
+**Verdict.** In the sources we could read, nobody makes our exact claim (referent readable from SAM 3's decoder queries more often than its score selects it, and a fixed-budget comparison showing that the single-answer objective, not more training, fixes it). The broader statement "SAM 3 has unused referring ability, reached through the fusion encoder" is **no longer new**: eSAM has it. This holds only until someone reads the eSAM PDF.
+
+### SAM 3 itself
+- No official checkpoint newer than SAM 3.1 (`facebook/sam3.1`, 2026-03-27, video tracking).
+- `facebookresearch/sam3` has 10 commits after 7f473cf: type-check cleanups, plus EDT, NMS and focal-loss kernel fixes. In the Agent, encoder and decoder files the changes are lint comments only.
+- If our focal-loss run uses their Triton focal loss, note that commit 1b68f15 (2026-12-15) fixes NaN gradients "for gamma < 1 on saturated logits". It does not concern the usual gamma = 2.
+
+### Numbers, cIoU (%)
+
+| Method | Uses SAM 3? | Setting | RefCOCO val / testA / testB | RefCOCO+ val / testA / testB | RefCOCOg val / test | Source |
+|---|---|---|---|---|---|---|
+| SAM 3, text query | yes | **500 random items per split**, zero-shot | 42.0 / 42.8 / 44.2 | 33.6 / 37.0 / 32.9 | 40.0 / 39.7 | Table 7, https://arxiv.org/abs/2610.29409 |
+| SAM 3 Agent, Gemma-4-31B | yes | same 500 items | 73.2 / 75.6 / 75.0 | 67.2 / 72.0 / 61.9 | 72.1 / 74.7 | Table 7, same |
+| SAM 3 Agent, Gemini-3.7-Flash | yes | same 500 items | 73.2 / 76.7 / 75.5 | 68.4 / 72.0 / 68.5 | 76.5 / 76.9 | Table 7, same |
+| SCoSeg-4B | yes, + 4B MLLM | trained, full splits | 85.3 / 86.2 / 82.8 | 82.3 / 84.7 / 79.6 | 82.4 / 82.9 | Table 1, https://arxiv.org/abs/2609.08867 (Sep 2026) |
+| SPiXSeg | no, InternLM2.5-7B | trained, full splits | 84.5 / 87.1 / 81.3 | 80.5 / 84.9 / 74.2 | 80.6 / 81.9 | Table 1, https://arxiv.org/abs/2611.33842 |
+| W2M-8B | no, 8B MLLM | trained, full splits | 82.8 / 84.2 / 80.6 | 77.3 / 81.7 / 72.6 | 80.0 / 80.5 | Table 1, https://arxiv.org/abs/2612.02971 |
+| VTU-8B | no, InternVL3-8B | trained, full splits | 87.3 / 88.2 / 86.5 | 83.8 / 87.0 / 81.8 | 84.9 / 84.9 | Table 1, https://arxiv.org/abs/2612.30454 (ICLR 2027 per arXiv comment) |
+| GR-SSD | yes, + 8B MLLM | not trained on the full RefCOCO sets | – / 79.7 / – | – / 73.9 / – | – / 74.2 | Table S11, https://arxiv.org/abs/2612.21425 |
+| SSP-SAM-336 | no, SAM ViT-H + CLIP, **no LLM** | trained, full splits | 77.12 / 80.04 / 72.41 | 66.03 / 73.45 / 55.29 | 68.25 / 68.08 | Table II, https://arxiv.org/abs/2603.18086 (Mar 2026) |
+
+Same-table gIoU rows (per-sample mean):
+
+| Method | RefCOCO val / testA / testB | RefCOCO+ val / testA / testB | RefCOCOg val / test |
+|---|---|---|---|
+| SAM 3, text query (500 items) | 38.7 / 40.9 / 40.9 | 32.1 / 35.0 / 28.0 | 40.0 / 38.7 |
+| SAM 3 Agent, Gemma-4-31B (500 items) | 74.9 / 75.6 / 76.7 | 69.8 / 72.9 / 67.1 | 75.5 / 76.5 |
+| SAM 3 Agent, Gemini-3.7-Flash (500 items) | 75.3 / 76.9 / 76.1 | 71.2 / 74.2 / 71.2 | 78.4 / 77.3 |
+| SSP-SAM-336 | 79.37 / 81.95 / 75.52 | 71.15 / 77.01 / 61.78 | 72.29 / 72.41 |
+
+**Fine-tuned SAM 3 without an LLM on full RefCOCO/+/g:** no published per-split cIoU found. SAM3-I reports one RefCOCO gIoU with no split. SSP-SAM is the nearest LLM-free trained reference, but it uses the original SAM.
+
+**Do not use:**
+- 2611.06143 (PTQ4SAM3), Table 2: its full-precision SAM 3 baseline is 75.5 / 67.3 / 73.4 **Pr@0.5**. These equal the RefCOCO val, RefCOCO+ val and RefCOCOg val **cIoU** of SAM 3 Agent + Gemini 2.5 Pro in SAM 3's Table 42. The coincidence is unexplained.
+- 2610.23279 (Xiaomi-Lens-0), Table 3: repeats the mislabelled "SAM 3" row (75.5 / 77.6 / 71.0), which is the Agent.
+- 2604.07916 (Tarot-SAM3): withdrawn on arXiv ("We need to make a huge revision").
+
+### Other overlapping papers
+
+- **2611.11873, *Where Does Proposal Selection Fail?* (`proposalselect`).** Holds proposals fixed (Grounding DINO) and studies which one a frozen MLLM query selects. It finds that "the VLM's image-conditioned query encodes the referent's location" and that "the remaining errors are rankings among a few top candidates". Supervising with every valid proposal box, instead of one positive, helps; we read this as duplicate boxes on the referent, like our set P, not all instances of the category. *Overlap:* separates finding from choosing, with linear probes, on RefCOCO/+/g and Ref-L4. *Ours:* the gap inside a segmenter with no MLLM, and the objective comparison. *Concede:* selection as a separate failure is not a new idea; cite it.
+- **2611.27142, *How Does SAM-3 Adapt?* (`sam3adapt`).** Compares LoRA variants and full fine-tuning on medical, remote-sensing and material data; compact adapters often match full fine-tuning. *Overlap:* small adapters suffice for SAM 3. *Ours:* referring expressions, component-wise budgets, objective. *Concede:* parameter efficiency alone is not a contribution.
+- **2611.25747 (`pcm`).** Already covered below: the presence score hides evidence. Noun phrases only.
+- **2605.26102, InstructSAM (May 2026).** Feeds MLLM-conditioned queries into SAM 3's detector; it reports gRefCOCO, not RefCOCO/+/g per split. No diagnosis of SAM 3 found.
+- **PLG-SAM3, IEEE JSTARS vol. 19, doc 11775755 (2026-11-05).** Remote-sensing referring segmentation, **not RefCOCO**, so it is not in our setting. PDF not opened (IEEE blocks it); an indexed copy of the page says SAM 3 "tends to activate multiple similar instances [...] or completely miss the referred target", the same symptoms as ours. No bib entry, since the authors could not be verified.
+- **EviSAM3 (NeurIPS 2026) and RefSAM3-RS (IEEE doc 11782434).** Also trained SAM 3 adaptations for remote-sensing referring. Only the GitHub README and an abstract were seen.
+
 # Published full-split referring segmentation results
 
 Every number below was read from the cited table. "cIoU" and "oIoU" are the same quantity (total intersection / total union over the split). "mIoU" and "gIoU" (as LISA, EVF-SAM and SAM3-I use it) are both the per-sample mean IoU. **Never compare a cIoU/oIoU row with an mIoU/gIoU row.** RefCOCOg is the UMD split.

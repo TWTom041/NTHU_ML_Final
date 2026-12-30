@@ -58,6 +58,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - "SAM 3 ignores spatial words." It handles plain left/right about as well as other text.
 - "The training objective is *the* cause." We showed that rewarding all instances can suppress spatial words, not that this is what limits SAM 3. Missing referring phrases in its training data could explain it too.
 - "We beat SAM 3 Agent." With crashed sessions counted as wrong we lead the 8B Agent by 0.068 gIoU. On the 1,324 sessions it finished, it leads, 0.665 vs 0.640. The 27B Agent is better either way (0.720 vs 0.618).
+- "We discovered that SAM 3 secretly understands such prompts." eSAM (NeurIPS 2026, `esam` in refs.bib) argued this before us, pointed at the fusion encoder, and recovers part of it with no training. Cite it early. What stays ours: the measured gap between what is encoded (76%) and chosen (51%), what kind of training closes it, and for which relations.
 - "First to make SAM 3 follow referring expressions." SAM3-I (ACL 2026) did it before us, with 312M parameters.
 - "The gain is about spatial language." Non-spatial prompts improve by a similar amount (+0.136).
 - "Improves everything." On the 211 hard prompts the gain is not significant (+0.020 [-0.024, 0.063]).
