@@ -49,7 +49,7 @@ referring segmentation, spatial language, foundation models, probing, training o
 Ask \sam{}~\cite{carion2025sam3} for \emph{cup} and it outlines every cup on the table. Ask for \emph{the second cup from the left} and it often returns nothing, or a different cup.
 The first request is what \sam{} was built for: given a short noun phrase, find all instances. The second is what people tend to ask next, and \sam{}'s authors list it as out of scope. Their workaround puts a multimodal LLM in charge, which rewrites the request, looks at the masks \sam{} returns and picks one, at about a minute per request on our hardware.
 
-One would guess that \sam{} does not understand the phrase. Looking inside the model suggests otherwise. When the image contains several objects of the right kind, the intended one can be read from \sam{}'s internal features by a simple linear classifier in 76\% of cases. \sam{} itself picks it in 51\%. Much of what is needed is present and goes unused, in line with recent evidence that \sam{} follows such phrases better when its attention is edited by hand~\cite{esam}.
+One would guess that \sam{} does not understand the phrase. Looking inside the model suggests otherwise. When the image contains several objects of the right kind, the intended one can be read from \sam{}'s internal features by a simple linear classifier in 76\% of cases. \sam{} itself picks it in 51\%. Much of what is needed is present and goes unused.
 
 This is less surprising in light of how \sam{} was trained. If every cup is a correct answer, nothing rewards telling them apart. So we reward it: we fine-tune 0.5M parameters of \sam{} on referring expressions, counting only the intended object as correct. The resulting model, \ours{}, picks the intended object far more often, and answers as fast as before. Spending the same training on \sam{}'s original task does not have this effect, and neither does adding components meant to help it reason about position.
 \pend{one sentence on seeds / second model}
@@ -62,7 +62,7 @@ Learning to choose is not the whole answer. \ours{} handles order and direction 
 \textbf{Extending \sam{} to richer language.}
 \sam{} Agent~\cite{carion2025sam3} and prompt-search methods~\cite{evoprompt} keep \sam{} frozen and leave the reasoning to a multimodal LLM.
 SAM3-I~\cite{sam3i} showed that \sam{} can follow referring instructions in a single pass, using 312M adapter parameters and a new instruction dataset.
-Closest to our work, eSAM~\cite{esam} argues that \sam{} has an unused ability to follow referring expressions, blocked by a start-of-text token that absorbs attention in the fusion encoder, and recovers part of it without training by editing that attention. We share the starting point and approach it from the side of learning: how often the intended object is encoded but not chosen, what kind of training closes that gap, and for which relations it does.
+Closest to our work, eSAM~\cite{esam} traces the weakness of \sam{} on referring expressions to its fusion encoder, where the start-of-text token absorbs about half of the attention that image patches pay to the text, and improves the results without training by editing that attention. We arrive at the same encoder by a different route and ask different questions: how often the intended instance is encoded but not chosen, what kind of training closes that gap, and for which relations.
 Prior work also reports the symptoms we start from: \sam{} misses the referred object or returns all similar ones~\cite{earlysem}, and its presence score can veto what its features detect~\cite{pcm}.
 
 \textbf{Referring segmentation.}
@@ -291,10 +291,11 @@ GLaMM~\cite{glamm} & Vicuna 7B & 79.5 & 83.2 & 76.9 & 72.6 & 78.7 & 64.6 & 74.2 
 EVF-SAM~\cite{evfsam} (RefCOCO/+/g only) & BEiT-3 0.7B & 82.1 & 83.7 & 80.0 & 75.2 & 78.3 & 70.1 & 76.8 & 77.4 \\
 VTU~\cite{vtu} & InternVL3 8B & 87.3 & 88.2 & 86.5 & 83.8 & 87.0 & 81.8 & 84.9 & 84.9 \\
 SSP-SAM~\cite{sspsam} & none (CLIP) & 77.1 & 80.0 & 72.4 & 66.0 & 73.5 & 55.3 & 68.3 & 68.1 \\
+eSAM~\cite{esam} (no training) & none (CLIPSeg) & 53.6 & 57.9 & 51.3 & 43.2 & 50.2 & 36.1 & 54.4 & 54.5 \\
 \sam{} Agent~\cite{carion2025sam3} & Qwen3-VL 8B & 68.6 & 72.3 & 63.9 & 59.3 & 64.5 & 55.6 & 66.4 & 66.9 \\
 \sam{} Agent~\cite{carion2025sam3} & Gemini 2.5 Pro & 75.5 & 77.6 & 71.0 & 67.3 & 71.1 & 63.4 & 73.4 & 74.0 \\
 \midrule
-\sam{}, best query & none & \multicolumn{8}{c}{\pend{running}} \\
+\sam{}, best query & none & 54.9 & 59.0 & 52.1 & 43.1 & 49.8 & 36.6 & 55.5 & 54.4 \\
 \ours{} & none & \multicolumn{8}{c}{\pend{running}} \\
 \bottomrule
 \end{tabular}
