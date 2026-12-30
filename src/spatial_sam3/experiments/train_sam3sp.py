@@ -26,6 +26,7 @@ Conditions (same data, steps, LoRA, and localization loss unless stated):
     sam3loss_names  category names, all instances: SAM3's task and SAM3's loss
     sam3loss_all    expressions, all instances of the referent's category
     sam3loss_one    expressions, only the referent
+    sam3loss_one_cls100  the same with the classification weight 100, the published recipe's other option
 
 Training: all RefCOCO/+/g train-split expressions (spatial and non-spatial) in synthetic-pool
 images; 3000 steps x <= 8 expressions of one image (identical sample sequence in every
@@ -57,6 +58,7 @@ from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
 from spatial_sam3.training import (
     LOC_WEIGHTS,
+    SAM3_WEIGHTS,
     category_targets,
     counterfactual_loss,
     counterfactual_rows,
@@ -84,6 +86,7 @@ class Condition:
     staged: bool = False
     # all | nonspatial (train expressions without a lexicon relation) | concept (category names)
     train_data: str = "all"
+    sam3_cls_weight: float = SAM3_WEIGHTS["cls"]
 
 
 CONDITIONS = {
@@ -104,6 +107,7 @@ CONDITIONS = {
     "sam3loss_names": Condition(objective="sam3_all", train_data="concept"),
     "sam3loss_all": Condition(objective="sam3_all"),
     "sam3loss_one": Condition(objective="sam3_one"),
+    "sam3loss_one_cls100": Condition(objective="sam3_one", sam3_cls_weight=100.0),
 }
 STEPS = 3000
 LRS = {"text_lora": 3e-4, "fusion_lora": 1e-3, "coord": 1e-3, "bidir_gate": 1e-3}
@@ -236,7 +240,7 @@ def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, 
                 loc, loc_parts = localization_loss(g, referent_targets(g, rows))
             elif cond.objective.startswith("sam3"):
                 targets = referent_targets(g, rows) if cond.objective == "sam3_one" else category_targets(g, rows, coco)
-                cls, loc, loc_parts = sam3_loss(g, targets)
+                cls, loc, loc_parts = sam3_loss(g, targets, cond.sam3_cls_weight)
             else:
                 targets = referent_targets(g, rows) if cond.objective == "one_sigmoid" else category_targets(g, rows, coco)
                 cls = exhaustive_loss(g.logits, target_ious(g, targets))

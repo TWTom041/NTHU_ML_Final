@@ -197,7 +197,7 @@ def one_to_one_match(logits: torch.Tensor, boxes_xyxy: torch.Tensor, targets: to
     return torch.as_tensor(q, device=logits.device), torch.as_tensor(k, device=logits.device)
 
 
-def sam3_loss(g, targets: Targets) -> tuple[torch.Tensor, torch.Tensor, dict[str, float]]:
+def sam3_loss(g, targets: Targets, cls_weight: float = SAM3_WEIGHTS["cls"]) -> tuple[torch.Tensor, torch.Tensor, dict[str, float]]:
     """(classification + presence, box + mask, parts): SAM 3's own detection loss on `targets`.
     One query per target (Hungarian), all others negative; positives get the IoU-aware soft target
     of `IABCEMdetr`. Differences from the published recipe: final decoder layer only, no
@@ -238,7 +238,8 @@ def sam3_loss(g, targets: Targets) -> tuple[torch.Tensor, torch.Tensor, dict[str
                       / (mask_prob.sum((1, 2)) + gt_masks.sum((1, 2)) + 1)).mean(),
     }
     weighted = {k: SAM3_WEIGHTS[k] * v for k, v in parts.items()}
-    cls = weighted.pop("cls") + weighted.pop("presence")
+    del weighted["cls"]
+    cls = cls_weight * parts["cls"] + weighted.pop("presence")
     return cls, sum(weighted.values()), {k: float(v) for k, v in parts.items() if k != "cls"}
 
 
