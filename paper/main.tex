@@ -274,7 +274,7 @@ Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
 \end{table}
 
 \textbf{Where this leaves it among other models.}
-\pend{full-split cIoU paragraph}
+On the full official splits, which are dominated by expressions without order or relations, \ours{} raises cIoU by 8 to 17 points over \sam{} (\cref{tab:full}). Models built for the task remain ahead, including SSP-SAM, which like ours uses no LLM. Compared with the published \sam{} Agent with an 8B LLM, \ours{} is slightly ahead on four splits (by 0.6 to 2.1 points) and behind on four (by 2.2 to 8.7), at the cost per query of \sam{} alone. Training data and read-out rules differ between the published rows, so we draw no finer conclusions from them.
 
 \textbf{Answering is not choosing.}
 Published results for unmodified \sam{} do not agree. On RefCOCO val, its cIoU is given as 38.8~\cite{earlysem} and 47.2~\cite{esam}, and neither paper states how the output was turned into one mask. Returning the best query gives 54.9. This simple rule puts unmodified \sam{} within 1.3 points of the published results of eSAM on all eight splits (\cref{tab:full}), and above the zero-shot method of~\cite{earlysem} on six of them. A gain over a \sam{} baseline can thus come from answering more often, without any better choice between objects, and should be reported under a fixed read-out. All our comparisons between \sam{} and \ours{} use the same one, so none of the gain of \ours{} is of this kind. \pend{eSAM edit under matched read-out; start-token attention before and after training}
@@ -299,7 +299,7 @@ eSAM~\cite{esam} (no training) & none (CLIPSeg) & 53.6 & 57.9 & 51.3 & 43.2 & 50
 \sam{} Agent~\cite{carion2025sam3} & Gemini 2.5 Pro & 75.5 & 77.6 & 71.0 & 67.3 & 71.1 & 63.4 & 73.4 & 74.0 \\
 \midrule
 \sam{}, best query & none & 54.9 & 59.0 & 52.1 & 43.1 & 49.8 & 36.6 & 55.5 & 54.4 \\
-\ours{} & none & \multicolumn{8}{c}{\pend{running}} \\
+\ours{} & none & 70.2 & 74.3 & 64.5 & 56.6 & 66.6 & 46.9 & 63.9 & 64.7 \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -1,0 +1,7 @@
+benchmark,method,subset,n,gIoU,cIoU,Acc@0.5,routed
+refcocog-val-full,sam3sp,full,4896,0.7024,0.6387,0.7890,0.0000
+refcocog-val-full,sam3sp,non-spatial,3384,0.7172,0.6568,0.8059,0.0000
+refcocog-val-full,sam3sp,spatial,1512,0.6694,0.5908,0.7513,0.0000
+refcocog-val-full,sam3sp,absolute,503,0.7432,0.7109,0.8350,0.0000
+refcocog-val-full,sam3sp,ordinal,89,0.5621,0.4976,0.6180,0.0000
+refcocog-val-full,sam3sp,relative,920,0.6394,0.5360,0.7185,0.0000

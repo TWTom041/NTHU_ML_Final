@@ -54,7 +54,9 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | More training on SAM 3's own task does not help | 0.385, -0.030 [-0.045, -0.015] | `results/sam3sp_concept.json` | seeds pending |
 | One correct answer helps even with a detector-type loss | 0.547, +0.132 [0.117, 0.147] | `results/sam3sp_one_sigmoid.json` | seeds pending |
 | Training without any spatial words | | `results/sam3sp_control_nonspatial*.json` | **pending** |
-| Comparison with published models (cIoU, full splits) | published rows in `paper/baselines.md` | `results/official_full/` | **pending** |
+| Full official splits, cIoU | 70.2/74.3/64.5, 56.6/66.6/46.9, 63.9/64.7; +8.4 to +16.9 points over SAM 3 | `results/official_full/` | stable |
+| Against published models (cIoU) | 3.4 to 9.4 points below SSP-SAM on every split; against SAM 3 Agent 8B, ahead on four (+0.6 to +2.1), behind on four (-2.2 to -8.7) | `paper/baselines.md` | stable, but different training data and read-out |
+| A repeat on another GPU type agrees | ordinal+relative 0.566 (RTX 5090) vs 0.564 (V100) | `results/gpu4/sam3sp_control.json` | stable |
 | Does it still find every instance? | | `results/concept_retention.md` | **pending** |
 | Does it hold for a second detector? | | `results/second_model.md` | **pending** |
 
