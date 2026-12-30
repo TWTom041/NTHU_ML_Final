@@ -96,6 +96,6 @@ Each challenge rests on our own runs or on the other paper's own table.
 
 1. **"SAM 3 misses the object" (`earlysem`).** Often it only stays silent. It returns nothing for 51% of 9,865 development expressions, and in 50% [49, 52] of those its best query already covers the right object. (`results/baseline_dev.json`)
 2. **Weak SAM 3 baselines (`earlysem`, `esam`).** RefCOCO val cIoU is given as 38.8 and 47.2, with no read-out rule stated in either paper. Always returning the best query gives 54.9: within 1.3 points of eSAM on all eight splits, above `earlysem`'s own method on six of eight.
-3. **"The attention sink is the cause" (`esam`).** Under test. Do not write it yet.
+3. **The attention sink does not explain our gain (`esam`).** Their measurement is right: we get 55.2% on RefCOCO val, they report 54.8%. But learning to choose does not shrink it. On 1,000 development prompts the start token gets 50% of the attention in SAM 3, 58% and 54% in SAM 3-Sp (two seeds), and 62-65% in the worst variant. Do not write that the sink is harmless or that their edit does not work; that test is running. (`results/attention_sink.md`)
 
 Fair wording: "a gain over a SAM 3 baseline can come from answering more often". Not: "eSAM does not work", "their baseline is wrong", "they hid it". We compare our run with their published numbers, and their edit may still help under our rule.
