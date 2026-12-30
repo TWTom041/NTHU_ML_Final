@@ -62,12 +62,12 @@ Learning to choose is not the whole answer. \ours{} handles order and direction 
 \textbf{Extending \sam{} to richer language.}
 \sam{} Agent~\cite{carion2025sam3} and prompt-search methods~\cite{evoprompt} keep \sam{} frozen and leave the reasoning to a multimodal LLM.
 SAM3-I~\cite{sam3i} showed that \sam{} can follow referring instructions in a single pass, using 312M adapter parameters and a new instruction dataset.
-Closest to our work, eSAM~\cite{esam} traces the weakness of \sam{} on referring expressions to its fusion encoder, where the start-of-text token absorbs about half of the attention that image patches pay to the text, and improves the results without training by editing that attention. We arrive at the same encoder by a different route and ask different questions: how often the intended instance is encoded but not chosen, what kind of training closes that gap, and for which relations.
+Closest to our work, eSAM~\cite{esam} attributes the weakness of \sam{} on referring expressions to its fusion encoder, where the start-of-text token is reported to absorb about half of the attention that image patches pay to the text, and reports gains from editing that attention without training. We arrive at the same encoder by a different route and ask different questions: how often the intended instance is encoded but not chosen, what kind of training closes that gap, and for which relations.
 Prior work also reports the symptoms we start from: \sam{} misses the referred object or returns all similar ones~\cite{earlysem}, and its presence score can veto what its features detect~\cite{pcm}.
 
 \textbf{Referring segmentation.}
-Specialized models pair a segmenter with a multimodal encoder~\cite{evfsam,sspsam} or an LLM~\cite{lisa,glamm,sa2va,vtu} and remain more accurate on the benchmarks we use~\cite{kazemzadeh2014referitgame,yu2016refcoco,mao2016refcocog}.
-That finding objects and choosing among them can fail separately has been shown for pipelines in which a language model picks from a detector's proposals~\cite{proposalselect}. We look at the same distinction inside a single model. Small adapters are known to suffice for moving \sam{} to new image domains~\cite{sam3adapt}; here it is the task that changes, not the kind of image.
+Specialized models pair a segmenter with a multimodal encoder~\cite{evfsam,sspsam} or an LLM~\cite{lisa,glamm,sa2va} and remain more accurate on the benchmarks we use~\cite{kazemzadeh2014referitgame,yu2016refcoco,mao2016refcocog}.
+A recent preprint separates finding objects from choosing among them in pipelines where a language model picks from a detector's proposals~\cite{proposalselect}. We look at the same distinction inside a single model.
 
 \textbf{Spatial language in vision--language models.}
 Many models are near chance on simple relations~\cite{whatsup}. For contrastive encoders, relations can be present in the features yet unreachable by the native score~\cite{discarded}. We find a similar gap inside a segmentation model.
@@ -277,7 +277,7 @@ Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
 
 \begin{table}[!tb]
 \centering
-\caption{Full official splits, all expressions (cIoU, \%). Rows above the line are as published.}
+\caption{Full official splits, all expressions (cIoU, \%). Rows above the line are as published, with different training data and read-out rules; only the rows below it were run by us under one protocol.}
 \label{tab:full}
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{llcccccccc}
@@ -289,7 +289,6 @@ Model & Language model & val & testA & testB & val & testA & testB & val & test 
 LISA~\cite{lisa} (fine-tuned) & LLaVA 7B & 74.9 & 79.1 & 72.3 & 65.1 & 70.8 & 58.1 & 67.9 & 70.6 \\
 GLaMM~\cite{glamm} & Vicuna 7B & 79.5 & 83.2 & 76.9 & 72.6 & 78.7 & 64.6 & 74.2 & 74.9 \\
 EVF-SAM~\cite{evfsam} (RefCOCO/+/g only) & BEiT-3 0.7B & 82.1 & 83.7 & 80.0 & 75.2 & 78.3 & 70.1 & 76.8 & 77.4 \\
-VTU~\cite{vtu} & InternVL3 8B & 87.3 & 88.2 & 86.5 & 83.8 & 87.0 & 81.8 & 84.9 & 84.9 \\
 SSP-SAM~\cite{sspsam} & none (CLIP) & 77.1 & 80.0 & 72.4 & 66.0 & 73.5 & 55.3 & 68.3 & 68.1 \\
 eSAM~\cite{esam} (no training) & none (CLIPSeg) & 53.6 & 57.9 & 51.3 & 43.2 & 50.2 & 36.1 & 54.4 & 54.5 \\
 \sam{} Agent~\cite{carion2025sam3} & Qwen3-VL 8B & 68.6 & 72.3 & 63.9 & 59.3 & 64.5 & 55.6 & 66.4 & 66.9 \\

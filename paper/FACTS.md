@@ -71,3 +71,12 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - **Did it learn to pick better, or just to answer more often?** Both, and mostly to pick better on ordinal and relative prompts. Of 727 newly correct answers, 388 were prompts where SAM 3 had picked the wrong object, 142 were misses. 158 prompts went from right to wrong. (The totals of wrong picks, 989 to 916, hide this, because some former misses are now wrong picks.)
 - **Were test images used in training?** No. Train, development and test images are disjoint, and `spatial_sam3.data.splits` checks it.
 - **Why did the project change direction?** The first plan (rules and a reranker on top of SAM 3) gained at most 0.054 on ordinal and relative prompts, against 0.158 for fine-tuning. It is documented in `experiments/LOG.md`.
+
+## How far to trust other papers
+
+- **Our claims rest on our own runs.** Other papers give context and credit; none of them is evidence for our findings.
+- **Published numbers for plain SAM 3 disagree.** RefCOCO val, cIoU: 38.8 (`earlysem`), 47.2 (`esam`), 42.0 on 500 samples (`llmseg`), 54.9 in our run, where the best query is always returned. The read-out rule changes the score a lot, so never subtract a number in one paper from a number in another.
+- **Peer reviewed, safe to cite for what they report:** SAM 3, SAM3-I, eSAM, `earlysem`, LISA, GLaMM, Sa2VA, What'sUp, Ref-L4 (workshop).
+- **Preprints, write "report" and never "show":** `pcm`, `proposalselect`, SSP-SAM, EVF-SAM, `evoprompt`.
+- **Reviewed does not mean verified.** eSAM's explanation and gains are being re-tested here under matched rules (`results/attention_sink.md`).
+- **Left out on purpose:** VTU (posted Dec 30, 87.3 cIoU on RefCOCO val) and a workshop paper on SAM 3 adapters. The paper does not need either.
