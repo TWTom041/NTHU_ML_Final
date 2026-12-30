@@ -99,7 +99,7 @@ gIoU is the mean mask IoU per expression, and cIoU the total intersection over t
 \label{sec:info}
 
 \textbf{The right kind of object, but the wrong one.}
-\Cref{tab:baseline} shows what \sam{} does with referring expressions. \emph{Left} and \emph{right} give it no particular trouble: on RefCOCO, absolute expressions score as well as those without spatial words. Order and relations do. On these, \sam{} selects another instance of the right category in 28--42\% of cases on RefCOCO and RefCOCO+, about three times as often as on absolute expressions. At its native threshold it usually returns nothing, since the extra words lower its confidence that the concept is present at all.
+\Cref{tab:baseline} shows what \sam{} does with referring expressions. \emph{Left} and \emph{right} give it no particular trouble: on RefCOCO, absolute expressions score as well as those without spatial words. Order and relations do. On these, \sam{} selects another instance of the right category in 28--42\% of cases on RefCOCO and RefCOCO+, about three times as often as on absolute expressions. At its native threshold it usually returns nothing. This has been read as missing the object~\cite{earlysem}, but silence is not ignorance: over all 9{,}865 expressions \sam{} returns nothing for 51\%, and in half of these cases (50\% [49, 52]) its best query already covers the referent. We therefore always take the best query, which leaves the question of which object that query is on.
 
 \begin{table}[!tb]
 \centering
@@ -274,6 +274,9 @@ Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
 
 \textbf{Where this leaves it among other models.}
 \pend{full-split cIoU paragraph}
+
+\textbf{Answering is not choosing.}
+Published results for unmodified \sam{} do not agree. On RefCOCO val, its cIoU is given as 38.8~\cite{earlysem} and 47.2~\cite{esam}, and neither paper states how the output was turned into one mask. Returning the best query gives 54.9. This simple rule puts unmodified \sam{} within 1.3 points of the published results of eSAM on all eight splits (\cref{tab:full}), and above the zero-shot method of~\cite{earlysem} on six of them. A gain over a \sam{} baseline can thus come from answering more often, without any better choice between objects, and should be reported under a fixed read-out. All our comparisons between \sam{} and \ours{} use the same one, so none of the gain of \ours{} is of this kind. \pend{eSAM edit under matched read-out; start-token attention before and after training}
 
 \begin{table}[!tb]
 \centering

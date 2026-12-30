@@ -7,7 +7,7 @@ Wang, Zhou, Hu, Liu, Ding (Fudan / SUFE), *eSAM: Editing SAM3 Attention for Trai
 **Update, Dec 31: the PDF has been read in full** (authors' copy, not in this repo). It replaces everything below that is marked unread or third-party.
 - Cause (Sec. 3.1.2, Fig. 2): start-token attention 54.8% on average over 500 RefCOCO val samples, 38-68% per layer; 44.8% on RefCOCOg val (App. A).
 - Evidence is attention mass plus the effect of the edit. No probe of instance identity, no same-category analysis, no relation-type breakdown, no training or training-objective analysis.
-- Their Table 4: boosting content tokens alone 53.55 oIoU, with sink suppression 53.62. The suppression itself adds little.
+- Their Table 4: boosting content tokens alone 53.55 oIoU, with sink suppression 53.62. This is not evidence against the sink: boosting content tokens also lowers the start token's share, through the softmax (their Eq. 8). Do not use it as a challenge.
 - alpha 5, beta 10, gamma 0.5, delta 0.3, layer L1, all chosen on RefCOCO val (Sec. 4.7).
 - Table 1, oIoU, RefCOCO val/testA/testB, RefCOCO+ val/testA/testB, RefCOCOg val/test. SAM 3: 47.23/48.05/48.75, 37.43/42.17/33.10, 44.43/43.88. eSAM: 53.62/57.94/51.33, 43.15/50.19/36.06, 54.44/54.47. mIoU, eSAM: 58.56/61.48/56.97, 48.16/54.10/41.83, 61.39/61.27.
 - How plain SAM 3 is read out (threshold, empty masks) is not stated. Our plain SAM 3 with the best query always returned: cIoU 54.9/59.0/52.1, 43.1/49.8/36.6, 55.5/54.4. This is level with eSAM's published numbers; being tested under matched readouts (`results/attention_sink.md`).

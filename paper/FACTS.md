@@ -80,3 +80,13 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - **Preprints, write "report" and never "show":** `pcm`, `proposalselect`, SSP-SAM, EVF-SAM, `evoprompt`.
 - **Reviewed does not mean verified.** eSAM's explanation and gains are being re-tested here under matched rules (`results/attention_sink.md`).
 - **Left out on purpose:** VTU (posted Dec 30, 87.3 cIoU on RefCOCO val) and a workshop paper on SAM 3 adapters. The paper does not need either.
+
+## Where we challenge other papers
+
+Each challenge rests on our own runs or on the other paper's own table.
+
+1. **"SAM 3 misses the object" (`earlysem`).** Often it only stays silent. It returns nothing for 51% of 9,865 development expressions, and in 50% [49, 52] of those its best query already covers the right object. (`results/baseline_dev.json`)
+2. **Weak SAM 3 baselines (`earlysem`, `esam`).** RefCOCO val cIoU is given as 38.8 and 47.2, with no read-out rule stated in either paper. Always returning the best query gives 54.9: within 1.3 points of eSAM on all eight splits, above `earlysem`'s own method on six of eight.
+3. **"The attention sink is the cause" (`esam`).** Under test. Do not write it yet.
+
+Fair wording: "a gain over a SAM 3 baseline can come from answering more often". Not: "eSAM does not work", "their baseline is wrong", "they hid it". We compare our run with their published numbers, and their edit may still help under our rule.
