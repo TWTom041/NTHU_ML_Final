@@ -210,7 +210,7 @@ Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701
 \end{table}
 
 \textbf{More of the original training does not help.}
-The same parameters, images and number of steps, spent on \sam{}'s own task of finding every instance of a named category, leave it slightly worse than before (0.384, $-0.031$ [$-0.044$, $-0.019$]).
+The same parameters, images and number of steps, spent on \sam{}'s own task of finding every instance of a named category, leave it slightly worse than before (0.384, $-0.031$ [$-0.044$, $-0.019$]). \pend{to be confirmed with SAM 3's own loss; this recipe damages the original task}
 Combining the two, by showing referring expressions but still accepting every instance, does real damage (0.331). Here the words that single out an object are misleading, and the model learns to disregard them: exchanging \emph{left} and \emph{right} changes its answer in only 17\% of cases, compared with 83\% for \sam{} and 88\% for \ours{}.
 
 \textbf{What matters is the single answer.}
@@ -350,7 +350,7 @@ Agent, Qwen3.8 27B, 4-bit~\cite{qwen38} & \textbf{0.720} & 0.771 & \textbf{0.741
 
 \textbf{Is it still able to find them all?}
 It is not. Given plain category names on 2{,}000 development images (6{,}879 prompts, 18{,}326 objects), \sam{} finds 77\% of the objects at a precision of 71\% (F1 0.74). \ours{} finds 37\% and buries them in repeated masks, 77 per prompt on average, for an F1 of 0.02. Our loss invites the repetition, since it treats all queries on the intended object as equally right. Removing repeated masks restores precision (76\%) but not the missing objects (F1 0.49). In learning to pick one, the model has unlearned to find all.
-\ours{} is therefore an addition to \sam{} and not a replacement: its weights are kept apart from those of \sam{} and should be active for referring expressions only. With the adapter switched off, the outputs are identical to those of \sam{}. \pend{focal variant}
+\ours{} is therefore an addition to \sam{} and not a replacement: its weights are kept apart from those of \sam{} and should be active for referring expressions only. With the adapter switched off, the outputs are identical to those of \sam{}. The focal-loss variant does not avoid the problem: at the native threshold it returns almost nothing. \pend{variants with SAM 3's own loss}
 
 \textbf{What is left to learn.}
 On development data, failures (IoU below 0.5) fall from 38\% to 21\% of expressions. Missed objects have become rare (858 to 187), so that 71\% of the failures that remain are wrong instances. Both models fail more often in crowded images, but the advantage of \ours{} grows there, from 13 points with two instances of the category to 22 points with seven or more (\cref{fig:failures}).
