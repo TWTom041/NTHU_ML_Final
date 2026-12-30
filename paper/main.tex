@@ -11,11 +11,20 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 \graphicspath{{figs/}}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
 
 \newcommand{\sam}{SAM\,3}
 \newcommand{\ours}{SAM\,3-Sp}
 \usepackage{xcolor}
 \newcommand{\pend}[1]{\textcolor{red}{[#1]}} % unmeasured; must be gone before submission
+
+\newcommand{\fig}[1]{\IfFileExists{figs/#1.pdf}{\includegraphics[width=\linewidth]{#1.pdf}}{\pend{figure #1}}}
 
 \begin{document}
 
@@ -72,7 +81,14 @@ Many models are near chance on simple relations~\cite{whatsup}. For contrastive 
 \label{sec:setup}
 
 \textbf{Model.}
-\sam{} encodes the prompt with a causal text encoder and uses the result in three places: a \emph{fusion encoder}, where image tokens attend to the text; a DETR-style~\cite{carion2020detr} \emph{decoder} with 200 object queries and a presence token; and a \emph{scoring head} that compares each query with the pooled prompt. It returns every query scoring above 0.5.
+\sam{} encodes the prompt with a causal text encoder and uses the result in three places: a \emph{fusion encoder}, where image tokens attend to the text; a DETR-style~\cite{carion2020detr} \emph{decoder} with 200 object queries and a presence token; and a \emph{scoring head} that compares each query with the pooled prompt. It returns every query scoring above 0.5. \Cref{fig:overview} shows this path, together with the two components we later fine-tune.
+
+\begin{figure}[!tb]
+\centering
+\fig{overview}
+\caption{Left: how text reaches the output in \sam{}. The prompt enters at three places; our LoRA adapters sit on the text and fusion encoders. Right: two definitions of a correct answer for the same prompt. \sam{} is trained with the first, on plain noun phrases; we train with the second.}
+\label{fig:overview}
+\end{figure}
 
 \textbf{Data.}
 We use RefCOCO, RefCOCO+ and RefCOCOg. A fixed word list labels each expression \emph{absolute} (\emph{left}, \emph{top}), \emph{ordinal} (\emph{second}, \emph{leftmost}), \emph{relative} (\emph{next to}, \emph{behind}) or non-spatial. RefCOCO+ was collected without location words, so its spatial expressions are almost all relative.
@@ -87,7 +103,33 @@ gIoU is the mean mask IoU per expression, and cIoU the total intersection over t
 \label{sec:info}
 
 \textbf{What fails.}
-On RefCOCO, absolute expressions (gIoU 0.660) are no harder for \sam{} than non-spatial ones (0.596); ordinal (0.497) and relative (0.361) ones are. With the native threshold, \sam{} most often returns nothing at all (45--69\% of expressions, depending on dataset and type), as the added words lower its presence score.
+On RefCOCO, absolute expressions (gIoU 0.660) are no harder for \sam{} than non-spatial ones (0.596); ordinal (0.497) and relative (0.361) ones are. \Cref{tab:baseline} gives the breakdown. Where \sam{} is weak, it tends to pick another instance of the right category: this happens for 10\% of absolute expressions in RefCOCO, but for 28--42\% of ordinal and relative ones in RefCOCO and RefCOCO+. With the native threshold, \sam{} most often returns nothing at all, as the added words lower its presence score. Returning several instances, the complaint one hears most, is less common.
+
+\begin{table}[!tb]
+\centering
+\caption{\sam{} on development expressions. \emph{Wrong instance}: the best query covers another instance of the right category. Last two columns: output at \sam{}'s native threshold. Groups with fewer than 80 expressions are omitted.}
+\label{tab:baseline}
+\begin{tabular}{llrcccc}
+\toprule
+ & & & \multicolumn{2}{c}{Best query} & \multicolumn{2}{c}{Native threshold} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Dataset & Expression type & $n$ & gIoU & Wrong instance & Nothing & Referent and others \\
+\midrule
+RefCOCO & non-spatial & 449 & 0.596 & 11\% & 45\% & 13\% \\
+ & absolute & 3{,}961 & 0.660 & 10\% & 45\% & 11\% \\
+ & ordinal & 771 & 0.497 & 29\% & 63\% & 11\% \\
+ & relative & 497 & 0.361 & 28\% & 65\% & 12\% \\
+\midrule
+RefCOCO+ & non-spatial & 1{,}004 & 0.525 & 20\% & 49\% & 19\% \\
+ & relative & 755 & 0.267 & 42\% & 69\% & 17\% \\
+\midrule
+RefCOCOg & non-spatial & 547 & 0.662 & 13\% & 48\% & 17\% \\
+ & absolute & 625 & 0.656 & 14\% & 45\% & 14\% \\
+ & ordinal & 89 & 0.556 & 21\% & 51\% & 23\% \\
+ & relative & 1{,}072 & 0.482 & 26\% & 55\% & 24\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Reading out the answer.}
 We freeze \sam{}, run the full expression, and train a linear probe on the decoder queries to pick the referent among the instances of its category (7{,}811 expressions with at least two, split 70/30 by image). The probe is right in 76.4\% of cases, against 50.8\% for \sam{}'s own score on the same candidates (\cref{fig:diagnosis}(a)). Probes given only box geometry or prompt-free image features reach 39--40\%, and chance is 32\%, so the probe is not exploiting dataset priors.
@@ -96,9 +138,29 @@ The queries therefore carry the answer more often than the score reveals it. The
 \textbf{Where the words act.}
 We take prompt pairs that differ in one word (\emph{the X on the left}/\emph{right}) and exchange the text seen by the fusion encoder, decoder or scoring head separately. Where the word changes the preference between two instances, the fusion encoder accounts for the whole change, and the other two routes for at most 3\% (\cref{fig:diagnosis}(b)).
 \pend{ordinal patching result}
-So relation words shape the image features early, and the scoring head, which sees only a pooled prompt, does not fully read out the result.
+So direction words act by shaping the image features early.
 
-\begin{figure}[t]
+\textbf{Where training helps.}
+Fine-tuning gives a second view of the same question. We add LoRA~\cite{hu2022lora} to one component at a time, with about 250{,}000 parameters each, train it to select the referent, and tune the learning rate per component (\cref{tab:components}). The text and fusion encoders, which form the route found above, gain about twice as much as the decoder and the scoring head. We therefore place our adapters on these two.
+
+\begin{table}[!tb]
+\centering
+\caption{Fine-tuning one component at a time with a matched budget (development set, ordinal and relative expressions).}
+\label{tab:components}
+\begin{tabular}{lcccc}
+\toprule
+Component & Parameters & gIoU & Gain over \sam{} & Instance choice \\
+\midrule
+\sam{}, no fine-tuning & -- & 0.415 & -- & 0.600 \\
+Text encoder & 247{,}040 & \textbf{0.497} & \textbf{+0.082} & 0.640 \\
+Fusion encoder & 248{,}832 & 0.486 & +0.071 & \textbf{0.646} \\
+Decoder & 260{,}296 & 0.447 & +0.032 & 0.620 \\
+Scoring head & 259{,}072 & 0.444 & +0.029 & 0.613 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tb]
 \centering
 \includegraphics[width=\linewidth]{diagnosis.pdf}
 \caption{(a) Picking the referent among same-category instances: a linear probe on \sam{}'s frozen queries is far more accurate than \sam{}'s own score. (b) Share of a direction word's effect that passes through each text route.}
@@ -110,15 +172,40 @@ So relation words shape the image features early, and the scoring head, which se
 \label{sec:objective}
 
 \textbf{Design.}
-We fine-tune the same LoRA~\cite{hu2022lora} (text encoder rank 1, fusion encoder rank 9; 495{,}872 parameters) for the same 3{,}000 steps on the same pool of images, and vary only the prompts and what counts as correct:
+We fine-tune the same LoRA (text encoder rank 1, fusion encoder rank 9; 495{,}872 parameters) for the same 3{,}000 steps on the same pool of images, and vary only the prompts and what counts as correct:
 \begin{itemize}
 \item \emph{Names, all}: the prompt is the category name and every instance is correct. This is \sam{}'s own task, and controls for extra training on these images.
 \item \emph{Expressions, all}: the prompt is the referring expression, but every instance of the category is still correct.
-\item \emph{Expressions, one}: only the referent is correct. We train this with \sam{}'s type of loss, an independent focal loss~\cite{retinanet} per query, and with a softmax over queries, $-\log \big(\sum_{q\in\mathcal{P}} e^{s_q} / \sum_{q} e^{s_q}\big)$, where $s_q$ is the score of query $q$ and $\mathcal{P}$ the queries overlapping the referent. The softmax version is \ours{}.
-\item \emph{Non-spatial expressions, one}: as \ours{}, but without any training expression that contains a spatial word.
+\item \emph{Expressions, one}: the prompt is the referring expression and only the referent is correct. We train this with two losses, described below; the softmax version is \ours{}.
+\item \emph{Non-spatial expressions, one}: as \ours{}, but without any training expression that contains a spatial word (176{,}132 of 264{,}290 expressions remain).
 \end{itemize}
 
-\begin{table}[t]
+\textbf{Losses.}
+Let $s_q$ be the match logit of query $q$ and $\mathcal{P}$ the set of queries whose box overlaps a correct instance with IoU of at least 0.5. The \emph{focal} loss~\cite{retinanet} treats every query as a separate yes/no decision, as detectors of this family do:
+\begin{equation}
+\mathcal{L}_{\text{focal}} = \frac{1}{|\mathcal{P}|} \sum_{q} \mathrm{FL}\big(s_q, \mathbf{1}[q \in \mathcal{P}]\big).
+\end{equation}
+The \emph{softmax} loss makes queries compete for a single answer:
+\begin{equation}
+\mathcal{L}_{\text{softmax}} = -\log \frac{\sum_{q\in\mathcal{P}} e^{s_q}}{\sum_{q} e^{s_q}}.
+\end{equation}
+Summing over $\mathcal{P}$ matters: \sam{} produces several near-duplicate queries per object, and a version with one positive query pushed these duplicates against each other. All variants add the same localization loss on the queries in $\mathcal{P}$ and on the best-overlapping query of each correct instance,
+\begin{equation}
+\mathcal{L}_{\text{loc}} = 2\,\mathcal{L}_{\text{L1}} + \mathcal{L}_{\text{GIoU}} + \mathcal{L}_{\text{BCE}} + \mathcal{L}_{\text{dice}},
+\end{equation}
+on boxes and masks. Without it, the adapters change the image features under the frozen mask head, and the best available mask per object degrades from 0.850 to 0.724 IoU.
+
+\textbf{Training.}
+Each step uses one image with up to eight of its expressions. We use AdamW with a one-cycle schedule and peak learning rates of $3\cdot10^{-4}$ (text) and $10^{-3}$ (fusion), chosen on development data. The image encoder is frozen. A run takes about 42 minutes and 12\,GB on one V100.
+
+\begin{figure}[!tb]
+\centering
+\fig{objective}
+\caption{Effect of the training prompts and of the definition of a correct answer, with all else equal (development set, ordinal and relative expressions). Dots are training seeds.}
+\label{fig:objective}
+\end{figure}
+
+\begin{table}[!tb]
 \centering
 \caption{Same trainable parameters, images and steps; only the prompts and the definition of a correct answer change (development set, mean $\pm$ std over seeds).}
 \label{tab:objective}
@@ -144,16 +231,32 @@ Non-spatial expressions & the referent (softmax) & \pend{} & \pend{} & \pend{} &
 The \emph{Expressions, all} row needs care. Its loss of accuracy is expected, since it rewards ignoring the words that single out an instance, and it does so more strongly than \sam{}'s own training: swapping \emph{left} and \emph{right} changes its answer in 17\% of cases, against 83\% for \sam{} and 88\% for \ours{}. It shows that such an objective is enough to suppress these words, not that it is what limits \sam{}.
 
 \textbf{New components do not help further.}
-\sam{}'s fusion attention has no explicit position signal, and its text encoder is causal. Adding a coordinate term to the former or bidirectional attention to the latter does not improve \ours{} ($-0.023$ [$-0.035$, $-0.011$] and $+0.007$ [$-0.003$, $+0.017$]), and removing the added parameters after training changes nothing measurable, so the model had not come to rely on them.
+\sam{}'s fusion attention has no explicit position signal, and its text encoder is causal. Either could plausibly limit spatial language, so we added a remedy for each on top of \ours{}: a learned projection of the image position added to the attention queries of all fusion layers, and text layers that blend causal with bidirectional attention through a learned gate. Both start at zero, so training begins from exactly \sam{}.
+Neither improves on \ours{} (\cref{tab:architecture}). Setting the added parameters back to zero after training changes nothing measurable, so the model had not come to rely on them. Two further attempts to make it do so, training the new parts alone first and adding prompts with swapped direction words as negatives, did not help either.
+
+\begin{table}[!tb]
+\centering
+\caption{Architectural additions on top of \ours{} (development set, ordinal and relative expressions). \emph{Removed}: change in gIoU when the added parameters are set to zero after training.}
+\label{tab:architecture}
+\begin{tabular}{lcccc}
+\toprule
+Model & Parameters & gIoU & Change from \ours{} & Removed \\
+\midrule
+\ours{} & 495{,}872 & 0.564 & -- & -- \\
+\ + position in fusion attention & 890{,}624 & 0.541 & $-0.023$ [$-0.035$, $-0.011$] & $+0.001$ [$-0.008$, $+0.012$] \\
+\ + gated bidirectional text & 495{,}896 & 0.571 & $+0.007$ [$-0.003$, $+0.017$] & $-0.000$ [$-0.002$, $+0.002$] \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %=====================================================================
 \section{How Far the Fix Goes}
 \label{sec:results}
 
 \textbf{Spatial expressions.}
-\ours{} improves every official split by 0.12--0.18 gIoU (\cref{tab:official}), and the 8{,}201 ordinal and relative expressions together from 0.409 to 0.567 (+0.158 [0.149, 0.167]). It also transfers to Ref-L4 (+0.068 [0.064, 0.072]) and Templates (+0.074 [0.059, 0.089]). On 211 further expressions that we selected to be hard for \sam{}, the gain is not significant (+0.020 [$-0.024$, 0.063]).
+\ours{} improves every official split by 0.12--0.18 gIoU (\cref{tab:official}), and the 8{,}201 ordinal and relative expressions together from 0.409 to 0.567 (+0.158 [0.149, 0.167]). It also transfers to Ref-L4 (+0.068 [0.064, 0.072]) and Templates (+0.074 [0.059, 0.089]). On 211 further expressions for images chosen to be hard for \sam{}, drafted by an AI assistant and confirmed by the authors, the gain is not significant (+0.020 [$-0.024$, 0.063]).
 
-\begin{table}[t]
+\begin{table}[!tb]
 \centering
 \caption{Spatial expressions of the official splits, unseen in training and model selection (gIoU; Ref-L4: box IoU).}
 \label{tab:official}
@@ -170,10 +273,42 @@ Model & val & testA & testB & val & testA & testB & val & test & val & test & te
 \end{tabular}
 \end{table}
 
+\Cref{fig:relations} splits these results by relation type. The gain holds for every relation type wherever there are at least 50 expressions. Absolute expressions, already \sam{}'s best, improve as well on RefCOCO/+/g, which is one sign that the gain is about choosing an instance in general and not about spatial words in particular.
+
+\begin{figure}[!tb]
+\centering
+\fig{relations}
+\caption{\sam{} and \ours{} by relation type on the official splits, Ref-L4 (box IoU) and Templates. Pale: fewer than 50 expressions.}
+\label{fig:relations}
+\end{figure}
+
+\textbf{Which relations are learned.}
+Templates lets us separate relations cleanly, since every expression follows a fixed pattern (\cref{tab:templates}). Gains are concentrated where an instance must be singled out by order or by direction from another object: \emph{the second X from the left} (+0.127) and \emph{the X to the left of the Y} (+0.259). There is no measurable gain on \emph{the X near the Y}, nor on absolute positions, which suggests that much of the improvement on absolute expressions in RefCOCO reflects its annotators' style.
+
+\begin{table}[!tb]
+\centering
+\caption{Templates by relation family (gIoU; brackets: 95\% intervals, resampling images).}
+\label{tab:templates}
+\begin{tabular}{llrccl}
+\toprule
+Type & Family & $n$ & \sam{} & \ours{} & Difference \\
+\midrule
+Absolute & left / right & 434 & 0.748 & 0.762 & $+0.014$ [$-0.012$, $+0.042$] \\
+ & top / bottom & 434 & 0.637 & 0.647 & $+0.010$ [$-0.023$, $+0.045$] \\
+ & middle & 132 & 0.629 & 0.585 & $-0.044$ [$-0.100$, $+0.011$] \\
+Ordinal & leftmost, rightmost, \dots & 500 & 0.681 & 0.713 & $+0.032$ [$+0.004$, $+0.062$] \\
+ & second from \dots & 500 & 0.388 & 0.515 & $+0.127$ [$+0.089$, $+0.166$] \\
+Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
+ & left of / right of & 393 & 0.433 & 0.692 & $+0.259$ [$+0.215$, $+0.301$] \\
+ & above / below & 152 & 0.410 & 0.583 & $+0.172$ [$+0.100$, $+0.245$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \textbf{Against published models.}
 \pend{full-split cIoU paragraph}
 
-\begin{table}[t]
+\begin{table}[!tb]
 \centering
 \caption{Full official splits, all expressions (cIoU, \%). Rows above the line are as published.}
 \label{tab:full}
@@ -199,7 +334,7 @@ EVF-SAM~\cite{evfsam} (RefCOCO/+/g only) & BEiT-3 0.7B & 82.1 & 83.7 & 80.0 & 75
 \textbf{Against \sam{} Agent.}
 We ran the official Agent loop on 1{,}600 spatial expressions, 200 per split (\cref{tab:agent}). The 8B Agent fails to produce a usable answer in 17\% of sessions. Counting these as errors, \ours{} is ahead by 0.068; on the sessions the Agent completes, the Agent is ahead by 0.025 [0.003, 0.047]. A 27B Agent is clearly better either way. Its advantage is concentrated in relative expressions, where a second object has to be recognized first; on absolute ones \ours{} is on par. \ours{} answers in 0.21\,s, about 250 times faster than the faster Agent.
 
-\begin{table}[t]
+\begin{table}[!tb]
 \centering
 \caption{\ours{} and \sam{} Agent on 1{,}600 spatial expressions (gIoU). \emph{Completed}: only sessions in which that Agent returned an answer, with \ours{} on the same expressions. Latency: median for one query at a time on one V100.}
 \label{tab:agent}
@@ -221,15 +356,31 @@ Agent, Qwen3.8 27B, 4-bit~\cite{qwen38} & \textbf{0.720} & 0.771 & \textbf{0.741
 \pend{retention result}
 
 \textbf{What remains.}
-On development data, failures (IoU below 0.5) fall from 38\% to 21\% of expressions. Most of this comes from missed objects (858 to 187) rather than wrong instances (1{,}795 to 1{,}504), partly because \ours{} now answers expressions that \sam{} missed. Wrong instances are 71\% of the remaining failures (\cref{fig:qualitative}, last column).
+On development data, failures (IoU below 0.5) fall from 38\% to 21\% of expressions. Most of this comes from missed objects (858 to 187) rather than wrong instances (1{,}795 to 1{,}504), partly because \ours{} now answers expressions that \sam{} missed. Wrong instances are 71\% of the remaining failures. Both models fail more often in crowded images, but the advantage of \ours{} grows there, from 13 points with two instances of the category to 22 points with seven or more (\cref{fig:failures}).
+\Cref{fig:qualitative,fig:qualfail} show examples. A recurring failure is an anchor of the same kind as the target, as in \emph{a zebra standing in front of another zebra}: the model must assign two roles to two similar objects.
 
-\begin{figure}[t]
+\begin{figure}[!tb]
+\centering
+\fig{failures}
+\caption{Failures on development data. (a) By type. (b) Failure rate by the number of instances of the referent's category in the image.}
+\label{fig:failures}
+\end{figure}
+
+\begin{figure}[!tb]
 \centering
 \includegraphics[width=\linewidth]{qualitative.pdf}
 \caption{\sam{} (top) and \ours{} (bottom) on development images; yellow outlines mark the ground truth. Drawn at random from ordinal and relative expressions that only \ours{} gets right (first four) or that both get wrong (last), after filtering for legibility.}
 \label{fig:qualitative}
 \end{figure}
 
+\begin{figure}[!tb]
+\centering
+\fig{qualitative_failures}
+\caption{Failures of \ours{}, drawn at random within three error types: wrong instance (three examples), incomplete mask, and missed object. Yellow outlines mark the ground truth, which is itself debatable in some cases.}
+\label{fig:qualfail}
+\end{figure}
+
+\FloatBarrier
 %=====================================================================
 \section{Limitations}
 The probe chooses among known instances of the right category, an easier task than \sam{}'s, so the gap between the two is an upper bound on what better scoring could recover. The gains are not specific to spatial language, and part of them may reflect adaptation to the style of RefCOCO; the smaller gains on Ref-L4 and Templates suggest as much. We cannot tell whether \sam{}'s behavior stems from its objective or from a lack of referring phrases in its training data, since that data cannot be varied here. We study one model, and our 27B Agent uses a community quantization.
@@ -240,10 +391,10 @@ The probe chooses among known instances of the right category, an easier task th
 
 \section*{Author Contributions}
 The authors carried out this project jointly, working together throughout rather than dividing it into separate parts.
-% Add one concrete, true sentence per person here once each member has supplied it.
+% TODO(authors): you are writing this section yourselves; replace the sentence above.
 
 \section*{Use of AI Tools}
-An AI coding assistant was used extensively to write code, run experiments and draft text. It also drafted the 211 hard expressions, which the authors then confirmed.
+An AI coding assistant was used extensively to write code, run experiments and draft text.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

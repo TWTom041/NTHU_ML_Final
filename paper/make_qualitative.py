@@ -1,10 +1,10 @@
-"""Qualitative figure: SAM 3's top-1 mask against SAM3-Sp's on real dev expressions.
+"""Qualitative figures on real dev expressions: SAM 3 against SAM3-Sp, and SAM3-Sp's own failures.
 
     CPUS=4 MEM=16G TIME=20 scripts/art2 uv run python paper/make_qualitative.py
 
-Writes paper/figs/qualitative.pdf from the stored masks in $ML_ROOT/runs/diagnose/masks.jsonl.
+Writes paper/figs/qualitative.pdf and paper/figs/qualitative_failures.pdf from the stored masks in $ML_ROOT/runs/diagnose/masks.jsonl.
 
-Selection rule
+Selection rule of qualitative.pdf
   Pool: ordinal and relative dev expressions with >= 3 instances of the referent's category (COCO)
   whose stored `final` mask is SAM3-Sp's own top-1 (IoU equal to results/sam3sp_control.json within
   1e-3 and not routed to geometry rules).
@@ -17,6 +17,11 @@ Selection rule
     first 2 ordinal and first 2 relative expressions with SAM 3 IoU < 0.5 and SAM3-Sp IoU >= 0.8,
     then the first expression of either type with both IoUs < 0.5.
   No expression was passed over by hand.
+
+Selection rule of qualitative_failures.pdf
+  Same pool, legibility filters (one visible region: SAM3-Sp's mask only) and seeded shuffle.
+  Read in order, each image at most once and none from qualitative.pdf: the first expressions with
+  SAM3-Sp IoU < 0.5 of each of its three most frequent failure types, as many as FAILURE_TYPES says.
 """
 
 import json
@@ -37,9 +42,10 @@ from spatial_sam3.experiments.baseline_dev import dev_expressions
 from spatial_sam3.paths import ML_ROOT, REPO_ROOT, RESULTS_DIR
 
 MASKS = ML_ROOT / "runs/diagnose/masks.jsonl"
-OUT = REPO_ROOT / "paper/figs/qualitative.pdf"
+FIGS = REPO_ROOT / "paper/figs"
 SEED = 0
 FAIL, RIGHT = 0.5, 0.8
+FAILURE_TYPES = {"wrong instance": 3, "partial mask": 1, "miss": 1}
 
 WIDTH = 7.0  # inches
 PANEL_PX = 400
@@ -65,7 +71,7 @@ def load_pool() -> pd.DataFrame:
     dev = dev_expressions()
     dev["sent_id"] = dev["sent_id"].astype(int)
     base = pd.DataFrame(json.loads((RESULTS_DIR / "baseline_dev.json").read_text()))[[*KEYS, "num_same_category", "iou_top", "top1_bucket"]]
-    ours = pd.DataFrame(json.loads((RESULTS_DIR / "sam3sp_control.json").read_text())["records"])[[*KEYS, "iou_top"]]
+    ours = pd.DataFrame(json.loads((RESULTS_DIR / "sam3sp_control.json").read_text())["records"])[[*KEYS, "iou_top", "top1_bucket"]]
     with MASKS.open() as fh:
         masks = pd.DataFrame([
             {"dataset": m["dataset"], "sent_id": m["sent_id"], "sam_rle": m["sam3_top1"]["rle"], "sam_iou": m["sam3_top1"]["iou"],
@@ -73,7 +79,7 @@ def load_pool() -> pd.DataFrame:
             for m in map(json.loads, fh)
         ])
     df = dev.merge(base.rename(columns={"iou_top": "sam_record"}), on=KEYS, validate="one_to_one")
-    df = df.merge(ours.rename(columns={"iou_top": "ours_record"}), on=KEYS, validate="one_to_one")
+    df = df.merge(ours.rename(columns={"iou_top": "ours_record", "top1_bucket": "ours_bucket"}), on=KEYS, validate="one_to_one")
     df = df.merge(masks, on=KEYS, validate="one_to_one")
     df = df[df["relation"].isin(("ordinal", "relative")) & (df["num_same_category"] >= 3)]
     print(f"ordinal + relative, >= 3 instances: {len(df)}; routes {df['route'].value_counts().to_dict()}")
@@ -84,28 +90,39 @@ def load_pool() -> pd.DataFrame:
     aspect = df["width"] / df["height"]
     df = df[(np.array(area) >= 0.02) & (df["sentence"].str.split().str.len() <= 8) & aspect.between(1.25, 1.6)]
     print(f"legible referent, sentence and image shape: {len(df)}")
-    df = df[[all(one_region(unrle(c, r.height, r.width)) for c in (r.sam_rle, r.ours_rle)) for r in df.itertuples()]]
-    print(f"both predictions one visible region: {len(df)}")
-    return df.sample(frac=1, random_state=SEED)
+    for model in ("sam", "ours"):
+        df[f"{model}_visible"] = [one_region(unrle(c, r.height, r.width)) for r, c in zip(df.itertuples(), df[f"{model}_rle"])]
+    return df
 
 
-def select(pool: pd.DataFrame) -> list:
-    fixed = (pool["sam_iou"] < FAIL) & (pool["ours_iou"] >= RIGHT)
-    both = (pool["sam_iou"] < FAIL) & (pool["ours_iou"] < FAIL)
-    print(f"SAM 3 wrong and SAM3-Sp right: {fixed.sum()}; both wrong: {both.sum()}")
-    chosen, used = [], set()
-    for subset, n in ((pool[fixed & (pool["relation"] == "ordinal")], 2), (pool[fixed & (pool["relation"] == "relative")], 2), (pool[both], 1)):
-        taken = 0
-        for r in subset.itertuples():
-            if taken == n:
-                break
-            if r.image_id in used:
-                continue
+def take(subset: pd.DataFrame, n: int, used: set[int]) -> list:
+    """First n rows whose image is not used yet; marks their images as used."""
+    chosen = []
+    for r in subset.itertuples():
+        if len(chosen) < n and r.image_id not in used:
             chosen.append(r)
             used.add(r.image_id)
-            taken += 1
-        assert taken == n
+    assert len(chosen) == n
     return chosen
+
+
+def select_comparison(df: pd.DataFrame, used: set[int]) -> list:
+    pool = df[df["sam_visible"] & df["ours_visible"]].sample(frac=1, random_state=SEED)
+    fixed = (pool["sam_iou"] < FAIL) & (pool["ours_iou"] >= RIGHT)
+    both = (pool["sam_iou"] < FAIL) & (pool["ours_iou"] < FAIL)
+    print(f"both predictions one visible region: {len(pool)}; SAM 3 wrong and SAM3-Sp right: {fixed.sum()}; both wrong: {both.sum()}")
+    return [
+        *take(pool[fixed & (pool["relation"] == "ordinal")], 2, used),
+        *take(pool[fixed & (pool["relation"] == "relative")], 2, used),
+        *take(pool[both], 1, used),
+    ]
+
+
+def select_failures(df: pd.DataFrame, used: set[int]) -> list:
+    pool = df[df["ours_visible"]].sample(frac=1, random_state=SEED)
+    pool = pool[pool["ours_iou"] < FAIL]
+    print(f"SAM3-Sp failures with one visible region: {len(pool)}: {pool['ours_bucket'].value_counts().to_dict()}")
+    return [r for kind, n in FAILURE_TYPES.items() for r in take(pool[pool["ours_bucket"] == kind], n, used)]
 
 
 def panel(ax, image: Image.Image, pred: np.ndarray, gt: np.ndarray, color: str) -> None:
@@ -129,34 +146,49 @@ def panel(ax, image: Image.Image, pred: np.ndarray, gt: np.ndarray, color: str) 
     ax.spines[:].set_visible(False)
 
 
-def main() -> None:
-    chosen = select(load_pool())
+def draw(chosen: list, rows: tuple, name: str, split: float = 0, notes: list[str] | None = None) -> None:
+    """One column per expression, one row per (label, label colour, mask colour, RLE field) of `rows`.
+    split: extra space before the last column. notes: a line under each column."""
     n = len(chosen)
     titles = ["\n".join(textwrap.wrap(f"“{r.sentence}”", 25)) for r in chosen]
-    left, gap, split = 0.2, 0.05, 0.12  # split: extra space before the shared failure
+    left, gap = 0.2, 0.05
     top = 0.08 + 0.135 * max(t.count("\n") + 1 for t in titles)
+    bottom = 0.18 if notes else 0
     panel_w = (WIDTH - left - gap * (n - 1) - split) / n
     panel_h = panel_w * 0.75
-    height = top + 2 * panel_h + gap
+    height = bottom + len(rows) * (panel_h + gap) - gap + top
     fig = plt.figure(figsize=(WIDTH, height))
     for c, r in enumerate(chosen):
         image = Image.open(refcoco.image_path(r.file_name)).convert("RGB")
         gt = refcoco.decode_mask(r.segmentation, r.height, r.width)
         x = left + c * (panel_w + gap) + (split if c == n - 1 else 0)
-        for row, (counts, color) in enumerate(((r.sam_rle, LIGHT_GREY), (r.ours_rle, BLUE))):
-            y = (1 - row) * (panel_h + gap)
+        for k, (_, _, color, field) in enumerate(rows):
+            y = bottom + (len(rows) - 1 - k) * (panel_h + gap)
             ax = fig.add_axes((x / WIDTH, y / height, panel_w / WIDTH, panel_h / height))
-            panel(ax, image, unrle(counts, r.height, r.width), gt, color)
+            panel(ax, image, unrle(getattr(r, field), r.height, r.width), gt, color)
             ax.set_aspect("auto")
-        fig.text((x + panel_w / 2) / WIDTH, (2 * panel_h + gap + 0.04) / height, titles[c], ha="center", va="bottom", linespacing=1.0)
-        print(f"{r.dataset} {r.sent_id} image {r.image_id} {r.relation}, {r.num_same_category} instances, "
-              f"IoU {r.sam_iou:.3f} ({r.top1_bucket}) -> {r.ours_iou:.3f}: {r.sentence}")
-    for row, (label, color) in enumerate((("SAM 3", GREY), ("SAM3-Sp (ours)", BLUE))):
-        y = (1 - row) * (panel_h + gap) + panel_h / 2
-        fig.text(0.09 / WIDTH, y / height, label, rotation=90, ha="center", va="center", color=color, weight="bold")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, metadata={"CreationDate": None})
-    print(f"{OUT} {OUT.stat().st_size / 1e6:.2f} MB")
+        center = (x + panel_w / 2) / WIDTH
+        fig.text(center, (height - top + 0.04) / height, titles[c], ha="center", va="bottom", linespacing=1.0)
+        if notes:
+            fig.text(center, 0.03 / height, notes[c], ha="center", va="bottom")
+        print(f"  {r.dataset} {r.sent_id} image {r.image_id} {r.relation}, {r.num_same_category} instances, "
+              f"IoU {r.sam_iou:.3f} ({r.top1_bucket}) -> {r.ours_iou:.3f} ({r.ours_bucket}): {r.sentence}")
+    for k, (label, label_color, _, _) in enumerate(rows):
+        y = bottom + (len(rows) - 1 - k) * (panel_h + gap) + panel_h / 2
+        fig.text(0.09 / WIDTH, y / height, label, rotation=90, ha="center", va="center", color=label_color, weight="bold")
+    out = FIGS / name
+    fig.savefig(out, metadata={"CreationDate": None})
+    print(f"{out} {out.stat().st_size / 1e6:.2f} MB")
+
+
+def main() -> None:
+    FIGS.mkdir(parents=True, exist_ok=True)
+    df = load_pool()
+    used: set[int] = set()
+    ours = ("SAM 3-Sp", BLUE, BLUE, "ours_rle")
+    draw(select_comparison(df, used), (("SAM 3", GREY, LIGHT_GREY, "sam_rle"), ours), "qualitative.pdf", split=0.12)
+    failed = select_failures(df, used)
+    draw(failed, (ours,), "qualitative_failures.pdf", notes=[r.ours_bucket.capitalize() for r in failed])
 
 
 if __name__ == "__main__":

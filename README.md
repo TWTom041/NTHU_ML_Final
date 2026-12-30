@@ -1,137 +1,117 @@
-# Spatial SAM3
+# SAM 3-Sp: teaching SAM 3 to select a single instance
 
-Where does SAM3 lose "left" — and how do we get it back, fast?
+Course project, Introduction to Machine Learning, National Tsing Hua University.
 
-## Problem
+[SAM 3](https://github.com/facebookresearch/sam3) segments *every* instance of a concept given as a short noun phrase. Users often mean *one*: "the second cup from the left", "the dog next to the chair". SAM 3 handles such prompts poorly. We ask where the information about the intended instance gets lost, and how little training is needed to use it.
 
-SAM3's promptable concept segmentation grounds the *noun phrase* well but struggles with spatial qualifiers: the motivating case is `the tree on the left` on an image with two trees. Measured on RefCOCO/+/g, absolute words ("left", "top") are mostly fine; **ordinal** (`second from the left`) and **relative** (`the cup next to the laptop`) expressions are the weak spot, where SAM3 picks the wrong instance or, at its 0.5 threshold, returns nothing.
+**What we find**
 
-The official fix, [**SAM3 Agent**](https://github.com/facebookresearch/sam3/blob/main/sam3/agent/agent_core.py), wraps SAM3 in a tool-calling loop driven by an MLLM. We run it with two MLLMs on our V100: Qwen3-VL-8B-Thinking (the SPEC baseline; ~74 s per query, 17% malformed sessions) and Qwen3.8-27B in 4-bit (much stronger; ~53 s per query, 4% malformed).
-
-Goal (SPEC): recover the Agent's accuracy on spatial expressions at ≥ 5× lower latency, and explain *where* inside SAM3 the failure sits.
+- **The model largely encodes the answer, but its score does not use it.** Among objects of the right category, a linear probe on SAM 3's frozen decoder queries picks the intended one in 76% of cases. SAM 3's own score does so in 51% (chance: 32%).
+- **Direction words act through one route.** Exchanging "left" and "right" in the text seen by the fusion encoder accounts for practically the whole effect; the decoder and the scoring head contribute at most 3%.
+- **A small fine-tune helps, at the same speed.** SAM 3-Sp adds a LoRA with 0.5M parameters to the text and fusion encoders and is trained to pick the one object an expression refers to. It improves all 8 RefCOCO/+/g evaluation splits.
+- **It has limits.** Relations between objects remain hard, two architectural additions did not help further, and the gain is not specific to spatial language: non-spatial expressions improve by a similar amount.
 
 ## Results
 
-**Diagnosis.** Instance discrimination by relation words flows entirely through the text → fusion-encoder path (activation patching), and capacity there helps most (component-isolated LoRA). The binding cause is SAM3's training objective: with identical capacity and data, a "refer to one" objective gains +0.148 dev gIoU on ordinal + relative expressions, while SAM3's own "detect every instance" objective loses 0.121. Two architectural redesigns (coordinate-aware fusion, gated bidirectional text encoder) were not used by the trained model and are reported as negative results.
+Spatial expressions only, on images used neither for training nor for model selection. The metric is gIoU, the mean mask IoU per expression (Ref-L4: box IoU).
 
-**Final pipeline** (`final`, CLI default): **SAM3-Sp** — SAM3 with LoRA on its text and fusion encoders, trained with a referring objective plus localization loss — and geometry rules over SAM3-Sp's own candidates for "near"-type relative expressions. Selected on dev only.
-
-| spatial gIoU | plain SAM3 | final |
+| Benchmark | SAM 3 | SAM 3-Sp |
 |---|---:|---:|
-| RefCOCO val / testA / testB | 0.613 / 0.624 / 0.603 | 0.750 / 0.782 / 0.720 |
-| RefCOCO+ val / testA / testB | 0.278 / 0.299 / 0.292 | 0.464 / 0.500 / 0.453 |
-| RefCOCOg val / test | 0.549 / 0.541 | 0.663 / 0.673 |
-| Ref-L4 val / test (box) | 0.607 / 0.607 | 0.661 / 0.657 |
-| templated geometric test (D3) | 0.554 | 0.647 |
-| custom set (D2, n = 211) | 0.467 | 0.485 (not significant) |
+| RefCOCO val / testA / testB | 0.613 / 0.624 / 0.603 | **0.751 / 0.782 / 0.720** |
+| RefCOCO+ val / testA / testB | 0.278 / 0.299 / 0.292 | **0.429 / 0.482 / 0.411** |
+| RefCOCOg val / test | 0.549 / 0.541 | **0.669 / 0.674** |
+| Ref-L4 val / test (long captions) | 0.607 / 0.607 | **0.679 / 0.674** |
+| Template expressions, test (n = 3,000) | 0.554 | **0.628** |
+| Our 211 hard expressions | 0.467 | 0.487 (not significant) |
+| Ordinal and relative expressions, all 8 RefCOCO/+/g splits (n = 8,201) | 0.409 | **0.567** |
+| Median time per query, one V100 | 204 ms | 211 ms |
 
-Ordinal + relative over the 8 RefCOCO/+/g splits: 0.409 → 0.574. Median latency 212 ms vs 204 ms for plain SAM3 on one V100.
+**Compared with SAM 3 Agent**, the official workaround that puts a multimodal LLM in a loop around SAM 3, on 1,600 spatial expressions:
 
-**Against SAM3 Agent** (identical 200 spatial expressions per RefCOCO/+/g split, official agent loop, one V100):
+- *8B LLM.* In 276 of the 1,600 sessions the Agent crashes because the LLM's output is malformed. Counting those as wrong, SAM 3-Sp is ahead by 0.068 (0.618 vs 0.550). On the 1,324 sessions the Agent completed, the Agent is ahead, 0.665 vs 0.640.
+- *27B LLM (4-bit).* The Agent is better either way: 0.720 vs 0.618 on all sessions.
+- The Agents need 74 s and 53 s per query (median, same GPU).
 
-| on the Agent sample | SAM3 | `final` | Agent 8B (SPEC) | Agent 27B (4-bit) |
-|---|---:|---:|---:|---:|
-| pooled gIoU | 0.475 | 0.628 | 0.550 | 0.720 |
-| gap closure $G$ of `final` [95% CI] | — | — | 2.02 [1.58, 2.82] | 0.62 [0.56, 0.69] |
-| `final` − Agent | — | — | +0.078 | −0.092 |
-| single-stream median latency | 204 ms | 212 ms | 74.0 s | 52.8 s |
+All tables: [results/official/summary.md](results/official/summary.md) and [results/official/g_table.md](results/official/g_table.md).
 
-- Against the SPEC Agent (8B), `final` exceeds the Agent itself, at 349× lower latency; SPEC A1 passes.
-- Against the 27B Agent, `final` closes about 60% of the gap at 249× lower latency. It matches that Agent on absolute expressions (G 1.09) and on the RefCOCO splits (G 0.79–1.00). The remaining gap is on relative expressions (G 0.52) and on RefCOCO+ (G 0.39–0.55), whose expressions rely on appearance rather than location words.
+## Quickstart
 
-Per-split $G$, the rule for splits where the 8B Agent does not beat SAM3, and the 27B comparison: `results/official/g_table.md`.
-
-Full tables: `results/official/summary.md`; every experiment, gate, and fix: [experiments/LOG.md](experiments/LOG.md); completion criteria: [SPEC.md](SPEC.md); report: `report/main.pdf`.
-
-## What was built
-
-### Track B — Model (SAM3-Sp): diagnosis and repair
-
-SAM3's text path, with the four candidate failure locations:
-
-```mermaid
-flowchart LR
-    T[Prompt tokens] --> TE["L1 Text encoder<br/>CLIP-style, causal, 32 tokens"]
-    TE --> F["L2 Fusion encoder<br/>6 layers: image tokens<br/>cross-attend to text tokens"]
-    I[Image] --> VE[Vision encoder] --> F
-    F --> D["L3 DETR decoder<br/>200 queries + presence token<br/>score = query · mean-pooled text"]
-    D --> M[Mask head]
-```
-
-L4 is the training objective (return every instance of a concept). Diagnosis experiments (`src/spatial_sam3/experiments/`): B1(a) prompt sensitivity, B1(b) linear probes, B1(c) 2×2×2 activation patching over the encoder/decoder/scoring routes, B1(d) component-isolated LoRA with matched budgets, B1(e) referring vs exhaustive objective. Verdict: L1→L2 pathway + L4 objective. Repair: the referring-objective fine-tune (`train_sam3sp.py`); ablations of the two redesigns (`sam3sp.py`) with zero-ablation checks.
-
-### Track A — Selector references (SAM3 frozen)
-
-| method | what it does |
-|---|---|
-| `rules` / `rules-rel` | rule parser (target / relation / anchor) + geometry rules over SAM3 candidates (all relations / relative only) |
-| `lv-zs` / `lvft-ordrel` | [Laya Vision](https://github.com/r33drichards/laya-vision) reranker (one `noul` question per candidate, argmax) zero-shot / fine-tuned on RefCOCO train GT, on ordinal + relative |
-| `hybrid` | SPEC M4: rules for absolute + ordinal, LV-ft for relative |
-| `laya-text-ft` | text-only Laya on candidate geometry as JSON — what pixels add over geometry (ablation) |
-
-Not used: Jev (hosted paid API, text-only, not fine-tunable).
-
-### Tooling
-
-- Official evaluation harness (`spatial_sam3.evaluation`, `scripts/eval_official.sh`), latency harness (`scripts/latency.sh`), SAM3 Agent runner on vLLM (`agent_server/`, `scripts/agent_official.sh`), G table (`spatial_sam3.evaluation.g_table`).
-- CLI: `uv run spatial-sam3 segment IMG "PROMPT" -o mask.png [--overlay ov.png] [--method …]`.
-- Development workflow with gates and a symptom → probe → fix catalog (SPEC §5); every iteration in `experiments/LOG.md`.
-
-## Datasets
-
-| Set | Use |
-|---|---|
-| RefCOCO / RefCOCO+ / RefCOCOg — spatial subsets of the 8 official val/test splits | Main benchmark (reporting only) |
-| Ref-L4 val/test — spatial subsets | Long, complex expressions (box GT; masks on COCO rows) |
-| Custom set (D2): 211 expressions on 72 COCO images, assistant-drafted, user-verified | Curated multi-instance scenes where SAM3 fails |
-| Templated geometric set (D3, `geosynth`): 3,000 dev + 3,000 test expressions with exact COCO masks | Controlled absolute / ordinal / relative cases |
-| RefCOCO / RefCOCO+ / RefCOCOg train in synthetic-pool images (eval-image-disjoint) | Training SAM3-Sp and LV-ft (ground truth) |
-| Dev split (2,000 held-out RefCOCO-family train images) | All tuning, diagnosis, selection, and gate checks |
-
-Spatial lexicon: `data/spatial_lexicon.txt`; splits and leakage check: `spatial_sam3.data.splits`.
-
-## Hardware and environment
-
-- Slurm partition `gpu`, node `art2`, **at most 2 V100s**; V100 (sm70): no bf16, no FlashAttention 2/3 → fp16 autocast (SAM3's bf16-only fused ViT MLP is replaced by the identical unfused computation, `sam3_runner.py`).
-- Python 3.12 with `uv`; PyTorch **cu126** wheels (cu128 drops Volta from PyTorch 2.11). Three uv projects: the main package (repo root), `agent_server/` (vLLM 0.19.1, the last wheel that runs on Volta), and `reranker/` (Laya / transformers 5, needs numpy 2).
-
-## Running
-
-`/home` is NFS-shared and nearly full, so venvs, caches, datasets, and checkpoints live on art2's local disk (`/var/tmp/twtom/ml_final`, `scripts/env.sh`). Every command goes through `scripts/art2` (CPU) or `scripts/gpu_slot` (1 GPU, through a shared 2-slot gate); jobs **yield to other users** (`scripts/yield_watch.sh`) and long runs resume where they stopped.
+You need Linux x86-64, an NVIDIA GPU, [`uv`](https://docs.astral.sh/uv/), `curl`, and about 11 GB of disk. No dataset is needed to segment an image.
 
 ```bash
-CPUS=8 MEM=16G scripts/art2 uv sync --locked                                  # main environment
-CPUS=8 MEM=16G scripts/art2 bash -c 'cd reranker && UV_PROJECT_ENVIRONMENT=$ML_ROOT/lv-venv uv sync --locked'
-CPUS=8 MEM=16G scripts/art2 bash -c 'cd agent_server && UV_PROJECT_ENVIRONMENT=$AGENT_VENV uv sync --locked'
-scripts/art2 uv run python -m spatial_sam3.data.prepare                       # subsets, splits, leakage check
-scripts/gpu_slot uv run spatial-sam3 segment IMG "the dog on the left" -o mask.png --overlay ov.png
-scripts/eval_official.sh all final                                           # official benchmarks (resumable)
-scripts/latency.sh final                                                     # single-stream latency
-scripts/agent_official.sh eval --concurrency 4                               # SAM3 Agent on the 200/split sample
-scripts/agent_official.sh latency                                            # Agent single-stream latency
-AGENT=sam3-agent-27b scripts/agent_official.sh eval --concurrency 4          # same with Qwen3.8-27B (4-bit)
-AGENT=sam3-agent-27b scripts/agent_official.sh latency
-scripts/art2 uv run python -m spatial_sam3.evaluation.g_table                 # A1 G table
+export ML_ROOT=$HOME/sam3sp        # weights, datasets and run files go here
+uv sync --locked                   # Python 3.12 environment in .venv
+scripts/download_data.sh sam3      # SAM 3 weights, 3.5 GB, checked against their sha256
+
+uv run spatial-sam3 segment results/official/p3_demo/trees/two_trees_a.jpg \
+    "the tree on the left" --method sam3sp -o mask.png --overlay overlay.png
 ```
 
-## Checkpoints
+The SAM 3-Sp weights (2 MB) are in this repository, in `checkpoints/`. `overlay.png` should look like [this committed example](results/official/p3_demo/trees/two_trees_a_left_final_overlay.jpg).
 
-| weights | where | sha256 |
-|---|---|---|
-| SAM3 `sam3.pt` | ModelScope mirror of `facebook/sam3` (identical to the gated Hugging Face file) → `$ML_ROOT/ckpt/sam3/sam3.pt` | `9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e` |
-| SAM3-Sp LoRA (`control`) | **committed**: `checkpoints/sam3sp_control.pt` (2 MB); used automatically when `$ML_ROOT/ckpt/sam3sp/control.pt` (the training output) is absent | `683a7790d2e8c0dcc37baa2da08db03d6e53d1f0d73643632205e97707ef9af1` |
-| LV-ft (`dim-full-fp32head`) | not committed (771 MB); regenerate with `lv_candidates --split train`, `--split dev`, then `scripts/gpu_slot reranker/lv_ft_job.sh` → `$ML_ROOT/lv/ckpt/dim-full-fp32head/final` | reference `model.safetensors`: `97bf1b821574fd54f10ee00db1290b9fdf5c2cd0406eb4ad5ec7e2e52bcc0d50` |
-| Qwen3-VL-8B-Thinking | Hugging Face, revision `92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b` (pinned in `agent_server/serve.sh`) | — |
-| Qwen3.8-27B, 4-bit GPTQ (community quant) | Hugging Face `palmfuture/Qwen3.8-27B-GPTQ-Int4`, revision `d85a556c59b2959d083d685a8d1db100f4aeb88d` (pinned in `scripts/agent_official.sh`) | — |
-| Laya Vision | `thaitea/laya-vision` revision `f2fe3c1`, laya git `9e1e241` (pinned in `reranker/`) | — |
+- `--method sam3sp` is the method of the paper, and `--method sam3` is plain SAM 3. Without `--method`, the CLI runs `final`: SAM 3-Sp plus geometry rules for "near"-type phrases ("next to", "beside", "closest to", ...).
+- RTX 50-series GPUs need a newer PyTorch build than the pinned CUDA 12.6 one.
 
-Regeneration is not bit-exact (fp16 kernels); expected dev ordinal + relative gIoU: SAM3-Sp 0.564 (`scripts/sam3sp_sweep.sh control`), LV-ft 0.480. All seeds are 0 and fixed in code.
+Run the unit tests, which need no GPU, weights or datasets, with `uv run pytest`.
 
-## Scope
+**To reproduce the results**, follow [docs/REPRODUCE.md](docs/REPRODUCE.md). It has every command from a clean machine, with expected numbers and runtimes. The tables can also be rebuilt from the committed per-expression results in a few minutes without a GPU.
 
-| In scope | Out of scope |
+## Repository map
+
+| Path | Purpose |
 |---|---|
-| Still images | Video / tracking |
-| Absolute position (left/right/top/bottom/center) | Size comparisons (`the bigger tree`) |
-| Ordinal (`second from left`, `rightmost`) | Depth (`the closest car`) |
-| Relative to another object (`next to`, `behind`, `above`) | Non-spatial attribute reasoning beyond what SAM3 captures |
+| `src/spatial_sam3/` | The Python package: CLI, model wrapper, LoRA, training losses, parser, geometry rules |
+| `src/spatial_sam3/data/` | Builds the datasets, the image-disjoint splits and the leakage check |
+| `src/spatial_sam3/experiments/` | One module per experiment: baseline, probes, patching, training, failure analysis |
+| `src/spatial_sam3/evaluation/` | Benchmarks, latency, SAM 3 Agent comparison, summary tables |
+| `scripts/` | Data download, plus job wrappers for our Slurm cluster |
+| `tests/` | Unit tests |
+| `data/` | Word list, image splits, our two evaluation sets, evaluation samples (no COCO images) |
+| `checkpoints/` | SAM 3-Sp LoRA weights |
+| `results/` | Outputs of every experiment: `.json` with per-expression records, `.md` with tables |
+| `agent_server/` | Separate environment that serves the LLM for SAM 3 Agent (vLLM) |
+| `reranker/` | Separate environment for an earlier approach: a vision-language reranker over SAM 3's candidates |
+| `tools/review/` | Browser page used to review our 211 expressions |
+| `paper/` | Paper source, and the scripts that draw its figures |
+| `report/`, `proposal/` | Earlier long report (October 2026) and project proposal |
+| `docs/REPRODUCE.md` | Step-by-step reproduction |
+| `experiments/LOG.md`, `SPEC.md` | Our working documents: a dated log of every experiment, including failed ones, and the original requirements. They use internal code names |
+
+The long report predates our last review. Two of its claims are withdrawn: that SAM 3's training objective is *the* binding constraint, and that our model beats the 8B Agent. The reasons are in the last entry of the [log](experiments/LOG.md).
+
+## Where each result in the paper comes from
+
+Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.<module>`. "Figures" means [paper/make_assets.py](paper/make_assets.py), which reads the result files.
+
+| Paper table or figure | Produced by | Result file |
+|---|---|---|
+| Table: SAM 3 on development expressions | `experiments.baseline_dev` | [results/baseline_dev.md](results/baseline_dev.md) |
+| Figure: linear probe | `experiments.b1b_probes`, figures | [results/b1b_probes.md](results/b1b_probes.md) |
+| Figure: text routes | `experiments.b1c_patching`, figures | [results/b1c_patching.md](results/b1c_patching.md) |
+| Table: one component at a time | `experiments.b1d_component_ft`, `experiments.b1d_summary` | [results/b1d_summary.md](results/b1d_summary.md) |
+| Table and figure: what counts as a correct answer | `experiments.train_sam3sp`, `experiments.sam3sp_summary`, figures | [results/sam3sp_summary.md](results/sam3sp_summary.md), `results/sam3sp_<condition>.json` |
+| Text: swapping "left" and "right" | `experiments.sam3sp_cf_probe` | [results/sam3sp_cf_probe.json](results/sam3sp_cf_probe.json) |
+| Table: architectural additions | `experiments.train_sam3sp`, `experiments.sam3sp_summary` | [results/sam3sp_summary.md](results/sam3sp_summary.md) |
+| Table and figure: official splits, by relation type | `evaluation.official`, `evaluation.summary`, figures | [results/official/summary.md](results/official/summary.md) |
+| Table: templates by relation family | `data.geosynth report` | [results/geosynth/report.md](results/geosynth/report.md) |
+| Table: SAM 3 Agent | `evaluation.agent_official`, `evaluation.g_table`, `evaluation.latency` | [results/official/g_table.md](results/official/g_table.md), `results/official/latency_*.json` |
+| Figure: failures | `experiments.diagnose`, figures | [results/diagnose/](results/diagnose) |
+| Figures: qualitative examples | [paper/make_qualitative.py](paper/make_qualitative.py) | `paper/figs/qualitative*.pdf` |
+| Table: full splits, against published models | `evaluation.official full ...` | `results/official_full/` once finished; published numbers in [paper/baselines.md](paper/baselines.md) |
+| Text: does it still find every instance? | `experiments.concept_retention` | `results/concept_retention.md` once finished |
+
+At the time of writing (31 December 2026), the last two rows are still running, as are extra seeds and three training controls: category names as prompts, the referent with a focal loss, and training without spatial expressions.
+
+## Team
+
+陳勇叡, 鄭家縉, 徐皓恩, 黃振軒, 蔡昕翰.
+
+We used an AI coding assistant extensively to write code, run experiments and draft text. It also drafted the 211 hard expressions. We confirmed those as a set, not one by one.
+
+## Licenses and attribution
+
+- **SAM 3** code and weights are Meta's, under the [SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE). `checkpoints/sam3sp_control.pt` is derived from them, so the same license applies to it ([copy](checkpoints/LICENSE-SAM3)). The download script uses a public ModelScope mirror of `facebook/sam3`; by downloading the weights you accept that license.
+- **COCO**: annotations are CC BY 4.0. The images belong to their Flickr authors and follow the [COCO terms of use](https://cocodataset.org/#termsofuse). This repository contains reduced copies of some train2014 images in `tools/review/` and in the figures and galleries.
+- **RefCOCO, RefCOCO+** (Kazemzadeh et al., 2014; Yu et al., 2016) and **RefCOCOg** (Mao et al., 2016) come from the [`refer`](https://github.com/lichengunc/refer) project (Apache 2.0), through the `jxu124` mirrors on Hugging Face, which state no license of their own.
+- **[Ref-L4](https://huggingface.co/datasets/JierunChen/Ref-L4)** is CC BY-NC 4.0. We do not redistribute it.
+- **Demo photos** in `results/official/p3_demo/trees/`, both CC BY-SA 2.0: [Field with two trees](https://commons.wikimedia.org/wiki/File:Field_with_two_trees_-_geograph.org.uk_-_7163349.jpg) by John H Darch and [Two trees in field](https://commons.wikimedia.org/wiki/File:Two_trees_in_field_-_geograph.org.uk_-_5992204.jpg) by Trevor Littlewood. The overlays are our modifications, under the same license.

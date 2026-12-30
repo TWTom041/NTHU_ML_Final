@@ -1,0 +1,61 @@
+# Fact sheet for writing the report
+
+Every claim, its number, where to check it, and its limits. `paper/main.tex` is a draft to consult, not the submission.
+Status: **stable** = will not change today; **pending** = a run is still going, do not write it yet.
+
+## The argument in four sentences
+
+1. SAM 3 is trained to find *every* instance of a noun phrase, so it does badly when a prompt means *one* instance ("the second cup from the left").
+2. The information about which one is meant is largely inside the model already, but its score does not use it.
+3. A small add-on (LoRA, 0.5M parameters) trained to pick the one intended instance fixes much of this, at the same speed.
+4. It is still behind specialized models and strong LLM agents, mostly on relations between objects.
+
+## Terms
+
+- **gIoU**: average, over prompts, of the overlap between predicted and true mask (0 to 1). **cIoU**: total overlap over total area; large objects count more. Never compare a gIoU with a cIoU.
+- **Absolute / ordinal / relative**: "left", "top" / "second", "leftmost" / "next to", "behind".
+- **Referent**: the object the phrase means. **Instance choice**: how often the right object is picked, given that some object of the right category was picked.
+- **Linear probe**: a very simple classifier trained on the model's frozen internal features. If it can find the answer, the answer is in the features.
+- **Activation patching**: swap one part of the text input inside the model and see whether the answer moves.
+- **LoRA**: small trainable matrices added to a frozen model.
+- **95% interval [a, b]**: if it contains 0, do not call the difference real.
+- **SAM 3-Sp**: SAM 3 plus our LoRA, trained to pick the referent (called `control` / `sam3sp` in the code).
+
+## Claims
+
+| Claim | Number | Check in | Status |
+|---|---|---|---|
+| SAM 3 is not worse on "left/right" than on non-spatial text | RefCOCO gIoU 0.660 vs 0.596 | `results/baseline_dev.md` | stable |
+| It is worse on ordinal and relative | 0.497 and 0.361 | same | stable |
+| At its own threshold it mostly returns nothing | 45-69% of prompts, for groups of 80+ prompts | same | stable |
+| The right instance can be read from its features | probe 76.4%, SAM 3's score 50.8%, chance 31.6% | `results/b1b_probes.md` | stable |
+| Direction words act through the fusion encoder | about 100% of the effect; other routes at most 3% | `results/b1c_patching.md` | stable |
+| Fine-tuning helps most on text and fusion encoders | +0.082, +0.071 vs +0.032, +0.029 | `results/b1d_summary.md` | stable |
+| Training to pick one instance helps | ordinal+relative 0.415 to 0.564, +0.148 [0.132, 0.164] | `results/sam3sp_summary.md`, `paper/make_assets.py` | seeds pending |
+| Extra architecture does not help further | -0.023 and +0.007 (second not significant) | `results/sam3sp_summary.md` | stable |
+| Better on all 8 official splits (spatial prompts) | +0.12 to +0.18 gIoU; ordinal+relative 0.409 to 0.567 | `results/official/summary.md` | stable |
+| Transfers to other data | Ref-L4 +0.068, templates +0.074 | `results/official/g_table.md` | stable |
+| Learns some relations, not all | left/right of +0.259, above/below +0.172, second from +0.127, near +0.024 (n.s.) | `results/geosynth/report.md` | stable |
+| Speed | 211 ms vs 204 ms per query, V100 | `results/official/latency_*.json` | stable |
+| Fairer training controls, extra seeds, non-spatial-only training | | `results/sam3sp_*` | **pending** |
+| Comparison with published models (cIoU, full splits) | published rows in `paper/baselines.md` | `results/official_full/` | **pending** |
+| Does it still find every instance? | | `results/concept_retention.md` | **pending** |
+| Does it hold for a second detector? | | `results/second_model.md` | **pending** |
+
+## Do not write
+
+- "SAM 3 ignores spatial words." It handles plain left/right about as well as other text.
+- "The training objective is *the* cause." We showed that rewarding all instances can suppress spatial words, not that this is what limits SAM 3. Missing referring phrases in its training data could explain it too.
+- "We beat SAM 3 Agent." With crashed sessions counted as wrong we lead the 8B Agent by 0.068 gIoU. On the 1,324 sessions it finished, it leads, 0.665 vs 0.640. The 27B Agent is better either way (0.720 vs 0.618).
+- "First to make SAM 3 follow referring expressions." SAM3-I (ACL 2026) did it before us, with 312M parameters.
+- "The gain is about spatial language." Non-spatial prompts improve by a similar amount (+0.136).
+- "Improves everything." On the 211 hard prompts the gain is not significant (+0.020 [-0.024, 0.063]).
+- "User-verified dataset", without explaining: the 211 prompts were drafted by the AI and confirmed in one go, not one by one.
+
+## Questions you may be asked
+
+- **Isn't the probe's task easier?** Yes. It picks among known objects of the right category. The 25-point gap is an upper bound on what better scoring could recover.
+- **Isn't this just fine-tuning on RefCOCO?** Partly, probably. Evidence against *only* that: gains on Ref-L4 and on template prompts with no human style. The non-spatial and category-name controls test it further (pending).
+- **Did it learn to pick better, or just to answer more often?** Both, but mostly the second: misses fall from 858 to 187, wrong picks from 1,795 to 1,504 (of 9,865 prompts).
+- **Were test images used in training?** No. Train, development and test images are disjoint, and `spatial_sam3.data.splits` checks it.
+- **Why did the project change direction?** The first plan (rules and a reranker on top of SAM 3) gained at most 0.054 on ordinal and relative prompts, against 0.158 for fine-tuning. It is documented in `experiments/LOG.md`.

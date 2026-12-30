@@ -45,3 +45,6 @@ sam3 = { git = "https://github.com/facebookresearch/sam3", rev = "7f473cfd983d5e
 name = "pytorch-cu126"
 url = "https://download.pytorch.org/whl/cu126"
 explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
