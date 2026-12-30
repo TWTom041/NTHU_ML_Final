@@ -221,7 +221,7 @@ Nor does it hinge on spatial language. We train once more on expressions in whic
 \sam{}'s fusion encoder receives no explicit position when it attends to the text, and its text encoder reads only from left to right. Both sound like handicaps for spatial language. Yet once the model is trained to choose, supplying the missing position ($-0.023$ [$-0.035$, $-0.011$]) or letting the text encoder read in both directions ($+0.007$ [$-0.003$, $+0.017$]) brings no improvement, and switching the new parts off after training makes no measurable difference. What they were meant to supply does not seem to be what was missing.
 
 \textbf{The attention sink stays.}
-If the start-of-text token held \sam{} back by absorbing attention~\cite{esam}, a model that learned to choose should have freed some of it. We confirm the measurement: on 1{,}000 development expressions, the token receives 50\% of the attention from image to text. In \ours{}, however, it receives more, 58\% and 54\% for two seeds. It also grows in the variant that accepts all instances (62\% and 65\%), which is worse than \sam{}, and across expressions its change is almost unrelated to the change in IoU (rank correlation 0.05 and 0.07). \ours{} thus does not work by removing the sink, and the size of the sink does not tell a good model from a bad one. \pend{does the edit itself help under a matched read-out?}
+If the start-of-text token held \sam{} back by absorbing attention~\cite{esam}, a model that learned to choose should have freed some of it. We confirm the measurement: on 1{,}000 development expressions, the token receives 50\% of the attention from image to text. In \ours{}, however, it receives more, 58\% and 54\% for two seeds. It also grows in the variant that accepts all instances (62\% and 65\%), which is worse than \sam{}, and across expressions its change is almost unrelated to the change in IoU (rank correlation 0.05 and 0.07). \ours{} thus does not work by removing the sink, and the size of the sink does not tell a good model from a bad one. Nor does removing it help much: suppressing the token in the layer that eSAM edits, and nothing else, leaves cIoU on RefCOCO val unchanged when \sam{} always answers (+0.1 points [$-0.3$, 0.4]).
 
 %=====================================================================
 \section{How Far Choosing Goes}
@@ -283,7 +283,24 @@ Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
 On the full official splits, which are dominated by expressions without order or relations, \ours{} raises cIoU by 8 to 17 points over \sam{} (\cref{tab:full}). Models built for the task remain ahead, including SSP-SAM, which like ours uses no LLM. Compared with the published \sam{} Agent with an 8B LLM, \ours{} is slightly ahead on four splits (by 0.6 to 2.1 points) and behind on four (by 2.2 to 8.7), at the cost per query of \sam{} alone. Training data and read-out rules differ between the published rows, so we draw no finer conclusions from them.
 
 \textbf{Answering is not choosing.}
-Published results for unmodified \sam{} do not agree. On RefCOCO val, its cIoU is given as 38.8~\cite{earlysem} and 47.2~\cite{esam}, and neither paper states how the output was turned into one mask. Returning the best query gives 54.9. This simple rule puts unmodified \sam{} within 1.3 points of the published results of eSAM on all eight splits (\cref{tab:full}), and above the zero-shot method of~\cite{earlysem} on six of them. A gain over a \sam{} baseline can thus come from answering more often, without any better choice between objects, and should be reported under a fixed read-out. All our comparisons between \sam{} and \ours{} use the same one, so none of the gain of \ours{} is of this kind. \pend{eSAM edit under matched read-out}
+Published results for unmodified \sam{} do not agree. On RefCOCO val, its cIoU is given as 38.8~\cite{earlysem} and 47.2~\cite{esam}, and neither paper states how the output was turned into one mask. Always returning the best query gives 54.9.
+To see what this means for a method, we reimplemented the edit of eSAM from its description and read out both models in the same ways (\cref{tab:readout}). Under the published protocol, which keeps masks above a confidence of 0.15 and otherwise retries with the head noun, we obtain 53.6 cIoU and 58.6 gIoU, the published values. The edit is then worth 4.8 points of cIoU over \sam{}. When both models must always answer, 0.6 points remain [$-0.1$, 1.2], and 1.5 points of gIoU [1.1, 2.0]. Most of the gain is thus an answer where \sam{} had been silent, and only a small part is a better mask. This does not make the edit useless, but a gain of this kind says little about choosing between objects. All our comparisons between \sam{} and \ours{} use the last read-out, under which the same split improves by 15.4 points of cIoU.
+
+\begin{table}[!tb]
+\centering
+\caption{The same models under different read-out rules (RefCOCO val, all 10{,}834 expressions; cIoU / gIoU, \%). \emph{Silent}: share of expressions for which \sam{} returns nothing. The eSAM edit is our reimplementation.}
+\label{tab:readout}
+\begin{tabular}{lcccc}
+\toprule
+Read-out & Silent & \sam{} & \sam{} + eSAM edit & Gain \\
+\midrule
+Best mask above 0.5 & 48\% & 40.0 / 37.1 & 49.1 / 49.0 & +9.1 / +11.9 \\
+Best mask above 0.15 & 31\% & 47.4 / 46.8 & 53.4 / 55.7 & +6.0 / +8.9 \\
+\quad then retry with head noun (as published) & 11\% & 48.9 / 52.9 & 53.6 / 58.6 & +4.8 / +5.6 \\
+Best query, always & 0\% & 54.9 / 61.0 & 55.4 / 62.5 & +0.6 / +1.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[!tb]
 \centering
