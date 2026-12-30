@@ -57,7 +57,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Full official splits, cIoU | 70.2/74.3/64.5, 56.6/66.6/46.9, 63.9/64.7; +8.4 to +16.9 points over SAM 3 | `results/official_full/` | stable |
 | Against published models (cIoU) | 3.4 to 9.4 points below SSP-SAM on every split; against SAM 3 Agent 8B, ahead on four (+0.6 to +2.1), behind on four (-2.2 to -8.7) | `paper/baselines.md` | stable, but different training data and read-out |
 | A repeat on another GPU type agrees | ordinal+relative 0.566 (RTX 5090) vs 0.564 (V100) | `results/gpu4/sam3sp_control.json` | stable |
-| Does it still find every instance? | | `results/concept_retention.md` | **pending** |
+| **It forgets how to find every instance** | plain names: recall 77% to 37%, F1 0.74 to 0.02 (0.49 after removing repeated masks), 77 masks per prompt | `results/concept_retention.md` | stable |
 | Does it hold for a second detector? | | `results/second_model.md` | **pending** |
 
 ## Do not write
@@ -68,6 +68,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - "We are the first to look inside SAM 3 to explain why it fails on such phrases." eSAM (NeurIPS 2026, `esam`; read in full) did so before us: in the fusion encoder, the start-of-text token absorbs about half of the attention (54.8% on RefCOCO val), and editing that attention helps without training. It does not test whether the right instance is encoded, does not separate same-category instances, does no training, and has no results by relation type. We do all four.
 - "First to make SAM 3 follow referring expressions." SAM3-I (ACL 2026) did it before us, with 312M parameters.
 - "The gain is about spatial language." Non-spatial prompts improve by a similar amount (+0.136).
+- "SAM 3-Sp replaces SAM 3" or "keeps its original abilities." It does not. Use the adapter for referring phrases only, and plain SAM 3 for "all cups".
 - "Improves everything." On the 211 hard prompts the gain is not significant (+0.020 [-0.024, 0.063]).
 - "User-verified dataset", without explaining: the 211 prompts were drafted by the AI and confirmed in one go, not one by one.
 
