@@ -118,13 +118,13 @@ LOG_EVERY = 100
 CKPT_DIR = ML_ROOT / "ckpt/sam3sp"
 
 
-def phases(cond: Condition, steps: int) -> list[tuple[int, dict[str, float]]]:
+def phases(cond: Condition, steps: int, lrs: dict[str, float]) -> list[tuple[int, dict[str, float]]]:
     """(steps, lr per parameter group) per training phase; groups absent from a phase are frozen."""
     if not cond.staged:
-        return [(steps, LRS)]
+        return [(steps, lrs)]
     first = int(steps * STAGE1_FRACTION)
-    stage2 = {k: v * (STAGE2_LORA_SCALE if k.endswith("_lora") else 1.0) for k, v in LRS.items()}
-    return [(first, {k: LRS[k] for k in NEW_PARAMS}), (steps - first, stage2)]
+    stage2 = {k: v * (STAGE2_LORA_SCALE if k.endswith("_lora") else 1.0) for k, v in lrs.items()}
+    return [(first, {k: lrs[k] for k in NEW_PARAMS}), (steps - first, stage2)]
 
 
 def coord_norms(model) -> list[float]:
@@ -155,19 +155,19 @@ def coord_usage(runner: Sam3Runner, rows_per_image: list[pd.DataFrame]) -> list[
     return [a / b for a, b in sums]
 
 
-def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, name: str, seed: int) -> dict:
+def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, lrs: dict[str, float], name: str, seed: int) -> dict:
     model = runner.model
-    plan = phases(cond, steps)
+    plan = phases(cond, steps, lrs)
     ends = np.cumsum([n for n, _ in plan])
     trainable = {id(p) for ps in groups_params.values() for p in ps}
     names = [n for n, p in model.named_parameters() if id(p) in trainable]
 
     def make_optimizer(phase: int):
-        lrs = plan[phase][1]
+        phase_lrs = plan[phase][1]
         for k, ps in groups_params.items():
             for p in ps:
-                p.requires_grad_(k in lrs)
-        param_groups = [{"params": ps, "lr": lrs[k], "name": k} for k, ps in groups_params.items() if ps and k in lrs]
+                p.requires_grad_(k in phase_lrs)
+        param_groups = [{"params": ps, "lr": phase_lrs[k], "name": k} for k, ps in groups_params.items() if ps and k in phase_lrs]
         optimizer = torch.optim.AdamW(param_groups, weight_decay=0.0)
         scheduler = torch.optim.lr_scheduler.OneCycleLR(
             optimizer, max_lr=[g["lr"] for g in param_groups], total_steps=plan[phase][0], pct_start=0.05
@@ -296,11 +296,16 @@ def main() -> None:
     parser.add_argument("--cond", choices=sorted(CONDITIONS), required=True)
     parser.add_argument("--steps", type=int, default=STEPS)
     parser.add_argument("--seed", type=int, default=SEED, help="LoRA init and sample sequence")
+    parser.add_argument("--lr-scale", type=float, default=1.0,
+                        help="multiplies every learning rate; other than 1 writes to <cond>_lr<scale>")
     parser.add_argument("--ablate", action="store_true",
                         help="evaluate a trained condition with its new parameters (coord_proj, bidir gates) zeroed, "
                              "i.e. the trained LoRA alone: does the trained model use the redesign?")
     args = parser.parse_args()
-    run = args.cond if args.seed == SEED else f"{args.cond}_s{args.seed}"
+    lrs = {k: v * args.lr_scale for k, v in LRS.items()}
+    run = args.cond if args.lr_scale == 1 else f"{args.cond}_lr{args.lr_scale:g}"
+    if args.seed != SEED:
+        run += f"_s{args.seed}"
     tag = f"{run}_ablated" if args.ablate else run
     out_path = RESULTS_DIR / f"sam3sp_{tag}.json"
     if out_path.exists():
@@ -315,7 +320,7 @@ def main() -> None:
     sizes = {k: sum(p.numel() for p in ps) for k, ps in groups_params.items()}
     config = {"cond": args.cond, **asdict(cond), "lora": True,
               "text_lora_rank": sam3sp.TEXT_LORA_RANK, "fusion_lora_rank": sam3sp.FUSION_LORA_RANK,
-              "steps": args.steps, "lrs": LRS, "phases": phases(cond, args.steps), "loss": LOSS,
+              "steps": args.steps, "lrs": lrs, "phases": phases(cond, args.steps, lrs), "loss": LOSS,
               "loc_weights": LOC_WEIGHTS, "cf_weight": CF_WEIGHT if cond.counterfactual else None, "seed": args.seed,
               "trainable_params": sizes}
     print(f"config: {config}", flush=True)
@@ -329,7 +334,7 @@ def main() -> None:
         print(f"loaded trained state from {final}", flush=True)
     else:
         assert not args.ablate, f"--ablate needs a trained checkpoint {final}"
-        log = train(runner, groups_params, cond, args.steps, run, args.seed)
+        log = train(runner, groups_params, cond, args.steps, lrs, run, args.seed)
         sam3sp.save(model, final, {**config, "train": log})
         (CKPT_DIR / f"{run}.resume.pt").unlink(missing_ok=True)
 
