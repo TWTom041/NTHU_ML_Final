@@ -561,3 +561,18 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Reading, fixed in advance (dev ord+rel gIoU, control = +0.148): `one_sigmoid` close to control -> what matters is which instance is the target, not the softmax form. `concept` close to SAM3 -> extra capacity and exposure to these images do not explain the gain; `concept` clearly above SAM3 -> part of the gain is generic adaptation. `control_nonspatial` close to control -> the gain does not come from seeing spatial phrases in training, i.e. it is instance selection in general; clearly below -> spatial training data matters.
 - Agent comparison re-read (official sample, existing records): on the 1,324 sessions the 8B Agent completed, Agent 0.665 vs sam3sp 0.640 (-0.025 [-0.047, -0.003]) and final 0.648 (-0.017 [-0.040, +0.005]); the overall lead (+0.068 / +0.078) comes from its 276 errored sessions counted as IoU 0. 27B on 1,530 completed: 0.753 vs sam3sp 0.627.
 - Operations: GPU yielding switched off at the user's request (`YIELD=1` re-enables it). gpu4 (4x RTX 5090, Slurm) added at the user's request; torch 2.14.1+cu130 (art2: 2.14.1+cu126).
+
+## 2026-12-31 · Track B · B1(b) correction: "encoded but not selected" is withdrawn
+
+- Error: `b1b_probes` scored each instance by its best-box query only. SAM3 often has several queries on one object and gives a high score to one of them, so its own choice was understated. Found by comparing with the top-1 buckets of `baseline_dev` on the same expressions, and independently by the second-model run.
+- Fix: an instance gets the highest logit of any query on it (box IoU >= 0.5, each query assigned to the instance it overlaps most). The old variant stays in the table as "best-box query only". New probe on that highest-scoring query ("top query").
+- Before -> after, 2,394 test expressions: SAM3 score 0.508 -> 0.724; query probe 0.764 (unchanged); top-query probe 0.769. Probe - SAM3 +0.040 [+0.023, +0.057]; ordinal +0.062 [+0.017, +0.106], relative +0.046 [+0.010, +0.083].
+- Same expressions, no matching rule (actual top query): SAM3 correct 0.622, SAM3-Sp 0.787, probe 0.764 (SAM3-Sp - probe +0.023 [+0.002, +0.044]). Where SAM3 hits the category (n = 1,971): SAM3 0.756, probe 0.781 (+0.025 [+0.008, +0.042]). Where both models do (n = 1,929): SAM3-Sp 0.848, probe 0.783 (+0.065 [+0.046, +0.085]).
+- Consequence: the diagnosis of 2026-10-19 (scoring head does not read out what the queries hold) is wrong. The limit lies mostly in the features, which agrees with B1(d) (scoring-head LoRA +0.029, text +0.082, fusion +0.071). Training adds information about the referent; it does not mainly unlock it.
+- B1(c) patching uses the same one-query rule and is being re-run.
+
+## 2026-12-31 · Paper · Controls, full splits, retention
+
+- Controls (dev ord+rel gIoU, seed 0): SAM3 0.415; `concept` 0.385 (-0.030 [-0.045, -0.015]); `exhaustive` 0.294; `one_sigmoid` 0.547 (+0.132 [+0.117, +0.147]); `control` 0.564 (+0.148 [+0.132, +0.164]). By the reading fixed in advance: the target matters, not the softmax form, and extra capacity or exposure to these images does not explain the gain. Further seeds agree so far. A repeat of `control` seed 0 on an RTX 5090 gives 0.566.
+- Full official splits, cIoU, RefCOCO val/testA/testB, RefCOCO+ val/testA/testB, RefCOCOg val/test: SAM3 54.9/59.0/52.1, 43.1/49.8/36.6, 55.5/54.4; SAM3-Sp 70.2/74.3/64.5, 56.6/66.6/46.9, 63.9/64.7. Committed checkpoint (md5 caad573f).
+- Retention (`concept_retention`, 6,879 category-name prompts): F1 at 0.5 SAM3 0.737, SAM3-Sp 0.024 (77 masks per prompt), 0.490 after mask NMS; recall 0.771 -> 0.367. SAM3-Sp is an adapter for referring prompts, not a replacement.

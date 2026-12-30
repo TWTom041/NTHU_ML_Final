@@ -49,7 +49,7 @@ referring segmentation, spatial language, foundation models, probing, training o
 Ask \sam{}~\cite{carion2025sam3} for \emph{cup} and it outlines every cup on the table. Ask for \emph{the second cup from the left} and it often returns nothing, or a different cup.
 The first request is what \sam{} was built for: given a short noun phrase, find all instances. The second is what people tend to ask next, and \sam{}'s authors list it as out of scope. Their workaround puts a multimodal LLM in charge, which rewrites the request, looks at the masks \sam{} returns and picks one, at about a minute per request on our hardware.
 
-It is tempting to think that the answer is already inside \sam{} and only needs to be read out. In part it is: in half of the cases where \sam{} returns nothing, its best guess is the intended object. But when \sam{} picks the wrong cup, the right one is seldom to be found in its features either. A linear classifier trained on them does barely better than \sam{} itself (78\% against 76\%). Telling the cups apart has to be learned.
+It is tempting to think that the answer is already inside \sam{} and only needs to be read out. In part it is: in half of the cases where \sam{} returns nothing, its best guess is the intended object. But when \sam{} picks the wrong cup, the right one is seldom to be found in its features either. Among objects of the right kind, a linear classifier trained on them finds the intended one in 76\% of cases, \sam{} itself in 72\%. Telling the cups apart has to be learned.
 
 This is unsurprising in light of how \sam{} was trained. If every cup is a correct answer, nothing rewards telling them apart. So we reward it: we fine-tune 0.5M parameters of \sam{} on referring expressions, counting only the intended object as correct. The resulting model, \ours{}, picks the intended object far more often, also more often than the classifier could, and answers as fast as before. Spending the same training on \sam{}'s original task does not have this effect, and neither does adding components meant to help it reason about position.
 \pend{one sentence on seeds / second model}
@@ -128,12 +128,12 @@ RefCOCOg & non-spatial & 547 & 0.662 & 13\% & 48\% & 17\% \\
 \end{table}
 
 \textbf{Little is left unread.}
-Picking the wrong cup need not mean that the model cannot tell the cups apart; its score might ignore what its features contain. We test this with a linear classifier, trained on \sam{}'s frozen decoder queries to find the referent among the instances of its category (7{,}811 expressions, 70/30 split by image). On the 1{,}971 test expressions where \sam{} selects an instance of the right category, it is the intended one in 75.6\% of cases. The classifier reaches 78.1\%, a difference of 2.5 points [0.8, 4.2], and 3.6 points [0.7, 6.5] on ordinal and relative expressions. \sam{} thus already uses nearly everything that can be read linearly from its features, and a better scoring rule alone would gain little. What the features say about the intended object has to improve. \pend{final numbers over all test expressions, \cref{fig:diagnosis}(a)}
+Picking the wrong cup need not mean that the model cannot tell the cups apart; its score might ignore what its features contain. We test this with a linear classifier, trained on \sam{}'s frozen decoder queries to find the referent among the instances of its category (7{,}811 expressions, 70/30 split by image). Each instance receives the highest score that \sam{} gives to any query on it. On the 2{,}394 test expressions, this score ranks the referent first in 72.4\% of cases and the classifier in 76.4\%, a difference of 4.0 points [2.3, 5.7] (\cref{fig:diagnosis}(a)). The gap is real but small, and it is no wider for relative expressions, where both do worst. \sam{} thus already uses most of what can be read linearly from its features, and a better scoring rule alone would gain little. What the features say about the intended object has to improve.
 
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\linewidth]{diagnosis.pdf}
-\caption{(a) Picking the referent among same-category instances. \pend{figure (a) is being corrected} (b) Share of a direction word's effect that passes through each text route.}
+\caption{(a) Picking the referent among same-category instances. A linear probe on \sam{}'s frozen queries does only slightly better than \sam{}'s own score. (b) Share of a direction word's effect that passes through each text route.}
 \label{fig:diagnosis}
 \end{figure}
 
@@ -179,7 +179,7 @@ Training takes 3{,}000 steps, each with one image and up to eight of its express
 
 \textbf{It learns to choose.}
 On ordinal and relative expressions, gIoU rises from 0.415 to 0.564 (+0.148 [0.132, 0.164]), and the share of correct answers from 46\% to 64\% (\cref{tab:objective}). More than half of the newly correct answers (388 of 727) are prompts on which \sam{} had picked a different object of the same kind; the others it had missed, outlined poorly or confused with something else. In return, 158 prompts that \sam{} answered correctly are now wrong. \pend{seeds}
-This goes beyond using what was there. On the test expressions of \cref{sec:info} for which both models select an instance of the right category ($n=1{,}929$), \ours{} picks the intended one in 84.8\% of cases and the classifier on \sam{}'s features in 78.3\% (+6.5 points [4.6, 8.5]), although the classifier only has to choose among known instances.
+This goes beyond using what was there. The classifier of \cref{sec:info}, which only has to choose among known instances, is right in 76.4\% of its test cases. \ours{} has to find the instances as well and is right in 78.7\% (+2.3 points [0.2, 4.4]). On the expressions where both \sam{} and \ours{} select an instance of the right category ($n=1{,}929$), the margin over the classifier is 6.5 points [4.6, 8.5] (84.8\% against 78.3\%).
 
 \begin{table}[!tb]
 \centering

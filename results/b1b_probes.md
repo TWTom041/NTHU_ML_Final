@@ -4,7 +4,8 @@
 |---|---:|---:|---:|---:|
 | test expressions | 2394 | 1410 | 274 | 710 |
 | chance | 0.316 | 0.327 | 0.215 | 0.334 |
-| SAM3 score | 0.508 | 0.550 | 0.423 | 0.456 |
+| SAM3 score | 0.724 | 0.840 | 0.602 | 0.542 |
+| SAM3 score, best-box query only | 0.508 | 0.550 | 0.423 | 0.456 |
 | geometry, linear | 0.389 | 0.409 | 0.255 | 0.403 |
 | geometry x prompt | 0.638 | 0.758 | 0.500 | 0.452 |
 | vision, linear | 0.397 | 0.413 | 0.299 | 0.403 |
@@ -13,3 +14,15 @@
 | memory x prompt | 0.729 | 0.838 | 0.650 | 0.544 |
 | query, linear | 0.764 | 0.872 | 0.664 | 0.589 |
 | query x prompt | 0.708 | 0.822 | 0.609 | 0.520 |
+| top query, linear | 0.769 | 0.877 | 0.657 | 0.597 |
+
+probe minus SAM3 score [95% interval, resampling images]:
+
+- query, linear, overall: +0.040 [+0.023, +0.057]
+- query, linear, absolute: +0.033 [+0.015, +0.051]
+- query, linear, ordinal: +0.062 [+0.017, +0.106]
+- query, linear, relative: +0.046 [+0.010, +0.083]
+- top query, linear, overall: +0.044 [+0.029, +0.060]
+- top query, linear, absolute: +0.037 [+0.021, +0.053]
+- top query, linear, ordinal: +0.055 [+0.017, +0.093]
+- top query, linear, relative: +0.055 [+0.018, +0.093]

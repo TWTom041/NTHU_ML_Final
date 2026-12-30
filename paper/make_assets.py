@@ -216,7 +216,7 @@ def diagnosis() -> None:
     legend = left.legend(loc="upper left", bbox_to_anchor=(-0.01, 1.03), ncols=3, frameon=False, handlelength=0.9,
                          handletextpad=0.4, columnspacing=1.0, borderaxespad=0)
     legend.set_in_layout(False)
-    left.set_title("(a) The information is there", loc="left", fontsize=9)
+    left.set_title("(a) Little is left unread", loc="left", fontsize=9)
 
     routes = (("E", "Text → fusion\nencoder"), ("D", "Text → decoder"), ("S", "Text → scoring"))
     marks = (("sufficiency", "horizontal", "o"), ("sufficiency", "vertical", "^"),

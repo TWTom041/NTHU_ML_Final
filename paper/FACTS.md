@@ -5,7 +5,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 
 ## WITHDRAWN on Dec 31: "76% readable, 51% chosen"
 
-**Do not write that SAM 3 knows the answer but does not use it.** The 51% was a measurement error of ours. The script read the score of only one SAM 3 output per object (the best-fitting box), while SAM 3 often gives its high score to another output on the same object. Measured by what SAM 3 actually picks, on the same prompts and when it lands on the right category: **SAM 3 75.6%, probe 78.1%** (+2.5 points [0.8, 4.2]). There is almost nothing unused to unlock.
+**Do not write that SAM 3 knows the answer but does not use it.** The 51% was a measurement error of ours. The script read the score of only one SAM 3 output per object (the best-fitting box), while SAM 3 often gives its high score to another output on the same object. Giving each object the highest score of any output on it, on all 2,394 test prompts: **SAM 3 72.4%, probe 76.4%** (+4.0 points [2.3, 5.7]). The gap is real but small.
 
 ## The argument in four sentences
 
@@ -41,9 +41,9 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | SAM 3 is not worse on "left/right" than on non-spatial text | RefCOCO gIoU 0.660 vs 0.596 | `results/baseline_dev.md` | stable |
 | It is worse on ordinal and relative | 0.497 and 0.361 | same | stable |
 | At its own threshold it mostly returns nothing | 45-69% of prompts, for groups of 80+ prompts | same | stable |
-| SAM 3 leaves little unused | probe 78.1% vs SAM 3's pick 75.6%, +2.5 points [0.8, 4.2], where SAM 3 hits the right category (n = 1,971) | `results/b1b_probes.md` | final run pending |
-| Training adds to what the features held | SAM 3-Sp 84.8% vs probe on SAM 3's features 78.3%, +6.5 points [4.6, 8.5] (n = 1,929) | same | final run pending |
-| Direction words act through the fusion encoder | about 100% of the effect; other routes at most 3% | `results/b1c_patching.md` | stable |
+| SAM 3 leaves little unused | probe 76.4% vs SAM 3's score 72.4%, +4.0 points [2.3, 5.7], chance 31.6% (n = 2,394) | `results/b1b_probes.md` | stable |
+| Training adds to what the features held | SAM 3-Sp 78.7% vs probe on SAM 3's features 76.4%, +2.3 points [0.2, 4.4], all 2,394. Where both SAM 3 and ours hit the right category (n = 1,929): 84.8% vs 78.3%, +6.5 [4.6, 8.5] | `experiments/LOG.md`, Dec 31 | stable |
+| Direction words act through the fusion encoder | about 100% of the effect; other routes at most 3% | `results/b1c_patching.md` | **being redone, do not write yet** |
 | Fine-tuning helps most on text and fusion encoders | +0.082, +0.071 vs +0.032, +0.029 | `results/b1d_summary.md` | stable |
 | Training to pick one instance helps | ordinal+relative 0.415 to 0.564, +0.148 [0.132, 0.164] | `results/sam3sp_summary.md`, `paper/make_assets.py` | seeds pending |
 | Extra architecture does not help further | -0.023 and +0.007 (second not significant) | `results/sam3sp_summary.md` | stable |

@@ -165,7 +165,7 @@ uv run python -m spatial_sam3.experiments.b1c_patching
 | Result | Expected |
 |---|---|
 | Plain SAM 3, ord. + rel. | 0.415 |
-| Referent picked by the probe / SAM 3's score / chance | 0.764 / 0.508 / 0.316 |
+| Referent picked by the probe / SAM 3's score / chance | 0.764 / 0.724 / 0.316 |
 | Median share of the direction effect through the fusion encoder | 0.97 to 1.00 |
 
 One component at a time (12 runs, 2.5 h on two GPUs):

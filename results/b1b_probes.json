@@ -3,7 +3,8 @@
   "train_expressions": 5417,
   "overall": {
     "chance": 0.3163220736842291,
-    "SAM3 score": 0.5079365079365079,
+    "SAM3 score": 0.7243107769423559,
+    "SAM3 score, best-box query only": 0.5079365079365079,
     "geometry, linear": 0.3893065998329156,
     "geometry x prompt": 0.6378446115288221,
     "vision, linear": 0.39724310776942356,
@@ -11,12 +12,14 @@
     "memory, linear": 0.7752715121136173,
     "memory x prompt": 0.7293233082706767,
     "query, linear": 0.7644110275689223,
-    "query x prompt": 0.7080200501253133
+    "query x prompt": 0.7080200501253133,
+    "top query, linear": 0.7685881370091896
   },
   "by_relation": {
     "absolute": {
       "chance": 0.32728208749485344,
-      "SAM3 score": 0.550354609929078,
+      "SAM3 score": 0.8397163120567376,
+      "SAM3 score, best-box query only": 0.550354609929078,
       "geometry, linear": 0.4085106382978723,
       "geometry x prompt": 0.7581560283687944,
       "vision, linear": 0.4134751773049645,
@@ -24,11 +27,13 @@
       "memory, linear": 0.8851063829787233,
       "memory x prompt": 0.8382978723404255,
       "query, linear": 0.8723404255319149,
-      "query x prompt": 0.8219858156028369
+      "query x prompt": 0.8219858156028369,
+      "top query, linear": 0.8765957446808511
     },
     "ordinal": {
       "chance": 0.2150292226022153,
-      "SAM3 score": 0.4233576642335766,
+      "SAM3 score": 0.6021897810218978,
+      "SAM3 score, best-box query only": 0.4233576642335766,
       "geometry, linear": 0.25547445255474455,
       "geometry x prompt": 0.5,
       "vision, linear": 0.29927007299270075,
@@ -36,11 +41,13 @@
       "memory, linear": 0.6788321167883211,
       "memory x prompt": 0.6496350364963503,
       "query, linear": 0.6642335766423357,
-      "query x prompt": 0.6094890510948905
+      "query x prompt": 0.6094890510948905,
+      "top query, linear": 0.656934306569343
     },
     "relative": {
       "chance": 0.3336468930130902,
-      "SAM3 score": 0.4563380281690141,
+      "SAM3 score": 0.5422535211267606,
+      "SAM3 score, best-box query only": 0.4563380281690141,
       "geometry, linear": 0.4028169014084507,
       "geometry x prompt": 0.45211267605633804,
       "vision, linear": 0.4028169014084507,
@@ -48,12 +55,55 @@
       "memory, linear": 0.5943661971830986,
       "memory x prompt": 0.543661971830986,
       "query, linear": 0.5887323943661972,
-      "query x prompt": 0.5197183098591549
+      "query x prompt": 0.5197183098591549,
+      "top query, linear": 0.5971830985915493
     }
   },
   "n_by_relation": {
     "absolute": 1410,
     "relative": 710,
     "ordinal": 274
+  },
+  "probe - SAM3 score": {
+    "query, linear, overall": [
+      0.040100250626566414,
+      0.023067583974099554,
+      0.05691877342808094
+    ],
+    "query, linear, absolute": [
+      0.032624113475177303,
+      0.014913965266039202,
+      0.05088397129776108
+    ],
+    "query, linear, ordinal": [
+      0.06204379562043796,
+      0.01652892561983471,
+      0.10610965286436116
+    ],
+    "query, linear, relative": [
+      0.04647887323943662,
+      0.010362502682650153,
+      0.08308616155236999
+    ],
+    "top query, linear, overall": [
+      0.04427736006683375,
+      0.028909139936043993,
+      0.05990798307643413
+    ],
+    "top query, linear, absolute": [
+      0.03687943262411347,
+      0.021373882690676586,
+      0.05274165541192357
+    ],
+    "top query, linear, ordinal": [
+      0.05474452554744526,
+      0.016525538544912614,
+      0.09324848826606516
+    ],
+    "top query, linear, relative": [
+      0.054929577464788736,
+      0.01792857480724658,
+      0.09272614968307423
+    ]
   }
 }
