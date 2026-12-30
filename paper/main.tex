@@ -67,7 +67,7 @@ Prior work also reports the symptoms we start from: \sam{} misses the referred o
 
 \textbf{Referring segmentation.}
 Specialized models pair a segmenter with a multimodal encoder~\cite{evfsam,sspsam} or an LLM~\cite{lisa,glamm,sa2va,vtu} and remain more accurate on the benchmarks we use~\cite{kazemzadeh2014referitgame,yu2016refcoco,mao2016refcocog}.
-That finding objects and choosing among them can fail separately has been shown for pipelines in which a language model picks from a detector's proposals~\cite{proposalselect}. We look at the same distinction inside a single model. Small adapters are known to suffice for moving \sam{} to new image domains~\cite{sam3adapt}; here they teach it a new task on familiar images.
+That finding objects and choosing among them can fail separately has been shown for pipelines in which a language model picks from a detector's proposals~\cite{proposalselect}. We look at the same distinction inside a single model. Small adapters are known to suffice for moving \sam{} to new image domains~\cite{sam3adapt}; here it is the task that changes, not the kind of image.
 
 \textbf{Spatial language in vision--language models.}
 Many models are near chance on simple relations~\cite{whatsup}. For contrastive encoders, relations can be present in the features yet unreachable by the native score~\cite{discarded}. We find a similar gap inside a segmentation model.
