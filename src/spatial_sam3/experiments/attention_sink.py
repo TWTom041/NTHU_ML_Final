@@ -21,7 +21,7 @@ appends to the text, is left alone.
     start_only  h = 1, only the -10 on the start token: removes the sink and nothing else (ours)
 
 CLIPSeg and spaCy are not in the locked environment; install them next to it, e.g.
-    uv pip install --target $X --no-deps transformers tokenizers safetensors regex; uv pip install --target $X spacy <en_core_web_sm wheel>
+    uv pip install --target $X transformers==5.17.0 spacy <en_core_web_sm wheel>; rm -r $X/numpy*
     PYTHONPATH=$X ... attention_sink prepare {dev,val}      heatmaps (GPU) and first nouns
     ... attention_sink measure plain plain@names plain+clipseg control [dir:cond ...]
     ... attention_sink measure plain plain+clipseg --split val     against the published shares
@@ -668,6 +668,10 @@ def report_val() -> tuple[dict, list[str]]:
     for metric in ("oIoU", "mIoU"):
         lines += [f"Gain in {metric} over plain SAM 3 under the same readout (paired 95% intervals, resampling images):", ""]
         lines += table(["readout", *out["gain_over_plain"]], [[l, *(pct(g[l][metric], True) for g in out["gain_over_plain"].values())] for l in labels])
+    a, b = scored["plain", "best query, always"], scored["plain+clipseg", f"best query > {ESAM_THRESHOLD}, noun retry"]
+    out["plain_always_minus_esam_protocol"] = {"oIoU": interval(a[0] - b[0], a[1] - b[1]), "mIoU": clusters.mean(a[2] - b[2])}
+    lines += ["Plain SAM 3 with the best query always, minus the edit under eSAM's protocol: "
+              + ", ".join(f"{k} {pct(v, True)}" for k, v in out["plain_always_minus_esam_protocol"].items()) + ".", ""]
     return out, lines
 
 
@@ -701,6 +705,8 @@ def report_dev() -> tuple[dict, list[str]]:
         out["variants"][name] = {k: entry(d, s) for k, s in selections.items()}
     pairs = []
     for name in runs:
+        if name == "plain":
+            continue
         model = name.partition("+")[0]
         pairs += [(name, ref) for ref in dict.fromkeys((model, "plain", "control")) if ref in runs and ref != name]
     for a, b in pairs:

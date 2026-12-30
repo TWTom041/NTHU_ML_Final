@@ -598,3 +598,10 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Reading, fixed in advance (dev ord+rel gIoU and instance choice): `_names` at or below SAM3 -> the claim about the original task stands; clearly above -> it is withdrawn. `_one` clearly above `_all` and SAM3 -> which object counts as correct is what matters, whatever the loss. `_one` close to SAM3 -> our loss matters, not only the target. Retention: if `_names` keeps F1 near 0.74 the recipe is faithful; if `_one` keeps it too, forgetting came from our loss and `_one` is the more practical model.
 
 - 05:35, before any other result: `sam3loss_names` seed 0 gives 0.391 (-0.024 [-0.039, -0.011]), but its own classification loss ends above its start (0.83 at step 0, 1.3-2.1 later), so the learning rate, tuned for `control`, damages this task. Change of plan: each `sam3loss_*` condition is trained at 1x, 0.1x and 0.03x the learning rate (seed 0) and is represented by its best dev ord+rel gIoU, which favours the controls; seeds 1-2 follow at that rate. The reading above is unchanged and applies to the best rate.
+
+## 2026-12-31 · Paper · eSAM: attention sink measured, edit reimplemented (`attention_sink`)
+
+- Sink (1,000 dev expressions, start-token share, mean of 6 layers): SAM3 0.503; control 0.575 / 0.538 (seeds 0 / 1); one_sigmoid 0.542 / 0.548; concept 0.496 / 0.503; exhaustive 0.619 / 0.649 (seeds 0 / 2). SAM3-Sp does not work by shrinking it.
+- Reproduction, RefCOCO val, their protocol: 53.62 / 58.55 oIoU / mIoU (published 53.62 / 58.56). Edit - SAM3 at the same readout: +4.76 / +5.62 there, +0.56 [-0.13, +1.22] / +1.54 [+1.10, +1.96] when the best query is always returned.
+- Dev, best query: edit on SAM3 +0.009 [+0.004, +0.013] gIoU overall, ord+rel instance choice -0.015 [-0.027, -0.002]; on control -0.007 [-0.011, -0.003] gIoU.
+- Second model (Grounding DINO tiny, seed 0, lr 1e-3), ord+rel box IoU / instance choice: untrained 0.366 / 0.454; referent softmax 0.524 / 0.617; referent focal 0.348 / 0.538 (boxes degrade); names all 0.361 / 0.439; expressions all 0.361 / 0.420. Seeds and a lower rate are running.
