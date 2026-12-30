@@ -26,7 +26,7 @@ Conditions (same data, steps, LoRA, and localization loss unless stated):
     sam3loss_names  category names, all instances: SAM3's task and SAM3's loss
     sam3loss_all    expressions, all instances of the referent's category
     sam3loss_one    expressions, only the referent
-    sam3loss_one_cls100  the same with the classification weight 100, the published recipe's other option
+    sam3loss_*_cls100  the same three with classification weight 100, the published recipe's other option
 
 Training: all RefCOCO/+/g train-split expressions (spatial and non-spatial) in synthetic-pool
 images; 3000 steps x <= 8 expressions of one image (identical sample sequence in every
@@ -108,6 +108,8 @@ CONDITIONS = {
     "sam3loss_all": Condition(objective="sam3_all"),
     "sam3loss_one": Condition(objective="sam3_one"),
     "sam3loss_one_cls100": Condition(objective="sam3_one", sam3_cls_weight=100.0),
+    "sam3loss_all_cls100": Condition(objective="sam3_all", sam3_cls_weight=100.0),
+    "sam3loss_names_cls100": Condition(objective="sam3_all", train_data="concept", sam3_cls_weight=100.0),
 }
 STEPS = 3000
 LRS = {"text_lora": 3e-4, "fusion_lora": 1e-3, "coord": 1e-3, "bidir_gate": 1e-3}

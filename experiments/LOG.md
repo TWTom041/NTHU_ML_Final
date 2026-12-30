@@ -615,3 +615,6 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 - 07:35: `sam3loss_one` 1x, three seeds: 0.485 (0.013) / 0.604 (0.019), so no better choice than SAM3 (0.600). `sam3loss_one_cls100`, seed 0: 0.526 / 0.647, choice +0.047 [+0.028, +0.068]. By the reading fixed before that run: the weight on "which object" is what was missing in SAM3's recipe, not the form of its loss. More seeds and the all-instances controls at weight 100 are next.
 - Operations (user): on gpu4 prefer the AMD R9700s, and keep /tmp small, since it is RAM. The ROCm environment goes to /var/tmp/twtom_amd (disk).
+
+- 07:55, AMD R9700 (torch 2.14.1+rocm7.2): SAM3 trains (about 94 s per 100 steps, 22 s on an RTX 5090) and evaluates; the second model does not (illegal memory access in the backward pass, also with MIOpen off; very slow on varying image sizes). SAM3 runs move to AMD, the second model stays on the RTX 5090s.
+- Controls at classification weight 100, started before their results: `sam3loss_all_cls100` and `sam3loss_names_cls100` at 1x and 0.03x (seed 0), best rate counts. If they stay at or below SAM3 in instance choice while `sam3loss_one_cls100` is above, a single correct object together with enough classification weight is what teaches choosing.
