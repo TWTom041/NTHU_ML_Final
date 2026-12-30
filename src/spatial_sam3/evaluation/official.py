@@ -11,6 +11,9 @@ Prediction = union of the method's selected masks; an empty prediction scores Io
 Ref-L4: box IoU (box enclosing the selected boxes vs GT box) on every row, mask IoU on
 COCO-sourced rows only. Official splits are for reporting only, never for tuning (§5.1).
 
+`full` instead of a benchmark name evaluates the whole RefCOCO/+/g splits (non-spatial
+expressions included, comparable with published numbers) into results/official_full/.
+
     scripts/eval_official.sh <benchmark|all> <method[,method...]|all>
     python -m spatial_sam3.evaluation.official refcoco-val sam3,rules-rel
 """
@@ -34,6 +37,7 @@ from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 RUNS_DIR = ML_ROOT / "runs/official"
 OUT_DIR = RESULTS_DIR / "official"
 MATCH_IOU = 0.5
+FULL_OUT_DIR = RESULTS_DIR / "official_full"
 SUBSETS = ("spatial", *reversed(RELATION_TYPES))  # spatial, absolute, ordinal, relative
 
 
@@ -64,7 +68,7 @@ def evaluate_image(method: methods.Method, bench: Benchmark, rows: pd.DataFrame)
         rec = {
             bench.id_column: int(getattr(r, bench.id_column)),
             "image_id": r.image_id if bench.is_refl4 else int(r.image_id),
-            "relation": r.relation,
+            "relation": None if pd.isna(r.relation) else r.relation,
             "route": pred.route,
             "n_masks": len(pred.masks),
         }
@@ -115,8 +119,13 @@ def _metrics(g: pd.DataFrame, prefix: str) -> dict:
 
 def summarize(df: pd.DataFrame, bench: Benchmark) -> list[dict]:
     rows = []
-    for subset in SUBSETS:
-        g = df if subset == "spatial" else df[df["relation"] == subset]
+    for subset in (("full", "non-spatial", *SUBSETS) if bench.full else SUBSETS):
+        if subset == "full":
+            g = df
+        elif subset == "non-spatial":
+            g = df[df["relation"].isna()]
+        else:
+            g = df[df["relation"].notna()] if subset == "spatial" else df[df["relation"] == subset]
         row = {"subset": subset, "n": len(g)}
         if bench.is_refl4:
             row |= _metrics(g, "box_")
@@ -132,7 +141,7 @@ def summarize(df: pd.DataFrame, bench: Benchmark) -> list[dict]:
 
 def write_results(bench: Benchmark, method: str, df: pd.DataFrame, seconds: float) -> None:
     rows = summarize(df, bench)
-    out = OUT_DIR / bench.name
+    out = (FULL_OUT_DIR if bench.full else OUT_DIR) / bench.name
     out.mkdir(parents=True, exist_ok=True)
     table = pd.DataFrame(rows)
     table.insert(0, "method", method)
@@ -146,13 +155,14 @@ def write_results(bench: Benchmark, method: str, df: pd.DataFrame, seconds: floa
                 "method": method,
                 "description": methods.REGISTRY[method].description if method in methods.REGISTRY else None,
                 "config": {
-                    "subset": "spatial (lexicon v1 relation column)",
+                    "subset": "whole split" if bench.full else "spatial (lexicon v1 relation column)",
                     "prediction": "union of selected masks; empty = IoU 0",
                     "precision": "fp16 autocast",
                     "metrics": "box IoU on all rows, mask IoU on COCO rows" if bench.is_refl4 else "mask IoU",
                     "acc_threshold": MATCH_IOU,
                     "records": str(records_path(bench, method)),
                     "slurm_job": os.environ.get("SLURM_JOB_ID"),
+                    "gpu": torch.cuda.get_device_name(),
                     "run_seconds_this_session": round(seconds, 1),
                 },
                 "summary": rows,
@@ -163,7 +173,7 @@ def write_results(bench: Benchmark, method: str, df: pd.DataFrame, seconds: floa
         )
     )
     (out / f"{method}.md").write_text(
-        f"# {method} on {bench.name} (spatial subset)\n\n"
+        f"# {method} on {bench.name} ({'whole split' if bench.full else 'spatial subset'})\n\n"
         + (f"{methods.REGISTRY[method].description}.\n\n" if method in methods.REGISTRY else "")
         + summary.render_table(table.drop(columns=["benchmark", "method"]))
     )
@@ -199,7 +209,7 @@ def run(method_name: str, method: methods.Method, bench: Benchmark) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("benchmarks", help="'all' or comma-separated benchmark names")
+    ap.add_argument("benchmarks", help="'all', 'full' or comma-separated benchmark names")
     ap.add_argument("methods", help=f"'all' or comma-separated method names ({', '.join(methods.REGISTRY)})")
     args = ap.parse_args()
     benches = resolve(args.benchmarks)
@@ -211,7 +221,8 @@ def main() -> None:
         method = methods.build(name)
         for bench in benches:
             run(name, method, bench)
-            summary.write_all()
+            if not bench.full:
+                summary.write_all()
 
 
 if __name__ == "__main__":

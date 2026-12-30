@@ -22,6 +22,7 @@ class Benchmark:
     name: str
     dataset: str
     split: str
+    full: bool = False  # every expression of the split, not only the spatial subset
 
     @property
     def is_refl4(self) -> bool:
@@ -53,7 +54,9 @@ class Benchmark:
             df = custom.load_expressions()
         else:
             df = refcoco.load_expressions()
-        df = df[(df["dataset"] == self.dataset) & (df["split"] == self.split) & df["relation"].notna()]
+        df = df[(df["dataset"] == self.dataset) & (df["split"] == self.split)]
+        if not self.full:
+            df = df[df["relation"].notna()]
         if df.empty or df[self.id_column].duplicated().any():
             raise ValueError(f"{self.name}: {len(df)} expressions or duplicate {self.id_column}")
         return df.reset_index(drop=True)
@@ -70,10 +73,16 @@ BENCHMARKS: dict[str, Benchmark] = {
     f"geosynth-{split}": Benchmark(f"geosynth-{split}", "geosynth", split) for split in geosynth.SPLITS
 } | {"custom": Benchmark("custom", "custom", "test")}
 REFCOCO_BENCHMARKS = [b for b in BENCHMARKS.values() if b.dataset in refcoco.EVAL_SPLITS]
+# Whole official splits (spatial and non-spatial), comparable with published numbers. Kept out of
+# BENCHMARKS, whose consumers (summary, g_table) are defined on the spatial subsets.
+FULL_BENCHMARKS = {f"{b.name}-full": Benchmark(f"{b.name}-full", b.dataset, b.split, full=True) for b in REFCOCO_BENCHMARKS}
 
 
 def resolve(spec: str) -> list[Benchmark]:
-    """'all' (every available benchmark) or a comma-separated list of benchmark names."""
+    """'all' (every available spatial benchmark), 'full' (the whole RefCOCO/+/g splits) or a
+    comma-separated list of benchmark names."""
+    if spec == "full":
+        return list(FULL_BENCHMARKS.values())
     if spec == "all":
         out = []
         for b in BENCHMARKS.values():
@@ -84,11 +93,12 @@ def resolve(spec: str) -> list[Benchmark]:
                 out.append(b)
         return out
     names = spec.split(",")
-    unknown = [n for n in names if n not in BENCHMARKS]
+    known = BENCHMARKS | FULL_BENCHMARKS
+    unknown = [n for n in names if n not in known]
     if unknown:
-        raise SystemExit(f"unknown benchmark(s) {unknown}; choose from: all, {', '.join(BENCHMARKS)}")
+        raise SystemExit(f"unknown benchmark(s) {unknown}; choose from: all, full, {', '.join(known)}")
     for n in names:
-        reason = BENCHMARKS[n].unavailable_reason()
+        reason = known[n].unavailable_reason()
         if reason:
             raise SystemExit(f"benchmark {n} not available: {reason}")
-    return [BENCHMARKS[n] for n in names]
+    return [known[n] for n in names]

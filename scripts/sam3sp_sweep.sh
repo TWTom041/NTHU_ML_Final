@@ -10,12 +10,14 @@ cd "$repo"
 MAX_TRIES=${MAX_TRIES:-6}
 
 # Items: a condition (train + evaluate) or `cond_ablated` (evaluate the trained condition with
-# coord_proj / bidir gates zeroed; needs the condition's checkpoint).
+# coord_proj / bidir gates zeroed; needs the condition's checkpoint). A `_s<N>` suffix on the
+# condition selects seed N (default 0), e.g. control_s1.
 lane() {
   for item in "$@"; do
     cond="${item%_ablated}"
     extra=()
     [[ "$item" != "$cond" ]] && extra=(--ablate)
+    [[ "$cond" =~ ^(.+)_s([0-9]+)$ ]] && { cond="${BASH_REMATCH[1]}"; extra+=(--seed "${BASH_REMATCH[2]}"); }
     for try in $(seq 1 "$MAX_TRIES"); do
       [[ -f "results/sam3sp_${item}.json" ]] && { echo "done $item"; break; }
       log="/tmp/sam3sp_${item}.try${try}.log"

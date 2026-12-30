@@ -15,6 +15,13 @@ Conditions (same data, steps, LoRA, and localization loss unless stated):
                   unlikelihood term pushing the original referent's queries down
     *_staged      new parameters alone for the first third (LoRA frozen), then joint with the
                   LoRA learning rates divided by 3
+  Data control (is the gain spatial-specific?):
+    control_nonspatial  control trained only on expressions without a spatial relation
+  Objective controls (what in the objective matters?):
+    one_sigmoid   exhaustive's per-query sigmoid focal loss, but only the referent is a target:
+                  separates "which instance is correct" from the softmax competition of control
+    concept       SAM3's own task on the same images: prompt = COCO category name, targets = all its
+                  instances (exhaustive, without expressions whose spatial words contradict the targets)
 
 Training: all RefCOCO/+/g train-split expressions (spatial and non-spatial) in synthetic-pool
 images; 3000 steps x <= 8 expressions of one image (identical sample sequence in every
@@ -66,9 +73,11 @@ class Condition:
     coord: bool = False
     bidir: bool = False
     bidir_mode: str | None = None
-    objective: str = "referring"  # referring | exhaustive
+    objective: str = "referring"  # referring | exhaustive | one_sigmoid
     counterfactual: bool = False
     staged: bool = False
+    # all | nonspatial (train expressions without a lexicon relation) | concept (category names)
+    train_data: str = "all"
 
 
 CONDITIONS = {
@@ -83,6 +92,9 @@ CONDITIONS = {
     "bidir_cf": Condition(bidir=True, bidir_mode="gated", counterfactual=True),
     "coord_staged": Condition(coord=True, staged=True),
     "bidir_staged": Condition(bidir=True, bidir_mode="gated", staged=True),
+    "control_nonspatial": Condition(train_data="nonspatial"),
+    "one_sigmoid": Condition(objective="one_sigmoid"),
+    "concept": Condition(objective="exhaustive", train_data="concept"),
 }
 STEPS = 3000
 LRS = {"text_lora": 3e-4, "fusion_lora": 1e-3, "coord": 1e-3, "bidir_gate": 1e-3}
@@ -91,7 +103,7 @@ STAGE1_FRACTION = 1 / 3
 STAGE2_LORA_SCALE = 1 / 3
 CF_WEIGHT = 1.0
 LOSS = "multi"
-SEED = 0
+SEED = 0  # default --seed; other seeds write to <cond>_s<seed>
 RESUME_EVERY = 250
 LOG_EVERY = 100
 CKPT_DIR = ML_ROOT / "ckpt/sam3sp"
@@ -134,7 +146,7 @@ def coord_usage(runner: Sam3Runner, rows_per_image: list[pd.DataFrame]) -> list[
     return [a / b for a, b in sums]
 
 
-def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, name: str) -> dict:
+def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, name: str, seed: int) -> dict:
     model = runner.model
     plan = phases(cond, steps)
     ends = np.cumsum([n for n, _ in plan])
@@ -154,8 +166,11 @@ def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, 
         return optimizer, scheduler
 
     scaler = torch.amp.GradScaler()
-    rng = np.random.default_rng(SEED)
-    groups = [g for _, g in train_expressions(spatial_only=False).groupby("image_id")]
+    rng = np.random.default_rng(seed)
+    expressions = train_expressions(spatial_only=False)
+    if cond.train_data == "nonspatial":
+        expressions = expressions[expressions["relation"].isna()]
+    groups = [g for _, g in expressions.groupby("image_id")]
     print(f"train: {sum(len(g) for g in groups)} expressions in {len(groups)} images; phases {plan}", flush=True)
     coco = None
     if cond.objective == "exhaustive" or cond.counterfactual:
@@ -200,6 +215,9 @@ def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, 
         if step > step0 and step % RESUME_EVERY == 0:
             save_resume(step)
         rows = sample_step(groups, rng)
+        if cond.train_data == "concept":
+            rows = rows.drop_duplicates("category_id")
+            rows = rows.assign(sentence=[coco.cats[int(c)]["name"] for c in rows["category_id"]])
         image = Image.open(refcoco.image_path(rows.iloc[0].file_name)).convert("RGB")
         features = runner.encode_image(image)
         with torch.enable_grad():
@@ -208,7 +226,7 @@ def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, 
                 cls = referring_loss(g.logits, referent_queries(g, rows), LOSS)
                 loc, loc_parts = localization_loss(g, referent_targets(g, rows))
             else:
-                targets = category_targets(g, rows, coco)
+                targets = referent_targets(g, rows) if cond.objective == "one_sigmoid" else category_targets(g, rows, coco)
                 cls = exhaustive_loss(g.logits, target_ious(g, targets))
                 loc, loc_parts = localization_loss(g, targets)
             # Without positives (box IoU >= 0.5) the classification term is undefined; the
@@ -265,17 +283,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cond", choices=sorted(CONDITIONS), required=True)
     parser.add_argument("--steps", type=int, default=STEPS)
+    parser.add_argument("--seed", type=int, default=SEED, help="LoRA init and sample sequence")
     parser.add_argument("--ablate", action="store_true",
                         help="evaluate a trained condition with its new parameters (coord_proj, bidir gates) zeroed, "
                              "i.e. the trained LoRA alone: does the trained model use the redesign?")
     args = parser.parse_args()
-    tag = f"{args.cond}_ablated" if args.ablate else args.cond
+    run = args.cond if args.seed == SEED else f"{args.cond}_s{args.seed}"
+    tag = f"{run}_ablated" if args.ablate else run
     out_path = RESULTS_DIR / f"sam3sp_{tag}.json"
     if out_path.exists():
         print(f"{out_path} exists; nothing to do")
         return
 
-    torch.manual_seed(SEED)
+    torch.manual_seed(args.seed)
     runner = Sam3Runner(amp_dtype=torch.float16)
     model = runner.model
     cond = CONDITIONS[args.cond]
@@ -284,12 +304,12 @@ def main() -> None:
     config = {"cond": args.cond, **asdict(cond), "lora": True,
               "text_lora_rank": sam3sp.TEXT_LORA_RANK, "fusion_lora_rank": sam3sp.FUSION_LORA_RANK,
               "steps": args.steps, "lrs": LRS, "phases": phases(cond, args.steps), "loss": LOSS,
-              "loc_weights": LOC_WEIGHTS, "cf_weight": CF_WEIGHT if cond.counterfactual else None, "seed": SEED,
+              "loc_weights": LOC_WEIGHTS, "cf_weight": CF_WEIGHT if cond.counterfactual else None, "seed": args.seed,
               "trainable_params": sizes}
     print(f"config: {config}", flush=True)
 
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
-    final = CKPT_DIR / f"{args.cond}.pt"
+    final = CKPT_DIR / f"{run}.pt"
     if final.exists():
         ckpt = torch.load(final, map_location="cpu")
         model.load_state_dict(ckpt["state"], strict=False)
@@ -297,9 +317,9 @@ def main() -> None:
         print(f"loaded trained state from {final}", flush=True)
     else:
         assert not args.ablate, f"--ablate needs a trained checkpoint {final}"
-        log = train(runner, groups_params, cond, args.steps, args.cond)
+        log = train(runner, groups_params, cond, args.steps, run, args.seed)
         sam3sp.save(model, final, {**config, "train": log})
-        (CKPT_DIR / f"{args.cond}.resume.pt").unlink(missing_ok=True)
+        (CKPT_DIR / f"{run}.resume.pt").unlink(missing_ok=True)
 
     if args.ablate:
         with torch.no_grad():
