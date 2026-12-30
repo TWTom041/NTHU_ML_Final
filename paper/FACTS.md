@@ -10,6 +10,15 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 3. A small add-on (LoRA, 0.5M parameters) trained to pick the one intended instance fixes much of this, at the same speed.
 4. It is still behind specialized models and strong LLM agents, mostly on relations between objects.
 
+## The story in order (each result answers the question the previous one raises)
+
+1. Ask SAM 3 for one object and it often picks another of the same kind, or nothing. (table of SAM 3's errors)
+2. Doesn't it know which one is meant? Mostly it does: the answer can be read from its features. (probe figure, left)
+3. Where do the words take effect? In the fusion encoder, so that is where a small change can help. (probe figure, right; component table)
+4. Then why does it not use this? In training, every instance was a correct answer. Accept only one, and it learns to choose. (training table, first rows)
+5. More of its original training does not do this, and neither do new parts; a single correct answer does, even with an ordinary detector loss. (rest of the training table)
+6. How far does choosing go? Better on every benchmark, good at order and direction, still weak when a second object must be found first. (benchmark, relation and Agent tables)
+
 ## Terms
 
 - **gIoU**: average, over prompts, of the overlap between predicted and true mask (0 to 1). **cIoU**: total overlap over total area; large objects count more. Never compare a gIoU with a cIoU.
@@ -37,7 +46,9 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Transfers to other data | Ref-L4 +0.068, templates +0.074 | `results/official/g_table.md` | stable |
 | Learns some relations, not all | left/right of +0.259, above/below +0.172, second from +0.127, near +0.024 (n.s.) | `results/geosynth/report.md` | stable |
 | Speed | 211 ms vs 204 ms per query, V100 | `results/official/latency_*.json` | stable |
-| Fairer training controls, extra seeds, non-spatial-only training | | `results/sam3sp_*` | **pending** |
+| More training on SAM 3's own task does not help | 0.385, -0.030 [-0.045, -0.015] | `results/sam3sp_concept.json` | seeds pending |
+| One correct answer helps even with a detector-type loss | 0.547, +0.132 [0.117, 0.147] | `results/sam3sp_one_sigmoid.json` | seeds pending |
+| Training without any spatial words | | `results/sam3sp_control_nonspatial*.json` | **pending** |
 | Comparison with published models (cIoU, full splits) | published rows in `paper/baselines.md` | `results/official_full/` | **pending** |
 | Does it still find every instance? | | `results/concept_retention.md` | **pending** |
 | Does it hold for a second detector? | | `results/second_model.md` | **pending** |
@@ -56,6 +67,6 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 
 - **Isn't the probe's task easier?** Yes. It picks among known objects of the right category. The 25-point gap is an upper bound on what better scoring could recover.
 - **Isn't this just fine-tuning on RefCOCO?** Partly, probably. Evidence against *only* that: gains on Ref-L4 and on template prompts with no human style. The non-spatial and category-name controls test it further (pending).
-- **Did it learn to pick better, or just to answer more often?** Both, but mostly the second: misses fall from 858 to 187, wrong picks from 1,795 to 1,504 (of 9,865 prompts).
+- **Did it learn to pick better, or just to answer more often?** Both, and mostly to pick better on ordinal and relative prompts. Of 727 newly correct answers, 388 were prompts where SAM 3 had picked the wrong object, 142 were misses. 158 prompts went from right to wrong. (The totals of wrong picks, 989 to 916, hide this, because some former misses are now wrong picks.)
 - **Were test images used in training?** No. Train, development and test images are disjoint, and `spatial_sam3.data.splits` checks it.
 - **Why did the project change direction?** The first plan (rules and a reranker on top of SAM 3) gained at most 0.054 on ordinal and relative prompts, against 0.158 for fine-tuning. It is documented in `experiments/LOG.md`.
