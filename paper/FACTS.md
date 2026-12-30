@@ -3,19 +3,23 @@
 Every claim, its number, where to check it, and its limits. `paper/main.tex` is a draft to consult, not the submission.
 Status: **stable** = will not change today; **pending** = a run is still going, do not write it yet.
 
+## WITHDRAWN on Dec 31: "76% readable, 51% chosen"
+
+**Do not write that SAM 3 knows the answer but does not use it.** The 51% was a measurement error of ours. The script read the score of only one SAM 3 output per object (the best-fitting box), while SAM 3 often gives its high score to another output on the same object. Measured by what SAM 3 actually picks, on the same prompts and when it lands on the right category: **SAM 3 75.6%, probe 78.1%** (+2.5 points [0.8, 4.2]). There is almost nothing unused to unlock.
+
 ## The argument in four sentences
 
 1. SAM 3 is trained to find *every* instance of a noun phrase, so it does badly when a prompt means *one* instance ("the second cup from the left").
-2. The information about which one is meant is largely inside the model already, but its score does not use it.
-3. A small add-on (LoRA, 0.5M parameters) trained to pick the one intended instance fixes much of this, at the same speed.
+2. The answer is not hidden inside: a simple classifier on its features finds the intended instance hardly more often than SAM 3 does. It has to be learned.
+3. A small add-on (LoRA, 0.5M parameters) trained to pick the one intended instance teaches much of this, at the same speed.
 4. It is still behind specialized models and strong LLM agents, mostly on relations between objects.
 
 ## The story in order (each result answers the question the previous one raises)
 
 1. Ask SAM 3 for one object and it often picks another of the same kind, or nothing. (table of SAM 3's errors)
-2. Doesn't it know which one is meant? Mostly it does: the answer can be read from its features. (probe figure, left)
-3. Where do the words take effect? In the fusion encoder, so that is where a small change can help. (probe figure, right; component table)
-4. Then why does it not use this? In training, every instance was a correct answer. Accept only one, and it learns to choose. (training table, first rows)
+2. Is the right one known inside but not picked? Hardly: a classifier on its features does barely better. Better scoring cannot fix it; the features must improve. (probe figure, left)
+3. Where can a small change do that? The words act in the fusion encoder, and training the text and fusion encoders helps twice as much as training the scoring. (probe figure, right; component table)
+4. Why did SAM 3 never learn it? One plausible reason: in its training, every instance was a correct answer. Accept only one, and it learns to choose, better than the classifier could from the old features. (training table, first rows)
 5. More of its original training does not do this, and neither do new parts; a single correct answer does, even with an ordinary detector loss. (rest of the training table)
 6. How far does choosing go? Better on every benchmark, good at order and direction, still weak when a second object must be found first. (benchmark, relation and Agent tables)
 
@@ -37,7 +41,8 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | SAM 3 is not worse on "left/right" than on non-spatial text | RefCOCO gIoU 0.660 vs 0.596 | `results/baseline_dev.md` | stable |
 | It is worse on ordinal and relative | 0.497 and 0.361 | same | stable |
 | At its own threshold it mostly returns nothing | 45-69% of prompts, for groups of 80+ prompts | same | stable |
-| The right instance can be read from its features | probe 76.4%, SAM 3's score 50.8%, chance 31.6% | `results/b1b_probes.md` | stable |
+| SAM 3 leaves little unused | probe 78.1% vs SAM 3's pick 75.6%, +2.5 points [0.8, 4.2], where SAM 3 hits the right category (n = 1,971) | `results/b1b_probes.md` | final run pending |
+| Training adds to what the features held | SAM 3-Sp 84.8% vs probe on SAM 3's features 78.3%, +6.5 points [4.6, 8.5] (n = 1,929) | same | final run pending |
 | Direction words act through the fusion encoder | about 100% of the effect; other routes at most 3% | `results/b1c_patching.md` | stable |
 | Fine-tuning helps most on text and fusion encoders | +0.082, +0.071 vs +0.032, +0.029 | `results/b1d_summary.md` | stable |
 | Training to pick one instance helps | ordinal+relative 0.415 to 0.564, +0.148 [0.132, 0.164] | `results/sam3sp_summary.md`, `paper/make_assets.py` | seeds pending |
@@ -58,7 +63,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - "SAM 3 ignores spatial words." It handles plain left/right about as well as other text.
 - "The training objective is *the* cause." We showed that rewarding all instances can suppress spatial words, not that this is what limits SAM 3. Missing referring phrases in its training data could explain it too.
 - "We beat SAM 3 Agent." With crashed sessions counted as wrong we lead the 8B Agent by 0.068 gIoU. On the 1,324 sessions it finished, it leads, 0.665 vs 0.640. The 27B Agent is better either way (0.720 vs 0.618).
-- "We are the first to look inside SAM 3 to explain why it fails on such phrases." eSAM (NeurIPS 2026, `esam`; read in full) did so before us: in the fusion encoder, the start-of-text token absorbs about half of the attention (54.8% on RefCOCO val), and editing that attention helps without training. It does not test whether the right instance is encoded, does not separate same-category instances, does no training, and has no results by relation type. Those four are ours.
+- "We are the first to look inside SAM 3 to explain why it fails on such phrases." eSAM (NeurIPS 2026, `esam`; read in full) did so before us: in the fusion encoder, the start-of-text token absorbs about half of the attention (54.8% on RefCOCO val), and editing that attention helps without training. It does not test whether the right instance is encoded, does not separate same-category instances, does no training, and has no results by relation type. We do all four.
 - "First to make SAM 3 follow referring expressions." SAM3-I (ACL 2026) did it before us, with 312M parameters.
 - "The gain is about spatial language." Non-spatial prompts improve by a similar amount (+0.136).
 - "Improves everything." On the 211 hard prompts the gain is not significant (+0.020 [-0.024, 0.063]).
@@ -66,7 +71,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 
 ## Questions you may be asked
 
-- **Isn't the probe's task easier?** Yes. It picks among known objects of the right category. The 25-point gap is an upper bound on what better scoring could recover.
+- **Isn't the probe's task easier?** Yes, it picks among known objects of the right category, and it still barely beats SAM 3. That makes the conclusion safer. A non-linear classifier might read more.
 - **Isn't this just fine-tuning on RefCOCO?** Partly, probably. Evidence against *only* that: gains on Ref-L4 and on template prompts with no human style. The non-spatial and category-name controls test it further (pending).
 - **Did it learn to pick better, or just to answer more often?** Both, and mostly to pick better on ordinal and relative prompts. Of 727 newly correct answers, 388 were prompts where SAM 3 had picked the wrong object, 142 were misses. 158 prompts went from right to wrong. (The totals of wrong picks, 989 to 916, hide this, because some former misses are now wrong picks.)
 - **Were test images used in training?** No. Train, development and test images are disjoint, and `spatial_sam3.data.splits` checks it.

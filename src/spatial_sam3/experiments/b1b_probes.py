@@ -10,13 +10,17 @@ Per candidate features:
   vision    backbone features pooled over the instance mask   (prompt-free, before fusion)
   memory    fusion-encoder output pooled over the instance mask (L2 output)
   query     matched decoder query embedding                    (L3, before scoring)
+  top_query the same for the highest-scoring query on the instance
   geometry  normalized box cx, cy, w, h, area
 and per expression the pooled scoring prompt p.
 
 Probes (softmax over an expression's candidates, trained on 70% of dev images, tested on
-the rest): linear(f) and low-rank bilinear f^T W p + linear(f). Compared with SAM3's own
-ranking (matched query score). If a probe on `query` beats SAM3's ranking, the decoder
-carries the information and the scoring head fails to read it.
+the rest): linear(f) and low-rank bilinear f^T W p + linear(f).
+
+SAM3's own ranking gives each candidate the highest score of any query on it (box IoU
+>= 0.5, each query counted for the candidate it overlaps most). The score of the best-box
+query alone is also reported, but it understates SAM3: several queries can lie on one
+object, and SAM3 usually gives only one of them a high score.
 
     GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.b1b_probes extract
     scripts/art2 uv run python -m spatial_sam3.experiments.b1b_probes probe
@@ -62,7 +66,7 @@ def extract() -> None:
     coco = COCO(str(DATA_ROOT / "coco/annotations/instances_train2014.json"))
     runner = Sam3Runner(amp_dtype=torch.float16)
 
-    rows, feats = [], {k: [] for k in ("vision", "memory", "query", "geometry", "sam3_logit", "prompt")}
+    rows, feats = [], {k: [] for k in ("vision", "memory", "query", "top_query", "geometry", "sam3_logit", "sam3_best_box_logit", "prompt")}
     num_exprs = 0
     groups = list(dev.groupby("image_id"))
     for gi, (image_id, exprs) in enumerate(groups):
@@ -90,7 +94,12 @@ def extract() -> None:
                     [[x / w, y / h, (x + bw) / w, (y + bh) / h] for x, y, bw, bh in (a["bbox"] for a in cands)],
                     device=runner.device,
                 )
-                best_iou, best_q = box_iou_xyxy(boxes, g.boxes_xyxy[p]).max(1)
+                iou = box_iou_xyxy(boxes, g.boxes_xyxy[p])  # (candidates, queries)
+                best_iou, best_q = iou.max(1)
+                on_cand = (iou >= MATCH_IOU) & (iou == iou.max(0).values)
+                # Candidates without a query get a very low logit: SAM3 did not find them.
+                max_logit, top_q = torch.where(on_cand, g.logits[p][None], -1e4).max(1)
+                top_q = torch.where(on_cand.any(1), top_q, best_q)
                 ref = [a["id"] for a in cands].index(r.ann_id)
                 if best_iou[ref] < MATCH_IOU:
                     continue
@@ -116,15 +125,16 @@ def extract() -> None:
                     feats["vision"].append(vision_cache[a["id"]].cpu())
                     feats["memory"].append(region_pool(g.stages["fused_memory"][p], masks[a["id"]]).cpu())
                     feats["query"].append(g.stages["queries"][p, q].cpu())
+                    feats["top_query"].append(g.stages["queries"][p, int(top_q[k])].cpu())
                     feats["geometry"].append(
                         torch.stack(
                             [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2, bx[2] - bx[0], bx[3] - bx[1],
                              (bx[2] - bx[0]) * (bx[3] - bx[1])]
                         ).cpu()
                     )
-                    # Unmatched candidates get a very low logit: SAM3 found no query for them.
                     logit = g.logits[p, q] if best_iou[k] >= MATCH_IOU else torch.tensor(-1e4)
-                    feats["sam3_logit"].append(logit.reshape(1).cpu())
+                    feats["sam3_best_box_logit"].append(logit.reshape(1).cpu())
+                    feats["sam3_logit"].append(max_logit[k].reshape(1).cpu())
                     feats["prompt"].append(g.stages["pooled_prompt"][p].cpu())
         if gi % 200 == 0:
             print(f"{gi}/{len(groups)} images, {len(rows)} candidate rows", flush=True)
@@ -185,6 +195,15 @@ def train_probe(x: np.ndarray, p: np.ndarray, meta: pd.DataFrame, train: np.ndar
         return model(xt, pt).numpy()
 
 
+def paired_interval(table: pd.DataFrame, a: str, b: str, draws: int = 5000) -> list[float]:
+    """Mean of a - b with a 95% bootstrap interval, resampling images."""
+    per_image = (table[a] - table[b]).groupby(table["image_id"]).agg(["sum", "size"]).to_numpy()
+    idx = np.random.default_rng(SEED).integers(0, len(per_image), (draws, len(per_image)))
+    total = per_image[idx].sum(1)
+    lo, hi = np.percentile(total[:, 0] / total[:, 1], [2.5, 97.5])
+    return [float((table[a] - table[b]).mean()), float(lo), float(hi)]
+
+
 def probe() -> None:
     data = np.load(FEATURES_PATH)
     meta = pd.read_parquet(META_PATH).reset_index(drop=True)
@@ -199,6 +218,7 @@ def probe() -> None:
     results: dict[str, pd.Series] = {
         "chance": test_meta.groupby("expr")["num_candidates"].first().rdiv(1.0),
         "SAM3 score": top1_correct(data["sam3_logit"][test, 0], test_meta).astype(float),
+        "SAM3 score, best-box query only": top1_correct(data["sam3_best_box_logit"][test, 0], test_meta).astype(float),
     }
     probes = [
         ("geometry, linear", "geometry", False),
@@ -209,6 +229,7 @@ def probe() -> None:
         ("memory x prompt", "memory", True),
         ("query, linear", "query", False),
         ("query x prompt", "query", True),
+        ("top query, linear", "top_query", False),
     ]
     for name, key, bilinear in probes:
         scores = train_probe(data[key], prompt, meta, train, bilinear)
@@ -218,12 +239,18 @@ def probe() -> None:
     rel = test_meta.groupby("expr")["relation"].first()
     table = pd.DataFrame({k: v for k, v in results.items()})
     table["relation"] = rel
+    table["image_id"] = test_meta.groupby("expr")["image_id"].first()
     summary = {
         "test_expressions": int(len(table)),
         "train_expressions": int(meta.loc[train, "expr"].nunique()),
-        "overall": table.drop(columns="relation").mean().to_dict(),
-        "by_relation": {r: g.drop(columns="relation").mean().to_dict() for r, g in table.groupby("relation")},
+        "overall": table.drop(columns=["relation", "image_id"]).mean().to_dict(),
+        "by_relation": {r: g.drop(columns=["relation", "image_id"]).mean().to_dict() for r, g in table.groupby("relation")},
         "n_by_relation": table["relation"].value_counts().to_dict(),
+        "probe - SAM3 score": {
+            f"{p}, {c}": paired_interval(g, p, "SAM3 score")
+            for p in ("query, linear", "top query, linear")
+            for c, g in [("overall", table), *table.groupby("relation")]
+        },
     }
     OUT_JSON.write_text(json.dumps(summary, indent=2))
     cols = ["overall", *sorted(summary["by_relation"])]
@@ -237,6 +264,8 @@ def probe() -> None:
     for method in summary["overall"]:
         vals = [summary["overall"][method]] + [summary["by_relation"][c][method] for c in cols[1:]]
         lines.append(f"| {method} | " + " | ".join(f"{v:.3f}" for v in vals) + " |")
+    lines += ["", "probe minus SAM3 score [95% interval, resampling images]:", ""]
+    lines += [f"- {c}: {m:+.3f} [{lo:+.3f}, {hi:+.3f}]" for c, (m, lo, hi) in summary["probe - SAM3 score"].items()]
     OUT_MD.write_text("# B1(b) linear probes — referent identification, dev split\n\n" + "\n".join(lines) + "\n")
     print(OUT_MD.read_text())
 

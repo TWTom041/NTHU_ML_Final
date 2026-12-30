@@ -6,7 +6,7 @@ Course project, Introduction to Machine Learning, National Tsing Hua University.
 
 **What we find**
 
-- **The model largely encodes the answer, but its score does not use it.** Among objects of the right category, a linear probe on SAM 3's frozen decoder queries picks the intended one in 76% of cases. SAM 3's own score does so in 51% (chance: 32%).
+- **The answer is not hidden inside the model.** When SAM 3 selects an object of the right category, it is the intended one in 76% of cases. A linear probe on its frozen decoder queries reaches only 78%, so better scoring alone would gain little; the features themselves have to improve.
 - **Direction words act through one route.** Exchanging "left" and "right" in the text seen by the fusion encoder accounts for practically the whole effect; the decoder and the scoring head contribute at most 3%.
 - **A small fine-tune helps, at the same speed.** SAM 3-Sp adds a LoRA with 0.5M parameters to the text and fusion encoders and is trained to pick the one object an expression refers to. It improves all 8 RefCOCO/+/g evaluation splits.
 - **It has limits.** Relations between objects remain hard, two architectural additions did not help further, and the gain is not specific to spatial language: non-spatial expressions improve by a similar amount.
