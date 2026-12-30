@@ -55,7 +55,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | More training on SAM 3's own task does not help | 0.384 +-0.005 (three seeds), -0.031 [-0.044, -0.019] | `results/gpu4/sam3sp_concept*.json` | stable |
 | One correct answer helps even with a detector-type loss | 0.542 +-0.008 (three seeds), +0.127 [0.113, 0.140]; our loss adds 0.019 [0.012, 0.026] | `results/gpu4/sam3sp_one_sigmoid*.json` | stable |
 | Expressions, but every instance correct: harmful | 0.331 +-0.010 (three seeds), -0.085 [-0.102, -0.068] | `results/gpu4/sam3sp_exhaustive*.json` | stable |
-| **Training without spatial words gives about 70% of the gain** | 0.517 +-0.009 (three seeds), +0.102 [0.087, 0.116]; spatial examples add 0.044 [0.036, 0.052] | `results/gpu4/sam3sp_control_nonspatial*.json` | stable |
+| **Training without spatial words gives about 70% of the gain** | 0.517 +-0.009 (three seeds), +0.102 [0.087, 0.116]; spatial examples add 0.044 [0.036, 0.052]. **But less than half of the better choosing:** instance choice 0.600 to 0.638, against 0.689 with spatial examples | `results/gpu4/sam3sp_control_nonspatial*.json` | stable |
 | Full official splits, cIoU | 70.2/74.3/64.5, 56.6/66.6/46.9, 63.9/64.7; +8.4 to +16.9 points over SAM 3 | `results/official_full/` | stable |
 | Against published models (cIoU) | 3.4 to 9.4 points below SSP-SAM on every split; against SAM 3 Agent 8B, ahead on four (+0.6 to +2.1), behind on four (-2.2 to -8.7) | `paper/baselines.md` | stable, but different training data and read-out |
 | A repeat on another GPU type agrees | ordinal+relative 0.566 (RTX 5090) vs 0.564 (V100) | `results/gpu4/sam3sp_control.json` | stable |
@@ -70,7 +70,8 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - "We are the first to look inside SAM 3 to explain why it fails on such phrases." eSAM (NeurIPS 2026, `esam`; read in full) did so before us: in the fusion encoder, the start-of-text token absorbs about half of the attention (54.8% on RefCOCO val), and editing that attention helps without training. It does not test whether the right instance is encoded, does not separate same-category instances, does no training, and has no results by relation type. We do all four.
 - "First to make SAM 3 follow referring expressions." SAM3-I (ACL 2026) did it before us, with 312M parameters.
 - "The gain is about spatial language." Non-spatial prompts improve by a similar amount (+0.136).
-- "SAM 3-Sp replaces SAM 3" or "keeps its original abilities." It does not. Use the adapter for referring phrases only, and plain SAM 3 for "all cups".
+- "It learns to choose without seeing spatial words." Only partly. Overlap gains 70%, instance choice only 0.038 of 0.089.
+- "SAM 3-Sp replaces SAM 3" or "keeps its original abilities." It does not. Use the adapter for referring phrases only, and plain SAM 3 for "all cups". Switched off, it gives back exactly SAM 3 (bit-identical on 20 images, `results/lora_off_switch.json`).
 - "Improves everything." On the 211 hard prompts the gain is not significant (+0.020 [-0.024, 0.063]).
 - "User-verified dataset", without explaining: the 211 prompts were drafted by the AI and confirmed in one go, not one by one.
 

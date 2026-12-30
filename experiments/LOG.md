@@ -588,5 +588,5 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 - Dev ord+rel gIoU, mean (std): SAM3 0.415; `concept` 0.384 (0.005); `exhaustive` 0.331 (0.010); `one_sigmoid` 0.542 (0.008); `control_nonspatial` 0.517 (0.009); `control` 0.561 (0.010).
 - Paired, image-clustered: control - SAM3 +0.146 [+0.131, +0.160]; control - one_sigmoid +0.019 [+0.012, +0.026]; control - control_nonspatial +0.044 [+0.036, +0.052]; control_nonspatial - SAM3 +0.102 [+0.087, +0.116].
-- Reading by the rule fixed before the runs: `control_nonspatial` lies between the two cases. About 70% of the gain needs no spatial expression in training (instance selection in general); spatial data adds the rest, more on ordinal (0.063) than on relative (0.036). "Non-spatial" = no relation found by our lexicon.
+- Reading by the rule fixed before the runs: `control_nonspatial` lies between the two cases. About 70% of the gIoU gain needs no spatial expression in training, but only 0.038 of the 0.089 gain in instance choice (0.600 / 0.638 / 0.689), so spatial examples matter for choosing itself; they add the rest of the gIoU gain, more on ordinal (0.063) than on relative (0.036). "Non-spatial" = no relation found by our lexicon.
 - V100 seeds as a check: control 0.564 / 0.559, exhaustive 0.294 / 0.332.

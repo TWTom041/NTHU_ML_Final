@@ -1,0 +1,35 @@
+{
+  "images": 20,
+  "prompts": 113,
+  "precision": "fp16 autocast",
+  "plain_rerun": {
+    "bit_identical": true,
+    "max_abs_difference": {
+      "logits": 0.0,
+      "presence_logits": 0.0,
+      "boxes_cxcywh": 0.0,
+      "mask_logits": 0.0
+    }
+  },
+  "control": {
+    "lora_layers": 61,
+    "lora_zeroed": {
+      "bit_identical": true,
+      "max_abs_difference": {
+        "logits": 0.0,
+        "presence_logits": 0.0,
+        "boxes_cxcywh": 0.0,
+        "mask_logits": 0.0
+      }
+    },
+    "lora_on": {
+      "bit_identical": false,
+      "max_abs_difference": {
+        "logits": 8.0615234375,
+        "presence_logits": 10.79296875,
+        "boxes_cxcywh": 0.9334936738014221,
+        "mask_logits": 220.0546875
+      }
+    }
+  }
+}
