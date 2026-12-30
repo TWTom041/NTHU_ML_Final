@@ -138,7 +138,8 @@ Picking the wrong cup need not mean that the model cannot tell the cups apart; i
 \end{figure}
 
 \textbf{The words act in the fusion encoder.}
-The words reach \sam{}'s output along three paths (\cref{fig:overview}). If we exchange \emph{left} for \emph{right} on one path at a time, the preference between two objects follows the fusion encoder alone; the other two paths carry at most 3\% of the effect (\cref{fig:diagnosis}(b)). \pend{ordinal patching result}
+The words reach \sam{}'s output along three paths (\cref{fig:overview}). If we exchange \emph{left} for \emph{right} on one path at a time, the preference between two objects follows the fusion encoder; each of the other two paths carries at most 2\% of the effect in the median (\cref{fig:diagnosis}(b)). The same holds for \emph{leftmost}, for \emph{second from the left} and for \emph{next to}: whenever two such prompts make \sam{} choose different objects, exchanging the words in the fusion encoder alone switches the choice in at least 99\% of cases, and on either other path in at most 1\%.
+Acting on the choice is not the same as being understood. For \emph{the second X from the left} or \emph{right}, \sam{} picks the right object in 42\% of cases (chance: 21\%) and the outermost one, as if \emph{second} were not there, in 20\%.
 This is also where training pays off. With about 250{,}000 trainable parameters~\cite{hu2022lora} in a single component, the text and fusion encoders gain twice as much as the decoder and scoring head (\cref{tab:components}), as one would expect if the problem lies in the features and not in how they are scored.
 
 \begin{table}[!tb]

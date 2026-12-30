@@ -43,7 +43,8 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | At its own threshold it mostly returns nothing | 45-69% of prompts, for groups of 80+ prompts | same | stable |
 | SAM 3 leaves little unused | probe 76.4% vs SAM 3's score 72.4%, +4.0 points [2.3, 5.7], chance 31.6% (n = 2,394) | `results/b1b_probes.md` | stable |
 | Training adds to what the features held | SAM 3-Sp 78.7% vs probe on SAM 3's features 76.4%, +2.3 points [0.2, 4.4], all 2,394. Where both SAM 3 and ours hit the right category (n = 1,929): 84.8% vs 78.3%, +6.5 [4.6, 8.5] | `experiments/LOG.md`, Dec 31 | stable |
-| Direction words act through the fusion encoder | about 100% of the effect; other routes at most 3% | `results/b1c_patching.md` | **being redone, do not write yet** |
+| Relation words act through the fusion encoder | 98-101% of the effect in the median, other routes at most 2% each; swapping words there flips the choice in at least 99% of cases, elsewhere at most 1%. Holds for left/right, top/bottom, leftmost, second from, next to | `results/b1c_patching.md`, `results/b1c_ordinal.md` | stable (redone with the corrected score) |
+| SAM 3 understands "second" only partly | "the second X from the left/right": right object 42%, outermost object 20%, chance 21% | `results/b1c_ordinal.md` | stable |
 | Fine-tuning helps most on text and fusion encoders | +0.082, +0.071 vs +0.032, +0.029 | `results/b1d_summary.md` | stable |
 | Training to pick one instance helps | ordinal+relative 0.415 to 0.564, +0.148 [0.132, 0.164] | `results/sam3sp_summary.md`, `paper/make_assets.py` | seeds pending |
 | Extra architecture does not help further | -0.023 and +0.007 (second not significant) | `results/sam3sp_summary.md` | stable |

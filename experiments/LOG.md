@@ -576,3 +576,10 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Controls (dev ord+rel gIoU, seed 0): SAM3 0.415; `concept` 0.385 (-0.030 [-0.045, -0.015]); `exhaustive` 0.294; `one_sigmoid` 0.547 (+0.132 [+0.117, +0.147]); `control` 0.564 (+0.148 [+0.132, +0.164]). By the reading fixed in advance: the target matters, not the softmax form, and extra capacity or exposure to these images does not explain the gain. Further seeds agree so far. A repeat of `control` seed 0 on an RTX 5090 gives 0.566.
 - Full official splits, cIoU, RefCOCO val/testA/testB, RefCOCO+ val/testA/testB, RefCOCOg val/test: SAM3 54.9/59.0/52.1, 43.1/49.8/36.6, 55.5/54.4; SAM3-Sp 70.2/74.3/64.5, 56.6/66.6/46.9, 63.9/64.7. Committed checkpoint (md5 caad573f).
 - Retention (`concept_retention`, 6,879 category-name prompts): F1 at 0.5 SAM3 0.737, SAM3-Sp 0.024 (77 masks per prompt), 0.490 after mask NMS; recall 0.771 -> 0.367. SAM3-Sp is an adapter for referring prompts, not a replacement.
+
+## 2026-12-31 · Track B · B1(c) re-run with the corrected instance score, extended to ordinal and relative prompts
+
+- Change: an instance's score is the highest logit of any query on it, in every patched condition; added flips of the overall top query (no matching rule). Old rule kept as a second row and reproduces the earlier file.
+- Result: route E (text -> fusion encoder) carries 0.98-1.01 of the effect in the median for left/right, top/bottom, leftmost/rightmost, second-from, next-to; D at most 0.004, S at most 0.018 (top/bottom). Patching E flips the chosen object in 99.5-100% of the cases where the two prompts disagree, D and S in 0-0.5%. The claim stands.
+- Corrected upward: share of effects in the right direction, left/right 0.712 -> 0.985, top/bottom 0.643 -> 0.954, leftmost 0.717 -> 0.990, second-from 0.706 -> 0.936, next-to 0.577 -> 0.762.
+- New: for `the second X from the left/right` the top query is on the referent in 41.9% (chance 20.9%) and on the outermost X in 19.9%; with plain `on the left/right` on the same images 23.0% and 67.8%. SAM3 reads the ordinal partly.
