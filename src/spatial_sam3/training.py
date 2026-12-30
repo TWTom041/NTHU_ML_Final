@@ -173,6 +173,75 @@ def exhaustive_loss(logits: torch.Tensor, targets_ious: list[torch.Tensor]) -> t
     return (sigmoid_focal_loss(z, pos, reduction="none").sum(1) / pos.sum(1)).mean()
 
 
+# SAM 3's published fine-tuning recipe (sam3/train/configs/roboflow_v100, segmentation variant).
+SAM3_COSTS = {"class": 2.0, "box_l1": 5.0, "box_giou": 2.0}
+SAM3_WEIGHTS = {"cls": 20.0, "presence": 20.0, "box_l1": 5.0, "box_giou": 2.0, "mask_focal": 200.0, "mask_dice": 10.0}
+SAM3_POS_WEIGHT = 10.0
+FOCAL_ALPHA, FOCAL_GAMMA = 0.25, 2.0
+
+
+def one_to_one_match(logits: torch.Tensor, boxes_xyxy: torch.Tensor, targets: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Hungarian matching of (Q,) logits and (Q, 4) boxes to (K, 4) target boxes with SAM 3's costs
+    (`BinaryHungarianMatcherV2`, focal): one query per target. Returns query and target indices."""
+    from scipy.optimize import linear_sum_assignment
+    from torchvision.ops import box_convert, generalized_box_iou
+
+    with torch.no_grad():
+        prob = logits.sigmoid()
+        cls = (-FOCAL_ALPHA * (1 - prob) ** FOCAL_GAMMA * F.logsigmoid(logits)
+               + (1 - FOCAL_ALPHA) * prob**FOCAL_GAMMA * F.logsigmoid(-logits))
+        l1 = torch.cdist(box_convert(boxes_xyxy, "xyxy", "cxcywh"), box_convert(targets, "xyxy", "cxcywh"), p=1)
+        cost = (SAM3_COSTS["class"] * cls[:, None] + SAM3_COSTS["box_l1"] * l1
+                - SAM3_COSTS["box_giou"] * generalized_box_iou(boxes_xyxy, targets))
+        q, k = linear_sum_assignment(cost.cpu().numpy())
+    return torch.as_tensor(q, device=logits.device), torch.as_tensor(k, device=logits.device)
+
+
+def sam3_loss(g, targets: Targets) -> tuple[torch.Tensor, torch.Tensor, dict[str, float]]:
+    """(classification + presence, box + mask, parts): SAM 3's own detection loss on `targets`.
+    One query per target (Hungarian), all others negative; positives get the IoU-aware soft target
+    of `IABCEMdetr`. Differences from the published recipe: final decoder layer only, no
+    one-to-many branch, no semantic-segmentation loss, mask loss on all pixels instead of sampled
+    points. Every prompt has a target here, so presence is only ever trained towards 1."""
+    from torchvision.ops import box_convert, generalized_box_iou_loss, sigmoid_focal_loss
+
+    logits, boxes = g.logits.float(), g.boxes_xyxy.float()
+    p_all, q_all, t_box, t_mask = [], [], [], []
+    for p, (gt_boxes, gt_masks) in enumerate(targets):
+        q, k = one_to_one_match(logits[p], boxes[p], gt_boxes)
+        p_all.append(torch.full_like(q, p))
+        q_all.append(q)
+        t_box.append(gt_boxes[k])
+        t_mask.append(gt_masks[k])
+    p_idx, q_idx = torch.cat(p_all), torch.cat(q_all)
+    gt_boxes, gt_masks = torch.cat(t_box), torch.cat(t_mask)
+    pred = boxes[p_idx, q_idx]
+    giou = generalized_box_iou_loss(pred, gt_boxes, reduction="none")
+
+    prob = logits.sigmoid()
+    with torch.no_grad():
+        iou = box_iou_xyxy(pred, gt_boxes).diagonal()
+        soft = (prob[p_idx, q_idx] ** FOCAL_ALPHA * iou ** (1 - FOCAL_ALPHA)).clamp(min=0.01)
+    positive = torch.zeros_like(logits, dtype=torch.bool)
+    positive[p_idx, q_idx] = True
+    negatives = F.softplus(logits) * prob**FOCAL_GAMMA * ~positive
+    positives = F.binary_cross_entropy_with_logits(logits[p_idx, q_idx], soft, reduction="none")
+    mask_logits = g.mask_logits[p_idx, q_idx].float()
+    mask_prob = mask_logits.sigmoid()
+    parts = {
+        "cls": (SAM3_POS_WEIGHT * positives.sum() + negatives.sum()) / logits.numel(),
+        "presence": F.softplus(-g.presence_logits.float()).mean() / 2,  # focal alpha 0.5, gamma 0, target 1
+        "box_l1": (box_convert(pred, "xyxy", "cxcywh") - box_convert(gt_boxes, "xyxy", "cxcywh")).abs().sum(-1).mean(),
+        "box_giou": giou.mean(),
+        "mask_focal": sigmoid_focal_loss(mask_logits, gt_masks, FOCAL_ALPHA, FOCAL_GAMMA, reduction="none").mean((1, 2)).mean(),
+        "mask_dice": (1 - (2 * (mask_prob * gt_masks).sum((1, 2)) + 1)
+                      / (mask_prob.sum((1, 2)) + gt_masks.sum((1, 2)) + 1)).mean(),
+    }
+    weighted = {k: SAM3_WEIGHTS[k] * v for k, v in parts.items()}
+    cls = weighted.pop("cls") + weighted.pop("presence")
+    return cls, sum(weighted.values()), {k: float(v) for k, v in parts.items() if k != "cls"}
+
+
 _SWAP = {"left": "right", "right": "left", "top": "bottom", "bottom": "top", "upper": "lower", "lower": "upper",
          "leftmost": "rightmost", "rightmost": "leftmost", "topmost": "bottommost", "bottommost": "topmost"}
 _SWAP_RE = re.compile(r"\b(" + "|".join(sorted(_SWAP, key=len, reverse=True)) + r")\b")

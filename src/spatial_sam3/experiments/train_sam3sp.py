@@ -22,6 +22,10 @@ Conditions (same data, steps, LoRA, and localization loss unless stated):
                   separates "which instance is correct" from the softmax competition of control
     concept       SAM3's own task on the same images: prompt = COCO category name, targets = all its
                   instances (exhaustive, without expressions whose spatial words contradict the targets)
+  The same comparison with SAM3's own published loss (one-to-one matching, see training.sam3_loss):
+    sam3loss_names  category names, all instances: SAM3's task and SAM3's loss
+    sam3loss_all    expressions, all instances of the referent's category
+    sam3loss_one    expressions, only the referent
 
 Training: all RefCOCO/+/g train-split expressions (spatial and non-spatial) in synthetic-pool
 images; 3000 steps x <= 8 expressions of one image (identical sample sequence in every
@@ -62,6 +66,7 @@ from spatial_sam3.training import (
     referent_queries,
     referent_targets,
     referring_loss,
+    sam3_loss,
     sample_step,
     target_ious,
     train_expressions,
@@ -73,7 +78,8 @@ class Condition:
     coord: bool = False
     bidir: bool = False
     bidir_mode: str | None = None
-    objective: str = "referring"  # referring | exhaustive | one_sigmoid
+    # referring | exhaustive | one_sigmoid | sam3_all | sam3_one (SAM3's loss, all instances / the referent)
+    objective: str = "referring"
     counterfactual: bool = False
     staged: bool = False
     # all | nonspatial (train expressions without a lexicon relation) | concept (category names)
@@ -95,6 +101,9 @@ CONDITIONS = {
     "control_nonspatial": Condition(train_data="nonspatial"),
     "one_sigmoid": Condition(objective="one_sigmoid"),
     "concept": Condition(objective="exhaustive", train_data="concept"),
+    "sam3loss_names": Condition(objective="sam3_all", train_data="concept"),
+    "sam3loss_all": Condition(objective="sam3_all"),
+    "sam3loss_one": Condition(objective="sam3_one"),
 }
 STEPS = 3000
 LRS = {"text_lora": 3e-4, "fusion_lora": 1e-3, "coord": 1e-3, "bidir_gate": 1e-3}
@@ -173,7 +182,7 @@ def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, 
     groups = [g for _, g in expressions.groupby("image_id")]
     print(f"train: {sum(len(g) for g in groups)} expressions in {len(groups)} images; phases {plan}", flush=True)
     coco = None
-    if cond.objective == "exhaustive" or cond.counterfactual:
+    if cond.objective in ("exhaustive", "sam3_all") or cond.counterfactual:
         coco = COCO(str(DATA_ROOT / "coco/annotations/instances_train2014.json"))
 
     resume = CKPT_DIR / f"{name}.resume.pt"
@@ -225,6 +234,9 @@ def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, 
             if cond.objective == "referring":
                 cls = referring_loss(g.logits, referent_queries(g, rows), LOSS)
                 loc, loc_parts = localization_loss(g, referent_targets(g, rows))
+            elif cond.objective.startswith("sam3"):
+                targets = referent_targets(g, rows) if cond.objective == "sam3_one" else category_targets(g, rows, coco)
+                cls, loc, loc_parts = sam3_loss(g, targets)
             else:
                 targets = referent_targets(g, rows) if cond.objective == "one_sigmoid" else category_targets(g, rows, coco)
                 cls = exhaustive_loss(g.logits, target_ious(g, targets))
