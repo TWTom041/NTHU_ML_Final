@@ -46,15 +46,16 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Relation words act through the fusion encoder | 98-101% of the effect in the median, other routes at most 2% each; swapping words there flips the choice in at least 99% of cases, elsewhere at most 1%. Holds for left/right, top/bottom, leftmost, second from, next to | `results/b1c_patching.md`, `results/b1c_ordinal.md` | stable (redone with the corrected score) |
 | SAM 3 understands "second" only partly | "the second X from the left/right": right object 42%, outermost object 20%, chance 21% | `results/b1c_ordinal.md` | stable |
 | Fine-tuning helps most on text and fusion encoders | +0.082, +0.071 vs +0.032, +0.029 | `results/b1d_summary.md` | stable |
-| Training to pick one instance helps | ordinal+relative 0.415 to 0.564, +0.148 [0.132, 0.164] | `results/sam3sp_summary.md`, `paper/make_assets.py` | seeds pending |
+| Training to pick one instance helps | ordinal+relative 0.415 to 0.561 +-0.010 (three seeds), +0.146 [0.131, 0.160]. The released model is one run, 0.564 | `results/gpu4/`, `paper/make_assets.py` | stable |
 | Extra architecture does not help further | -0.023 and +0.007 (second not significant) | `results/sam3sp_summary.md` | stable |
 | Better on all 8 official splits (spatial prompts) | +0.12 to +0.18 gIoU; ordinal+relative 0.409 to 0.567 | `results/official/summary.md` | stable |
 | Transfers to other data | Ref-L4 +0.068, templates +0.074 | `results/official/g_table.md` | stable |
 | Learns some relations, not all | left/right of +0.259, above/below +0.172, second from +0.127, near +0.024 (n.s.) | `results/geosynth/report.md` | stable |
 | Speed | 211 ms vs 204 ms per query, V100 | `results/official/latency_*.json` | stable |
-| More training on SAM 3's own task does not help | 0.385, -0.030 [-0.045, -0.015] | `results/sam3sp_concept.json` | seeds pending |
-| One correct answer helps even with a detector-type loss | 0.547, +0.132 [0.117, 0.147] | `results/sam3sp_one_sigmoid.json` | seeds pending |
-| Training without any spatial words | | `results/sam3sp_control_nonspatial*.json` | **pending** |
+| More training on SAM 3's own task does not help | 0.384 +-0.005 (three seeds), -0.031 [-0.044, -0.019] | `results/gpu4/sam3sp_concept*.json` | stable |
+| One correct answer helps even with a detector-type loss | 0.542 +-0.008 (three seeds), +0.127 [0.113, 0.140]; our loss adds 0.019 [0.012, 0.026] | `results/gpu4/sam3sp_one_sigmoid*.json` | stable |
+| Expressions, but every instance correct: harmful | 0.331 +-0.010 (three seeds), -0.085 [-0.102, -0.068] | `results/gpu4/sam3sp_exhaustive*.json` | stable |
+| **Training without spatial words gives about 70% of the gain** | 0.517 +-0.009 (three seeds), +0.102 [0.087, 0.116]; spatial examples add 0.044 [0.036, 0.052] | `results/gpu4/sam3sp_control_nonspatial*.json` | stable |
 | Full official splits, cIoU | 70.2/74.3/64.5, 56.6/66.6/46.9, 63.9/64.7; +8.4 to +16.9 points over SAM 3 | `results/official_full/` | stable |
 | Against published models (cIoU) | 3.4 to 9.4 points below SSP-SAM on every split; against SAM 3 Agent 8B, ahead on four (+0.6 to +2.1), behind on four (-2.2 to -8.7) | `paper/baselines.md` | stable, but different training data and read-out |
 | A repeat on another GPU type agrees | ordinal+relative 0.566 (RTX 5090) vs 0.564 (V100) | `results/gpu4/sam3sp_control.json` | stable |
@@ -76,7 +77,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 ## Questions you may be asked
 
 - **Isn't the probe's task easier?** Yes, it picks among known objects of the right category, and it still barely beats SAM 3. That makes the conclusion safer. A non-linear classifier might read more.
-- **Isn't this just fine-tuning on RefCOCO?** Partly, probably. Evidence against *only* that: gains on Ref-L4 and on template prompts with no human style. The non-spatial and category-name controls test it further (pending).
+- **Isn't this just fine-tuning on RefCOCO?** Partly, probably. Evidence against *only* that: gains on Ref-L4 and on template prompts with no human style. Training on the same images with category names does not help at all, so it is not just seeing the images. Style adaptation can still be part of it.
 - **Did it learn to pick better, or just to answer more often?** Both, and mostly to pick better on ordinal and relative prompts. Of 727 newly correct answers, 388 were prompts where SAM 3 had picked the wrong object, 142 were misses. 158 prompts went from right to wrong. (The totals of wrong picks, 989 to 916, hide this, because some former misses are now wrong picks.)
 - **Were test images used in training?** No. Train, development and test images are disjoint, and `spatial_sam3.data.splits` checks it.
 - **Why did the project change direction?** The first plan (rules and a reranker on top of SAM 3) gained at most 0.054 on ordinal and relative prompts, against 0.158 for fine-tuning. It is documented in `experiments/LOG.md`.

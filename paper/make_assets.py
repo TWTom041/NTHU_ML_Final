@@ -32,6 +32,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+SEED_RUNS = RESULTS / "gpu4"  # three seeds per variant, all trained on RTX 5090
 FIGS = ROOT / "paper/figs"
 
 EXPRESSIONS = 9865
@@ -91,7 +92,7 @@ def load_runs() -> dict[str, list[pd.DataFrame]]:
     for cond, stem in TRAINED.items():
         runs[cond] = []
         for seed in SEEDS:
-            path = RESULTS / f"sam3sp_{stem}{f'_s{seed}' if seed else ''}.json"
+            path = SEED_RUNS / f"sam3sp_{stem}{f'_s{seed}' if seed else ''}.json"
             if not path.exists():
                 print(f"missing     {path.name}")
                 continue

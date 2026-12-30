@@ -179,12 +179,12 @@ without it, the best available mask per object drops from 0.850 to 0.724 IoU.
 Training takes 3{,}000 steps, each with one image and up to eight of its expressions, using AdamW with a one-cycle schedule and peak learning rates of $3\cdot10^{-4}$ (text) and $10^{-3}$ (fusion). The image encoder stays frozen. A run takes about 42 minutes and 12\,GB on one V100.
 
 \textbf{It learns to choose.}
-On ordinal and relative expressions, gIoU rises from 0.415 to 0.564 (+0.148 [0.132, 0.164]), and the share of correct answers from 46\% to 64\% (\cref{tab:objective}). More than half of the newly correct answers (388 of 727) are prompts on which \sam{} had picked a different object of the same kind; the others it had missed, outlined poorly or confused with something else. In return, 158 prompts that \sam{} answered correctly are now wrong. \pend{seeds}
+On ordinal and relative expressions, gIoU rises from 0.415 to 0.561 on average over three seeds (+0.146 [0.131, 0.160]), and the share of correct answers from 46\% to 64\% (\cref{tab:objective}). All further results use a single one of our training runs, with a gIoU of 0.564. In that run, more than half of the newly correct answers (388 of 727) are prompts on which \sam{} had picked a different object of the same kind; the others it had missed, outlined poorly or confused with something else. In return, 158 prompts that \sam{} answered correctly are now wrong.
 This goes beyond using what was there. The classifier of \cref{sec:info}, which only has to choose among known instances, is right in 76.4\% of its test cases. \ours{} has to find the instances as well and is right in 78.7\% (+2.3 points [0.2, 4.4]). On the expressions where both \sam{} and \ours{} select an instance of the right category ($n=1{,}929$), the margin over the classifier is 6.5 points [4.6, 8.5] (84.8\% against 78.3\%).
 
 \begin{table}[!tb]
 \centering
-\caption{Fine-tuning \sam{} in different ways, with the same images and number of steps (development set, mean $\pm$ std over seeds). \emph{Names}: category names as prompts. \emph{Expressions}: referring expressions.}
+\caption{Fine-tuning \sam{} in different ways, with the same images and number of steps (development set; mean $\pm$ standard deviation over three seeds). \emph{Names}: category names as prompts. \emph{Expressions}: referring expressions. Last two rows: one seed, with which \ours{} reaches 0.564.}
 \label{tab:objective}
 \begin{tabular}{llcccc}
 \toprule
@@ -194,13 +194,13 @@ Prompts & Correct answer & ord.+rel. & absolute & non-spatial & choice \\
 \midrule
 \multicolumn{2}{l}{\sam{}, not fine-tuned} & 0.415 & 0.656 & 0.578 & 0.600 \\
 \midrule
-Expressions & the referent (\ours{}) & 0.564 & 0.789 & 0.714 & 0.692 \\
+Expressions & the referent (\ours{}) & \refOrdRel\,{\scriptsize$\pm$\,\refOrdRelStd} & \refAbsolute\,{\scriptsize$\pm$\,\refAbsoluteStd} & \refNonspatial\,{\scriptsize$\pm$\,\refNonspatialStd} & \refInstanceChoice\,{\scriptsize$\pm$\,\refInstanceChoiceStd} \\
 \midrule
-Names & all instances & 0.385 & 0.648 & 0.565 & 0.532 \\
-Expressions & all instances & 0.294 & 0.378 & 0.348 & 0.363 \\
+Names & all instances & \conceptOrdRel\,{\scriptsize$\pm$\,\conceptOrdRelStd} & \conceptAbsolute\,{\scriptsize$\pm$\,\conceptAbsoluteStd} & \conceptNonspatial\,{\scriptsize$\pm$\,\conceptNonspatialStd} & \conceptInstanceChoice\,{\scriptsize$\pm$\,\conceptInstanceChoiceStd} \\
+Expressions & all instances & \exhOrdRel\,{\scriptsize$\pm$\,\exhOrdRelStd} & \exhAbsolute\,{\scriptsize$\pm$\,\exhAbsoluteStd} & \exhNonspatial\,{\scriptsize$\pm$\,\exhNonspatialStd} & \exhInstanceChoice\,{\scriptsize$\pm$\,\exhInstanceChoiceStd} \\
 \midrule
-Expressions & the referent, focal loss & 0.547 & 0.788 & 0.700 & 0.667 \\
-Expressions without spatial words & the referent & \pend{} & \pend{} & \pend{} & \pend{} \\
+Expressions & the referent, focal loss & \onesigmoidOrdRel\,{\scriptsize$\pm$\,\onesigmoidOrdRelStd} & \onesigmoidAbsolute\,{\scriptsize$\pm$\,\onesigmoidAbsoluteStd} & \onesigmoidNonspatial\,{\scriptsize$\pm$\,\onesigmoidNonspatialStd} & \onesigmoidInstanceChoice\,{\scriptsize$\pm$\,\onesigmoidInstanceChoiceStd} \\
+Expressions without spatial words & the referent & \refnonspatialOrdRel\,{\scriptsize$\pm$\,\refnonspatialOrdRelStd} & \refnonspatialAbsolute\,{\scriptsize$\pm$\,\refnonspatialAbsoluteStd} & \refnonspatialNonspatial\,{\scriptsize$\pm$\,\refnonspatialNonspatialStd} & \refnonspatialInstanceChoice\,{\scriptsize$\pm$\,\refnonspatialInstanceChoiceStd} \\
 \midrule
 Expressions & the referent, + position input & 0.541 & 0.778 & 0.693 & 0.660 \\
 Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701 \\
@@ -209,11 +209,12 @@ Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701
 \end{table}
 
 \textbf{More of the original training does not help.}
-The same parameters, images and number of steps, spent on \sam{}'s own task of finding every instance of a named category, leave it slightly worse than before (0.385, $-0.030$ [$-0.045$, $-0.015$]).
-Combining the two, by showing referring expressions but still accepting every instance, does real damage (0.294). Here the words that single out an object are misleading, and the model learns to disregard them: exchanging \emph{left} and \emph{right} changes its answer in only 17\% of cases, compared with 83\% for \sam{} and 88\% for \ours{}.
+The same parameters, images and number of steps, spent on \sam{}'s own task of finding every instance of a named category, leave it slightly worse than before (0.384, $-0.031$ [$-0.044$, $-0.019$]).
+Combining the two, by showing referring expressions but still accepting every instance, does real damage (0.331). Here the words that single out an object are misleading, and the model learns to disregard them: exchanging \emph{left} and \emph{right} changes its answer in only 17\% of cases, compared with 83\% for \sam{} and 88\% for \ours{}.
 
 \textbf{What matters is the single answer.}
-The benefit does not hinge on our particular loss. With a per-query focal loss~\cite{retinanet}, the type used to train detectors such as \sam{}, but still a single correct object, gIoU reaches 0.547 (+0.132 [0.117, 0.147]), most of the way to \ours{}. \pend{non-spatial expressions only}
+The benefit does not hinge on our particular loss. With a per-query focal loss~\cite{retinanet}, the type used to train detectors such as \sam{}, but still a single correct object, gIoU reaches 0.542 (+0.127 [0.113, 0.140]), most of the way to \ours{}.
+Nor does it hinge on spatial language. We train once more on expressions in which our lexicon finds no spatial word at all, such as \emph{the red cup}. The result still gains 0.102 [0.087, 0.116] on ordinal and relative expressions, about 70\% of the full effect. Seeing spatial expressions adds the rest, and more for ordinal (0.063) than for relative ones (0.036). Most of what \ours{} learns is thus to settle on one object; which words single it out matters less.
 
 \textbf{New parts add nothing.}
 \sam{}'s fusion encoder receives no explicit position when it attends to the text, and its text encoder reads only from left to right. Both sound like handicaps for spatial language. Yet once the model is trained to choose, supplying the missing position ($-0.023$ [$-0.035$, $-0.011$]) or letting the text encoder read in both directions ($+0.007$ [$-0.003$, $+0.017$]) brings no improvement, and switching the new parts off after training makes no measurable difference. What they were meant to supply does not seem to be what was missing.

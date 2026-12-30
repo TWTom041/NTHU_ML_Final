@@ -583,3 +583,10 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Result: route E (text -> fusion encoder) carries 0.98-1.01 of the effect in the median for left/right, top/bottom, leftmost/rightmost, second-from, next-to; D at most 0.004, S at most 0.018 (top/bottom). Patching E flips the chosen object in 99.5-100% of the cases where the two prompts disagree, D and S in 0-0.5%. The claim stands.
 - Corrected upward: share of effects in the right direction, left/right 0.712 -> 0.985, top/bottom 0.643 -> 0.954, leftmost 0.717 -> 0.990, second-from 0.706 -> 0.936, next-to 0.577 -> 0.762.
 - New: for `the second X from the left/right` the top query is on the referent in 41.9% (chance 20.9%) and on the outermost X in 19.9%; with plain `on the left/right` on the same images 23.0% and 67.8%. SAM3 reads the ordinal partly.
+
+## 2026-12-31 · Paper · Controls, three seeds each (RTX 5090, `results/gpu4/`)
+
+- Dev ord+rel gIoU, mean (std): SAM3 0.415; `concept` 0.384 (0.005); `exhaustive` 0.331 (0.010); `one_sigmoid` 0.542 (0.008); `control_nonspatial` 0.517 (0.009); `control` 0.561 (0.010).
+- Paired, image-clustered: control - SAM3 +0.146 [+0.131, +0.160]; control - one_sigmoid +0.019 [+0.012, +0.026]; control - control_nonspatial +0.044 [+0.036, +0.052]; control_nonspatial - SAM3 +0.102 [+0.087, +0.116].
+- Reading by the rule fixed before the runs: `control_nonspatial` lies between the two cases. About 70% of the gain needs no spatial expression in training (instance selection in general); spatial data adds the rest, more on ordinal (0.063) than on relative (0.036). "Non-spatial" = no relation found by our lexicon.
+- V100 seeds as a check: control 0.564 / 0.559, exhaustive 0.294 / 0.332.
