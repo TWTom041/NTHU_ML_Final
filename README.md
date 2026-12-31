@@ -2,14 +2,14 @@
 
 Course project, Introduction to Machine Learning, National Tsing Hua University.
 
-[SAM 3](https://github.com/facebookresearch/sam3) segments *every* instance of a concept given as a short noun phrase. Users often mean *one*: "the second cup from the left", "the dog next to the chair". SAM 3 handles such prompts poorly. We ask where the information about the intended instance gets lost, and how little training is needed to use it.
+[SAM 3](https://github.com/facebookresearch/sam3) segments *every* instance of a concept given as a short noun phrase. Users often mean *one*: "the second cup from the left", "the dog next to the chair". SAM 3 handles such prompts poorly. We ask what is missing and what kind of training supplies it.
 
 **What we find**
 
 - **The answer is not hidden inside the model.** Among objects of the right category, SAM 3's own score ranks the intended one first in 72% of cases (chance: 32%). A linear probe on its frozen decoder queries reaches 76%, so better scoring alone would gain little; the features themselves have to improve.
-- **Direction words act through one route.** Exchanging "left" and "right" in the text seen by the fusion encoder accounts for practically the whole effect; the decoder and the scoring head contribute at most 3%.
-- **A small fine-tune helps, at the same speed.** SAM 3-Sp adds a LoRA with 0.5M parameters to the text and fusion encoders and is trained to pick the one object an expression refers to. It improves all 8 RefCOCO/+/g evaluation splits.
-- **It has limits.** Relations between objects remain hard, two architectural additions did not help further, and the gain is not specific to spatial language: non-spatial expressions improve by a similar amount.
+- **Relation words act through the fusion encoder.** Exchanging "left" and "right", or "second from the left" and "second from the right", in the text seen by the fusion encoder switches SAM 3's choice in at least 99% of the cases where the two prompts disagree. The decoder and the scoring head do so in at most 1%.
+- **A single correct answer teaches choosing.** SAM 3-Sp adds a LoRA with 0.5M parameters to the text and fusion encoders and is trained to pick the one object an expression refers to. On ordinal and relative expressions (development set, three seeds), gIoU rises from 0.415 to 0.561. More training on SAM 3's own task has almost no effect, and accepting every instance as correct makes the choice worse. The same pattern appears in Grounding DINO.
+- **It costs something.** SAM 3-Sp no longer finds *all* instances of a concept, so use it for referring expressions only; without the adapter you get SAM 3 back exactly. Relations that need a second object ("the cup near the laptop") remain hard, and models built for the task are more accurate.
 
 ## Results
 
@@ -25,6 +25,8 @@ Spatial expressions only, on images used neither for training nor for model sele
 | Our 211 hard expressions | 0.467 | 0.487 (not significant) |
 | Ordinal and relative expressions, all 8 RefCOCO/+/g splits (n = 8,201) | 0.409 | **0.567** |
 | Median time per query, one V100 | 204 ms | 211 ms |
+
+On the full official splits, all expressions, SAM 3-Sp raises cIoU over SAM 3 by 8 to 17 points (table in the paper).
 
 **Compared with SAM 3 Agent**, the official workaround that puts a multimodal LLM in a loop around SAM 3, on 1,600 spatial expressions:
 
@@ -73,11 +75,9 @@ Run the unit tests, which need no GPU, weights or datasets, with `uv run pytest`
 | `reranker/` | Separate environment for an earlier approach: a vision-language reranker over SAM 3's candidates |
 | `tools/review/` | Browser page used to review our 211 expressions |
 | `paper/` | Paper source, and the scripts that draw its figures |
-| `report/`, `proposal/` | Earlier long report (October 2026) and project proposal |
+| `report/`, `proposal/` | Working report of October 2026, superseded by `paper/`, and the project proposal |
 | `docs/REPRODUCE.md` | Step-by-step reproduction |
 | `experiments/LOG.md`, `SPEC.md` | Our working documents: a dated log of every experiment, including failed ones, and the original requirements. They use internal code names |
-
-The long report predates our last review. Two of its claims are withdrawn: that SAM 3's training objective is *the* binding constraint, and that our model beats the 8B Agent. The reasons are in the last entry of the [log](experiments/LOG.md).
 
 ## Where each result in the paper comes from
 
@@ -87,9 +87,12 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 |---|---|---|
 | Table: SAM 3 on development expressions | `experiments.baseline_dev` | [results/baseline_dev.md](results/baseline_dev.md) |
 | Figure: linear probe | `experiments.b1b_probes`, figures | [results/b1b_probes.md](results/b1b_probes.md) |
-| Figure: text routes | `experiments.b1c_patching`, figures | [results/b1c_patching.md](results/b1c_patching.md) |
+| Figure and text: text routes | `experiments.b1c_patching`, `experiments.b1c_ordinal`, figures | [results/b1c_patching.md](results/b1c_patching.md), [results/b1c_ordinal.md](results/b1c_ordinal.md) |
 | Table: one component at a time | `experiments.b1d_component_ft`, `experiments.b1d_summary` | [results/b1d_summary.md](results/b1d_summary.md) |
-| Table and figure: what counts as a correct answer | `experiments.train_sam3sp`, `experiments.sam3sp_summary`, figures | [results/sam3sp_summary.md](results/sam3sp_summary.md), `results/sam3sp_<condition>.json` |
+| Table: ways of fine-tuning | `experiments.train_sam3sp`, figures | `results/gpu4/sam3sp_<condition>[_lr<scale>][_s<seed>].json` |
+| Table: second detector | `experiments.second_model` | [results/second_model.md](results/second_model.md) |
+| Text and table: eSAM's edit, read-out rules, attention sink | `experiments.attention_sink` | [results/attention_sink.md](results/attention_sink.md) |
+| Text: finding all instances | `experiments.concept_retention` | [results/concept_retention.md](results/concept_retention.md) |
 | Text: swapping "left" and "right" | `experiments.sam3sp_cf_probe` | [results/sam3sp_cf_probe.json](results/sam3sp_cf_probe.json) |
 | Table: architectural additions | `experiments.train_sam3sp`, `experiments.sam3sp_summary` | [results/sam3sp_summary.md](results/sam3sp_summary.md) |
 | Table and figure: official splits, by relation type | `evaluation.official`, `evaluation.summary`, figures | [results/official/summary.md](results/official/summary.md) |
@@ -97,7 +100,7 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 | Table: SAM 3 Agent | `evaluation.agent_official`, `evaluation.g_table`, `evaluation.latency` | [results/official/g_table.md](results/official/g_table.md), `results/official/latency_*.json` |
 | Figure: failures | `experiments.diagnose`, figures | [results/diagnose/](results/diagnose) |
 | Figures: qualitative examples | [paper/make_qualitative.py](paper/make_qualitative.py) | `paper/figs/qualitative*.pdf` |
-| Table: full splits, against published models | `evaluation.official full ...` | `results/official_full/` once finished; published numbers in [paper/baselines.md](paper/baselines.md) |
+| Table: full splits, against published models | `evaluation.official full ...` | `results/official_full/`; published numbers in [paper/baselines.md](paper/baselines.md) |
 | Text: does it still find every instance? | `experiments.concept_retention` | `results/concept_retention.md` once finished |
 
 At the time of writing (31 December 2026), the last two rows are still running, as are extra seeds and three training controls: category names as prompts, the referent with a focal loss, and training without spatial expressions.
