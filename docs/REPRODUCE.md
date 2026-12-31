@@ -128,7 +128,7 @@ uv run python -m spatial_sam3.data.geosynth build    # template expressions; nee
 
 Expected: `Images: eval 6549, dev 2000, synthetic pool 22407. Leakage check passed.` ("synthetic pool" is our name for the training images.) Afterwards `git status data/` shows no change.
 
-The code downloads the latest revision of each dataset. These are the ones we used, still the latest on 31 December 2026:
+The code downloads exactly the dataset revisions we used:
 
 | Dataset | Revision |
 |---|---|

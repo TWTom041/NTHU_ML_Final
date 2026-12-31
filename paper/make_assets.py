@@ -217,7 +217,7 @@ def diagnosis() -> None:
     left.set_ylim(0, 1.22)
     left.set_yticks(np.linspace(0, 1, 6))
     left.spines["left"].set_bounds(0, 1)
-    left.set_ylabel("Referent accuracy")
+    left.set_ylabel("Referent ranked first")
     legend = left.legend(loc="upper left", bbox_to_anchor=(-0.01, 1.03), ncols=3, frameon=False, handlelength=0.9,
                          handletextpad=0.4, columnspacing=1.0, borderaxespad=0)
     legend.set_in_layout(False)

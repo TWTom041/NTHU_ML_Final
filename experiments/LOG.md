@@ -655,3 +655,10 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Its published 76.3 gIoU is closest to RefCOCO val with all sentences (76.1 with its own read-out).
 - Its released training files contain 5,980 of our 6,549 evaluation images; on the others SAM3-Sp is -0.8 [-1.6, -0.1].
 - V100: 236 ms per expression, 81 ms per further one. The released checkpoint has all-zero weight matrices in its text adapters (311.4M parameters); not used as an argument in the paper.
+
+## 2026-12-31 · Paper · Learning rates of the remaining controls; clean rerun (fixed before running)
+
+- `control_all`, `exhaustive`, `one_sigmoid` used the rates tuned for `control`. Seed 0, V100: scales 0.1 and 0.03 for the first two (as for SAM 3's own loss), 0.3 and 3 for `one_sigmoid`. Best = highest ordinal + relative gIoU.
+- Reading: if `control_all` or `exhaustive` at its best scale has instance choice clearly above SAM3 (0.600), the claim that accepting every instance does not teach choosing is withdrawn. Otherwise the best scale is reported next to the current rows.
+- Clean rerun: fresh clone, new environment from `uv.lock`, own ML_ROOT (data and SAM 3 weights linked), `train_sam3sp --cond control` as in docs/REPRODUCE.md 4b. Expected 0.564 ordinal + relative.
+- Two known bugs fixed. `swap_direction` now leaves all of the lexicon's non-spatial phrases alone ("top hat"): 0 of the 5,345 prompts of `sam3sp_cf_probe` contain one, so its numbers stand. The parser reads "last cup on the right" as the rightmost: 14 of 2,211 official ordinal expressions contain "last" with a direction and no "from"; the committed results of the rule-based methods predate this. Not used by SAM 3 or SAM3-Sp.

@@ -80,7 +80,6 @@ def test_nothing_to_swap(sentence):
     assert swap_direction(sentence) is None
 
 
-@pytest.mark.xfail(strict=True, reason="known bug: only 'tank top' is protected, not the lexicon's other clothing phrases")
-@pytest.mark.parametrize("clothing", ["top hat", "tube top", "crop top"])
+@pytest.mark.parametrize("clothing", ["tank top", "top hat", "tube top", "crop top"])
 def test_swap_leaves_clothing_alone(clothing):
     assert swap_direction(f"man in {clothing} on the left") == f"man in {clothing} on the right"

@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-\sam{} outlines every object that matches a short noun phrase, but it often fails when a phrase singles out one of them, as in \emph{the second cup from the left}. We ask what is missing and what kind of training supplies it. Part of the problem is silence: \sam{} returns nothing for half of such expressions, although its best guess is often right. Choosing among similar objects is a different matter. A linear classifier on \sam{}'s features finds the intended object hardly more often than \sam{} itself, so the answer is mostly not waiting there to be read out. It can be taught, however. Fine-tuning 0.5M LoRA parameters with a single correct answer per expression raises gIoU on ordinal and relative expressions of the official RefCOCO, RefCOCO+ and RefCOCOg splits from 0.409 to 0.567, at almost unchanged latency. What counts as correct decides the outcome: more training on \sam{}'s own task has almost no effect, and accepting every instance of the category makes the choice worse. A second detector, Grounding DINO, shows the same order. The gain has a price, since the adapted model no longer finds all instances of a concept.
+\sam{} outlines every object that matches a short noun phrase, but it often fails when a phrase singles out one of them, as in \emph{the second cup from the left}. We ask what is missing and what kind of training supplies it. Part of the problem is silence: \sam{} returns nothing for half of such expressions, although its best guess is often right. Choosing among similar objects is a different matter. A linear classifier on \sam{}'s features finds the intended object hardly more often than \sam{} itself, so the answer is mostly not waiting there to be read out. It can be taught, however. Fine-tuning 0.5M LoRA parameters with a single correct answer per expression raises the mean mask overlap (gIoU) on ordinal and relative expressions of the official RefCOCO, RefCOCO+ and RefCOCOg splits from 0.409 to 0.567, at almost unchanged latency. What counts as correct decides the outcome: more training on \sam{}'s own task has almost no effect, and accepting every instance of the category makes the choice worse. A second detector, Grounding DINO, shows the same order. The gain has a price, since the adapted model no longer finds all instances of a concept.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -57,6 +57,12 @@ The same pattern appears in a second detector.
 
 Learning to choose is not the whole answer. \ours{} handles order and direction well, but remains weak when it must first find a second object (\emph{the cup near the laptop}), where LLM agents keep a clear lead.
 
+We thus ask three questions:
+\begin{enumerate}
+\item Is the intended object already recognizable in \sam{}'s features? (\cref{sec:info})
+\item If not, what must training count as correct for the model to learn it? (\cref{sec:objective,sec:needs})
+\item How far does this ability reach, and what does it cost? (\cref{sec:results})
+\end{enumerate}
 Code, adapter weights and the result of every expression are available at \url{https://github.com/TWTom041/NTHU_ML_Final}.
 
 %=====================================================================
@@ -90,12 +96,12 @@ Many models are near chance on simple relations~\cite{whatsup}. For contrastive 
 \end{figure}
 
 \textbf{Data.}
-We use RefCOCO, RefCOCO+ and RefCOCOg. A fixed word list labels each expression \emph{absolute} (\emph{left}, \emph{top}), \emph{ordinal} (\emph{second}, \emph{leftmost}), \emph{relative} (\emph{next to}, \emph{behind}) or non-spatial. RefCOCO+ was collected without location words, so its spatial expressions are almost all relative.
+We use RefCOCO, RefCOCO+ and RefCOCOg. A fixed list of 58 words and phrases labels each expression \emph{absolute} (\emph{left}, \emph{top}), \emph{ordinal} (\emph{second}, \emph{leftmost}), \emph{relative} (\emph{next to}, \emph{behind}) or non-spatial. RefCOCO+ was collected without location words, so its spatial expressions are almost all relative.
 Images are disjoint between training (22{,}407 images with 264{,}290 expressions), development (2{,}000 held-out training images, 9{,}865 expressions) and evaluation (the 6{,}549 official validation and test images of all three datasets). All analysis and design choices use development data.
-Ref-L4~\cite{chen2025refl4} tests transfer to long captions (36\% exceed the 32 text tokens that \sam{} reads, and are cut off), and \emph{Templates}, 3{,}000 expressions generated from COCO object geometry on unused images, tests relations free of annotator style.
+Ref-L4~\cite{chen2025refl4} tests transfer to long captions (36\% exceed the 32 text tokens that \sam{} reads, and are cut off), and \emph{Templates}, 3{,}000 expressions generated on unused COCO images, tests relations free of annotator style. It fills patterns such as \emph{the second X from the left} or \emph{the X near the Y} wherever the annotated boxes of 2--8 objects of category X leave a single clear answer.
 
 \textbf{Metrics.}
-gIoU is the mean mask IoU per expression, and cIoU the total intersection over the total union; on Ref-L4, which provides only boxes, we use box IoU. For \sam{} and its fine-tuned variants we take the single best-scoring query. This favors \sam{}: with its native threshold, development gIoU on spatial expressions is 0.306 instead of 0.557. \emph{Instance choice} is the fraction of correct selections when the chosen query lands on an instance of the right category. Brackets are 95\% paired bootstrap intervals, resampling images on development data, Templates and our 211 hard expressions, and expressions elsewhere.
+gIoU is the mean mask IoU per expression, and cIoU the total intersection over the total union; on Ref-L4, which provides only boxes, we use box IoU. For \sam{} and its fine-tuned variants we take the single best-scoring query. This favors \sam{}: with its native threshold, development gIoU on spatial expressions is 0.306 instead of 0.557. \emph{Instance choice} is the fraction of correct selections when the chosen query lands on an instance of the right category. We call an answer correct if its IoU is at least 0.5 (P@50 in the literature). Brackets are 95\% paired bootstrap intervals, resampling images on development data, Templates and our 211 hard expressions, and expressions elsewhere.
 
 %=====================================================================
 \section{Does SAM\,3 Know Which One?}
@@ -136,12 +142,12 @@ Picking the wrong cup need not mean that the model cannot tell the cups apart; i
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\linewidth]{diagnosis.pdf}
-\caption{(a) Picking the referent among same-category instances. A linear probe on \sam{}'s frozen queries does only slightly better than \sam{}'s own score. (b) Share of a direction word's effect that passes through each text route.}
+\caption{(a) Picking the referent among same-category instances. A linear probe on \sam{}'s frozen queries does only slightly better than \sam{}'s own score. (b) Share of a direction word's effect that passes through each text path, measured in two ways. \emph{Sufficiency}: how much of the effect appears when only this path gets the other prompt. \emph{Necessity}: how much is lost when this path alone keeps the wrong one. 1 is the full effect.}
 \label{fig:diagnosis}
 \end{figure}
 
 \textbf{The words act in the fusion encoder.}
-The words reach \sam{}'s output along three paths (\cref{fig:overview}). If we exchange \emph{left} for \emph{right} on one path at a time, the preference between two objects follows the fusion encoder; each of the other two paths carries at most 2\% of the effect in the median (\cref{fig:diagnosis}(b)). The same holds for \emph{leftmost}, for \emph{second from the left} and for \emph{next to}: whenever two such prompts make \sam{} choose different objects, exchanging the words in the fusion encoder alone switches the choice in at least 99\% of cases, and on either other path in at most 1\%.
+The words reach \sam{}'s output along three paths (\cref{fig:overview}). To see which one matters, we run a prompt but feed one path with the text of the opposite prompt (activation patching). If we exchange \emph{left} for \emph{right} on one path at a time, the preference between two objects follows the fusion encoder; each of the other two paths carries at most 2\% of the effect in the median (\cref{fig:diagnosis}(b)). The same holds for \emph{leftmost}, for \emph{second from the left} and for \emph{next to}: whenever two such prompts make \sam{} choose different objects, exchanging the words in the fusion encoder alone switches the choice in at least 99\% of cases, and on either other path in at most 1\%.
 Acting on the choice is not the same as being understood. For \emph{the second X from the left} or \emph{right}, \sam{} picks the right object in 42\% of cases (chance: 21\%) and the outermost one, as if \emph{second} were not there, in 20\%.
 This is also where training pays off. With about 250{,}000 trainable parameters~\cite{hu2022lora} in a single component, the text and fusion encoders gain twice as much as the decoder and scoring head (\cref{tab:components}), as one would expect if the problem lies in the features and not in how they are scored.
 
@@ -174,7 +180,7 @@ Let $s_q$ be the match score of query $q$, and $\mathcal{P}$ the queries whose b
 \begin{equation}
 \mathcal{L}_{\text{choose}} = -\log \frac{\sum_{q\in\mathcal{P}} e^{s_q}}{\sum_{q} e^{s_q}}.
 \end{equation}
-The sum over $\mathcal{P}$ keeps near-duplicate queries on the same object from being pushed against each other. A localization loss on the queries in $\mathcal{P}$ keeps boxes and masks accurate while the features change,
+The sum over $\mathcal{P}$ keeps near-duplicate queries on the same object from being pushed against each other. Prompts for which no query reaches this overlap are skipped in this term. A localization loss on the queries in $\mathcal{P}$, and always on the best-overlapping query, keeps boxes and masks accurate while the features change,
 \begin{equation}
 \mathcal{L}_{\text{loc}} = 2\,\mathcal{L}_{\text{L1}} + \mathcal{L}_{\text{GIoU}} + \mathcal{L}_{\text{BCE}} + \mathcal{L}_{\text{dice}};
 \end{equation}
@@ -189,28 +195,28 @@ A linear read-out of \sam{}'s features does not explain this. The classifier of 
 \centering
 \caption{Fine-tuning \sam{} in different ways (development set, mean $\pm$ standard deviation over seeds). \emph{Names}: category names as prompts. The single seed of the last two rows gives 0.564 for \ours{}.}
 \label{tab:objective}
-\begin{tabular}{llccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccccc}
 \toprule
- & & \multicolumn{3}{c}{gIoU} & Instance & \\
-\cmidrule(lr){3-5}
-Prompts & Correct answer & ord.+rel. & absolute & non-spatial & choice & Seeds \\
+ & Counted as & & \multicolumn{3}{c}{gIoU} & Instance & \\
+\cmidrule(lr){4-6}
+Prompts & correct & Loss & ord.+rel. & absolute & non-spatial & choice & Seeds \\
 \midrule
-\multicolumn{2}{l}{\sam{}, not fine-tuned} & 0.415 & 0.656 & 0.578 & 0.600 & -- \\
+\multicolumn{3}{l}{\sam{}, not fine-tuned} & 0.415 & 0.656 & 0.578 & 0.600 & -- \\
 \midrule
-Expressions & the referent (\ours{}) & \refOrdRel\,{\scriptsize$\pm$\,\refOrdRelStd} & \refAbsolute\,{\scriptsize$\pm$\,\refAbsoluteStd} & \refNonspatial\,{\scriptsize$\pm$\,\refNonspatialStd} & \refInstanceChoice\,{\scriptsize$\pm$\,\refInstanceChoiceStd} & 3 \\
-Expressions & the referent, focal loss & \onesigmoidOrdRel\,{\scriptsize$\pm$\,\onesigmoidOrdRelStd} & \onesigmoidAbsolute\,{\scriptsize$\pm$\,\onesigmoidAbsoluteStd} & \onesigmoidNonspatial\,{\scriptsize$\pm$\,\onesigmoidNonspatialStd} & \onesigmoidInstanceChoice\,{\scriptsize$\pm$\,\onesigmoidInstanceChoiceStd} & 3 \\
-Expressions without spatial words & the referent & \refnonspatialOrdRel\,{\scriptsize$\pm$\,\refnonspatialOrdRelStd} & \refnonspatialAbsolute\,{\scriptsize$\pm$\,\refnonspatialAbsoluteStd} & \refnonspatialNonspatial\,{\scriptsize$\pm$\,\refnonspatialNonspatialStd} & \refnonspatialInstanceChoice\,{\scriptsize$\pm$\,\refnonspatialInstanceChoiceStd} & 3 \\
-Expressions & all instances, loss of \ours{} & \refallOrdRel\,{\scriptsize$\pm$\,\refallOrdRelStd} & \refallAbsolute\,{\scriptsize$\pm$\,\refallAbsoluteStd} & \refallNonspatial\,{\scriptsize$\pm$\,\refallNonspatialStd} & \refallInstanceChoice\,{\scriptsize$\pm$\,\refallInstanceChoiceStd} & 3 \\
-Expressions & all instances, focal loss & \exhOrdRel\,{\scriptsize$\pm$\,\exhOrdRelStd} & \exhAbsolute\,{\scriptsize$\pm$\,\exhAbsoluteStd} & \exhNonspatial\,{\scriptsize$\pm$\,\exhNonspatialStd} & \exhInstanceChoice\,{\scriptsize$\pm$\,\exhInstanceChoiceStd} & 3 \\
+Expressions & the referent & ours (\ours{}) & \refOrdRel\,{\scriptsize$\pm$\,\refOrdRelStd} & \refAbsolute\,{\scriptsize$\pm$\,\refAbsoluteStd} & \refNonspatial\,{\scriptsize$\pm$\,\refNonspatialStd} & \refInstanceChoice\,{\scriptsize$\pm$\,\refInstanceChoiceStd} & 3 \\
+Expressions & the referent & focal & \onesigmoidOrdRel\,{\scriptsize$\pm$\,\onesigmoidOrdRelStd} & \onesigmoidAbsolute\,{\scriptsize$\pm$\,\onesigmoidAbsoluteStd} & \onesigmoidNonspatial\,{\scriptsize$\pm$\,\onesigmoidNonspatialStd} & \onesigmoidInstanceChoice\,{\scriptsize$\pm$\,\onesigmoidInstanceChoiceStd} & 3 \\
+Non-spatial expressions & the referent & ours & \refnonspatialOrdRel\,{\scriptsize$\pm$\,\refnonspatialOrdRelStd} & \refnonspatialAbsolute\,{\scriptsize$\pm$\,\refnonspatialAbsoluteStd} & \refnonspatialNonspatial\,{\scriptsize$\pm$\,\refnonspatialNonspatialStd} & \refnonspatialInstanceChoice\,{\scriptsize$\pm$\,\refnonspatialInstanceChoiceStd} & 3 \\
+Expressions & all instances & ours & \refallOrdRel\,{\scriptsize$\pm$\,\refallOrdRelStd} & \refallAbsolute\,{\scriptsize$\pm$\,\refallAbsoluteStd} & \refallNonspatial\,{\scriptsize$\pm$\,\refallNonspatialStd} & \refallInstanceChoice\,{\scriptsize$\pm$\,\refallInstanceChoiceStd} & 3 \\
+Expressions & all instances & focal & \exhOrdRel\,{\scriptsize$\pm$\,\exhOrdRelStd} & \exhAbsolute\,{\scriptsize$\pm$\,\exhAbsoluteStd} & \exhNonspatial\,{\scriptsize$\pm$\,\exhNonspatialStd} & \exhInstanceChoice\,{\scriptsize$\pm$\,\exhInstanceChoiceStd} & 3 \\
 \midrule
-\multicolumn{7}{l}{\emph{With the published loss of \sam{}}} \\
-Expressions & the referent, more weight on scores & \ownoneweightedOrdRel\,{\scriptsize$\pm$\,\ownoneweightedOrdRelStd} & \ownoneweightedAbsolute\,{\scriptsize$\pm$\,\ownoneweightedAbsoluteStd} & \ownoneweightedNonspatial\,{\scriptsize$\pm$\,\ownoneweightedNonspatialStd} & \ownoneweightedInstanceChoice\,{\scriptsize$\pm$\,\ownoneweightedInstanceChoiceStd} & 5 \\
-Expressions & the referent & \ownoneOrdRel\,{\scriptsize$\pm$\,\ownoneOrdRelStd} & \ownoneAbsolute\,{\scriptsize$\pm$\,\ownoneAbsoluteStd} & \ownoneNonspatial\,{\scriptsize$\pm$\,\ownoneNonspatialStd} & \ownoneInstanceChoice\,{\scriptsize$\pm$\,\ownoneInstanceChoiceStd} & 5 \\
-Names & all instances & \ownnamesOrdRel\,{\scriptsize$\pm$\,\ownnamesOrdRelStd} & \ownnamesAbsolute\,{\scriptsize$\pm$\,\ownnamesAbsoluteStd} & \ownnamesNonspatial\,{\scriptsize$\pm$\,\ownnamesNonspatialStd} & \ownnamesInstanceChoice\,{\scriptsize$\pm$\,\ownnamesInstanceChoiceStd} & 3 \\
-Expressions & all instances & \ownallOrdRel\,{\scriptsize$\pm$\,\ownallOrdRelStd} & \ownallAbsolute\,{\scriptsize$\pm$\,\ownallAbsoluteStd} & \ownallNonspatial\,{\scriptsize$\pm$\,\ownallNonspatialStd} & \ownallInstanceChoice\,{\scriptsize$\pm$\,\ownallInstanceChoiceStd} & 3 \\
+Expressions & the referent & \sam{}'s, score weight 100 & \ownoneweightedOrdRel\,{\scriptsize$\pm$\,\ownoneweightedOrdRelStd} & \ownoneweightedAbsolute\,{\scriptsize$\pm$\,\ownoneweightedAbsoluteStd} & \ownoneweightedNonspatial\,{\scriptsize$\pm$\,\ownoneweightedNonspatialStd} & \ownoneweightedInstanceChoice\,{\scriptsize$\pm$\,\ownoneweightedInstanceChoiceStd} & 5 \\
+Expressions & the referent & \sam{}'s & \ownoneOrdRel\,{\scriptsize$\pm$\,\ownoneOrdRelStd} & \ownoneAbsolute\,{\scriptsize$\pm$\,\ownoneAbsoluteStd} & \ownoneNonspatial\,{\scriptsize$\pm$\,\ownoneNonspatialStd} & \ownoneInstanceChoice\,{\scriptsize$\pm$\,\ownoneInstanceChoiceStd} & 5 \\
+Names & all instances & \sam{}'s & \ownnamesOrdRel\,{\scriptsize$\pm$\,\ownnamesOrdRelStd} & \ownnamesAbsolute\,{\scriptsize$\pm$\,\ownnamesAbsoluteStd} & \ownnamesNonspatial\,{\scriptsize$\pm$\,\ownnamesNonspatialStd} & \ownnamesInstanceChoice\,{\scriptsize$\pm$\,\ownnamesInstanceChoiceStd} & 3 \\
+Expressions & all instances & \sam{}'s & \ownallOrdRel\,{\scriptsize$\pm$\,\ownallOrdRelStd} & \ownallAbsolute\,{\scriptsize$\pm$\,\ownallAbsoluteStd} & \ownallNonspatial\,{\scriptsize$\pm$\,\ownallNonspatialStd} & \ownallInstanceChoice\,{\scriptsize$\pm$\,\ownallInstanceChoiceStd} & 3 \\
 \midrule
-Expressions & the referent, + position input & 0.541 & 0.778 & 0.693 & 0.660 & 1 \\
-Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701 & 1 \\
+\quad + position input & the referent & ours & 0.541 & 0.778 & 0.693 & 0.660 & 1 \\
+\quad + bidirectional text & the referent & ours & 0.571 & 0.791 & 0.712 & 0.701 & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -220,7 +226,7 @@ Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701
 \label{sec:needs}
 
 Would any further training have done the same? \Cref{tab:objective} compares runs with the same added parameters, images and number of steps, which differ in the prompts, in what counts as a correct answer, and in the loss.
-Where we use the published loss of \sam{}, each row has the best of three learning rates, chosen by the first column of the table, which favors these controls; the other rows use the rates tuned for \ours{}. Runs on category names see one prompt per category in the image, on average 1.2 per step instead of 6.0.
+Our version of \sam{}'s published loss is simplified: it uses only the final decoder layer, leaves out the one-to-many matching branch and the semantic segmentation loss, and computes the mask loss on all pixels instead of sampled points. With this loss, each row has the best of three learning rates, chosen by the first column of the table, which favors these controls; the other rows use the rates tuned for \ours{}. Runs on category names see one prompt per category in the image, on average 1.2 per step instead of 6.0.
 
 \textbf{More of the original training does not help.}
 We first spend the training on \sam{}'s own task, finding every instance of a named category, with its published loss~\cite{carion2025sam3}, which matches one query to each object. It changes next to nothing: gIoU rises by 0.009 [0.003, 0.015], and instance choice stays at 0.60. At the highest rate the model does get better at finding named categories (AP at IoU 0.5 from 0.776 to 0.790), and worse on expressions (0.391).
@@ -229,7 +235,7 @@ We first spend the training on \sam{}'s own task, finding every instance of a na
 If we show referring expressions but still accept every instance of the category, instance choice falls from 0.60 to 0.49 with \sam{}'s loss, to 0.50 with the loss of \ours{} and to 0.40 with a per-query focal loss~\cite{retinanet}. The two effects of training come apart here: under the loss of \ours{}, the model still learns to find objects that \sam{} misses (from 10\% to 3\% of expressions), but it picks a wrong instance 46\% instead of 31\% of the time. When every instance is correct, the words that single out an object are misleading, and the model learns to disregard them: after focal training, exchanging \emph{left} and \emph{right} changes its answer in only 17\% of cases, compared with 83\% for \sam{} and 88\% for \ours{}.
 
 \textbf{One correct answer, and a loss that commits to it.}
-With only the referent counted as correct, every loss we tried improves on \sam{}. How much of this is choosing depends on the loss. The focal loss comes close to \ours{} (gIoU 0.542, instance choice 0.67). \sam{}'s published loss gains 0.073 [0.060, 0.085] gIoU, but by finding objects that \sam{} had missed; instance choice hardly moves (0.608). One might suspect that its recipe gives the match scores too little weight next to boxes and masks. Raising that weight from 20 to 100, the alternative its authors list (\emph{more weight on scores} in the table), explains only a small part: instance choice reaches 0.629, and the benefit over weight 20 ranges from $-0.003$ to $+0.065$ across five seeds. With all instances as correct answers, the higher weight leaves instance choice at or below that of \sam{} (0.60 for names, 0.51 for expressions; one seed). No run without a single correct answer learned to choose. How well it is learned with one depends on the loss, and we do not know what makes \sam{}'s own loss less suited.
+With only the referent counted as correct, every loss we tried improves on \sam{}. How much of this is choosing depends on the loss. The focal loss comes close to \ours{} (gIoU 0.542, instance choice 0.67). \sam{}'s published loss gains 0.073 [0.060, 0.085] gIoU, but by finding objects that \sam{} had missed; instance choice hardly moves (0.608). One might suspect that its recipe gives the match scores too little weight next to boxes and masks. Raising that weight from 20 to 100, the alternative its authors list, explains only a small part: instance choice reaches 0.629, and the benefit over weight 20 ranges from $-0.003$ to $+0.065$ across five seeds. With all instances as correct answers, the higher weight leaves instance choice at or below that of \sam{} (0.60 for names, 0.51 for expressions; one seed). No run without a single correct answer learned to choose. How well it is learned with one depends on the loss, and we do not know what makes \sam{}'s own loss less suited.
 Spatial language is not required for the gain in gIoU. Trained on expressions in which our lexicon finds no spatial word, such as \emph{the red cup}, the model still gains 0.102 [0.087, 0.116] on ordinal and relative ones, about 70\% of the full effect. Its instance choice, however, only reaches 0.64, against 0.69 with spatial expressions. To pick one of several similar objects by order or position, \ours{} also needs to see such phrases.
 
 \textbf{The same in a second detector.}
@@ -257,7 +263,7 @@ Expressions & all instances, focal loss & 0.359 & $-0.007$ [$-0.022$, 0.008] & 0
 \sam{}'s fusion encoder receives no explicit position when it attends to the text, and its text encoder reads only from left to right. Both sound like handicaps for spatial language. Yet once the model is trained to choose, supplying the missing position ($-0.023$ [$-0.033$, $-0.012$]) or letting the text encoder read in both directions ($+0.007$ [$-0.002$, $+0.017$]) brings no improvement, and switching the new parts off after training makes no measurable difference. Neither the missing position nor the reading direction thus explains the failures, and \ours{} keeps the original architecture.
 
 \textbf{The attention sink stays.}
-If the start-of-text token held \sam{} back by absorbing attention~\cite{esam}, a model that learned to choose should have freed some of it. We confirm the measurement: on 1{,}000 development expressions, the token receives 50\% of the attention from image to text. In \ours{}, however, it receives more, 58\% and 54\% for two seeds. It also grows in the variant that accepts all instances (62\% and 65\%), which is worse than \sam{}, and across expressions its change is almost unrelated to the change in IoU (rank correlation 0.05 and 0.07). \ours{} thus does not work by removing the sink, and the size of the sink does not tell a good model from a bad one. In line with the ablation of eSAM, suppressing the token in the layer that it edits, and nothing else, leaves cIoU on RefCOCO val unchanged when \sam{} always answers (+0.1 points [$-0.3$, 0.4]).
+If the start-of-text token held \sam{} back by absorbing attention~\cite{esam}, a model that learned to choose should have freed some of it. We confirm the measurement: on 1{,}000 development expressions, the token receives 50\% of the attention from image to text. In \ours{}, however, it receives more, 58\% and 54\% for two seeds. It also grows in the variant that accepts all instances (62\% and 65\%), which is worse than \sam{}. \ours{} thus does not work by removing the sink, and the size of the sink does not tell a good model from a bad one. In line with the ablation of eSAM, suppressing the token in the layer that it edits, and nothing else, leaves cIoU on RefCOCO val unchanged when \sam{} always answers (+0.1 points [$-0.3$, 0.4]).
 
 %=====================================================================
 \section{How Far Choosing Goes}
@@ -283,11 +289,11 @@ Model & val & testA & testB & val & testA & testB & val & test & val & test & te
 \end{tabular}
 \end{table}
 
-\Cref{fig:relations} splits these results by relation type. The point estimate is positive for every relation type wherever there are at least 50 expressions.
+The gain is positive for every relation type with at least 50 expressions (\cref{fig:relations}).
 
 \begin{figure}[!tb]
 \centering
-\fig{relations}
+\includegraphics[width=0.8\linewidth]{relations.pdf}
 \caption{\sam{} and \ours{} by relation type on the official splits, Ref-L4 (box IoU) and Templates. Pale: fewer than 50 expressions.}
 \label{fig:relations}
 \end{figure}
@@ -321,7 +327,7 @@ On the full official splits, which are dominated by expressions without order or
 The closest comparison is SAM3-I~\cite{sam3i}, which also trains \sam{} on instructions without an LLM. We ran its released model under our protocol. It is slightly more accurate: 57.7 against 56.7 gIoU on the ordinal and relative expressions ($+1.0$ [0.2, 1.8]), 2.9 points ahead on RefCOCO testB, and within one point in either direction on the other seven splits. Its released training files contain 5{,}980 of the 6{,}549 evaluation images, ours none of them, but it keeps a lead of 0.8 points [0.1, 1.6] on the images it has not seen. \ours{} thus comes close to it with 0.5M parameters and existing data.
 
 \textbf{Small to train, not the fastest to run.}
-\Cref{tab:speed} compares models without an LLM on one V100 and the same 300 spatial expressions. \ours{} trains 0.5M parameters, 37 times fewer than SSP-SAM and over a thousand times fewer than EVF-SAM, and adds 9\,ms to \sam{}. For a single expression it is faster than SAM3-I, SSP-SAM and the original EVF-SAM. The later EVF-SAM2 is both faster and more accurate. Its speed comes mainly from the lighter image encoder of SAM\,2, which takes 67\,ms where that of \sam{} takes 134\,ms; \ours{} leaves this encoder untouched and inherits its cost. The steps that depend on the expression are slower as well (73\,ms against 45\,ms), because \sam{} runs its text encoder, fusion encoder and decoder for every expression. For the same reason SSP-SAM and EVF-SAM are cheaper than \ours{} when several expressions refer to one image. The 9\,ms that \ours{} adds come from evaluating the LoRA next to the original weights. Merging the two should remove them, at the price of the switch back to \sam{}; we have not measured this. The other models have seen some of the test images in training, because 160 of the expressions are on images that another of the three datasets uses for training; on the remaining 140, SSP-SAM and EVF-SAM are ahead as well. The case for \ours{} is therefore not that it is the best tool for referring segmentation, but that it gives an existing \sam{} this ability for a file of 2\,MB.
+\Cref{tab:speed} compares models without an LLM on one V100 and the same 300 spatial expressions. \ours{} trains 0.5M parameters, 37 times fewer than SSP-SAM and over a thousand times fewer than EVF-SAM, and adds 9\,ms to \sam{}. For a single expression it is faster than SAM3-I, SSP-SAM and the original EVF-SAM. The later EVF-SAM2 is both faster and more accurate. Its speed comes mainly from the lighter image encoder of SAM\,2, which takes 67\,ms where that of \sam{} takes 134\,ms; \ours{} leaves this encoder untouched and inherits its cost. \sam{} also repeats its fusion encoder and decoder for every expression, so SSP-SAM and EVF-SAM are cheaper than \ours{} when several expressions refer to one image. The 9\,ms that \ours{} adds come from evaluating the LoRA next to the original weights. The other models have seen some of the test images in training, because 160 of the expressions are on images that another of the three datasets uses for training; on the remaining 140, SSP-SAM and EVF-SAM are ahead as well. The case for \ours{} is therefore not that it is the best tool for referring segmentation, but that it gives an existing \sam{} this ability for a file of 2\,MB.
 
 \begin{table}[!tb]
 \centering
@@ -348,11 +354,11 @@ To see what this means for a method, we reimplemented the edit of eSAM from its 
 
 \begin{table}[!tb]
 \centering
-\caption{The same models under different read-out rules (RefCOCO val, all 10{,}834 expressions; cIoU / gIoU, \%). \emph{Silent}: share of expressions for which \sam{} returns nothing. The eSAM edit is our reimplementation.}
+\caption{The same models under different read-out rules (RefCOCO val, all 10{,}834 expressions; cIoU / gIoU, \%). \emph{Nothing}: share of expressions for which \sam{} returns nothing. The eSAM edit is our reimplementation.}
 \label{tab:readout}
 \begin{tabular}{lcccc}
 \toprule
-Read-out & Silent & \sam{} & \sam{} + eSAM edit & Gain \\
+Read-out & Nothing & \sam{} & \sam{} + eSAM edit & Gain \\
 \midrule
 Best mask above 0.5 & 48\% & 40.0 / 37.1 & 49.1 / 49.0 & +9.1 / +11.9 \\
 Best mask above 0.15 & 31\% & 47.4 / 46.8 & 53.4 / 55.7 & +6.0 / +8.9 \\
@@ -389,7 +395,7 @@ SAM3-I~\cite{sam3i}, best query & none & 71.9 & 75.4 & 68.9 & 58.1 & 65.9 & 48.7
 \end{table}
 
 \textbf{Choosing alone, or asking an LLM.}
-\Cref{tab:agent} sets \ours{} beside the official \sam{} Agent on the same 1{,}600 spatial expressions. In our setup, 17\% of the sessions of the 8B Agent end in a malformed answer (a reasoning model with a limit of 4{,}096 tokens). Counting these as errors, \ours{} is ahead by 0.068; on the sessions the Agent completes, the Agent is ahead by 0.025 [0.003, 0.047]. A 27B Agent is clearly better either way. Its advantage is concentrated in relative expressions, where a second object has to be recognized first; on absolute ones \ours{} is on par. In terms of the distance between \sam{} and the Agent over all sessions, \ours{} covers 59\% of it for the 27B Agent and 190\% for the 8B Agent. \ours{} answers in 0.21\,s, about 250 times faster than the faster Agent.
+\Cref{tab:agent} sets \ours{} beside the official \sam{} Agent on the same 1{,}600 spatial expressions. In our setup, 17\% of the sessions of the 8B Agent end in a malformed answer (a reasoning model with a limit of 4{,}096 tokens). Counting these as errors, \ours{} is ahead by 0.068; on the sessions the Agent completes, the Agent is ahead by 0.025 [0.003, 0.047]. A 27B Agent is clearly better either way. Its advantage is concentrated in relative expressions, where a second object has to be recognized first; on absolute ones \ours{} is on par. In terms of the distance between \sam{} and the Agent over all sessions, \ours{} covers 59\% of it for the 27B Agent and 190\% for the 8B Agent. Choosing outside the model gains less: over the candidates \sam{} returns for the object's name, geometric rules add 0.022 gIoU on the 8{,}201 ordinal and relative expressions and a fine-tuned vision--language reranker 0.054, compared with 0.158 for \ours{}. \ours{} answers in 0.21\,s, about 250 times faster than the faster Agent.
 
 \begin{table}[!tb]
 \centering
@@ -414,26 +420,26 @@ It is not. Given plain category names on 2{,}000 development images (6{,}879 pro
 \ours{} is therefore an addition to \sam{} and not a replacement: its weights are kept apart from those of \sam{} and should be active for referring expressions only. With the adapter switched off, the outputs are identical to those of \sam{}. Choosing itself does not force this forgetting. Trained for the referent with \sam{}'s loss, which penalizes repeated masks, the model keeps an F1 of 0.66, but it chooses less well, and it also returns masks for nearly every absent category, since we never train on prompts without a target.
 
 \textbf{What is left to learn.}
-On development data, failures (IoU below 0.5) fall from 38\% to 21\% of expressions. Missed objects have become rare (858 to 187), so that 71\% of the failures that remain are wrong instances. Both models fail more often in crowded images, but the advantage of \ours{} grows there, from 13 points with two instances of the category to 22 points with seven or more (\cref{fig:failures}).
+On development data, wrong answers fall from 38\% to 21\% of expressions. Missed objects have become rare (858 to 187), so that 71\% of the errors that remain are wrong instances. Both models fail more often in crowded images, but the advantage of \ours{} grows there, from 13 points with two instances of the category to 22 points with seven or more (\cref{fig:failures}).
 \Cref{fig:qualitative,fig:qualfail} show examples. A recurring failure is an anchor of the same kind as the target, as in \emph{a zebra standing in front of another zebra}: the model must assign two roles to two similar objects.
 
 \begin{figure}[!tb]
 \centering
-\fig{failures}
+\includegraphics[width=0.88\linewidth]{failures.pdf}
 \caption{Failures on development data. (a) By type. (b) Failure rate by the number of instances of the referent's category in the image.}
 \label{fig:failures}
 \end{figure}
 
 \begin{figure}[!tb]
 \centering
-\includegraphics[width=\linewidth]{qualitative.pdf}
+\includegraphics[width=0.82\linewidth]{qualitative.pdf}
 \caption{\sam{} (top) and \ours{} (bottom) on development images; yellow outlines mark the ground truth. Drawn at random from ordinal and relative expressions that only \ours{} gets right (first four) or that both get wrong (last), after filtering for legibility and leaving out doubtful labels.}
 \label{fig:qualitative}
 \end{figure}
 
 \begin{figure}[!tb]
 \centering
-\fig{qualitative_failures}
+\includegraphics[width=0.82\linewidth]{qualitative_failures.pdf}
 \caption{Failures of \ours{}, drawn at random within three error types: wrong instance (three examples), incomplete mask, and missed object. Yellow outlines mark the ground truth; doubtful labels are left out.}
 \label{fig:qualfail}
 \end{figure}
@@ -445,22 +451,23 @@ Our classifier is linear and was trained on far fewer expressions than \ours{}, 
 
 %=====================================================================
 \section{Conclusion}
-\sam{} fails on phrases that single out one object for two reasons that are easily confused. Often it stays silent although its best guess is right, which always taking that guess repairs as long as the object exists. When it does pick the wrong one of several similar objects, a linear classifier on its features finds the right one no more often than a guess among the others would. That ability has to be learned, and in both detectors we tested it was learned only when training accepted a single correct answer. More training of the original kind did not help, and neither did new components. How well the choice is learned also depends on the loss, for reasons we have not found.
+\sam{} fails on phrases that single out one object for two reasons that are easily confused. Often it stays silent although its best guess is right, which always taking that guess repairs as long as the object exists. When it does pick the wrong one of several similar objects, a linear classifier on its features finds the right one no more often than a guess among the others would. That ability has to be learned, and in both detectors we tested it was learned only when training accepted a single correct answer. More training of the original kind did not help, and neither did new components. How well the choice is learned also depends on the loss, for reasons we have not found; the parts of \sam{}'s own loss that we left out may play a role.
 
-Two problems remain. Finding all and choosing one compete in our model, so that it needs a switch between the two. And choosing by order or direction does not extend to phrases such as \emph{the cup near the laptop}, where a second object must be found first. A single model that finds all instances when asked for a concept, picks one when asked for an object, and relates one object to another would make the LLM in the loop unnecessary for many requests.
+Two problems remain. Finding all and choosing one compete in our model, so that it needs a switch between the two. And choosing by order or direction does not extend to phrases such as \emph{the cup near the laptop}, where a second object must be found first. A model that does all three would make the LLM in the loop unnecessary for many requests.
 
+\enlargethispage{3\baselineskip}
 \section*{Author Contributions}
-The project was divided into five areas, each led by the members named here.
+The members named led these areas.
 \begin{itemize}
 \item \textbf{陳勇叡}: data and evaluation. Datasets and image-disjoint splits, benchmarks, metrics, and the comparison with \sam{} Agent.
 \item \textbf{鄭家縉}: diagnosis of \sam{}. Error analysis, linear probe, activation patching, and training of single components.
 \item \textbf{徐皓恩} and \textbf{黃振軒}: \ours{}. Training objective, training variants and controls, and architectural additions.
-\item \textbf{蔡昕翰}: selection methods as a reference. Geometric rules and a vision--language reranker over the candidates of \sam{} (in the repository).
+\item \textbf{蔡昕翰}: selection methods as a reference. Geometric rules and a vision--language reranker over the candidates of \sam{}.
 \item \textbf{All}: research questions, interpretation of the results, presentation and report.
 \end{itemize}
 
 \section*{Use of AI Tools}
-An AI coding assistant wrote most of the code, ran the experiments under the authors' direction, and drafted text. The authors decided the direction of the work and are responsible for its content.
+An AI coding assistant wrote most of the code, ran the experiments and drafted text under the authors' direction. The authors are responsible for the content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

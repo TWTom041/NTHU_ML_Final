@@ -32,6 +32,7 @@ from spatial_sam3.lexicon import RELATION_TYPES, default_lexicon
 from spatial_sam3.paths import DATA_ROOT, DERIVED_DIR
 
 HF_REPO = "JierunChen/Ref-L4"
+HF_REVISION = "d62c4f4e5f3a639b34adab34e5c8ffeb39f168c1"
 REFL4_DIR = DATA_ROOT / "refl4"
 HF_DIR = REFL4_DIR / "hf"
 IMAGES_DIR = REFL4_DIR / "images"
@@ -49,6 +50,7 @@ def download() -> None:
     """Parquet annotations + images.tar.gz (3.5 GB) into $DATA_ROOT/refl4."""
     snapshot_download(
         HF_REPO,
+        revision=HF_REVISION,
         repo_type="dataset",
         local_dir=HF_DIR,
         allow_patterns=["README.md", "*.parquet", "images.tar.gz"],

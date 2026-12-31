@@ -89,6 +89,8 @@ def parse(text: str) -> ParsedExpression:
             index = ORDINALS[w]
         if w in DIRECTIONS and DIRECTIONS[w] not in directions:
             directions.append(DIRECTIONS[w])
+    if index == -1 and directions and "from" not in words:
+        index = 1  # "last on the right" is the rightmost one, "last from the right" the leftmost
 
     target = _noun_phrase(words) or _noun_phrase(lowered.split()) or lowered
     return ParsedExpression(

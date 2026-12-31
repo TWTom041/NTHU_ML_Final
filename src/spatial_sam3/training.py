@@ -13,6 +13,7 @@ from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
 from spatial_sam3.evaluation.dev import dev_expressions, evaluate_image
+from spatial_sam3.lexicon import default_lexicon
 from spatial_sam3.masks import box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT
 
@@ -245,16 +246,15 @@ def sam3_loss(g, targets: Targets, cls_weight: float = SAM3_WEIGHTS["cls"]) -> t
 
 _SWAP = {"left": "right", "right": "left", "top": "bottom", "bottom": "top", "upper": "lower", "lower": "upper",
          "leftmost": "rightmost", "rightmost": "leftmost", "topmost": "bottommost", "bottommost": "topmost"}
-_SWAP_RE = re.compile(r"\b(" + "|".join(sorted(_SWAP, key=len, reverse=True)) + r")\b")
+# The lexicon's non-spatial phrases ("tank top") match first and are left as they are.
+_SWAP_RE = re.compile(default_lexicon().exclude.pattern + r"|\b(?:" + "|".join(sorted(_SWAP, key=len, reverse=True)) + r")\b")
 
 
 def swap_direction(sentence: str) -> str | None:
     """The sentence with every left/right/top/bottom-type word replaced by its opposite, or
-    None if it has none ("tank top" is clothing, not a direction: excluded as in the lexicon)."""
+    None if it has none."""
     text = sentence.lower()
-    if "tank top" in text:
-        return None
-    swapped = _SWAP_RE.sub(lambda m: _SWAP[m.group(1)], text)
+    swapped = _SWAP_RE.sub(lambda m: _SWAP.get(m.group(0), m.group(0)), text)
     return swapped if swapped != text else None
 
 

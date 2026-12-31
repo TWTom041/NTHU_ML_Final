@@ -19,6 +19,11 @@ HF_REPOS = {
     "refcoco+": "jxu124/refcocoplus",
     "refcocog": "jxu124/refcocog",
 }
+HF_REVISIONS = {
+    "refcoco": "9fba8200c5326e996f789191f095bd464ef1d09e",
+    "refcoco+": "12e20b0b6039fbf656e89e2f26597e84c1037847",
+    "refcocog": "55319436ad54b9480cefda6b9d64397de92456dd",
+}
 EVAL_SPLITS = {
     "refcoco": ("val", "testA", "testB"),
     "refcoco+": ("val", "testA", "testB"),
@@ -29,7 +34,7 @@ EXPRESSIONS_PATH = REFCOCO_DIR / "expressions.parquet"
 
 def _load_raw(dataset: str) -> pd.DataFrame:
     root = Path(
-        snapshot_download(HF_REPOS[dataset], repo_type="dataset", allow_patterns="data/*.parquet")
+        snapshot_download(HF_REPOS[dataset], revision=HF_REVISIONS[dataset], repo_type="dataset", allow_patterns="data/*.parquet")
     )
     return pd.concat(
         [pd.read_parquet(p) for p in sorted((root / "data").glob("*.parquet"))],

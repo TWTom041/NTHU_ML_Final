@@ -39,9 +39,9 @@ def test_top_and_bottom_follow_image_coordinates():
     assert select(parse("bottom shelf"), column, []).query == 0
 
 
-@pytest.mark.xfail(strict=True, reason="known bug: 'last ... on the right' counts from the right and returns the leftmost")
 def test_last_on_the_right_is_the_rightmost():
     assert select(parse("last cup on the right"), ROW, []).query == 2
+    assert select(parse("last cup from the right"), ROW, []).query == 1
 
 
 def test_near_picks_the_candidate_closest_to_the_anchor():
