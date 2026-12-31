@@ -53,6 +53,8 @@ Earlier notes, written before the PDF was available. **The PDF was NOT read.** O
 
 **What remains ours (conservative).** We measure, on the same expressions, how often the intended instance can be read from SAM 3's frozen decoder queries and how often SAM 3's own score picks it. We compare training objectives with parameters, images and steps held fixed, and find that counting one correct answer helps while counting all instances does not. We report where this works and where it does not (order and direction versus nearness), which we have not found in eSAM's accessible text.
 
+`earlysem` (2605.13122) does not state its SAM 3 read-out either: checked in the full text (Sec. 4, App. A4, Tables 1, A3, A4) on Dec 31.
+
 **What we must concede.** eSAM already argues that SAM 3 has unused referring ability, places the bottleneck in the fusion encoder, and recovers part of it with no training at all. Its explanation (attention sink) competes with ours (training objective); we have not tested one against the other.
 
 ## Sweep of Oct 20 - Dec 31, 2026

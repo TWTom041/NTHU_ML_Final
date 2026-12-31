@@ -627,3 +627,9 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Hardware: weight 20 seeds 0-2 and weight 100 seed 0 on RTX 5090, the others on R9700. SAM3's dev evaluation on the R9700 agrees with the V100 (same outcome for 99.7% of 9,865 expressions). Retention of the weight-100 model not tested, since it does not choose better by a margin that matters.
 
 - B1(b), where SAM3's score is wrong (660 of 2,394 test expressions): the query probe is right in 0.344 [0.301, 0.388], against 0.408 for a random pick among the other instances (0.257 among all). Where SAM3 is right the probe is wrong in 0.076. Either right: 0.819.
+
+## 2026-12-31 · Paper · Review and number check
+
+- Names conditions see 1.16 prompts per step on average, expression conditions 5.96 (3,000 sampled steps), because prompts are one per category among the sampled expressions. Now stated in the paper.
+- The focal `concept` row is no longer in the paper's table: it is not a faithful copy of SAM3's task (retention F1 0.029), and it favoured our claim. `sam3loss_names` is the control that counts.
+- Abstract now uses the official-split numbers (0.409 -> 0.567) instead of the development ones.

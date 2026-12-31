@@ -67,7 +67,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Transfers to other data | Ref-L4 +0.068, templates +0.074 | `results/official/g_table.md` | stable |
 | Learns some relations, not all | left/right of +0.259, above/below +0.172, second from +0.127, near +0.024 (n.s.) | `results/geosynth/report.md` | stable |
 | Speed | 211 ms vs 204 ms per query, V100 | `results/official/latency_*.json` | stable |
-| More training on SAM 3's own task does not teach choosing | SAM 3's published loss, best of three rates, three seeds: gIoU +0.009 [0.003, 0.015], instance choice 0.599 vs 0.600 | `results/gpu4/sam3sp_sam3loss_names*.json` | stable |
+| More training on SAM 3's own task does not teach choosing | SAM 3's published loss, best of three rates, three seeds: gIoU +0.009 [0.003, 0.015], instance choice 0.599 vs 0.600. Limit: these runs see 1.2 prompts per step, the expression runs 6.0 | `results/gpu4/sam3sp_sam3loss_names*.json` | stable |
 | Accepting every instance on expressions hurts choosing | instance choice 0.600 to 0.494 (SAM 3's loss), 0.402 (focal), three seeds each | `results/gpu4/sam3sp_{sam3loss_all,exhaustive}*.json` | stable |
 | With SAM 3's own loss, one correct answer barely teaches choosing | gIoU +0.073 [+0.060, +0.085], but choice 0.608 +-0.017 vs 0.600 (five seeds). Score weight 100 instead of 20: 0.629 +-0.021; gain per seed +0.065, +0.036, -0.003, +0.004, +0.005. Small and seed dependent, so not the explanation | `results/gpu4/sam3sp_sam3loss_one*.json` | stable |
 | Most forgetting comes from our loss | find-everything F1: SAM 3 0.74, SAM 3's loss with one correct answer 0.66, SAM 3-Sp 0.02. That variant answers for 99.7% of absent categories | `results/concept_retention.md` | stable, seed 0 |
@@ -91,6 +91,9 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - "The gain is about spatial language." Non-spatial prompts improve by a similar amount (+0.136).
 - "It learns to choose without seeing spatial words." Only partly. Overlap gains 70%, instance choice only 0.038 of 0.089.
 - "SAM 3-Sp replaces SAM 3" or "keeps its original abilities." It does not. Use the adapter for referring phrases only, and plain SAM 3 for "all cups". Switched off, it gives back exactly SAM 3 (bit-identical on 20 images, `results/lora_off_switch.json`).
+- "Rarely" for the probe when SAM 3 is wrong: it is right in 34%, which is no better than guessing among the others.
+- Development numbers (0.415 to 0.561) as the headline. The clean ones are from the official splits: 0.409 to 0.567.
+- "It knows when nothing matches." It was never trained or tested on that.
 - "Improves everything." On the 211 hard prompts the gain is not significant (+0.020 [-0.024, 0.063]).
 - "User-verified dataset", without explaining: the 211 prompts were drafted by the AI and confirmed in one go, not one by one.
 
