@@ -39,7 +39,7 @@ from pycocotools import mask as mask_utils
 from scipy import ndimage
 
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments.baseline_dev import dev_expressions
+from spatial_sam3.evaluation.dev import dev_expressions
 from spatial_sam3.paths import ML_ROOT, REPO_ROOT, RESULTS_DIR
 
 MASKS = ML_ROOT / "runs/diagnose/masks.jsonl"

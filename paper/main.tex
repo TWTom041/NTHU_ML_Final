@@ -445,11 +445,17 @@ Our classifier is linear and was trained on far fewer expressions than \ours{}, 
 Two problems remain. Finding all and choosing one compete in our model, so that it needs a switch between the two. And choosing by order or direction does not extend to phrases such as \emph{the cup near the laptop}, where a second object must be found first. A single model that finds all instances when asked for a concept, picks one when asked for an object, and relates one object to another would make the LLM in the loop unnecessary for many requests.
 
 \section*{Author Contributions}
-The authors carried out this project jointly, working together throughout rather than dividing it into separate parts.
-% TODO(authors): you are writing this section yourselves; replace the sentence above.
+The project was divided into five areas, each led by the members named here.
+\begin{itemize}
+\item \textbf{陳勇叡}: data and evaluation. Datasets and image-disjoint splits, benchmarks, metrics, and the comparison with \sam{} Agent.
+\item \textbf{鄭家縉}: diagnosis of \sam{}. Error analysis, linear probe, activation patching, and training of single components.
+\item \textbf{徐皓恩} and \textbf{黃振軒}: \ours{}. Training objective, training variants and controls, and architectural additions.
+\item \textbf{蔡昕翰}: selection methods as a reference. Geometric rules and a vision--language reranker over the candidates of \sam{} (in the repository).
+\item \textbf{All}: research questions, interpretation of the results, presentation and report.
+\end{itemize}
 
 \section*{Use of AI Tools}
-An AI coding assistant was used extensively to write code, run experiments and draft text.
+An AI coding assistant wrote most of the code, ran the experiments under the authors' direction, and drafted text. The authors decided the direction of the work and are responsible for its content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
