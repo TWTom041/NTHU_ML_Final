@@ -122,8 +122,6 @@ We worked in the same room: we decided together what to ask of the AI assistant 
 
 The parts depend on each other: all experiments share the splits and the evaluation code. The diagnosis pointed to the text and fusion encoders, where SAM 3-Sp is trained. The controls and the loss comparison tested why this training works, the second detector whether it holds elsewhere, and the selectors and Agents what can be reached without changing SAM 3.
 
-We assigned each commit afterwards to the member responsible for that part; commit dates are therefore not the original ones.
-
 An AI coding assistant wrote most of the code, ran the experiments under our direction, and drafted text. It also drafted the 211 hard expressions. We confirmed those as a set, not one by one.
 
 ## Licenses and attribution
