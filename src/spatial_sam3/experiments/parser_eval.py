@@ -1,4 +1,4 @@
-"""Parser accuracy (SPEC M1, gate A-G1) on hand-labeled dev expressions.
+"""Parser accuracy on hand-labeled dev expressions.
 
 Gold set: `data/parser_gold.csv`, 120 RefCOCO/+/g dev spatial expressions (training-split rows
 on `data/splits/dev_images.txt` images, as in `baseline_dev`), 40 per lexicon relation type,
@@ -217,7 +217,7 @@ def judge(gold: pd.DataFrame | None = None) -> pd.DataFrame:
                 "phrase_ok": phrase_ok,
                 "anchor_head_ok": anchor_head,
                 "anchor_full_ok": anchor_full,
-                # Summary columns for the §5.2 Parser bucket (E4 diagnosis).
+                # Summary columns for the Parser bucket of `diagnose`.
                 "target_ok": target_head,
                 "anchor_ok": True if anchor_head is pd.NA else anchor_head,
                 "parse_ok": bool(target_head and relation_ok and geometry),
@@ -301,7 +301,7 @@ def report(gold: pd.DataFrame, res: pd.DataFrame) -> str:
     n = len(res)
     conf = gold["confidence"].value_counts()
     lines = [
-        "# Parser accuracy on hand-labeled dev expressions (SPEC M1, gate A-G1)",
+        "# Parser accuracy on hand-labeled dev expressions",
         "",
         f"Gold: `data/parser_gold.csv`, {n} RefCOCO/+/g dev spatial expressions "
         f"(dev images, seed {SEED}, {PER_RELATION} per lexicon relation type). "
@@ -370,7 +370,7 @@ def report(gold: pd.DataFrame, res: pd.DataFrame) -> str:
     recall = gi["recall_ordrel"]
     lines += [
         "",
-        "## Gate A-G1 (Track A candidates)",
+        "## Target (parser and candidates)",
         "",
         "Candidate recall and oracle gIoU from `results/lv_zs_dev.md` (plain-SAM3 candidates for the "
         "parsed target phrase, score ≥ 0.3, box-NMS 0.7). gIoU needed for $G = 0.70$ = "

@@ -1394,7 +1394,7 @@
    }
   }
  },
- "A1 checks": {
+ "gap closure checks": {
   "rules": {
    "refcoco-val": {
     "rule": "method \u2265 Agent (Agent gain \u2264 0.02)",
@@ -1772,7 +1772,7 @@
    }
   }
  },
- "A1 pass": {
+ "gap closure pass": {
   "rules": false,
   "rules-rel": false,
   "lv-zs": false,
@@ -2520,7 +2520,7 @@
    }
   }
  },
- "A3 sample": {
+ "Agent sample per relation type": {
   "sam3": {
    "method": "sam3",
    "pooled spatial": 0.47453569375,
@@ -2672,7 +2672,7 @@
    "refcocog-test": 0.56940685
   }
  },
- "A1b": {
+ "ordinal + relative": {
   "rules": {
    "n": 8201,
    "method gIoU": 0.43119169247652733,
@@ -2762,7 +2762,7 @@
    "pass": true
   }
  },
- "A2 Ref-L4": {
+ "Ref-L4": {
   "rules": {
    "refl4-val": {
     "box": {
@@ -3308,7 +3308,7 @@
    }
   }
  },
- "A2 other": {
+ "other sets": {
   "rules": {
    "geosynth-dev": {
     "n": 3000,
@@ -3566,7 +3566,7 @@
    }
   }
  },
- "S1": {
+ "latency": {
   "rules": {
    "method": "rules",
    "median (ms)": 266.5729999999999,
@@ -3575,7 +3575,7 @@
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.0036000488878355033,
    "speed-up (Agent / method)": 277.77400561947394,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   },
   "rules-rel": {
    "method": "rules-rel",
@@ -3585,7 +3585,7 @@
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.0035553813419980946,
    "speed-up (Agent / method)": 281.263781239851,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   },
   "lv-zs": {
    "method": "lv-zs",
@@ -3595,7 +3595,7 @@
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.004350429895586656,
    "speed-up (Agent / method)": 229.86234096415654,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   },
   "lvft-ordrel": {
    "method": "lvft-ordrel",
@@ -3605,7 +3605,7 @@
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.004401215173325607,
    "speed-up (Agent / method)": 227.209977385493,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   },
   "laya-text-ft": {
    "method": "laya-text-ft",
@@ -3615,7 +3615,7 @@
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.003219493551735011,
    "speed-up (Agent / method)": 310.6078592582029,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   },
   "hybrid": {
    "method": "hybrid",
@@ -3625,18 +3625,18 @@
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.003835304715042665,
    "speed-up (Agent / method)": 260.7354758744054,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   },
   "sam3sp": {
    "method": "sam3sp",
    "median (ms)": 210.94050000000001,
    "vs SAM3": 1.0347194800416948,
-   "B-G3 (\u2264 1.5\u00d7 SAM3)": "PASS",
+   "\u2264 1.5\u00d7 SAM3": "PASS",
    "n (both timed)": 300,
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.0028487360401258386,
    "speed-up (Agent / method)": 351.03287419912255,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   },
   "final": {
    "method": "final",
@@ -3646,7 +3646,7 @@
    "Agent median (s)": 74.04705000000001,
    "method / Agent": 0.0028666165633877377,
    "speed-up (Agent / method)": 348.84330634656294,
-   "S1 (\u2264 1/5)": "PASS"
+   "\u2264 1/5 of the Agent": "PASS"
   }
  },
  "stronger Agent": {
@@ -6079,7 +6079,7 @@
     }
    }
   },
-  "S1": [
+  "latency": [
    {
     "method": "rules",
     "n (both timed)": 300,

@@ -1,8 +1,8 @@
-"""D3 templated geometric set (SPEC D3, amended 2026-10-21).
+"""Templated geometric set (geosynth).
 
 Spatial referring expressions generated from COCO instance geometry on COCO train2014 images
-used by no RefCOCO/+/g split, no Ref-L4 split and not by D2 (unused pool, image id % 10 != 0;
-D2 draws from id % 10 == 0). Ground truth = the exact COCO instance mask of the referent.
+used by no RefCOCO/+/g split, no Ref-L4 split and not by the custom set (unused pool, image id % 10 != 0;
+the custom set draws from id % 10 == 0). Ground truth = the exact COCO instance mask of the referent.
 Split into dev / test by a hash of the image id (50/50, image-disjoint). Never trained on.
 
 Ambiguity rules (all geometry on COCO boxes, image-normalized):
@@ -213,7 +213,7 @@ def image_cases(image: dict, anns: list[dict]) -> list[Case]:
 
 
 def unused_pool(coco_image_ids) -> list[int]:
-    """COCO train2014 ids used by no RefCOCO/+/g or Ref-L4 split, with id % 10 != 0 (D3 pool)."""
+    """COCO train2014 ids used by no RefCOCO/+/g or Ref-L4 split, with id % 10 != 0."""
     from spatial_sam3.data import refl4, splits
 
     used = splits.read_split("eval") | splits.read_split("dev") | splits.read_split("synth_pool")
@@ -291,7 +291,7 @@ def build() -> pd.DataFrame:
         anns_by_image[a["image_id"]].append(a)
     anns_by_id = {a["id"]: a for a in coco["annotations"]}
     pool = unused_pool(images)
-    print(f"D3 pool: {len(pool)} unused COCO train2014 images (id % 10 != 0)", flush=True)
+    print(f"template-set pool: {len(pool)} unused COCO train2014 images (id % 10 != 0)", flush=True)
 
     by_split: dict[str, list[Case]] = {s: [] for s in SPLITS}
     for iid in pool:
@@ -352,7 +352,7 @@ def build() -> pd.DataFrame:
     full.to_parquet(PARQUET_PATH)
 
     splits.check_leakage(load_expressions(), _refl4())
-    print("leakage check passed (D2/D3 included)", flush=True)
+    print("leakage check passed (custom and template sets included)", flush=True)
     SUMMARY_PATH.write_text(summarize(df, len(pool), {s: len(by_split[s]) for s in SPLITS}))
     return df
 
@@ -396,11 +396,11 @@ def _crosstab(df: pd.DataFrame, by: list[str]) -> pd.DataFrame:
 
 def summarize(df: pd.DataFrame, pool_size: int, candidates: dict[str, int]) -> str:
     parts = [
-        "# D3 templated geometric set (geosynth)",
+        "# Templated geometric set (geosynth)",
         "",
         "Built by `python -m spatial_sam3.data.geosynth build` (seed 0, deterministic); generation rules in "
         "the module docstring of `src/spatial_sam3/data/geosynth.py`. Source: COCO train2014 images used by no "
-        f"RefCOCO/+/g, Ref-L4 or D2 split (id % 10 != 0): {pool_size} images; unambiguous candidate cases "
+        f"RefCOCO/+/g, Ref-L4 or custom-set split (id % 10 != 0): {pool_size} images; unambiguous candidate cases "
         f"dev {candidates['dev']} / test {candidates['test']}. GT = the referent's COCO instance mask. "
         "Image-disjoint dev/test split by sha1 of the image id; leakage check (`splits.check_leakage`) passed. "
         "Relation type = lexicon v1 classification of the sentence (always equal to the template's). "
@@ -463,7 +463,7 @@ def report() -> str:
 
     ref = pd.read_csv(CSV_PATH)
     rng = np.random.default_rng(SEED)
-    parts = ["# D3 geosynth — results per relation type and template family", "",
+    parts = ["# Template expressions (geosynth) — results per relation type and template family", "",
              "Official harness records (`results/official/geosynth-{dev,test}/<method>.json`) joined with "
              "`data/geosynth/expressions.csv` on (benchmark, sent_id). Prediction = union of selected masks. "
              "Δ = paired gIoU difference vs sam3 with an image-cluster bootstrap 95% interval (2,000 resamples, seed 0). "
@@ -493,7 +493,7 @@ def report() -> str:
         if split == "test" and "sam3" in present:
             base = merged["iou_sam3"].mean()
             parts += [
-                "SPEC A2 (D3 part: gIoU strictly above SAM3 on the test split): "
+                "gIoU above SAM3 on the test split: "
                 + "; ".join(f"{m} {merged[f'iou_{m}'].mean():.3f} vs sam3 {base:.3f} → "
                             f"{'holds' if merged[f'iou_{m}'].mean() > base else 'fails'}" for m in present if m != "sam3"),
                 "",

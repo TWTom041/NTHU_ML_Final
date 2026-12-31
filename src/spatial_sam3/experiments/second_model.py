@@ -6,7 +6,7 @@ Query score: the model's standard one for a referring expression, the maximum ov
 of the query-token logits (Hugging Face post-processing and mmdetection's RefCOCO evaluation).
 
     baseline   untrained model on all dev expressions, plus features for the probes
-    probe      linear probes on the frozen final decoder queries (protocol of b1b_probes)
+    probe      linear probes on the frozen final decoder queries (protocol of linear_probes)
     train      LoRA (text encoder rank 1 + feature enhancer rank 3) under one of four targets:
                  concept          category names, all instances, focal
                  exhaustive       expressions, all instances of the category, focal
@@ -38,7 +38,7 @@ from torchvision.ops import generalized_box_iou_loss
 
 from spatial_sam3.data import refcoco, splits
 from spatial_sam3.evaluation.dev import PARTIAL_IOU, dev_expressions
-from spatial_sam3.experiments import b1b_probes
+from spatial_sam3.experiments import linear_probes
 from spatial_sam3.lora import apply_lora
 from spatial_sam3.masks import box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
@@ -187,7 +187,7 @@ def pixel_iou(a: torch.Tensor, b: torch.Tensor, w: int, h: int) -> torch.Tensor:
 @torch.inference_mode()
 def evaluate(model: GroundingDino, coco: COCO, expressions: pd.DataFrame, features: dict | None = None) -> pd.DataFrame:
     """Top-1 box records with the buckets of `evaluation.dev` (box IoU instead of mask IoU). With
-    `features`, also collects the probe inputs of spatial expressions (protocol of b1b_probes)."""
+    `features`, also collects the probe inputs of spatial expressions (protocol of linear_probes)."""
     records = []
     groups = list(expressions.groupby("image_id"))
     for gi, (image_id, rows) in enumerate(groups):
@@ -299,7 +299,7 @@ def table(records: pd.DataFrame) -> pd.DataFrame:
 def probe() -> None:
     data = np.load(FEATURES_PATH)
     meta = pd.read_parquet(META_PATH).reset_index(drop=True)
-    rng = np.random.default_rng(b1b_probes.SEED)
+    rng = np.random.default_rng(linear_probes.SEED)
     images = meta["image_id"].unique()
     train_images = set(rng.choice(images, size=int(0.7 * len(images)), replace=False).tolist())
     train = meta["image_id"].isin(train_images).to_numpy()
@@ -307,11 +307,11 @@ def probe() -> None:
     out = {"chance": test_meta.groupby("expr")["num_candidates"].first().rdiv(1.0)}
     for name, key in (("own score", "score"), ("own score, best-overlapping query only", "score_best_box"),
                       ("own score, best-overlapping query, mean over tokens", "score_mean")):
-        out[name] = b1b_probes.top1_correct(data[key][~train], test_meta).astype(float)
+        out[name] = linear_probes.top1_correct(data[key][~train], test_meta).astype(float)
     for name, key, bilinear in (("geometry, linear", "geometry", False), ("geometry x prompt", "geometry", True),
                                 ("query, linear", "query", False), ("query x prompt", "query", True)):
-        scores = b1b_probes.train_probe(data[key], data["prompt"], meta, train, bilinear)
-        out[name] = b1b_probes.top1_correct(scores[~train], test_meta).astype(float)
+        scores = linear_probes.train_probe(data[key], data["prompt"], meta, train, bilinear)
+        out[name] = linear_probes.top1_correct(scores[~train], test_meta).astype(float)
     result = pd.DataFrame(out)
     first = test_meta.groupby("expr").first()
     result[["relation", "image_id", "dataset", "sent_id"]] = first[["relation", "image_id", "dataset", "sent_id"]]

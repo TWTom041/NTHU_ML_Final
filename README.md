@@ -6,7 +6,7 @@ Course project, Introduction to Machine Learning, National Tsing Hua University.
 
 **What we find**
 
-- **The answer is not hidden inside the model.** Among objects of the right category, SAM 3's own score ranks the intended one first in 72% of cases (chance: 32%). A linear probe on its frozen decoder queries reaches 76%, so better scoring alone would gain little; the features themselves have to improve.
+- **The answer is not hidden inside the model.** Among objects of the right category, SAM 3's own score ranks the intended one first in 72% of cases (chance: 32%). The best linear probe on its frozen features reaches 78%, so better scoring alone would gain little; the features themselves have to improve.
 - **Relation words act through the fusion encoder.** Exchanging "left" and "right", or "second from the left" and "second from the right", in the text seen by the fusion encoder switches SAM 3's choice in at least 99% of the cases where the two prompts disagree. The decoder and the scoring head do so in at most 1%.
 - **A single correct answer teaches choosing.** SAM 3-Sp adds a LoRA with 0.5M parameters to the text and fusion encoders and is trained to pick the one object an expression refers to. On ordinal and relative expressions (development set, three seeds), gIoU rises from 0.415 to 0.561. More training on SAM 3's own task has almost no effect, and accepting every instance as correct makes the choice worse. The same pattern appears in Grounding DINO.
 - **It costs something.** SAM 3-Sp no longer finds *all* instances of a concept, so use it for referring expressions only; without the adapter you get SAM 3 back exactly. Relations that need a second object ("the cup near the laptop") remain hard, and models built for the task are more accurate.
@@ -45,11 +45,11 @@ export ML_ROOT=$HOME/sam3sp        # weights, datasets and run files go here
 uv sync --locked                   # Python 3.12 environment in .venv
 scripts/download_data.sh sam3      # SAM 3 weights, 3.5 GB, checked against their sha256
 
-uv run spatial-sam3 segment results/official/p3_demo/trees/two_trees_a.jpg \
+uv run spatial-sam3 segment results/official/demo/trees/two_trees_a.jpg \
     "the tree on the left" --method sam3sp -o mask.png --overlay overlay.png
 ```
 
-The SAM 3-Sp weights (2 MB) are in this repository, in `checkpoints/`. `overlay.png` should look like [this committed example](results/official/p3_demo/trees/two_trees_a_left_final_overlay.jpg).
+The SAM 3-Sp weights (2 MB) are in this repository, in `checkpoints/`. `overlay.png` should look like [this committed example](results/official/demo/trees/two_trees_a_left_final_overlay.jpg).
 
 - `--method sam3sp` is the method of the paper, and `--method sam3` is plain SAM 3. Without `--method`, the CLI runs `final`: SAM 3-Sp plus geometry rules for "near"-type phrases ("next to", "beside", "closest to", ...).
 - Without a GPU, add `--device cpu`. One image takes under a minute on four CPU cores and needs about 8 GB of memory.
@@ -88,9 +88,9 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 | Paper table or figure | Produced by | Result file |
 |---|---|---|
 | Table: SAM 3 on development expressions | `experiments.baseline_dev` | [results/baseline_dev.md](results/baseline_dev.md) |
-| Figure: linear probe | `experiments.b1b_probes`, figures | [results/b1b_probes.md](results/b1b_probes.md) |
-| Figure and text: text routes | `experiments.b1c_patching`, `experiments.b1c_ordinal`, figures | [results/b1c_patching.md](results/b1c_patching.md), [results/b1c_ordinal.md](results/b1c_ordinal.md) |
-| Table: one component at a time | `experiments.b1d_component_ft`, `experiments.b1d_summary` | [results/b1d_summary.md](results/b1d_summary.md) |
+| Figure: linear probe | `experiments.linear_probes`, figures | [results/linear_probes.md](results/linear_probes.md) |
+| Figure and text: text routes | `experiments.activation_patching`, `experiments.activation_patching_ordinal`, figures | [results/activation_patching.md](results/activation_patching.md), [results/activation_patching_ordinal.md](results/activation_patching_ordinal.md) |
+| Table: one component at a time | `experiments.component_ft`, `experiments.component_ft_summary` | [results/component_ft_summary.md](results/component_ft_summary.md) |
 | Table: ways of fine-tuning | `experiments.train_sam3sp`, figures | [results/gpu4/](results/gpu4), one file per run: `sam3sp_<condition>[_lr<scale>][_s<seed>].json` |
 | Table: second detector | `experiments.second_model` | [results/second_model.md](results/second_model.md) |
 | Text and table: eSAM's edit, read-out rules, attention sink | `experiments.attention_sink` | [results/attention_sink.md](results/attention_sink.md) |
@@ -100,7 +100,7 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 | Table: architectural additions | `experiments.train_sam3sp`, `experiments.sam3sp_summary` | [results/sam3sp_summary.md](results/sam3sp_summary.md) |
 | Table and figure: official splits, by relation type | `evaluation.official`, `evaluation.summary`, figures | [results/official/summary.md](results/official/summary.md) |
 | Table: templates by relation family | `data.geosynth report` | [results/geosynth/report.md](results/geosynth/report.md) |
-| Table: SAM 3 Agent | `evaluation.agent_official`, `evaluation.g_table`, `evaluation.latency` | [results/official/g_table.md](results/official/g_table.md), `results/official/latency_*.json` |
+| Table: SAM 3 Agent | `evaluation.agent_official`, `evaluation.g_table`, `evaluation.image_intervals`, `evaluation.latency` | [results/official/g_table.md](results/official/g_table.md), `results/official/latency_*.json` |
 | Text and tables: SAM3-I | `evaluation.sam3i` | [results/sam3i.md](results/sam3i.md) |
 | Table: speed and accuracy on one V100 | `evaluation.latency_competitors` | [results/latency_competitors.md](results/latency_competitors.md) |
 | Text: label audit | judged by hand from drawn masks | [results/label_audit.json](results/label_audit.json) |
@@ -126,4 +126,4 @@ An AI coding assistant wrote most of the code, ran the experiments under our dir
 - **COCO**: annotations are CC BY 4.0. The images belong to their Flickr authors and follow the [COCO terms of use](https://cocodataset.org/#termsofuse). This repository contains reduced copies of some train2014 images in `tools/review/` and in the figures and galleries.
 - **RefCOCO, RefCOCO+** (Kazemzadeh et al., 2014; Yu et al., 2016) and **RefCOCOg** (Mao et al., 2016) come from the [`refer`](https://github.com/lichengunc/refer) project (Apache 2.0), through the `jxu124` mirrors on Hugging Face, which state no license of their own.
 - **[Ref-L4](https://huggingface.co/datasets/JierunChen/Ref-L4)** is CC BY-NC 4.0. We do not redistribute it.
-- **Demo photos** in `results/official/p3_demo/trees/`, both CC BY-SA 2.0: [Field with two trees](https://commons.wikimedia.org/wiki/File:Field_with_two_trees_-_geograph.org.uk_-_7163349.jpg) by John H Darch and [Two trees in field](https://commons.wikimedia.org/wiki/File:Two_trees_in_field_-_geograph.org.uk_-_5992204.jpg) by Trevor Littlewood. The overlays are our modifications, under the same license.
+- **Demo photos** in `results/official/demo/trees/`, both CC BY-SA 2.0: [Field with two trees](https://commons.wikimedia.org/wiki/File:Field_with_two_trees_-_geograph.org.uk_-_7163349.jpg) by John H Darch and [Two trees in field](https://commons.wikimedia.org/wiki/File:Two_trees_in_field_-_geograph.org.uk_-_5992204.jpg) by Trevor Littlewood. The overlays are our modifications, under the same license.

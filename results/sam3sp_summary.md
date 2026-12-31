@@ -1,6 +1,6 @@
-# SAM3-Sp B4 ablation on dev (prediction = top-1 query)
+# SAM3-Sp: architectural additions and objectives on dev (prediction = top-1 query)
 
-control = LoRA on text (rank 1) + fusion (rank 9) encoders only (SPEC B4 'SAM3 + fine-tuning only'); coord = + coordinate-aware fusion (L2); bidir = + gated bidirectional text encoder (L1); both = coord + gated bidir; bidir_hard = causal mask replaced by full attention (not identity at init). coord and gated bidir are exactly SAM3 at initialization (`results/sam3sp_checks.json`). Same data (all RefCOCO/+/g train expressions in synthetic-pool images), 3000 steps x <= 8 expressions, multi-positive referring loss + box/mask localization loss on matched queries, fp16. `<cond>_ablated` = the trained condition evaluated with coord_proj and bidir gates zeroed (its LoRA alone).
+control = LoRA on text (rank 1) + fusion (rank 9) encoders only (this is SAM3-Sp); coord = + coordinate-aware fusion; bidir = + gated bidirectional text encoder; both = coord + gated bidir; bidir_hard = causal mask replaced by full attention (not identity at init). coord and gated bidir are exactly SAM3 at initialization (`results/sam3sp_checks.json`). Same data (all RefCOCO/+/g train expressions in synthetic-pool images), 3000 steps x <= 8 expressions, multi-positive referring loss + box/mask localization loss on matched queries, fp16. `<cond>_ablated` = the trained condition evaluated with coord_proj and bidir gates zeroed (its LoRA alone).
 
 ## Overview
 
@@ -60,9 +60,11 @@ coord usage = per fusion layer, mean token norm of coord_proj(query_pos) / mean 
 | coord_staged | 1.81, 1.72, 1.96, 2.33, 2.40, 2.88 | — |
 | bidir_staged | — | 0.02, 0.00, -0.02, 0.02, -0.04, -0.07, 0.02, -0.03, 0.00, -0.13, -0.03, -0.02, 0.07, -0.01, 0.07, -0.02, 0.03, 0.04, 0.08, 0.03, -0.01, 0.07, 0.02, 0.18 |
 
-## B1(e) direct L4 test: referring vs exhaustive objective (same LoRA, data, steps, localization loss)
+## Referring vs exhaustive objective, first runs (same LoRA, data, steps, localization loss)
 
-Interpretation rule (fixed before the run): if the exhaustive objective gains little on ordinal + relative while the referring objective gains a lot, the objective (L4) is the binding constraint. 'top-1 on category' = top-1 is an instance of the referent's category (correct + wrong instance).
+**These are not the runs of the paper.** The paper's table uses three seeds per variant, in `results/gpu4/`. There, `exhaustive` has an ord+rel gIoU of 0.331 (seeds 0 to 2: 0.322, 0.329, 0.342) and an instance choice of 0.402. The `exhaustive` row below (0.294) is our first run, from October 2026: one seed on a Tesla V100. The recorded settings (seed, steps, learning rates, loss, LoRA ranks) are the same as for seed 0 in `results/gpu4/`, which ran on an RTX 5090. Training is not bit-identical between runs, and this variant varies more than `control`; a second V100 run (`results/sam3sp_exhaustive_s2.json`, seed 2) lies within the range of the newer seeds. All runs are far below plain SAM3.
+
+Interpretation rule (fixed before the run): if the exhaustive objective gains little on ordinal + relative while the referring objective gains a lot, the objective is the binding constraint. We later withdrew this reading: with every instance marked as correct, insensitivity to relation words is close to built in. 'top-1 on category' = top-1 is an instance of the referent's category (correct + wrong instance).
 
 | method | trainable params | final loss | ord+rel gIoU | ord+rel instance choice | absolute gIoU | non-spatial gIoU | all spatial gIoU | ord+rel top-1 on category |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -83,7 +85,7 @@ Interpretation rule (fixed before the run): if the exhaustive objective gains li
 | control (referring) | 0.801 | 0.659 | 0.518 | 0.760 | 0.537 | 0.232 | 0.418 | 0.679 | 0.736 | 0.642 | 0.623 | 0.740 |
 | exhaustive (detect all) | 0.371 | 0.306 | 0.185 | 0.318 | 0.328 | 0.323 | 0.221 | 0.313 | 0.424 | 0.308 | 0.386 | 0.438 |
 
-## B2 retry: counterfactual hard negatives (`*_cf`) and staged training (`*_staged`)
+## Second attempt: counterfactual hard negatives (`*_cf`) and staged training (`*_staged`)
 
 `*_cf`: for expressions with left/right/top/bottom/upper/lower(-most) words whose referent's category has >= 2 instances, the swapped prompt gets an unlikelihood term -log(1 - p(original referent's queries)). `*_staged`: first 1,000 steps only the new parameters (LoRA frozen), then 2,000 joint steps with LoRA lr / 3. `*_ablated`: trained model evaluated with coord_proj and bidir gates zeroed.
 
@@ -131,8 +133,8 @@ Interpretation rule (fixed before the run): if the exhaustive objective gains li
 | model | top1 mask IoU | oracle mask IoU | best-box query mask IoU | positives mean mask IoU | positives per expression | top1 is positive | top1 mask IoU when positive |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | plain | 0.594 | 0.850 | 0.821 | 0.626 | 5.839 | 0.671 | 0.849 |
-| b1d_text | 0.690 | 0.858 | 0.837 | 0.627 | 6.803 | 0.794 | 0.852 |
-| b1d_fusion | 0.668 | 0.854 | 0.824 | 0.674 | 24.540 | 0.775 | 0.846 |
+| component_ft_text | 0.690 | 0.858 | 0.837 | 0.627 | 6.803 | 0.794 | 0.852 |
+| component_ft_fusion | 0.668 | 0.854 | 0.824 | 0.674 | 24.540 | 0.775 | 0.846 |
 | sam3sp_v1:control | 0.561 | 0.724 | 0.580 | 0.395 | 11.656 | 0.771 | 0.704 |
 | sam3sp:control | 0.712 | 0.877 | 0.867 | 0.856 | 139.978 | 0.791 | 0.876 |
 | sam3sp:bidir | 0.726 | 0.877 | 0.867 | 0.860 | 142.582 | 0.813 | 0.876 |

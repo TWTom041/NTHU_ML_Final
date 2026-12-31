@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# SPEC P3 literal demo: `the tree on the left/right` on two real two-tree photos, through the CLI,
-# for the CLI default (`final`) and plain `sam3`. Masks -> results/official/p3_demo/trees/,
+# Demo: `the tree on the left/right` on two real two-tree photos, through the CLI,
+# for the CLI default (`final`) and plain `sam3`. Masks -> results/official/demo/trees/,
 # full-resolution overlays -> $ML_ROOT/runs/p3_trees/, then a summary + downscaled overlays.
-#   CPUS=4 MEM=24G TIME=30 scripts/gpu_slot scripts/p3_trees.sh
+#   CPUS=4 MEM=24G TIME=30 scripts/gpu_slot scripts/demo_trees.sh
 set -euo pipefail
-dir=results/official/p3_demo/trees
+dir=results/official/demo/trees
 full="$ML_ROOT/runs/p3_trees"
 mkdir -p "$full"
 : > "$dir/cli_log.txt"
@@ -20,4 +20,4 @@ for img in two_trees_a two_trees_b; do
     done
   done
 done
-uv run python -m spatial_sam3.experiments.p3_trees
+uv run python -m spatial_sam3.experiments.demo_trees

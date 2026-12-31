@@ -1,4 +1,4 @@
-"""Ref-L4 (JierunChen/Ref-L4) expressions, normalized to one row per caption (SPEC D1).
+"""Ref-L4 (JierunChen/Ref-L4) expressions, normalized to one row per caption.
 
 Ref-L4 annotates **boxes only** (`bbox` = COCO-style [x, y, w, h] in pixels). Its images
 come from two sources, recognizable by the `coco_` / `o365_` id prefixes:
@@ -266,7 +266,7 @@ def summarize(df: pd.DataFrame) -> str:
         "",
         *_length_table(df),
         "",
-        "## Leakage (SPEC D4)",
+        "## Leakage",
         "",
         f"Ref-L4 COCO images: {len(coco_ids)}. Overlap with our image splits: "
         f"eval (RefCOCO/+/g val/test) {leak['eval']}, dev {leak['dev']}, synth_pool {leak['synth_pool']}. "

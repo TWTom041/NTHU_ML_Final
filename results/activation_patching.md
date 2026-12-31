@@ -1,4 +1,4 @@
-# B1(c) activation patching — plain SAM3, dev split
+# Activation patching — plain SAM3, dev split
 
 Routes: E = text→fusion encoder, D = text→decoder cross-attention/presence, S = text→scoring head. Brackets: 95% bootstrap over images.
 

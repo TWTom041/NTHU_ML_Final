@@ -1,6 +1,6 @@
 # hybrid on refl4-val (spatial subset)
 
-Track A hybrid as worded in SPEC M4: geometry rules (M2) for absolute + ordinal, LV-ft (M3) for relative, plain SAM3 when unresolved / no candidates.
+Hybrid: geometry rules for absolute + ordinal, LV-ft for relative, plain SAM3 when unresolved / no candidates.
 
 | subset | n | box gIoU | box cIoU | box Acc@0.5 | n mask | mask gIoU | mask cIoU | mask Acc@0.5 | routed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

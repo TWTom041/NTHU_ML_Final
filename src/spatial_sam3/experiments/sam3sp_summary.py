@@ -1,7 +1,7 @@
-"""Summarize the SAM3-Sp B4 ablation on dev -> results/sam3sp_summary.md.
+"""Summarize the architectural additions and objective variants on dev -> results/sam3sp_summary.md.
 
 Main table: plain SAM3, control (LoRA only), coord, bidir (gated), both (coord + gated bidir);
-plus bidir_hard (negative result), B1(e) (referring vs exhaustive objective), the B2 retry
+plus bidir_hard (negative result), referring against exhaustive objective, the second attempt
 (counterfactual hard negatives, staged training), the first sweep (v1 protocol, referring loss
 only), and the mask-quality probe if it has been run.
 
@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from spatial_sam3.evaluation.dev import summarize
-from spatial_sam3.experiments.b1d_summary import CELLS, instance_choice, weighted
+from spatial_sam3.experiments.component_ft_summary import CELLS, instance_choice, weighted
 from spatial_sam3.paths import RESULTS_DIR
 
 CONDITIONS = ("control", "coord", "bidir", "both", "bidir_hard")
@@ -93,6 +93,25 @@ def load(prefix: str, conditions) -> dict:
     return runs
 
 
+def current_runs(first: tuple) -> list[str]:
+    """Why `exhaustive` here differs from the paper, whose table averages three seeds from results/gpu4."""
+    seeds = load("gpu4/sam3sp_", ("exhaustive", "exhaustive_s1", "exhaustive_s2"))
+    settings = ("steps", "seed", "lrs", "loss", "loc_weights", "text_lora_rank", "fusion_lora_rank", "trainable_params")
+    run = seeds["exhaustive"][0]
+    assert all(first[0][k] == run[k] for k in settings), "the first run used other settings"
+    scores = [(weighted(s, ORD_REL), instance_choice(s, ORD_REL)) for _run, _records, s in seeds.values()]
+    gious, choices = zip(*scores)
+    return [
+        f"**These are not the runs of the paper.** The paper's table uses three seeds per variant, in `results/gpu4/`. There, "
+        f"`exhaustive` has an ord+rel gIoU of {np.mean(gious):.3f} (seeds 0 to 2: {', '.join(f'{g:.3f}' for g in gious)}) and an "
+        f"instance choice of {np.mean(choices):.3f}. The `exhaustive` row below ({weighted(first[2], ORD_REL):.3f}) is our first run, "
+        "from October 2026: one seed on a Tesla V100. The recorded settings (seed, steps, learning rates, loss, LoRA ranks) are the "
+        "same as for seed 0 in `results/gpu4/`, which ran on an RTX 5090. Training is not bit-identical between runs, and this "
+        "variant varies more than `control`; a second V100 run (`results/sam3sp_exhaustive_s2.json`, seed 2) lies within the "
+        "range of the newer seeds. All runs are far below plain SAM3.",
+    ]
+
+
 def main() -> None:
     base_records = pd.DataFrame(json.loads((RESULTS_DIR / "baseline_dev.json").read_text()))
     base_summary = summarize(base_records).to_dict(orient="records")
@@ -102,10 +121,10 @@ def main() -> None:
     n = {(x["dataset"], x["relation"]): x["n"] for x in base_summary}
 
     lines = [
-        "# SAM3-Sp B4 ablation on dev (prediction = top-1 query)",
+        "# SAM3-Sp: architectural additions and objectives on dev (prediction = top-1 query)",
         "",
-        "control = LoRA on text (rank 1) + fusion (rank 9) encoders only (SPEC B4 'SAM3 + fine-tuning only'); "
-        "coord = + coordinate-aware fusion (L2); bidir = + gated bidirectional text encoder (L1); both = coord + gated bidir; "
+        "control = LoRA on text (rank 1) + fusion (rank 9) encoders only (this is SAM3-Sp); "
+        "coord = + coordinate-aware fusion; bidir = + gated bidirectional text encoder; both = coord + gated bidir; "
         "bidir_hard = causal mask replaced by full attention (not identity at init). coord and gated bidir are exactly SAM3 at "
         "initialization (`results/sam3sp_checks.json`). Same data (all RefCOCO/+/g train expressions in synthetic-pool images), "
         "3000 steps x <= 8 expressions, multi-positive referring loss + box/mask localization loss on matched queries, fp16. "
@@ -144,31 +163,34 @@ def main() -> None:
             lines.append(f"| {c} | {ratio} | {gates} |")
 
     retry = load("sam3sp_", RETRY + tuple(f"{c}_ablated" for c in RETRY if c != "control_cf"))
-    l4 = load("sam3sp_", ("exhaustive",))
-    if l4:
-        l4_runs = {**plain, "control (referring)": runs["control"], "exhaustive (detect all)": l4["exhaustive"]}
+    exhaustive = load("sam3sp_", ("exhaustive",))
+    if exhaustive:
+        objective_runs = {**plain, "control (referring)": runs["control"], "exhaustive (detect all)": exhaustive["exhaustive"]}
         lines += [
             "",
-            "## B1(e) direct L4 test: referring vs exhaustive objective (same LoRA, data, steps, localization loss)",
+            "## Referring vs exhaustive objective, first runs (same LoRA, data, steps, localization loss)",
+            "",
+            *current_runs(exhaustive["exhaustive"]),
             "",
             "Interpretation rule (fixed before the run): if the exhaustive objective gains little on ordinal + relative "
-            "while the referring objective gains a lot, the objective (L4) is the binding constraint. "
+            "while the referring objective gains a lot, the objective is the binding constraint. We later withdrew this "
+            "reading: with every instance marked as correct, insensitivity to relation words is close to built in. "
             "'top-1 on category' = top-1 is an instance of the referent's category (correct + wrong instance).",
             "",
-            *overview(l4_runs, extra=True),
+            *overview(objective_runs, extra=True),
             "",
             "| comparison | ordinal + relative | absolute | non-spatial |",
             "|---|---|---|---|",
-            *paired_rows(l4_runs, [("plain SAM3", "exhaustive (detect all)"), ("plain SAM3", "control (referring)"),
-                                   ("exhaustive (detect all)", "control (referring)")]),
+            *paired_rows(objective_runs, [("plain SAM3", "exhaustive (detect all)"), ("plain SAM3", "control (referring)"),
+                                          ("exhaustive (detect all)", "control (referring)")]),
             "",
-            *per_cell(l4_runs, n),
+            *per_cell(objective_runs, n),
         ]
     if retry:
         r_runs = {**plain, "control": runs["control"], **retry}
         lines += [
             "",
-            "## B2 retry: counterfactual hard negatives (`*_cf`) and staged training (`*_staged`)",
+            "## Second attempt: counterfactual hard negatives (`*_cf`) and staged training (`*_staged`)",
             "",
             "`*_cf`: for expressions with left/right/top/bottom/upper/lower(-most) words whose referent's category has "
             ">= 2 instances, the swapped prompt gets an unlikelihood term -log(1 - p(original referent's queries)). "

@@ -1,15 +1,15 @@
-"""SAM3-Sp training and dev evaluation (SPEC B1(e), B2-B4).
+"""SAM3-Sp training and dev evaluation.
 
 Conditions (same data, steps, LoRA, and localization loss unless stated):
-    control       LoRA on text (rank 1) + fusion (rank 9) encoders = B4 "SAM3 + fine-tuning only"
-    coord         + coordinate-aware fusion (L2)                 see spatial_sam3.sam3sp
-    bidir         + gated bidirectional text encoder (L1), identity at init
+    control       LoRA on text (rank 1) + fusion (rank 9) encoders = SAM3-Sp
+    coord         + coordinate-aware fusion                      see spatial_sam3.sam3sp
+    bidir         + gated bidirectional text encoder, identity at init
     both          + coord + gated bidir
     bidir_hard    + causal mask replaced by full attention (not identity at init; negative result)
-  B1(e), direct L4 test (control architecture, only the classification objective differs):
+  Objective (control architecture, only the classification objective differs):
     exhaustive    SAM3-style "detect all": sigmoid focal loss, positives = queries matching ANY
                   instance of the referent's COCO category; box/mask loss on those instances
-  B2 retry (§5.3 "SAM3-Sp ≈ fine-tuning only"):
+  Second attempt to make the additions useful:
     *_cf          + counterfactual hard negatives: for expressions with left/right/top/bottom-type
                   words (referent category with >= 2 instances), the swapped prompt gets an
                   unlikelihood term pushing the original referent's queries down
@@ -36,7 +36,8 @@ condition); loss = classification (multi-positive referring, or exhaustive) + bo
 localization loss on the matched queries (spatial_sam3.training); AdamW one-cycle, lr text
 LoRA 3e-4, fusion LoRA 1e-3, new parameters (coord_proj, bidir gates) 1e-3; fp16 autocast +
 GradScaler; vision backbone frozen. Resumable: training state every RESUME_EVERY steps and
-evaluation progress every 200 images live under $ML_ROOT/ckpt/sam3sp/.
+evaluation progress every 200 images live under $ML_ROOT/ckpt/sam3sp/. A run whose result file
+exists is refused; --skip-existing makes that a success, for loops over many runs.
 
     CPUS=8 MEM=48G TIME=150 scripts/gpu_slot uv run python -W ignore \
         -m spatial_sam3.experiments.train_sam3sp --cond coord
@@ -315,6 +316,8 @@ def main() -> None:
     parser.add_argument("--ablate", action="store_true",
                         help="evaluate a trained condition with its new parameters (coord_proj, bidir gates) zeroed, "
                              "i.e. the trained LoRA alone: does the trained model use the redesign?")
+    parser.add_argument("--skip-existing", action="store_true",
+                        help="if the result file exists, exit successfully instead of with an error")
     args = parser.parse_args()
     lrs = {k: v * args.lr_scale for k, v in LRS.items()}
     run = args.cond if args.lr_scale == 1 else f"{args.cond}_lr{args.lr_scale:g}"
@@ -323,7 +326,10 @@ def main() -> None:
     tag = f"{run}_ablated" if args.ablate else run
     out_path = RESULTS_DIR / f"sam3sp_{tag}.json"
     if out_path.exists():
-        print(f"{out_path} exists; nothing to do")
+        if not args.skip_existing:
+            raise SystemExit(f"error: {out_path} exists, nothing was trained. Move or delete it to run this condition again, "
+                             "or pass --skip-existing.")
+        print(f"skipped: {out_path} exists")
         return
 
     torch.manual_seed(args.seed)

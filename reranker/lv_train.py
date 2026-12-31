@@ -1,4 +1,4 @@
-"""LV-ft: fine-tune Laya Vision on SAM3 candidates of RefCOCO/+/g train expressions (SPEC M3).
+"""LV-ft: fine-tune Laya Vision on SAM3 candidates of RefCOCO/+/g train expressions.
 
 Data: $ML_ROOT/lv/train/candidates.jsonl (stage 1, `lv_candidates --split train`: train-split
 spatial expressions in synth_pool images only). One `noul` example per candidate rendering, with the

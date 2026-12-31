@@ -1,4 +1,4 @@
-"""Laya-text-ft: fine-tune text-only Laya (convaiinnovations/laya, English) on candidate geometry (SPEC M5).
+"""Laya-text-ft: fine-tune text-only Laya (convaiinnovations/laya, English) on candidate geometry.
 
 Same training candidates, labels (IoU >= 0.5 -> true) and held-out split (`lv_train.SEED`,
 `HOLDOUT_IMAGES` images) as LV-ft; one `noul` example per candidate whose state is the JSON geometry of

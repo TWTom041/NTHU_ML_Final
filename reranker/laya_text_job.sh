@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Laya-text-ft (SPEC M5 ablation) end to end in one GPU job; stage 1 (lv_candidates, dev and --split train)
+# Laya-text-ft end to end in one GPU job; stage 1 (lv_candidates, dev and --split train)
 # must have run, and LV-zs / LV-ft dev scores must exist (lv_zs_job.sh, lv_ft_job.sh). Resumable.
 # Default: the reported run (state format v2). The first attempt was RUN=text-100m FORMAT=v1.
 #   CPUS=8 MEM=48G TIME=180 scripts/gpu_slot reranker/laya_text_job.sh

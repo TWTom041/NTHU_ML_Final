@@ -1,4 +1,4 @@
-"""Command-line interface (SPEC P2).
+"""Command-line interface.
 
     uv run spatial-sam3 segment img.jpg "the tree on the left" -o mask.png [--overlay overlay.png] [--device cpu]
 """

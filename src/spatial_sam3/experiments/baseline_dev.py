@@ -1,4 +1,4 @@
-"""Plain SAM3 on dev expressions, with failure buckets (SPEC §5.2, Track B). The set and the
+"""Plain SAM3 on dev expressions, with failure buckets. The set and the
 buckets are described in `evaluation.dev`.
 
     GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.baseline_dev

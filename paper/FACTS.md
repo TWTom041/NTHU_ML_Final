@@ -55,12 +55,12 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | SAM 3 is not worse on "left/right" than on non-spatial text | RefCOCO gIoU 0.660 vs 0.596 | `results/baseline_dev.md` | stable |
 | It is worse on ordinal and relative | 0.497 and 0.361 | same | stable |
 | At its own threshold it mostly returns nothing | 45-69% of prompts, for groups of 80+ prompts | same | stable |
-| SAM 3 leaves little unused | probe 76.4% vs SAM 3's score 72.4%, +4.0 points [2.3, 5.7], chance 31.6% (n = 2,394) | `results/b1b_probes.md` | stable |
-| When SAM 3 picks wrong, its features rarely help | probe right in 34% [30, 39] of 660 cases; guessing among the other instances 41% | `experiments/LOG.md`, Dec 31 | stable |
-| Training adds to what the features held | SAM 3-Sp 78.7% vs probe on SAM 3's features 76.4%, +2.3 points [0.2, 4.4], all 2,394. Where both SAM 3 and ours hit the right category (n = 1,929): 84.8% vs 78.3%, +6.5 [4.6, 8.5] | `experiments/LOG.md`, Dec 31 | stable |
-| Relation words act through the fusion encoder | 98-101% of the effect in the median, other routes at most 2% each; swapping words there flips the choice in at least 99% of cases, elsewhere at most 1%. Holds for left/right, top/bottom, leftmost, second from, next to | `results/b1c_patching.md`, `results/b1c_ordinal.md` | stable (redone with the corrected score) |
-| SAM 3 understands "second" only partly | "the second X from the left/right": right object 42%, outermost object 20%, chance 21% | `results/b1c_ordinal.md` | stable |
-| Fine-tuning helps most on text and fusion encoders | +0.082, +0.071 vs +0.032, +0.029 | `results/b1d_summary.md` | stable |
+| SAM 3 leaves little unused | probe 76.4% vs SAM 3's score 72.4%, +4.0 points [2.3, 5.7], chance 31.6% (n = 2,394) | `results/linear_probes.md` | stable |
+| When SAM 3 picks wrong, its features rarely help | probe right in 34% [30, 39] of 660 cases; guessing among the other instances 41% | `results/linear_probes.md` | stable |
+| Training adds to what the features held | Strongest probe (fusion encoder output, 77.5%): like for like, where both SAM 3 and ours hit the right category (n = 1,929), 84.8% vs 80.1%, +4.7 [3.1, 6.3]. On all 2,394 the lead is not certain: 78.7% vs 77.5%, +1.2 [-0.6, 3.0]. Against the decoder-query probe (76.4%): +2.3 [0.2, 4.4] and +6.5 [4.6, 8.5] | `results/linear_probes.md` | stable |
+| Relation words act through the fusion encoder | 98-101% of the effect in the median, other routes at most 2% each; swapping words there flips the choice in at least 99% of cases, elsewhere at most 1%. Holds for left/right, top/bottom, leftmost, second from, next to | `results/activation_patching.md`, `results/activation_patching_ordinal.md` | stable (redone with the corrected score) |
+| SAM 3 understands "second" only partly | "the second X from the left/right": right object 42%, outermost object 20%, chance 21% | `results/activation_patching_ordinal.md` | stable |
+| Fine-tuning helps most on text and fusion encoders | +0.082, +0.071 vs +0.032, +0.029 | `results/component_ft_summary.md` | stable |
 | Training to pick one instance helps | ordinal+relative 0.415 to 0.561 +-0.010 (three seeds), +0.146 [0.131, 0.160]. The released model is one run, 0.564 | `results/gpu4/`, `paper/make_assets.py` | stable |
 | Extra architecture does not help further | -0.023 and +0.007 (second not significant) | `results/sam3sp_summary.md` | stable |
 | Better on all 8 official splits (spatial prompts) | +0.12 to +0.18 gIoU; ordinal+relative 0.409 to 0.567 | `results/official/summary.md` | stable |

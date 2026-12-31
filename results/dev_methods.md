@@ -1,7 +1,7 @@
 # Registered methods on dev (baseline_dev set, pooled RefCOCO/+/g)
 
 Registered methods on the dev set (`baseline_dev`: 7,865 spatial + 2,000 non-spatial
-RefCOCO/+/g dev expressions; D5, tuning/selection data), compared with the dev records of the
+RefCOCO/+/g dev expressions; tuning and selection data), compared with the dev records of the
 existing methods (same expressions, joined on (dataset, sent_id)):
 
 ## gIoU by relation type
@@ -20,11 +20,11 @@ existing methods (same expressions, joined on (dataset, sent_id)):
 |---|---|---|---|---|---:|
 | hybrid | +0.049 [+0.035, +0.063] | -0.015 [-0.022, -0.008] | -0.099 [-0.115, -0.083] | -0.109 [-0.126, -0.093] | 0.738 |
 
-## A-G4 — dev G on the SAM3 Agent dev225 ordinal + relative rows (as experiments/lv_ft_dev.gap_closure)
+## Dev gap closure G on the SAM3 Agent dev225 ordinal + relative rows (as experiments/lv_ft_dev.gap_closure)
 
-A-G4: dev G ≥ 0.70 and no relation type (pooled full dev: absolute / ordinal / relative) below SAM3. lv-zs / lvft-ordrel / laya-text-ft absolute = the 1,000-expression dev sample of their runs.
+Target: dev G ≥ 0.70 and no relation type (pooled full dev: absolute / ordinal / relative) below SAM3. lv-zs / lvft-ordrel / laya-text-ft absolute = the 1,000-expression dev sample of their runs.
 
-| method | n | gIoU (ours / SAM3 / Agent) | dev G [95% CI] | relation types below SAM3 (full dev) | A-G4 |
+| method | n | gIoU (ours / SAM3 / Agent) | dev G [95% CI] | relation types below SAM3 (full dev) | target met |
 |---|---:|---|---|---|---|
 | rules | 150 | 0.457 / 0.415 / 0.511 | 0.44 [-0.15, 1.57] | absolute, ordinal | FAIL |
 | lv-zs | 150 | 0.302 / 0.415 / 0.511 | -1.16 [-4.75, -0.29] | ordinal, relative | FAIL |

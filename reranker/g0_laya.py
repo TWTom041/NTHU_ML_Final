@@ -1,4 +1,4 @@
-"""G0 (SPEC 5.1): Laya Vision fp16 (autocast over fp32 weights) vs fp32 on 50 dev candidate sets.
+"""Laya Vision fp16 (autocast over fp32 weights) vs fp32 on 50 dev candidate sets.
 
 50 stage-1 expressions with >= 2 candidates (seed 0), both rendering/prompt variants. Decision =
 argmax-P(true) candidate (ties broken by the raw logit margin). Expectation: decision agreement

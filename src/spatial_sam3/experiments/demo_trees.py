@@ -1,12 +1,12 @@
-"""SPEC P3, literal case: two real photos with exactly two trees, `the tree on the left/right`,
-through the CLI (`scripts/p3_trees.sh` runs `spatial-sam3 segment` for `final`, the CLI default, and
+"""Demo on two real photos with exactly two trees, `the tree on the left/right`,
+through the CLI (`scripts/demo_trees.sh` runs `spatial-sam3 segment` for `final`, the CLI default, and
 plain `sam3`). This module summarizes the saved masks: share of the mask inside each tree's
 hand-drawn box (image pixels, xyxy) and a contact sheet of the CLI overlays.
 
-Images (results/official/p3_demo/trees/, 960 px Wikimedia Commons thumbnails, CC BY-SA 2.0): `SOURCES`,
+Images (results/official/demo/trees/, 960 px Wikimedia Commons thumbnails, CC BY-SA 2.0): `SOURCES`,
 also written to trees.json.
 
-    CPUS=4 MEM=24G TIME=30 scripts/gpu_slot scripts/p3_trees.sh
+    CPUS=4 MEM=24G TIME=30 scripts/gpu_slot scripts/demo_trees.sh
 """
 
 import json
@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw
 from spatial_sam3.cli import overlay
 from spatial_sam3.paths import RESULTS_DIR
 
-DIR = RESULTS_DIR / "official/p3_demo/trees"
+DIR = RESULTS_DIR / "official/demo/trees"
 IMAGES = ("two_trees_a", "two_trees_b")
 METHODS = ("final", "sam3")
 SIDES = ("left", "right")

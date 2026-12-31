@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SAM3-Sp B4 ablation: control (LoRA only), coord, bidir (gated), both (coord + gated bidir),
+# SAM3-Sp and architectural additions: control (LoRA only), coord, bidir (gated), both (coord + gated bidir),
 # and bidir_hard (negative result); two GPU lanes via scripts/gpu_slot. Conditions whose
 # result file exists are skipped. Training and evaluation checkpoint under
 # $ML_ROOT/ckpt/sam3sp/, so a job cancelled by the yield watcher resumes: the lane retries it
@@ -23,7 +23,7 @@ lane() {
       log="/tmp/sam3sp_${item}.try${try}.log"
       echo "run $item (try $try, log $log)"
       CPUS=8 MEM=48G TIME=150 scripts/gpu_slot uv run python -W ignore \
-        -m spatial_sam3.experiments.train_sam3sp --cond "$cond" "${extra[@]}" > "$log" 2>&1
+        -m spatial_sam3.experiments.train_sam3sp --cond "$cond" --skip-existing "${extra[@]}" > "$log" 2>&1
       [[ -f "results/sam3sp_${item}.json" ]] && { echo "done $item"; break; }
       if grep -qE "yield_watch: other users are waiting|DUE TO TIME LIMIT" "$log"; then
         echo "yielded or timed out: $item; resuming in 10 min"

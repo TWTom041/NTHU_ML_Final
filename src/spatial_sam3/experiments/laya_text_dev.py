@@ -1,4 +1,4 @@
-"""Laya-text-ft stage 3 (SPEC M5 ablation: what pixels add over candidate geometry), dev.
+"""Laya-text-ft stage 3 (what pixels add over candidate geometry), dev.
 
 Same 4,217 dev expressions, candidates, argmax-P(true) selection, no-candidate fallback (plain SAM3
 top-1) and joins as `lv_zs_dev` / `lv_ft_dev`. Rerankers compared on identical candidate sets:

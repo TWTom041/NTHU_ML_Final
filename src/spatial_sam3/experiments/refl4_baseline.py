@@ -1,4 +1,4 @@
-"""Plain SAM3 on the Ref-L4 val split (SPEC A2 baseline).
+"""Plain SAM3 on the Ref-L4 val split.
 
 Prediction = the top-1 query (highest sigmoid(logit) * sigmoid(presence)), full caption as
 the prompt (SAM3 truncates it to 32 tokens). Ref-L4 ground truth is a box, so:

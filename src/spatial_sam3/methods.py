@@ -1,7 +1,7 @@
-"""Method registry: one interface for every segmentation pipeline (SPEC E1, P2, S2).
+"""Method registry: one interface for every segmentation pipeline.
 
 A method maps (image, sentence) to a `Prediction`: zero or more HxW bool masks (scored as
-their union, SPEC §1), one pixel box per mask, and the route that produced them.
+their union), one pixel box per mask, and the route that produced them.
 
   predict(image, sentence, timer)          single stream: CLI, latency benchmark
   predict_batch(image, sentences, timer)   one SAM3 image encoding shared by all sentences of
@@ -105,7 +105,7 @@ def _pixel_scale(image: Image.Image, device) -> torch.Tensor:
 def sam3_top1(
     runner: Sam3Runner, features: dict, image: Image.Image, sentences: list[str], timer: StageTimer | None
 ) -> list[Prediction]:
-    """SPEC §1 SAM3 baseline on encoded `features`: full sentence as prompt, top-1 query."""
+    """SAM3 baseline on encoded `features`: full sentence as prompt, top-1 query."""
     w, h = image.size
     scale = _pixel_scale(image, runner.device)
     out = []
@@ -145,7 +145,7 @@ def assert_shared_vision(a: Sam3Runner, b: Sam3Runner) -> None:
 
 
 class RulesMethod(Method):
-    """Track A rules (SPEC M1 + M2, logic of experiments/rules_dev.py): parse; for
+    """Parser and geometry rules (logic of experiments/rules_dev.py): parse; for
     expressions whose relation type is in `relations` (relative ones only if their relation
     phrase is in `phrases`, when given), ground the target (and anchor) phrase with
     `rules_runner` (default: `runner`) on `runner`'s image encoding, take candidates (score >=
@@ -222,7 +222,7 @@ class RulesMethod(Method):
 
 
 class LVRerankMethod(Method):
-    """Track A hybrid (SPEC M4): for expressions whose relation type is in `relations`, candidate
+    """Reranker over candidate masks: for expressions whose relation type is in `relations`, candidate
     masks are rendered one by one and scored by the Laya Vision reranker (one `noul` question
     each); the argmax-P(true) candidate is returned (ties broken by the raw logit margin, as in
     experiments/lv_zs_dev.py). No candidates, or other relation types: `runner` on the full
@@ -363,7 +363,7 @@ def fill_fallback(runner, features, image, sentences, preds, timer) -> list[Pred
 
 
 def _new_runner(device: str) -> Sam3Runner:
-    """fp16 autocast on a GPU (SPEC G0), fp32 on the CPU."""
+    """fp16 autocast on a GPU, fp32 on the CPU."""
     return Sam3Runner(device, amp_dtype=None if device == "cpu" else torch.float16)
 
 
@@ -429,16 +429,16 @@ REGISTRY: dict[str, MethodSpec] = {
         lambda device: LVRerankMethod(plain_sam3_runner(device), lv_reranker("zs-dim"), frozenset({"ordinal", "relative"})),
     ),
     "lvft-ordrel": MethodSpec(
-        "Track A hybrid: LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise",
+        "LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise",
         lambda device: LVRerankMethod(plain_sam3_runner(device), lv_reranker("dim-full-fp32head"), frozenset({"ordinal", "relative"})),
     ),
     "laya-text-ft": MethodSpec(
-        "Laya-text-ft (M5 ablation): text-only Laya (run text-v2-100m) on candidate geometry (box, area, SAM3 score) "
+        "Laya-text-ft: text-only Laya (run text-v2-100m) on candidate geometry (box, area, SAM3 score) "
         "over SAM3 target-phrase candidates for ordinal + relative, plain SAM3 otherwise",
         lambda device: LVRerankMethod(plain_sam3_runner(device), laya_text_reranker("text-v2-100m"), frozenset({"ordinal", "relative"})),
     ),
     "hybrid": MethodSpec(
-        "Track A hybrid as worded in SPEC M4: geometry rules (M2) for absolute + ordinal, LV-ft (M3) for relative, "
+        "Hybrid: geometry rules for absolute + ordinal, LV-ft for relative, "
         "plain SAM3 when unresolved / no candidates",
         lambda device: CompositeMethod(plain_sam3_runner(device), [
             RulesMethod(plain_sam3_runner(device), frozenset({"absolute", "ordinal"})),
@@ -446,16 +446,16 @@ REGISTRY: dict[str, MethodSpec] = {
         ]),
     ),
     "sam3sp": MethodSpec(
-        "SAM3-Sp v2 control (B4: LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
+        "SAM3-Sp (LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
         lambda device: Sam3Method(sam3sp_runner("control", device)),
     ),
     "final": MethodSpec(
-        "final pipeline (M4, results/final_select_dev.md): SAM3-Sp full sentence top-1; geometry rules over SAM3-Sp "
+        "final pipeline (results/final_select_dev.md): SAM3-Sp full sentence top-1; geometry rules over SAM3-Sp "
         "candidates for relative expressions with a near/next-to relation phrase (rules.NEAR), SAM3-Sp fallback",
         lambda device: RulesMethod(sam3sp_runner("control", device), frozenset({"relative"}), phrases=frozenset(NEAR)),
     ),
 }
-# The declared final pipeline (SPEC P2), selected on dev by experiments/final_select.py.
+# The declared final pipeline, selected on dev by experiments/final_select.py.
 DEFAULT_METHOD = "final"
 
 

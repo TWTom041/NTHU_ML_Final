@@ -41,7 +41,7 @@ gIoU / Acc@0.5. Selection accuracy: among expressions with candidate recall, sel
 
 Best simple router (overall dev gIoU): **LV-ft ord+rel**.
 
-## A-G4 (SPEC 5.1: dev G ≥ 0.70 for the hybrid; no relation type below SAM3)
+## Target (dev G ≥ 0.70 for the hybrid; no relation type below SAM3)
 
 | method | relation types below SAM3 | ord+rel gIoU gain | dev G [95% bootstrap CI] (n, ours / SAM3 / Agent) | verdict |
 |---|---|---:|---:|---|

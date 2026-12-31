@@ -1,4 +1,4 @@
-"""Laya-text-ft (SPEC M5 ablation): text-only Laya (convaiinnovations/laya, English ModernBERT-large
+"""Laya-text-ft: text-only Laya (convaiinnovations/laya, English ModernBERT-large
 checkpoint) answering one `noul` question per SAM3 candidate from the candidates' geometry only.
 
 State (compact JSON text, no pixels): image aspect ratio, number of candidates, the candidate under

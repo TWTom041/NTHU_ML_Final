@@ -1,9 +1,9 @@
-"""Gate G0: SAM3 fp16 autocast vs fp32 on a V100 (SPEC §5.1).
+"""SAM3 in fp16 autocast against fp32 on a V100.
 
 Runs plain SAM3 (full referring sentence as the prompt, prediction = highest-scoring
 query) on dev expressions in both precisions and compares them.
 
-    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.g0_precision
+    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.precision_check
 """
 
 import json
@@ -20,8 +20,8 @@ from spatial_sam3.sam3_runner import Sam3Runner
 
 NUM_SAMPLES = 50
 SEED = 0
-OUT_PATH = RESULTS_DIR / "g0_precision.json"
-# Initial expectation from SPEC §5.1.
+OUT_PATH = RESULTS_DIR / "precision_check.json"
+# Set before the run.
 EXPECTED_MEAN_IOU = 0.99
 
 

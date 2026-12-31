@@ -1,4 +1,4 @@
-# B1(b) linear probes — referent identification, dev split
+# Linear probes — referent identification, dev split
 
 | top-1 among same-category candidates | overall | absolute | ordinal | relative |
 |---|---:|---:|---:|---:|
@@ -26,3 +26,14 @@ probe minus SAM3 score [95% interval, resampling images]:
 - top query, linear, absolute: +0.037 [+0.021, +0.053]
 - top query, linear, ordinal: +0.055 [+0.017, +0.093]
 - top query, linear, relative: +0.055 [+0.018, +0.093]
+- memory, linear, overall: +0.051 [+0.034, +0.068]
+- memory, linear, absolute: +0.045 [+0.027, +0.064]
+- memory, linear, ordinal: +0.077 [+0.033, +0.122]
+- memory, linear, relative: +0.052 [+0.012, +0.092]
+
+SAM3-Sp (top query, correct if mask IoU >= 0.5) minus probe:
+
+- query, linear, all (2394): +0.023 [+0.002, +0.044]
+- query, linear, both models on the category (1929): +0.065 [+0.046, +0.085]
+- memory, linear, all (2394): +0.012 [-0.006, +0.030]
+- memory, linear, both models on the category (1929): +0.047 [+0.031, +0.063]

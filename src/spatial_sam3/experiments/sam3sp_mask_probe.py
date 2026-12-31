@@ -4,10 +4,10 @@ localization heads independently of which query is chosen?
 Per expression (150 random dev images with spatial expressions, <= 8 each): mask IoU of the
 top-1 query, oracle mask IoU (best of 200 queries), mask IoU of the query whose box best
 matches the referent, mean mask IoU over positives (box IoU >= 0.5), and the top-1's mask IoU
-when it is a positive. Models: plain SAM3, B1(d) v2 best text / fusion LoRA, and SAM3-Sp
+when it is a positive. Models: plain SAM3, best component_ft text / fusion LoRA, and SAM3-Sp
 checkpoints `<dir>/<cond>.pt` given as `dir:cond` (dir relative to $ML_ROOT/ckpt).
 
-    python -m spatial_sam3.experiments.sam3sp_mask_probe plain b1d_text sam3sp_v1:control sam3sp:control
+    python -m spatial_sam3.experiments.sam3sp_mask_probe plain component_ft_text sam3sp_v1:control sam3sp:control
 """
 
 import json
@@ -28,7 +28,7 @@ from spatial_sam3.sam3_runner import Sam3Runner
 from spatial_sam3.training import MATCH_IOU, referent_boxes
 
 NUM_IMAGES = 150
-B1D = {"b1d_text": ("text", 1, "0.0003"), "b1d_fusion": ("fusion", 9, "0.001")}
+COMPONENT_FT = {"component_ft_text": ("text", 1, "0.0003"), "component_ft_fusion": ("fusion", 9, "0.001")}
 OUT_JSON = RESULTS_DIR / "sam3sp_mask_probe.json"
 
 
@@ -37,8 +37,8 @@ def load_model(name: str) -> Sam3Runner:
     model = runner.model
     for p in model.parameters():
         p.requires_grad_(False)
-    if name in B1D:
-        component, rank, lr = B1D[name]
+    if name in COMPONENT_FT:
+        component, rank, lr = COMPONENT_FT[name]
         module = model.backbone.language_backbone if component == "text" else model.transformer.encoder
         params = apply_lora(module, rank)
         with torch.no_grad():
@@ -52,7 +52,7 @@ def load_model(name: str) -> Sam3Runner:
 
 
 def main() -> None:
-    names = sys.argv[1:] or ["plain", "b1d_text", "b1d_fusion"]
+    names = sys.argv[1:] or ["plain", "component_ft_text", "component_ft_fusion"]
     dev = dev_expressions()
     groups = [g.head(8) for _, g in dev[dev["relation"] != "non-spatial"].groupby("image_id")]
     groups = [groups[i] for i in np.random.default_rng(0).choice(len(groups), NUM_IMAGES, replace=False)]

@@ -1,4 +1,4 @@
-"""B1(b) linear probes: at which stage is the referent still identifiable among the
+"""Linear probes: at which stage is the referent still identifiable among the
 same-category candidates, and does SAM3's own score use that information?
 
 Expressions: dev spatial expressions whose image has >= 2 non-crowd COCO instances of the
@@ -8,8 +8,8 @@ are excluded: that is a detection failure, not a ranking failure).
 
 Per candidate features:
   vision    backbone features pooled over the instance mask   (prompt-free, before fusion)
-  memory    fusion-encoder output pooled over the instance mask (L2 output)
-  query     matched decoder query embedding                    (L3, before scoring)
+  memory    fusion-encoder output pooled over the instance mask
+  query     matched decoder query embedding, before scoring
   top_query the same for the highest-scoring query on the instance
   geometry  normalized box cx, cy, w, h, area
 and per expression the pooled scoring prompt p.
@@ -22,8 +22,8 @@ SAM3's own ranking gives each candidate the highest score of any query on it (bo
 query alone is also reported, but it understates SAM3: several queries can lie on one
 object, and SAM3 usually gives only one of them a high score.
 
-    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.b1b_probes extract
-    scripts/art2 uv run python -m spatial_sam3.experiments.b1b_probes probe
+    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.linear_probes extract
+    scripts/art2 uv run python -m spatial_sam3.experiments.linear_probes probe
 """
 
 import json
@@ -46,8 +46,8 @@ BATCH = 8
 MATCH_IOU = 0.5
 FEATURES_PATH = ML_ROOT / "features/b1b_dev.npz"
 META_PATH = ML_ROOT / "features/b1b_dev_meta.parquet"
-OUT_JSON = RESULTS_DIR / "b1b_probes.json"
-OUT_MD = RESULTS_DIR / "b1b_probes.md"
+OUT_JSON = RESULTS_DIR / "linear_probes.json"
+OUT_MD = RESULTS_DIR / "linear_probes.md"
 GRID = 72  # fusion-encoder token grid (1008 / 14)
 
 
@@ -204,6 +204,24 @@ def paired_interval(table: pd.DataFrame, a: str, b: str, draws: int = 5000) -> l
     return [float((table[a] - table[b]).mean()), float(lo), float(hi)]
 
 
+def compare_with_sam3sp(table: pd.DataFrame, meta: pd.DataFrame) -> dict[str, list[float]]:
+    """SAM3-Sp's correct answers minus each probe's, on all test expressions and where both SAM3
+    and SAM3-Sp land on an instance of the category, so that finding it plays no part."""
+    ids = pd.MultiIndex.from_frame(meta.groupby("expr")[["dataset", "sent_id"]].first().loc[table.index])
+    buckets = {}
+    for model in ("baseline_dev", "sam3sp_control"):
+        saved = json.loads((RESULTS_DIR / f"{model}.json").read_text())
+        records = pd.DataFrame(saved["records"] if isinstance(saved, dict) else saved).set_index(["dataset", "sent_id"])
+        buckets[model] = records.loc[ids, "top1_bucket"].to_numpy()
+    both = np.logical_and(*(np.isin(b, ["correct", "wrong instance"]) for b in buckets.values()))
+    table = table.assign(**{"SAM3-Sp": (buckets["sam3sp_control"] == "correct").astype(float)})
+    return {
+        f"{name}, {label} ({len(rows)})": paired_interval(rows, "SAM3-Sp", name)
+        for name in ("query, linear", "memory, linear")
+        for label, rows in (("all", table), ("both models on the category", table[both]))
+    }
+
+
 def probe() -> None:
     data = np.load(FEATURES_PATH)
     meta = pd.read_parquet(META_PATH).reset_index(drop=True)
@@ -248,9 +266,10 @@ def probe() -> None:
         "n_by_relation": table["relation"].value_counts().to_dict(),
         "probe - SAM3 score": {
             f"{p}, {c}": paired_interval(g, p, "SAM3 score")
-            for p in ("query, linear", "top query, linear")
+            for p in ("query, linear", "top query, linear", "memory, linear")
             for c, g in [("overall", table), *table.groupby("relation")]
         },
+        "SAM3-Sp - probe": compare_with_sam3sp(table, test_meta),
     }
     OUT_JSON.write_text(json.dumps(summary, indent=2))
     cols = ["overall", *sorted(summary["by_relation"])]
@@ -266,7 +285,9 @@ def probe() -> None:
         lines.append(f"| {method} | " + " | ".join(f"{v:.3f}" for v in vals) + " |")
     lines += ["", "probe minus SAM3 score [95% interval, resampling images]:", ""]
     lines += [f"- {c}: {m:+.3f} [{lo:+.3f}, {hi:+.3f}]" for c, (m, lo, hi) in summary["probe - SAM3 score"].items()]
-    OUT_MD.write_text("# B1(b) linear probes — referent identification, dev split\n\n" + "\n".join(lines) + "\n")
+    lines += ["", "SAM3-Sp (top query, correct if mask IoU >= 0.5) minus probe:", ""]
+    lines += [f"- {c}: {m:+.3f} [{lo:+.3f}, {hi:+.3f}]" for c, (m, lo, hi) in summary["SAM3-Sp - probe"].items()]
+    OUT_MD.write_text("# Linear probes — referent identification, dev split\n\n" + "\n".join(lines) + "\n")
     print(OUT_MD.read_text())
 
 

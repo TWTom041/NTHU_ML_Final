@@ -1,11 +1,11 @@
-"""SAM3 Agent on the official splits (SPEC §2: fixed random sample of 200 spatial expressions
-per RefCOCO/+/g split, seed 0) and its single-stream latency (S1).
+"""SAM3 Agent on the official splits (fixed random sample of 200 spatial expressions
+per RefCOCO/+/g split, seed 0) and its single-stream latency.
 
 Single-GPU mode (`scripts/agent_official.sh`): vLLM (agent_server/serve.sh, reduced
 --gpu-memory-utilization) and SAM3 share one V100 inside one gpu_slot job. Official
 `sam3.agent.agent_core` loop, unchanged, via `spatial_sam3.agent_runner` (fp16, max_tokens
 4096, prefix caching), as in the dev runs. Two MLLMs (`--agent`, see AGENTS): `sam3-agent`
-(Qwen3-VL-8B-Thinking, the SPEC baseline) and `sam3-agent-27b` (Qwen3.8-27B, 4-bit GPTQ);
+(Qwen3-VL-8B-Thinking, the main baseline) and `sam3-agent-27b` (Qwen3.8-27B, 4-bit GPTQ);
 each has its own run directories and output files.
 
   eval      the sample `data/agent_sample.csv` (created once, then committed), interleaved

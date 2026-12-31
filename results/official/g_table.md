@@ -1,4 +1,4 @@
-# Gap closure G (SPEC A1), A1b, A2, S1
+# Gap closure G and the other targets
 
 G = (gIoU_method - gIoU_SAM3) / (gIoU_Agent - gIoU_SAM3)
 
@@ -7,16 +7,16 @@ split, seed 0; only expressions with a finished Agent session), per split and po
 paired bootstrap over expressions (2,000 resamples, seed 0; pooled rows resample within each
 split); G resamples whose denominator is <= 0.01 are dropped and their share is reported.
 
-A1   (amended SPEC §2, 2026-10-22) per split: G >= 0.70 where the Agent's gain over SAM3 on the
-       split sample is > 0.02, otherwise method gIoU >= Agent gIoU on that sample; and pooled G >= 0.70
-  A1b  gIoU on ordinal + relative expressions, union of the 8 full RefCOCO/+/g splits: Δ vs SAM3 >= +0.05
-  A2   Ref-L4 spatial subset (val + test): box gIoU strictly above SAM3 (mask gIoU on COCO rows secondary)
-  S1   median single-stream latency on data/latency_sample.csv: Agent / method >= 5
-  B-G3 SAM3-Sp latency within 1.5x of SAM3
+- Gap closure: per split G >= 0.70 where the Agent's gain over SAM3 on the split sample is > 0.02,
+  otherwise method gIoU >= Agent gIoU on that sample; and pooled G >= 0.70
+- Ordinal + relative: gIoU on the union of the 8 full RefCOCO/+/g splits, Δ vs SAM3 >= +0.05
+- Ref-L4, spatial subset (val + test): box gIoU strictly above SAM3 (mask gIoU on COCO rows secondary)
+- Speed: median single-stream latency on data/latency_sample.csv, Agent / method >= 5
+- SAM3-Sp overhead: latency within 1.5x of SAM3
 
-## A1 — gap closure on the Agent sample (1600 / 1600 sessions)
+## Gap closure on the Agent sample (1600 / 1600 sessions)
 
-gIoU on the sample (identical expressions for every method), G per split and pooled; the amended A1 rule is applied in the verdict table below.
+gIoU on the sample (identical expressions for every method), G per split and pooled; the target is applied in the verdict table below.
 
 | split | n | SAM3 | Agent | Agent − SAM3 | rules | rules-rel | lv-zs | lvft-ordrel | laya-text-ft | hybrid | sam3sp | final | G rules [95% CI] | G rules-rel [95% CI] | G lv-zs [95% CI] | G lvft-ordrel [95% CI] | G laya-text-ft [95% CI] | G hybrid [95% CI] | G sam3sp [95% CI] | G final [95% CI] |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 | pooled relative | 850 | 0.336 | 0.474 | 0.138 | 0.375 | 0.375 | 0.270 | 0.407 | 0.376 | 0.408 | 0.497 | 0.514 | 0.29 [0.14, 0.44] | 0.28 [0.14, 0.43] | -0.48 [-0.84, -0.23] | 0.52 [0.33, 0.72] | 0.29 [0.11, 0.47] | 0.52 [0.34, 0.72] | 1.16 [0.93, 1.51] | 1.29 [1.05, 1.66] |
 | pooled ordinal+relative | 982 | 0.354 | 0.490 | 0.135 | 0.388 | 0.388 | 0.270 | 0.416 | 0.372 | 0.416 | 0.517 | 0.532 | 0.25 [0.10, 0.39] | 0.25 [0.12, 0.39] | -0.62 [-1.01, -0.37] | 0.45 [0.28, 0.64] | 0.13 [-0.07, 0.30] | 0.46 [0.28, 0.64] | 1.20 [0.98, 1.52] | 1.31 [1.08, 1.66] |
 
-### A1 verdict (amended SPEC §2: per split G ≥ 0.70 where the Agent's gain over SAM3 is > 0.02, otherwise method gIoU ≥ Agent gIoU; and pooled G ≥ 0.70)
+### Gap closure target (per split G ≥ 0.70 where the Agent's gain over SAM3 is > 0.02, otherwise method gIoU ≥ Agent gIoU; and pooled G ≥ 0.70)
 
 | check | rule | rules | rules-rel | lv-zs | lvft-ordrel | laya-text-ft | hybrid | sam3sp | final |
 |---|---|---|---|---|---|---|---|---|---|
@@ -47,7 +47,7 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 | refcocog-val | G ≥ 0.7 | G -0.24 FAIL | G 0.01 FAIL | G -0.60 FAIL | G 0.27 FAIL | G 0.11 FAIL | G -0.01 FAIL | G 1.51 PASS | G 1.38 PASS |
 | refcocog-test | G ≥ 0.7 | G 0.23 FAIL | G 0.03 FAIL | G -1.24 FAIL | G 0.26 FAIL | G -0.07 FAIL | G 0.58 FAIL | G 1.88 PASS | G 1.87 PASS |
 | pooled | pooled G ≥ 0.7 | G -0.10 FAIL | G 0.28 FAIL | G -0.68 FAIL | G 0.50 FAIL | G 0.14 FAIL | G 0.13 FAIL | G 1.90 PASS | G 2.02 PASS |
-| A1 overall | all checks | FAIL | FAIL | FAIL | FAIL | FAIL | FAIL | PASS | PASS |
+| overall | all checks | FAIL | FAIL | FAIL | FAIL | FAIL | FAIL | PASS | PASS |
 
 
 ### Method − Agent gIoU on the same sample (paired bootstrap)
@@ -65,7 +65,7 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 | pooled | 1600 | -0.083 [-0.107, -0.059] | -0.055 [-0.078, -0.032] | -0.128 [-0.150, -0.103] | -0.038 [-0.061, -0.016] | -0.065 [-0.088, -0.040] | -0.066 [-0.090, -0.042] | +0.068 [+0.045, +0.090] | +0.078 [+0.056, +0.101] |
 
 
-### A3 — gIoU per relation type on the Agent sample (all methods, identical expressions)
+### gIoU per relation type on the Agent sample (all methods, identical expressions)
 
 | method | pooled spatial | pooled absolute | pooled ordinal | pooled relative | refcoco-val | refcoco-testA | refcoco-testB | refcoco+-val | refcoco+-testA | refcoco+-testB | refcocog-val | refcocog-test |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -82,7 +82,7 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 | sam3-agent | 0.550 | 0.647 | 0.590 | 0.474 | 0.631 | 0.636 | 0.638 | 0.429 | 0.409 | 0.465 | 0.627 | 0.569 |
 
 
-## A1b — ordinal + relative, union of the 8 full RefCOCO/+/g splits (target Δ ≥ +0.05)
+## Ordinal + relative, union of the 8 full RefCOCO/+/g splits (target Δ ≥ +0.05)
 
 | method | n | gIoU | SAM3 | Δ | Δ 95% CI | verdict |
 |---|---:|---:|---:|---:|---|---|
@@ -96,7 +96,7 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 | final | 8201 | 0.574 | 0.409 | +0.165 | [+0.155, +0.174] | PASS |
 
 
-## A2 (Ref-L4 part) — spatial subset, box gIoU (strictly above SAM3 required)
+## Ref-L4 — spatial subset, box gIoU (strictly above SAM3 required)
 
 | method | Ref-L4 | n | box gIoU | SAM3 | Δ box | Δ box 95% CI | Δ mask (COCO rows) | above SAM3 |
 |---|---|---:|---:|---:|---:|---|---:|---|
@@ -126,7 +126,7 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 | final | val+test | 34566 | 0.658 | 0.607 | +0.051 | [+0.047, +0.056] | +0.124 | yes |
 
 
-## A2 (other sets) — gIoU strictly above SAM3 required
+## Other sets — gIoU strictly above SAM3 required
 
 | method | benchmark | n | gIoU | SAM3 | Δ | Δ 95% CI | above SAM3 |
 |---|---|---:|---:|---:|---:|---|---|
@@ -156,9 +156,9 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 | final | custom | 211 | 0.485 | 0.467 | +0.018 | [-0.027, +0.063] | yes |
 
 
-## S1 / B-G3 — median single-stream latency on `data/latency_sample.csv` (1 V100)
+## Median single-stream latency on `data/latency_sample.csv` (1 V100)
 
-| method | median (ms) | vs SAM3 | n (both timed) | Agent median (s) | method / Agent | speed-up (Agent / method) | S1 (≤ 1/5) | B-G3 (≤ 1.5× SAM3) |
+| method | median (ms) | vs SAM3 | n (both timed) | Agent median (s) | method / Agent | speed-up (Agent / method) | ≤ 1/5 of the Agent | ≤ 1.5× SAM3 |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | rules | 266.6 | 1.308 | 300 | 74.047 | 0.004 | 277.774 | PASS | — |
 | rules-rel | 263.3 | 1.291 | 300 | 74.047 | 0.004 | 281.264 | PASS | — |
@@ -172,7 +172,7 @@ gIoU on the sample (identical expressions for every method), G per split and poo
 
 ## Stronger Agent: Qwen3.8-27B (4-bit) on the same sample (1600 / 1600 sessions)
 
-Informational (A1 above is judged against the SPEC Agent, Qwen3-VL-8B-Thinking). G = (method − SAM3) / (Agent 27B − SAM3) on the expressions the 27B Agent has finished; same bootstrap as above, own RNG.
+Informational (the targets above refer to the 8B Agent, Qwen3-VL-8B-Thinking). G = (method − SAM3) / (Agent 27B − SAM3) on the expressions the 27B Agent has finished; same bootstrap as above, own RNG.
 
 | split | n | SAM3 | Agent 8B | Agent 27B | G rules [95% CI] | rules − Agent 27B | G rules-rel [95% CI] | rules-rel − Agent 27B | G lv-zs [95% CI] | lv-zs − Agent 27B | G lvft-ordrel [95% CI] | lvft-ordrel − Agent 27B | G laya-text-ft [95% CI] | laya-text-ft − Agent 27B | G hybrid [95% CI] | hybrid − Agent 27B | G sam3sp [95% CI] | sam3sp − Agent 27B | G final [95% CI] | final − Agent 27B |
 |---|---:|---:|---:|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

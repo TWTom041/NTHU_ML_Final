@@ -42,7 +42,7 @@ The GPU type makes little difference. The same training run (SAM 3-Sp, seed 0) g
 
 ## Our cluster wrappers, and what to use instead
 
-`scripts/art2` and `scripts/gpu_slot` start a job on our Slurm node `art2`; `gpu_slot` also limits the project to two GPUs. Other files under `scripts/` call them, and `experiments/LOG.md` and the docstrings show commands in that form. **Outside our cluster, drop the wrapper and its variables:**
+`scripts/art2` and `scripts/gpu_slot` start a job on our Slurm node `art2`; `gpu_slot` also limits the project to two GPUs. Other files under `scripts/` call them, and `experiments/LOG.md` and the docstrings show commands in that form. The log also uses older names for some modules and result files; see [below](#older-names-in-the-log). **Outside our cluster, drop the wrapper and its variables:**
 
 | In the log and docstrings | Elsewhere |
 |---|---|
@@ -52,6 +52,21 @@ The GPU type makes little difference. The same training run (SAM 3-Sp, seed 0) g
 | `scripts/latency.sh M` | `uv run python -m spatial_sam3.evaluation.latency M` |
 | `scripts/sam3sp_sweep.sh C` | `uv run python -m spatial_sam3.experiments.train_sam3sp --cond C` |
 | `scripts/agent_official.sh ...` | see step 6 |
+
+### Older names in the log
+
+We renamed these on 31 December 2026. The log keeps the old names. Result files were renamed in the same way; cached files under `$ML_ROOT` were not.
+
+| Name in the log | Name now |
+|---|---|
+| `b1a_prompt_sensitivity` | `prompt_sensitivity` |
+| `b1b_probes` | `linear_probes` |
+| `b1c_patching`, `b1c_ordinal` | `activation_patching`, `activation_patching_ordinal` |
+| `b1d_component_ft`, `b1d_summary` | `component_ft`, `component_ft_summary` |
+| `results/b1d_<component>_...json` | `results/component_ft_<component>_...json` |
+| `g0_precision` | `precision_check` |
+| `p3_demo`, `p3_trees` | `demo_two_instances`, `demo_trees` (results in `results/official/demo/`) |
+| `results/diagnose/track_a.md` | `results/diagnose/selectors.md` |
 
 ## 1. Install
 
@@ -77,11 +92,11 @@ uv run pytest                   # 10 s, CPU
 After step 2a you can segment an image:
 
 ```bash
-uv run spatial-sam3 segment results/official/p3_demo/trees/two_trees_a.jpg \
+uv run spatial-sam3 segment results/official/demo/trees/two_trees_a.jpg \
     "the tree on the left" -o mask.png --overlay overlay.png
 ```
 
-Expected: `route=sam3 masks=1 scores=[0.854] area=9341px`, and a mask equal to `results/official/p3_demo/trees/two_trees_a_left_final_mask.png` up to a few pixels.
+Expected: `route=sam3 masks=1 scores=[0.854] area=9341px`, and a mask equal to `results/official/demo/trees/two_trees_a_left_final_mask.png` up to a few pixels.
 
 Without a GPU, add `--device cpu`. It runs in fp32, took us about 45 s on four CPU cores, most of it loading and encoding the image, and needs about 8 GB of memory. The methods with a reranker (step 7) and all experiments need a GPU.
 
@@ -150,8 +165,9 @@ These commands read only committed files, so they also work without step 2. They
 ```bash
 uv run python -m spatial_sam3.evaluation.summary            # results/official/summary.md
 uv run python -m spatial_sam3.evaluation.g_table            # results/official/g_table.md (1 min)
+uv run python -m spatial_sam3.evaluation.image_intervals    # results/official/image_intervals.md; needs the datasets of step 2b
 uv run python -m spatial_sam3.experiments.sam3sp_summary    # results/sam3sp_summary.md
-uv run python -m spatial_sam3.experiments.b1d_summary       # results/b1d_summary.md
+uv run python -m spatial_sam3.experiments.component_ft_summary       # results/component_ft_summary.md
 uv run python -m spatial_sam3.data.geosynth report          # results/geosynth/report.md
 uv run python paper/make_assets.py                          # figures and numbers of the paper
 ```
@@ -194,10 +210,10 @@ These need step 2. They overwrite the committed files in `results/`; use `git di
 
 ```bash
 uv run python -m spatial_sam3.experiments.baseline_dev
-uv run python -m spatial_sam3.experiments.b1b_probes extract
-uv run python -m spatial_sam3.experiments.b1b_probes probe
-uv run python -m spatial_sam3.experiments.b1c_patching    # left/right, top/bottom
-uv run python -m spatial_sam3.experiments.b1c_ordinal     # leftmost, second from the left, next to
+uv run python -m spatial_sam3.experiments.linear_probes extract
+uv run python -m spatial_sam3.experiments.linear_probes probe
+uv run python -m spatial_sam3.experiments.activation_patching    # left/right, top/bottom
+uv run python -m spatial_sam3.experiments.activation_patching_ordinal     # leftmost, second from the left, next to
 ```
 
 The two patching runs take a few minutes each. Their network outputs are cached in `$ML_ROOT/features/`; delete that directory to compute them again.
@@ -211,15 +227,15 @@ The two patching runs take a few minutes each. Their network outputs are cached 
 | Exchanging the words in the fusion encoder alone switches the choice | in 99.4 to 100% of the cases where the two prompts disagree |
 | "The second X from the left/right": right object / outermost object / chance | 0.419 / 0.199 / 0.209 |
 
-Result files: `results/baseline_dev.*`, `results/b1b_probes.*`, `results/b1c_patching.*`, `results/b1c_ordinal.*`.
+Result files: `results/baseline_dev.*`, `results/linear_probes.*`, `results/activation_patching.*`, `results/activation_patching_ordinal.*`.
 
 One component at a time (12 runs, 2.5 h on two GPUs):
 
 ```bash
 for c in text fusion decoder scoring; do for lr in 0.0001 0.0003 0.001; do
-  uv run python -W ignore -m spatial_sam3.experiments.b1d_component_ft --component $c --loss multi --lr $lr
+  uv run python -W ignore -m spatial_sam3.experiments.component_ft --component $c --loss multi --lr $lr
 done; done
-uv run python -m spatial_sam3.experiments.b1d_summary
+uv run python -m spatial_sam3.experiments.component_ft_summary
 ```
 
 Expected ord. + rel. at the best learning rate: text 0.497, fusion 0.486, decoder 0.447, scoring 0.444.
@@ -234,7 +250,7 @@ This is the paper's comparison of training variants. SAM 3-Sp is the condition `
 
 Evaluation comes on top (12 min on a V100).
 
-`train_sam3sp` **does nothing if its result file exists**, and only evaluates if its checkpoint exists. To retrain SAM 3-Sp, remove the committed result first:
+`train_sam3sp` **stops with an error if its result file exists**, and only evaluates if its checkpoint exists. To retrain SAM 3-Sp, remove the committed result first:
 
 ```bash
 rm results/sam3sp_control.json
@@ -248,10 +264,10 @@ The checkpoint goes to `$ML_ROOT/ckpt/sam3sp/control.pt`. From then on the CLI a
 - `--lr-scale X` multiplies every learning rate by X.
 - The result file is `results/sam3sp_<condition>[_lr<X>][_s<N>].json`. The parts for scale 1 and seed 0 are left out.
 
-The runs in the paper's table are in `results/gpu4/`, because we trained them on another machine and copied them there. `paper/make_assets.py` reads them from that directory. This trains all of them:
+The runs in the paper's table are in `results/gpu4/`, because we trained them on another machine and copied them there. `paper/make_assets.py` reads them from that directory. This trains all of them. `--skip-existing` passes over runs whose result file is already in `results/`; that includes a few committed V100 runs, such as `control` seeds 0 and 1, so move `results/sam3sp_*.json` away first to train everything:
 
 ```bash
-train="uv run python -W ignore -m spatial_sam3.experiments.train_sam3sp"
+train="uv run python -W ignore -m spatial_sam3.experiments.train_sam3sp --skip-existing"
 for s in 0 1 2; do
   for c in control one_sigmoid control_nonspatial control_all exhaustive; do $train --cond $c --seed $s; done
   for c in sam3loss_names sam3loss_all; do $train --cond $c --lr-scale 0.03 --seed $s; done
@@ -520,7 +536,7 @@ Expected gIoU on ordinal and relative expressions: 57.7 for SAM3-I, 56.7 for SAM
 
 ## 6. SAM 3 Agent
 
-This runs the official agent loop on the 1,600 expressions of `data/agent_sample.csv`. An LLM server and SAM 3 share one GPU. The server script always sources `scripts/env.sh`, so **first set `ML_ROOT` and `UV_CACHE_DIR` in that file to your own paths**.
+This runs the official agent loop on the 1,600 expressions of `data/agent_sample.csv`. An LLM server and SAM 3 share one GPU. Set `ML_ROOT` in both terminals, as in step 1: the server keeps its environment and the LLMs under it.
 
 Terminal 1, the server for the 8B model. The first start installs vLLM and downloads the model:
 

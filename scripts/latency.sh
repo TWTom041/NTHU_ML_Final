@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPEC S1/S2: single-stream end-to-end latency of one registered method on the committed
+# Single-stream end-to-end latency of one registered method on the committed
 # sample data/latency_sample.csv (300 spatial RefCOCO/+/g val expressions, seed 0), 1 V100,
 # warm, model load excluded, per-stage breakdown -> results/official/latency_<method>.json.
 #   scripts/latency.sh sam3

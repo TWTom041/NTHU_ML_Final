@@ -23,7 +23,7 @@ CKPT_DIR = ML_ROOT / "lv" / "ckpt"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = REPO_ROOT / "results"
 
-# Prompt/rendering variants (SPEC M3 LV-zs; at most two tried on a 300-expression dev subset).
+# Prompt/rendering variants (LV-zs; at most two tried on a 300-expression dev subset).
 #   dim      candidate tinted red + red contour, rest of the image dimmed
 #   outline  full-brightness image, red contour + red bounding box around the candidate
 VARIANTS = ("dim", "outline")

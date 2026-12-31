@@ -1,5 +1,5 @@
 """Combined official tables from every results/official/<benchmark>/<method>.json and
-results/official/latency_<method>.json (SPEC E1, A3, M5, S2).
+results/official/latency_<method>.json.
 
   results/official/<benchmark>/table.{csv,md}   rows = methods x subset, all metrics + latency
   results/official/summary.{csv,md}             rows = methods, columns = benchmark x relation
@@ -111,8 +111,8 @@ def benchmark_table(bench: str, results, latency) -> pd.DataFrame | None:
     return pd.DataFrame(rows)
 
 
-def a1b_union(results, method: str) -> dict | None:
-    """gIoU on the union of ordinal + relative expressions over all RefCOCO/+/g splits (A1b)."""
+def ordinal_relative_union(results, method: str) -> dict | None:
+    """gIoU on the union of ordinal + relative expressions over all RefCOCO/+/g splits."""
     frames = []
     for b in REFCOCO_BENCHMARKS:
         res = results.get((b.name, method))
@@ -172,17 +172,17 @@ def summary_tables(results, latency) -> tuple[str, pd.DataFrame]:
         table = pd.DataFrame([sizes, *rows], dtype=object)
         parts += [f"## {title} — {metric}", "", render_table(table)]
 
-    a1b = []
-    base = a1b_union(results, "sam3")
+    ord_rel_rows = []
+    base = ordinal_relative_union(results, "sam3")
     for m in names:
-        u = a1b_union(results, m)
+        u = ordinal_relative_union(results, m)
         if u is not None:
-            a1b.append({"method": m, "n": u["n"], "gIoU": u["gIoU"], "Δ vs sam3": u["gIoU"] - base["gIoU"] if base else None})
-    if a1b:
+            ord_rel_rows.append({"method": m, "n": u["n"], "gIoU": u["gIoU"], "Δ vs sam3": u["gIoU"] - base["gIoU"] if base else None})
+    if ord_rel_rows:
         parts += [
-            "## A1b — ordinal + relative, union of all 8 RefCOCO/+/g splits (target: Δ ≥ +0.05)",
+            "## Ordinal + relative, union of all 8 RefCOCO/+/g splits (target: Δ ≥ +0.05)",
             "",
-            render_table(pd.DataFrame(a1b)),
+            render_table(pd.DataFrame(ord_rel_rows)),
         ]
 
     lat_rows = []
@@ -206,7 +206,7 @@ def summary_tables(results, latency) -> tuple[str, pd.DataFrame]:
                 row[f"{s} mean (ms)"] = 1000 * measured[s]["mean"] if s in measured else None
         lat = next(iter(latency.values()))
         parts += [
-            f"## Latency (SPEC S2) — single stream, warm, 1 {lat['gpu']}, sample `{lat['sample']}`",
+            f"## Latency — single stream, warm, 1 {lat['gpu']}, sample `{lat['sample']}`",
             "",
             "Per-stage means include zeros for expressions that skip a stage (e.g. `rules` on non-routed "
             "expressions); stage boundaries are CUDA-synchronized. Raw numbers: `results/official/latency_<method>.json`.",

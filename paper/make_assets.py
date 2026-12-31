@@ -197,8 +197,8 @@ def save(fig, name: str) -> None:
 
 
 def diagnosis() -> None:
-    probes = json.loads((RESULTS / "b1b_probes.json").read_text())
-    patching = json.loads((RESULTS / "b1c_patching.json").read_text())
+    probes = json.loads((RESULTS / "linear_probes.json").read_text())
+    patching = json.loads((RESULTS / "activation_patching.json").read_text())
     fig, (left, right) = plt.subplots(1, 2, figsize=(7.0, 2.35), width_ratios=(1.75, 1), layout="constrained")
 
     groups = {"All": probes["overall"]} | {r.capitalize(): probes["by_relation"][r] for r in ("absolute", "ordinal", "relative")}

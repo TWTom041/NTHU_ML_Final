@@ -1,7 +1,7 @@
-"""B1(c) activation patching for ordinal and relative prompt pairs (routes and measures as in
-`b1c_patching`). The two prompts of a pair differ in one word:
+"""Activation patching for ordinal and relative prompt pairs (routes and measures as in
+`activation_patching`). The two prompts of a pair differ in one word:
 
-  extreme          the leftmost X / the rightmost X, on the horizontal cases of B1(a)
+  extreme          the leftmost X / the rightmost X, on the horizontal cases of `prompt_sensitivity`
   second           the second X from the left / ... right; >= 4 instances of X,
                    first / second = second-from-left / second-from-right instance
   second, plain    control: the same cases and instances with `the X on the left / right`
@@ -14,7 +14,7 @@ show that the ordinal is understood; the top-1 rows do: under the two unpatched 
 often is the instance under the overall top query the referent, or the extreme instance on
 the named side.
 
-    scripts/gpu_slot uv run python -m spatial_sam3.experiments.b1c_ordinal
+    scripts/gpu_slot uv run python -m spatial_sam3.experiments.activation_patching_ordinal
 """
 
 import argparse
@@ -25,9 +25,9 @@ import numpy as np
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import splits
-from spatial_sam3.experiments import b1a_prompt_sensitivity as b1a
-from spatial_sam3.experiments import b1c_patching as b1c
-from spatial_sam3.experiments.b1c_patching import PairCase
+from spatial_sam3.experiments import activation_patching as patching
+from spatial_sam3.experiments import prompt_sensitivity
+from spatial_sam3.experiments.activation_patching import PairCase
 from spatial_sam3.paths import DATA_ROOT, RESULTS_DIR
 
 SEED = 0
@@ -37,7 +37,7 @@ MIN_AREA_SECOND = 0.005  # referent area / image area
 MIN_AREA_RELATIVE = 0.0025  # referent and anchor area / image area
 NEAREST_RATIO = 0.67  # distance of the nearest X to the anchor / distance of the runner-up
 EXTREME, SECOND, SECOND_PLAIN, RELATIVE = KINDS = ("extreme", "second", "second, plain left/right", "relative")
-OUT = RESULTS_DIR / "b1c_ordinal"
+OUT = RESULTS_DIR / "activation_patching_ordinal"
 
 
 def annotations(coco: COCO, image_id: int) -> dict[int, list[dict]]:
@@ -60,7 +60,7 @@ def second_pair(boxes: np.ndarray, area: np.ndarray) -> tuple[int, int] | None:
     order = cx.argsort()
     gaps = np.diff(cx[order])
     first, second = int(order[1]), int(order[-2])
-    separated = min(gaps[0], gaps[1], gaps[-2], gaps[-1]) >= MIN_GAP and cx[second] - cx[first] >= b1a.MIN_SEPARATION
+    separated = min(gaps[0], gaps[1], gaps[-2], gaps[-1]) >= MIN_GAP and cx[second] - cx[first] >= prompt_sensitivity.MIN_SEPARATION
     return (first, second) if separated and min(area[first], area[second]) >= MIN_AREA_SECOND else None
 
 
@@ -93,7 +93,7 @@ def relative_pair(cat_id: int, groups: dict[int, list[dict]], w: int, h: int) ->
 def find_cases(coco: COCO, image_ids: list[int]) -> list[PairCase]:
     cases = [
         PairCase(EXTREME, c.image_id, c.file_name, c.category, (f"the leftmost {c.category}", f"the rightmost {c.category}"), c.boxes_xyxy, c.first, c.second)
-        for c in b1a.find_cases(coco, image_ids)
+        for c in prompt_sensitivity.find_cases(coco, image_ids)
         if c.axis == "horizontal"
     ]
     found: dict[str, list[PairCase]] = {k: [] for k in KINDS[1:]}
@@ -122,8 +122,8 @@ def top_instances(case: PairCase, choice: list[int]) -> list[str]:
     centre = case.boxes_xyxy[:, 0] + case.boxes_xyxy[:, 2]
     out = []
     for condition, referent, opposite, extreme in (
-        (b1c.FIRST, case.first, case.second, int(centre.argmin())),
-        (b1c.SECOND, case.second, case.first, int(centre.argmax())),
+        (patching.FIRST, case.first, case.second, int(centre.argmin())),
+        (patching.SECOND, case.second, case.first, int(centre.argmax())),
     ):
         top = choice[condition]
         named_side = case.group != RELATIVE and top == extreme
@@ -132,7 +132,7 @@ def top_instances(case: PairCase, choice: list[int]) -> list[str]:
 
 
 TOP1 = ("referent", "extreme on the named side", "referent of the other prompt", "another X", "no annotated X")
-INTRO = """# B1(c) activation patching, ordinal and relative prompts — plain SAM3, dev split
+INTRO = """# Activation patching, ordinal and relative prompts — plain SAM3, dev split
 
 Prompt pairs: extreme = `the leftmost X` / `the rightmost X`; second = `the second X from the left` / `... right` (>= 4 instances of X, margin
 between the second-from-left and second-from-right instances); second, plain left/right = the same cases and instances with `the X on the left` /
@@ -157,7 +157,7 @@ def main() -> None:
     if args.limit:
         cases = [c for k in KINDS for c in [c for c in cases if c.group == k][: args.limit]]
     print("cases:", dict(Counter(c.group for c in cases)), flush=True)
-    records, summary = b1c.run(cases, None if args.limit else b1c.CACHE_DIR / "b1c_ordinal.pt")
+    records, summary = patching.run(cases, None if args.limit else patching.CACHE_DIR / "b1c_ordinal.pt")
     for case, record in zip(cases, records):
         record["top1"] = top_instances(case, record["choice"])
     for kind, s in summary.items():
@@ -168,7 +168,7 @@ def main() -> None:
         s["top1"] = {t: outcomes[t] / (2 * len(rs)) for t in TOP1}
     rows = [("mean instances of X", lambda s: f"{s['mean_instances']:.2f}"), ("chance", lambda s: f"{s['chance_top1']:.3f}")]
     rows += [(t, lambda s, t=t: f"{s['top1'][t]:.3f}") for t in TOP1]
-    markdown = INTRO + b1c.to_markdown(summary) + NOTE + "\n".join(b1c.table(summary, rows)) + "\n"
+    markdown = INTRO + patching.to_markdown(summary) + NOTE + "\n".join(patching.table(summary, rows)) + "\n"
     if not args.limit:
         OUT.with_suffix(".json").write_text(json.dumps({"summary": summary, "records": records}, indent=2))
         OUT.with_suffix(".md").write_text(markdown)

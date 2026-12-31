@@ -1,4 +1,4 @@
-"""Single-stream end-to-end latency per image-expression (SPEC §1 Latency, S1, S2).
+"""Single-stream end-to-end latency per image-expression.
 
 Fixed sample: `data/latency_sample.csv`, 100 spatial expressions from each of RefCOCO /
 RefCOCO+ / RefCOCOg val (seed 0; created once, then committed and reused, so every method

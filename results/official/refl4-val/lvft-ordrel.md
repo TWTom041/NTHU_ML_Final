@@ -1,6 +1,6 @@
 # lvft-ordrel on refl4-val (spatial subset)
 
-Track A hybrid: LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise.
+LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise.
 
 | subset | n | box gIoU | box cIoU | box Acc@0.5 | n mask | mask gIoU | mask cIoU | mask Acc@0.5 | routed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

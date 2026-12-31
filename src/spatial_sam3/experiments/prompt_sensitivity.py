@@ -1,14 +1,14 @@
-"""B1(a) prompt sensitivity: does SAM3 respond to left/right (top/bottom) at all, and
+"""Prompt sensitivity: does SAM3 respond to left/right (top/bottom) at all, and
 at which stage does the difference between opposite relations survive?
 
-Cases: dev images (SPEC D5) with >= 2 non-crowd COCO instances of one category whose
+Cases: dev images with >= 2 non-crowd COCO instances of one category whose
 extreme instances are well separated along an axis. For each case and phrasing template,
 three prompts are run against one image encoding: `X`, `X <first>`, `X <second>` (e.g.
 "the X on the left" / "the X on the right"). GT instances are matched to queries by box IoU.
 
 Output metrics
   top1 accuracy        spatial prompt's highest-scoring instance is the referent
-  sensitivity          top-1 instance differs between the two opposite prompts (SPEC §1)
+  sensitivity          top-1 instance differs between the two opposite prompts
   directional gain     half the change in (s[first] - s[second]) between the two prompts;
                        > 0 means the words push scores the right way
   thresholded outcome  what Sam3Processor returns (score > 0.5) under a spatial prompt,
@@ -16,7 +16,7 @@ Output metrics
   stage ratio          d(first, second) / d(X, first) at each stage boundary: how much of
                        the change caused by adding a relation depends on *which* relation
 
-    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.b1a_prompt_sensitivity
+    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.prompt_sensitivity
 """
 
 import json
@@ -54,8 +54,8 @@ TEMPLATES = {
 }
 OUTCOMES = ("both", "referent only", "other only", "neither")
 STAGES = ("text_tokens", "fused_memory", "queries", "pooled_prompt", "scores")
-OUT_JSON = RESULTS_DIR / "b1a_prompt_sensitivity.json"
-OUT_MD = RESULTS_DIR / "b1a_prompt_sensitivity.md"
+OUT_JSON = RESULTS_DIR / "prompt_sensitivity.json"
+OUT_MD = RESULTS_DIR / "prompt_sensitivity.md"
 
 
 @dataclass
@@ -250,7 +250,7 @@ def main() -> None:
     summary = summarize(records)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps({"summary": summary, "records": records}, indent=2))
-    OUT_MD.write_text("# B1(a) prompt sensitivity — plain SAM3, dev split\n\n" + to_markdown(summary))
+    OUT_MD.write_text("# Prompt sensitivity — plain SAM3, dev split\n\n" + to_markdown(summary))
     print(OUT_MD.read_text())
 
 

@@ -1,4 +1,4 @@
-# Track A rules-only vs plain SAM3 — dev
+# Rules only vs plain SAM3 — dev
 
 | dataset | relation | method | n | gIoU | cIoU | Acc@0.5 | rules used |
 |---|---|---|---:|---:|---:|---:|---:|

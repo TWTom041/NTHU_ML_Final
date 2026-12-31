@@ -1,4 +1,4 @@
-"""Counterfactual prompt sensitivity on dev (B-G2 "prompt sensitivity"; checks whether the
+"""Counterfactual prompt sensitivity on dev (checks whether the
 counterfactual training term did what it trains for).
 
 Dev expressions with a left/right/top/bottom-type word (`training.swap_direction`) whose

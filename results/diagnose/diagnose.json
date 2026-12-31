@@ -29,7 +29,7 @@
    ]
   }
  },
- "track_b": {
+ "predictions": {
   "sam3-top1": {
    "gIoU spatial": 0.5574164957643712,
    "all": [
@@ -803,7 +803,7 @@
    ]
   }
  },
- "track_a": {
+ "selectors": {
   "rules": {
    "gIoU": 0.47318162137439157,
    "fail": 1998,
@@ -2048,9 +2048,9 @@
     ]
    ]
   },
-  "track_a LV-ft": {
+  "selectors LV-ft": {
    "bucket": "candidate recall",
-   "file": "gallery_trackA_lvft_candidate_recall.jpg",
+   "file": "gallery_selectors_lvft_candidate_recall.jpg",
    "n_bucket": 1018,
    "items": [
     [

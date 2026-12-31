@@ -2,7 +2,7 @@
 
 Unlike `Sam3Processor`, this keeps all 200 queries (no confidence threshold), batches
 several prompts against one image encoding, and can capture the features at each stage
-boundary of the text path (B1 diagnosis):
+boundary of the text path:
 
     text_tokens   language_features after the text encoder + resizer   (P, T, d), mask (P, T)
     fused_memory  fusion-encoder output over image tokens               (P, HW, d)

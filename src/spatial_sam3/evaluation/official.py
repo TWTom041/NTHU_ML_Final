@@ -1,4 +1,4 @@
-"""Official evaluation of registered methods on the benchmark spatial subsets (SPEC E1, A1-A3).
+"""Official evaluation of registered methods on the benchmark spatial subsets.
 
 Per benchmark and method:
   $ML_ROOT/runs/official/<benchmark>/<method>/records.jsonl   per-expression records, appended
@@ -9,7 +9,7 @@ Per benchmark and method:
 
 Prediction = union of the method's selected masks; an empty prediction scores IoU 0.
 Ref-L4: box IoU (box enclosing the selected boxes vs GT box) on every row, mask IoU on
-COCO-sourced rows only. Official splits are for reporting only, never for tuning (§5.1).
+COCO-sourced rows only. Official splits are for reporting only, never for tuning.
 
 `full` instead of a benchmark name evaluates the whole RefCOCO/+/g splits (non-spatial
 expressions included, comparable with published numbers) into results/official_full/.

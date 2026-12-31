@@ -1,4 +1,4 @@
-# B1(c) activation patching, ordinal and relative prompts — plain SAM3, dev split
+# Activation patching, ordinal and relative prompts — plain SAM3, dev split
 
 Prompt pairs: extreme = `the leftmost X` / `the rightmost X`; second = `the second X from the left` / `... right` (>= 4 instances of X, margin
 between the second-from-left and second-from-right instances); second, plain left/right = the same cases and instances with `the X on the left` /

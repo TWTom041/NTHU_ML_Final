@@ -1,4 +1,4 @@
-"""Shared pieces of the Track B fine-tuning runs (B1(d), SAM3-Sp): training data, the
+"""Shared pieces of the fine-tuning runs (component_ft, train_sam3sp): training data, the
 multi-positive referring loss, and the dev evaluation."""
 
 import json
@@ -22,7 +22,7 @@ EXPRESSIONS_PER_STEP = 8
 
 
 def train_expressions(spatial_only: bool = True) -> pd.DataFrame:
-    """RefCOCO/+/g train-split expressions in synthetic-pool images (SPEC D3/D5; dev and
+    """RefCOCO/+/g train-split expressions in synthetic-pool images (dev and
     eval images are excluded by construction of the split)."""
     df = refcoco.load_expressions()
     pool = splits.read_split("synth_pool")
@@ -123,7 +123,7 @@ def localization_loss(g, targets: Targets) -> tuple[torch.Tensor, dict[str, floa
     query whose best target has box IoU >= MATCH_IOU (regressed to that target) and always the
     best-IoU query of each target, averaged per prompt. The classification losses shape only
     the logits; without this anchor the box and mask outputs drift while the LoRA changes the
-    fused memory (B1(d) v1 fusion collapse; SAM3-Sp first sweep: control's mask quality fell,
+    fused memory (the first component_ft run on fusion collapsed; first SAM3-Sp sweep: control's mask quality fell,
     coord collapsed)."""
     from torchvision.ops import generalized_box_iou_loss
 

@@ -189,7 +189,7 @@ def main() -> None:
         )
     total = summary[-1]
     gate = total["LV-zs selection acc"] > total["top-score selection acc"] and total["LV-zs selection acc"] > total["random selection acc"]
-    lines += ["", f"A-G3 (LV-zs selection accuracy above SAM3 top-score and random-candidate selection, all {total['n']} expressions): "
+    lines += ["", f"Target (LV-zs selection accuracy above SAM3 top-score and random-candidate selection, all {total['n']} expressions): "
               f"{fmt(total['LV-zs selection acc'])} vs {fmt(total['top-score selection acc'])} / {fmt(total['random selection acc'])} → "
               f"**{'PASS' if gate else 'FAIL'}**."]
     lines += ["", "## Laya Vision latency (stage 2, per `predict` call incl. preprocessing, warm)", "",

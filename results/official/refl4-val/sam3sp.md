@@ -1,6 +1,6 @@
 # sam3sp on refl4-val (spatial subset)
 
-SAM3-Sp v2 control (B4: LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query.
+SAM3-Sp (LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query.
 
 | subset | n | box gIoU | box cIoU | box Acc@0.5 | n mask | mask gIoU | mask cIoU | mask Acc@0.5 | routed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

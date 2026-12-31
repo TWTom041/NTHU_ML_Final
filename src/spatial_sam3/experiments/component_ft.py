@@ -1,18 +1,18 @@
-"""B1(d) component-isolated fine-tuning: which component, tuned alone with the same
+"""Fine-tuning one component at a time: which component, tuned alone with the same
 parameter budget, recovers the most?
 
-Components: text (L1, backbone.language_backbone), fusion (L2, transformer.encoder),
-decoder (L3, transformer.decoder), scoring (L3, dot_prod_scoring). Each gets LoRA on its
+Components: text (backbone.language_backbone), fusion (transformer.encoder),
+decoder (transformer.decoder), scoring (dot_prod_scoring). Each gets LoRA on its
 forward()-invoked Linear layers with the rank that fits BUDGET trainable parameters.
 The vision backbone is frozen. Every condition uses the same data, steps, and referring
 objective (cross-entropy over the 200 queries, target = query best matching the referent's
 box), so differences are attributable to *where* capacity is added.
 
-Training: RefCOCO/+/g train-split spatial expressions in synthetic-pool images (SPEC D3/D5;
+Training: RefCOCO/+/g train-split spatial expressions in synthetic-pool images (
 dev is untouched). Evaluation: the dev set and buckets of `baseline_dev`, so numbers compare
 directly with plain SAM3.
 
-    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.b1d_component_ft --component scoring
+    GPUS=1 scripts/art2 uv run python -m spatial_sam3.experiments.component_ft --component scoring
 """
 
 import argparse
@@ -114,7 +114,7 @@ def main() -> None:
         "final_loss": float(np.mean(losses[-100:])),
         "summary": summary.to_dict(orient="records"),
     }
-    (RESULTS_DIR / f"b1d_{run_name}.json").write_text(json.dumps(out, indent=2))
+    (RESULTS_DIR / f"component_ft_{run_name}.json").write_text(json.dumps(out, indent=2))
     print(to_markdown(summary))
 
 

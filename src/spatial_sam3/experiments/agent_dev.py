@@ -1,4 +1,4 @@
-"""SAM3 Agent on a stratified sample of dev spatial expressions (gate G2 teacher precision,
+"""SAM3 Agent on a stratified sample of dev spatial expressions (precision as a teacher,
 Agent gIoU vs plain SAM3 on the same expressions, latency and MLLM call counts).
 
 Needs a running agent_server; use scripts/agent_job.sh, which starts it on one GPU and runs

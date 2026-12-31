@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPEC E1: official evaluation of registered method(s) on benchmark spatial subset(s), one
+# Official evaluation of registered method(s) on benchmark spatial subset(s), one
 # 1-GPU job through scripts/gpu_slot. Resumable: per-expression records are appended under
 # $ML_ROOT/runs/official/<benchmark>/<method>/, so rerunning after a yield continues.
 # Writes results/official/<benchmark>/<method>.{json,csv,md}, <benchmark>/table.{csv,md}

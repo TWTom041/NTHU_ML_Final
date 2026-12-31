@@ -1,4 +1,4 @@
-# B1(d) v2 — component-isolated LoRA (multi-positive loss, budget 262,144, best lr per component)
+# LoRA on one component at a time (multi-positive loss, budget 262,144, best lr per component)
 
 | method | lr | rank / params | ord+rel gIoU | ord+rel instance choice | refcoco abs | refcoco ord | refcoco rel | refcoco non | refcoco+ abs | refcoco+ ord | refcoco+ rel | refcoco+ non | refcocog abs | refcocog ord | refcocog rel | refcocog non |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

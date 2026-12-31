@@ -1,13 +1,13 @@
-"""SAM3-Sp (SPEC B2): architectural changes on the diagnosed L1 -> L2 pathway.
+"""SAM3-Sp: the LoRA and two architectural changes on the path from text encoder to fusion encoder.
 
-coord (L2, coordinate-aware fusion). In each fusion-encoder layer
+coord (coordinate-aware fusion). In each fusion-encoder layer
 (`model.transformer.encoder.layers`, `TransformerEncoderLayer.forward_pre`), image tokens
 (`tgt`) cross-attend to the text (`memory`) with `pos_enc_at_cross_attn_queries=False`:
 an image token's query carries no explicit position. We add a learnable `Linear(d, d)` of
 the image positional encoding (`query_pos`) to that query. Weight and bias start at zero,
 so the model is exactly SAM3 at initialization.
 
-bidir (L1, bidirectional text encoder). SAM3's CLIP-style `TextTransformer`
+bidir (bidirectional text encoder). SAM3's CLIP-style `TextTransformer`
 (`model.backbone.language_backbone.encoder`) is causal: a word cannot see the words after
 it ("the tree on the left": "tree" never sees "left"). Full attention is over the valid
 tokens of each prompt: keys after the EOT token (the tokenizer zero-fills the context, pad
@@ -32,8 +32,8 @@ from torch import nn
 
 from spatial_sam3.lora import apply_lora
 
-TEXT_LORA_RANK = 1  # B1(d) v2 text component (247,040 params)
-FUSION_LORA_RANK = 9  # B1(d) v2 fusion component (248,832 params)
+TEXT_LORA_RANK = 1  # as in component_ft, text (247,040 params)
+FUSION_LORA_RANK = 9  # as in component_ft, fusion (248,832 params)
 
 
 def _coord_forward_pre(
@@ -160,7 +160,7 @@ def apply(model: nn.Module, coord: bool, bidir: bool, bidir_mode: str = "gated")
 
 
 def build(model: nn.Module, coord: bool, bidir: bool, bidir_mode: str = "gated", lora: bool = True) -> dict[str, list[nn.Parameter]]:
-    """SAM3-Sp from a plain SAM3 model: freeze everything, add the B1(d) v2 LoRA on the text
+    """SAM3-Sp from a plain SAM3 model: freeze everything, add the LoRA on the text
     and fusion encoders, then the architectural changes. Returns the trainable parameters
     by group (text_lora, fusion_lora, coord, bidir_gate)."""
     for p in model.parameters():

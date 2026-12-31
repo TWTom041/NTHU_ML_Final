@@ -1,6 +1,6 @@
 {
  "method": "lvft-ordrel",
- "description": "Track A hybrid: LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise",
+ "description": "LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise",
  "sample": "data/latency_sample.csv",
  "sample_seed": 0,
  "sample_join_key": [

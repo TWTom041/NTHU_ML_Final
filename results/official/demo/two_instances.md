@@ -1,4 +1,4 @@
-# P3 check — two same-category instances, `the <X> on the left/right`
+# Demo check — two same-category instances, `the <X> on the left/right`
 
 30 dev images (seed 0) with exactly two non-crowd instances of one COCO category (each ≥ 2% of the image, boxes horizontally disjoint). Pass = union-mask IoU ≥ 0.5 with the named instance and < 10% of the other instance covered.
 

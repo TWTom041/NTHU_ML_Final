@@ -1,9 +1,9 @@
-"""Official benchmarks: the spatial subsets (SPEC §1, lexicon `relation` column) of the
-RefCOCO/+/g val/test splits and of Ref-L4 val/test, the D3 templated geometric set
-(`geosynth-dev` / `geosynth-test`, every expression spatial), and the D2 custom set (`custom`:
+"""Official benchmarks: the spatial subsets (lexicon `relation` column) of the
+RefCOCO/+/g val/test splits and of Ref-L4 val/test, the templated geometric set
+(`geosynth-dev` / `geosynth-test`, every expression spatial), and the custom set (`custom`:
 user-verified items only, data/custom/verified.json; unavailable until the review is exported).
 
-RefCOCO/+/g, D2 and D3 ground truth is a COCO instance mask (mask IoU). Ref-L4 ground truth is a box:
+RefCOCO/+/g, custom and template ground truth is a COCO instance mask (mask IoU). Ref-L4 ground truth is a box:
 box IoU on every row (primary, Ref-L4's protocol) and mask IoU on COCO-sourced rows only
 (see data/refl4_summary.md).
 """
@@ -30,19 +30,19 @@ class Benchmark:
 
     @property
     def id_column(self) -> str:
-        """Unique expression id within the benchmark (Ref-L4 caption id, D2 item id, or RefCOCO sent_id)."""
+        """Unique expression id within the benchmark (Ref-L4 caption id, custom item id, or RefCOCO sent_id)."""
         if self.dataset == "custom":
             return "item_id"
         return "ann_id" if self.is_refl4 else "sent_id"
 
     def unavailable_reason(self) -> str | None:
-        """Why the benchmark cannot run, or None. Only D2 can be unavailable: before the user's
+        """Why the benchmark cannot run, or None. Only `custom` can be unavailable: before the user's
         complete review is exported (draft labels are never evaluated)."""
         return custom.verification_error() if self.dataset == "custom" else None
 
     @property
     def primary(self) -> str:
-        """Headline metric column (SPEC A2 uses box gIoU on Ref-L4)."""
+        """Headline metric column (box gIoU on Ref-L4)."""
         return "box gIoU" if self.is_refl4 else "gIoU"
 
     def expressions(self) -> pd.DataFrame:

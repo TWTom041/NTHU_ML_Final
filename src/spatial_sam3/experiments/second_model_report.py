@@ -27,7 +27,7 @@ separators between phrases.
 - **Own score of an instance.** The highest score of any query on it (IoU >= 0.5, each query assigned to the instance it \
 overlaps most). Using only the best-overlapping query instead makes the own score look worse than it is, because the confident \
 query is often a near-duplicate.
-- **Probe.** As `b1b_probes`: spatial dev expressions with at least two non-crowd instances of the category and a localized \
+- **Probe.** As `linear_probes`: spatial dev expressions with at least two non-crowd instances of the category and a localized \
 referent, softmax over the candidates, 70/30 split by image, 300 full-batch AdamW steps.
 - **Training.** LoRA on all linear layers of the BERT text encoder (rank 1, 165,888 parameters) and of the six text-image \
 fusion ("feature enhancer") layers (rank 3, 338,688), 504,576 in total; everything else frozen, dropout off. 3,000 steps, one \

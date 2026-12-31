@@ -92,7 +92,7 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 | sam3sp | 0.621 | 0.686 | 0.577 | 0.599 | 0.628 | 0.689 | 0.614 | 0.582 | 0.487 | 0.534 | 0.463 | 0.463 |
 | final | 0.632 | 0.686 | 0.577 | 0.632 | 0.647 | 0.688 | 0.614 | 0.638 | 0.485 | 0.534 | 0.463 | 0.458 |
 
-## A1b — ordinal + relative, union of all 8 RefCOCO/+/g splits (target: Δ ≥ +0.05)
+## Ordinal + relative, union of all 8 RefCOCO/+/g splits (target: Δ ≥ +0.05)
 
 | method | n | gIoU | Δ vs sam3 |
 |---|---:|---:|---:|
@@ -106,7 +106,7 @@ Spatial subsets (lexicon v1) of the official splits. Rows = methods, columns = b
 | sam3sp | 8201 | 0.567 | +0.158 |
 | final | 8201 | 0.574 | +0.165 |
 
-## Latency (SPEC S2) — single stream, warm, 1 Tesla V100-PCIE-32GB, sample `data/latency_sample.csv`
+## Latency — single stream, warm, 1 Tesla V100-PCIE-32GB, sample `data/latency_sample.csv`
 
 Per-stage means include zeros for expressions that skip a stage (e.g. `rules` on non-routed expressions); stage boundaries are CUDA-synchronized. Raw numbers: `results/official/latency_<method>.json`.
 

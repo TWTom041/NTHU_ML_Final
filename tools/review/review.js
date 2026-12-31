@@ -1,4 +1,4 @@
-// D2 custom-set review tool. Static page: data comes from data/items.js (window.REVIEW_DATA),
+// Custom-set review tool. Static page: data comes from data/items.js (window.REVIEW_DATA),
 // progress is kept in localStorage, the result is downloaded as verified.json.
 "use strict";
 

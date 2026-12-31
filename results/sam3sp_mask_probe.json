@@ -8,7 +8,7 @@
     "top1 is positive": 0.6705370101596516,
     "top1 mask IoU when positive": 0.8489379330721262
   },
-  "b1d_text": {
+  "component_ft_text": {
     "top1 mask IoU": 0.6895342420179451,
     "oracle mask IoU": 0.858317398946024,
     "best-box query mask IoU": 0.8370433547425913,
@@ -17,7 +17,7 @@
     "top1 is positive": 0.7939042089985486,
     "top1 mask IoU when positive": 0.851527827926375
   },
-  "b1d_fusion": {
+  "component_ft_fusion": {
     "top1 mask IoU": 0.6683595818791425,
     "oracle mask IoU": 0.853870350667458,
     "best-box query mask IoU": 0.8241543789246865,

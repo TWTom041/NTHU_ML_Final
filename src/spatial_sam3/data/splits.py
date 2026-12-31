@@ -1,12 +1,12 @@
-"""Image-disjoint splits (SPEC D3-D5) and the leakage check (D4).
+"""Image-disjoint splits and the leakage check.
 
 Evaluation images: every image in any val/test split of RefCOCO, RefCOCO+, or RefCOCOg
 (they share COCO train2014 images, so a RefCOCOg train image can be a RefCOCO test image),
 plus the COCO images of Ref-L4 (checked, not used to build the splits).
 Remaining train images are split into a GT-labeled dev set and a pool for synthetic
 SAM3 Agent labels (which is itself split train/dev/test later, by image).
-The custom set D2 (`data/custom/{draft,verified}.json`, image id % 10 == 0) and the templated
-geometric set D3 (`data/geosynth/{dev,test}_ids.txt`, image id % 10 != 0) use COCO train2014
+The custom set (`data/custom/{draft,verified}.json`, image id % 10 == 0) and the templated
+geometric set (`data/geosynth/{dev,test}_ids.txt`, image id % 10 != 0) use COCO train2014
 images of no RefCOCO/+/g or Ref-L4 split; the check asserts this too.
 """
 
@@ -53,7 +53,7 @@ def read_split(name: str) -> set[int]:
 
 
 def custom_image_ids() -> set[int]:
-    """D2 images: union of the drafted and the user-verified items."""
+    """Custom-set images: union of the drafted and the user-verified items."""
     ids: set[int] = set()
     for path in CUSTOM_FILES:
         if path.exists():
@@ -62,12 +62,12 @@ def custom_image_ids() -> set[int]:
 
 
 def check_leakage(expressions: pd.DataFrame, refl4_expressions: pd.DataFrame) -> None:
-    """Raise if any training/dev image appears in an evaluation split (SPEC D4).
+    """Raise if any training/dev image appears in an evaluation split.
 
     `refl4_expressions`: the Ref-L4 table (`spatial_sam3.data.refl4`); its COCO-sourced
     images count as evaluation images. Its Objects365 images cannot collide with COCO ids.
-    D2 and D3 images must belong to no RefCOCO/+/g split (train included) and no Ref-L4 split,
-    to their residue class mod 10, and to no other evaluation set; D3 dev and test are disjoint.
+    Custom-set and template-set images must belong to no RefCOCO/+/g split (train included) and no Ref-L4 split,
+    to their residue class mod 10, and to no other evaluation set; template dev and test are disjoint.
     """
     refl4_ids = {int(i) for i in refl4_expressions["coco_image_id"].dropna()}
     eval_ids = eval_image_ids(expressions) | read_split("eval") | refl4_ids
@@ -81,9 +81,9 @@ def check_leakage(expressions: pd.DataFrame, refl4_expressions: pd.DataFrame) ->
 
     used = set(expressions["image_id"].astype(int)) | eval_ids | read_split("dev") | read_split("synth_pool")
     heldout = {
-        "custom (D2)": (custom_image_ids(), 0),
-        "geosynth-dev (D3)": (geosynth.image_ids("dev"), 1),
-        "geosynth-test (D3)": (geosynth.image_ids("test"), 1),
+        "custom": (custom_image_ids(), 0),
+        "geosynth-dev": (geosynth.image_ids("dev"), 1),
+        "geosynth-test": (geosynth.image_ids("test"), 1),
     }
     for name, (ids, nonzero) in heldout.items():
         leaked = ids & used

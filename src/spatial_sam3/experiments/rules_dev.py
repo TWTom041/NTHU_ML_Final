@@ -1,4 +1,4 @@
-"""Track A rules-only (parser + geometry rules over SAM3 candidates) on the dev set of
+"""Rules only (parser + geometry rules over SAM3 candidates) on the dev set of
 `baseline_dev`, compared per expression with plain SAM3.
 
 Variants in the summary:
@@ -105,7 +105,7 @@ def main() -> None:
         lines.append(
             f"| {r.dataset} | {r.relation} | {r.method} | {r.n} | {r.gIoU:.3f} | {r.cIoU:.3f} | {r._6:.3f} | {r._7:.3f} |"
         )
-    OUT_MD.write_text("# Track A rules-only vs plain SAM3 — dev\n\n" + "\n".join(lines) + "\n")
+    OUT_MD.write_text("# Rules only vs plain SAM3 — dev\n\n" + "\n".join(lines) + "\n")
     print(OUT_MD.read_text())
 
 

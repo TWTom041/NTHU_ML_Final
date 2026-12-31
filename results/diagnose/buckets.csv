@@ -21346,353 +21346,353 @@ refcocog,58897,rules,0.0000,selection,rule unresolved -> SAM3 fallback
 refcocog,58897,LV-zs,0.0000,selection,picked another same-category instance
 refcocog,58897,top-score,0.0000,selection,picked another same-category instance
 refcoco,47,LV-zs,0.0003,selection,picked another same-category instance
-refcoco+,140334,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,139923,final NEAR (Track A),0.0015,selection,rule picked: wrong instance
-refcocog,53652,final NEAR (Track A),0.0008,selection,rule picked: wrong instance
-refcoco+,139718,final NEAR (Track A),0.0011,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,12623,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,57682,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,138460,final NEAR (Track A),0.2744,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,138349,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,138854,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,138120,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,137785,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,137750,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcoco+,137718,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco,138030,final NEAR (Track A),0.3476,candidate recall,no candidate IoU ≥ 0.5
-refcocog,80194,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,136090,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,68989,final NEAR (Track A),0.0618,selection,rule picked: wrong instance
-refcoco+,133416,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,133417,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,132379,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,48897,final NEAR (Track A),0.0015,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,131290,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcocog,34994,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,130580,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,1947,final NEAR (Track A),0.0051,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,129962,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,129919,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,129751,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,71722,final NEAR (Track A),0.4466,candidate recall,no candidate IoU ≥ 0.5
-refcocog,71723,final NEAR (Track A),0.3363,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,128794,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,128599,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,48838,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,128935,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,128403,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,127544,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,127545,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,127546,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco,125898,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,89174,final NEAR (Track A),0.0012,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,82092,final NEAR (Track A),0.3304,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,125028,final NEAR (Track A),0.0002,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,124836,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,125103,final NEAR (Track A),0.0165,candidate recall,no candidates
-refcocog,98792,final NEAR (Track A),0.2230,mask quality,
-refcoco+,123918,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,124323,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,122764,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,122766,final NEAR (Track A),0.0014,selection,rule picked: miss
-refcocog,83422,final NEAR (Track A),0.2652,selection,rule picked: over-selection
-refcoco+,121484,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,121485,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,121489,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,41324,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,41325,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,121240,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,89001,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,63677,final NEAR (Track A),0.0461,selection,rule picked: wrong instance
-refcocog,27001,final NEAR (Track A),0.0001,selection,rule picked: wrong instance
-refcoco+,117052,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,117057,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,116461,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,102628,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,115676,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,115696,final NEAR (Track A),0.0000,selection,rule picked: miss
-refcoco+,115210,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,115350,final NEAR (Track A),0.0022,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,114950,final NEAR (Track A),0.0109,candidate recall,no candidates
-refcoco+,114951,final NEAR (Track A),0.4535,candidate recall,no candidate IoU ≥ 0.5
-refcocog,62467,final NEAR (Track A),0.0099,selection,rule picked: wrong instance
-refcocog,20472,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcoco+,113406,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,100948,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,70018,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,25783,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,109829,final NEAR (Track A),0.0008,parser,
-refcoco+,109414,final NEAR (Track A),0.4845,candidate recall,no candidate IoU ≥ 0.5
-refcocog,16894,final NEAR (Track A),0.2363,candidate recall,no candidate IoU ≥ 0.5
-refcocog,16203,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,106469,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,37677,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,76787,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,105931,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,105864,final NEAR (Track A),0.0324,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,105757,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,105759,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,33743,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,105787,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,105789,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,105394,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcocog,57361,final NEAR (Track A),0.0149,selection,rule picked: wrong instance
-refcoco,104436,final NEAR (Track A),0.3167,selection,rule picked: over-selection
-refcocog,16919,final NEAR (Track A),0.0031,candidate recall,no candidate IoU ≥ 0.5
-refcocog,28963,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,102901,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,103262,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,102697,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,102463,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,102469,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,101743,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,101646,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,101354,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,100074,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,99784,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,99645,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,99646,final NEAR (Track A),0.0007,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,99608,final NEAR (Track A),0.0002,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,24702,final NEAR (Track A),0.0094,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,98621,final NEAR (Track A),0.0001,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,98313,final NEAR (Track A),0.3325,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,97861,final NEAR (Track A),0.2110,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,97230,final NEAR (Track A),0.0250,selection,rule picked: wrong instance
-refcocog,32677,final NEAR (Track A),0.0525,candidate recall,no candidate IoU ≥ 0.5
-refcocog,58617,final NEAR (Track A),0.1992,candidate recall,no candidate IoU ≥ 0.5
-refcoco,95271,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,94671,final NEAR (Track A),0.0065,selection,rule picked: wrong instance
-refcoco+,94149,final NEAR (Track A),0.0065,selection,rule picked: wrong instance
-refcoco+,94091,final NEAR (Track A),0.0000,selection,rule picked: miss
-refcoco+,93504,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,93505,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,96413,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcocog,55504,final NEAR (Track A),0.0024,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,92129,final NEAR (Track A),0.0005,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,92130,final NEAR (Track A),0.0005,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,91998,final NEAR (Track A),0.0104,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,12859,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcocog,39709,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,89906,final NEAR (Track A),0.0069,selection,rule picked: wrong instance
-refcoco+,89578,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,89579,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,89582,final NEAR (Track A),0.0066,selection,rule picked: wrong instance
-refcocog,59139,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,87494,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,87495,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,87117,final NEAR (Track A),0.0010,selection,rule picked: wrong instance
-refcoco+,86188,final NEAR (Track A),0.0009,candidate recall,no candidate IoU ≥ 0.5
-refcocog,27652,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,25171,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,84385,final NEAR (Track A),0.0006,selection,rule picked: wrong instance
-refcocog,102624,final NEAR (Track A),0.4853,candidate recall,no candidate IoU ≥ 0.5
-refcoco,83400,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,83074,final NEAR (Track A),0.2781,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,82092,final NEAR (Track A),0.0062,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,33242,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcoco+,82067,final NEAR (Track A),0.0032,selection,rule picked: wrong instance
-refcoco+,82041,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,82025,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,81727,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,80709,final NEAR (Track A),0.0004,selection,rule picked: wrong instance
-refcoco+,80352,final NEAR (Track A),0.0024,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,80353,final NEAR (Track A),0.0024,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,79941,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,18091,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,52773,final NEAR (Track A),0.0450,selection,rule picked: wrong instance
-refcocog,21975,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,78963,final NEAR (Track A),0.4594,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,78669,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcoco+,77544,final NEAR (Track A),0.0082,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,77545,final NEAR (Track A),0.0081,selection,rule picked: wrong instance
-refcoco+,76516,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,76380,final NEAR (Track A),0.0841,selection,rule picked: wrong instance
-refcoco+,76381,final NEAR (Track A),0.0877,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,4443,final NEAR (Track A),0.0502,selection,rule picked: wrong instance
-refcocog,17228,final NEAR (Track A),0.0223,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,75699,final NEAR (Track A),0.0004,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,75657,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,75658,final NEAR (Track A),0.0192,selection,rule picked: wrong instance
-refcoco+,74974,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,60845,final NEAR (Track A),0.4830,candidate recall,no candidate IoU ≥ 0.5
-refcocog,60846,final NEAR (Track A),0.4773,selection,rule picked: over-selection
-refcoco+,72111,final NEAR (Track A),0.3555,selection,rule picked: over-selection
-refcoco+,72074,final NEAR (Track A),0.0001,selection,rule picked: wrong instance
-refcocog,60014,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,71619,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,43582,final NEAR (Track A),0.0019,selection,rule picked: wrong instance
-refcoco+,71273,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,70693,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,70460,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco,70309,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,70013,final NEAR (Track A),0.3747,selection,rule picked: over-selection
-refcoco+,69744,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,69535,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,69090,final NEAR (Track A),0.0015,selection,rule picked: wrong instance
-refcoco+,69094,final NEAR (Track A),0.0000,parser,
-refcocog,23786,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,9028,final NEAR (Track A),0.2305,selection,rule picked: over-selection
-refcoco+,68201,final NEAR (Track A),0.4002,selection,rule picked: over-selection
-refcoco+,68203,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,50027,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,99716,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,67530,final NEAR (Track A),0.0035,candidate recall,no candidate IoU ≥ 0.5
-refcocog,18392,final NEAR (Track A),0.0172,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,65580,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,65047,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,64845,final NEAR (Track A),0.3023,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,64852,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,64853,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,87307,final NEAR (Track A),0.3023,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,64518,final NEAR (Track A),0.0013,selection,rule picked: wrong instance
-refcoco+,63898,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,63799,final NEAR (Track A),0.4139,selection,rule picked: over-selection
-refcoco+,63420,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,63610,final NEAR (Track A),0.0004,selection,rule picked: wrong instance
-refcoco+,63300,final NEAR (Track A),0.0011,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,63481,final NEAR (Track A),0.0006,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,63085,final NEAR (Track A),0.0075,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,5490,final NEAR (Track A),0.0195,selection,rule picked: wrong instance
-refcoco+,61560,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,61275,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcoco+,58761,final NEAR (Track A),0.0761,parser,
-refcoco+,58762,final NEAR (Track A),0.0722,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,58763,final NEAR (Track A),0.0674,selection,rule picked: wrong instance
-refcoco+,58384,final NEAR (Track A),0.4831,selection,rule picked: over-selection
-refcoco+,57902,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco,57380,final NEAR (Track A),0.0028,selection,rule picked: wrong instance
-refcoco+,57167,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,57174,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,57175,final NEAR (Track A),0.0031,selection,rule picked: wrong instance
-refcoco,56776,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,56565,final NEAR (Track A),0.0037,selection,rule picked: wrong instance
-refcoco+,56567,final NEAR (Track A),0.0012,candidate recall,no candidates
-refcoco+,56568,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,56569,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,56116,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,91371,final NEAR (Track A),0.0028,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,54980,final NEAR (Track A),0.4232,mask quality,
-refcocog,95477,final NEAR (Track A),0.0098,candidate recall,no candidate IoU ≥ 0.5
-refcocog,97698,final NEAR (Track A),0.1826,selection,rule picked: wrong instance
-refcocog,4016,final NEAR (Track A),0.1168,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,53010,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,52878,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,65149,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,5176,final NEAR (Track A),0.0767,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,48977,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,48980,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,48558,final NEAR (Track A),0.2609,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,48448,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,48449,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,47313,final NEAR (Track A),0.0040,candidate recall,no candidates
-refcoco+,47137,final NEAR (Track A),0.0155,selection,rule picked: wrong instance
-refcoco+,47142,final NEAR (Track A),0.0020,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,46839,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,46355,final NEAR (Track A),0.0035,selection,rule picked: wrong instance
-refcocog,14093,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,45592,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,45406,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,12185,final NEAR (Track A),0.1943,candidate recall,no candidate IoU ≥ 0.5
-refcocog,79407,final NEAR (Track A),0.0040,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,43960,final NEAR (Track A),0.1906,candidate recall,no candidate IoU ≥ 0.5
-refcocog,33146,final NEAR (Track A),0.4033,selection,rule picked: over-selection
-refcocog,69457,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcocog,52240,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,92203,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,37492,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,36762,final NEAR (Track A),0.4954,selection,rule picked: over-selection
-refcoco+,36581,final NEAR (Track A),0.4954,selection,rule picked: over-selection
-refcocog,80405,final NEAR (Track A),0.0516,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,35720,final NEAR (Track A),0.0057,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,35721,final NEAR (Track A),0.0056,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,16586,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,54559,final NEAR (Track A),0.4635,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,34974,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,34871,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcocog,17451,final NEAR (Track A),0.2498,mask quality,
-refcocog,74008,final NEAR (Track A),0.0069,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,32917,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,32410,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,32213,final NEAR (Track A),0.0046,selection,rule picked: miss
-refcoco+,32218,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,31092,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,30875,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,30053,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,3541,final NEAR (Track A),0.0009,selection,rule picked: wrong instance
-refcoco+,28915,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,67435,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco,28384,final NEAR (Track A),0.4657,selection,rule picked: over-selection
-refcocog,59456,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,27392,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,27393,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,27056,final NEAR (Track A),0.4397,candidate recall,no candidate IoU ≥ 0.5
-refcocog,46646,final NEAR (Track A),0.0537,candidate recall,no candidate IoU ≥ 0.5
-refcocog,376,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,26604,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,39338,final NEAR (Track A),0.0007,selection,rule picked: miss
-refcoco+,25531,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,24598,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,24399,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,24400,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,24401,final NEAR (Track A),0.0009,selection,rule picked: wrong instance
-refcoco+,24403,final NEAR (Track A),0.0008,selection,rule picked: wrong instance
-refcoco+,22984,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,22405,final NEAR (Track A),0.0057,candidate recall,no candidate IoU ≥ 0.5
-refcoco,22337,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,22243,final NEAR (Track A),0.0036,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,21523,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,20655,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,102560,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,20518,final NEAR (Track A),0.0059,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,20324,final NEAR (Track A),0.0059,selection,rule picked: wrong instance
-refcoco+,20246,final NEAR (Track A),0.0021,candidate recall,no candidate IoU ≥ 0.5
-refcocog,15830,final NEAR (Track A),0.0013,selection,rule picked: miss
-refcoco+,19203,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,18853,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco,18772,final NEAR (Track A),0.4551,mask quality,
-refcoco,18775,final NEAR (Track A),0.3221,selection,rule picked: over-selection
-refcocog,17173,final NEAR (Track A),0.2856,selection,rule picked: over-selection
-refcocog,78475,final NEAR (Track A),0.0001,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,15302,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,15303,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,14496,final NEAR (Track A),0.0001,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,14397,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,11967,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,11972,final NEAR (Track A),0.0000,parser,
-refcoco+,11534,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,11536,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,11021,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,33825,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,9764,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,9362,final NEAR (Track A),0.0004,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,9364,final NEAR (Track A),0.0005,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,7546,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,7450,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,7455,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,7355,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,7233,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,96889,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,7129,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,21113,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,21114,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,6776,final NEAR (Track A),0.0014,candidate recall,no candidates
-refcoco+,6579,final NEAR (Track A),0.0254,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,5975,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,5976,final NEAR (Track A),0.2443,selection,rule picked: over-selection
-refcocog,19882,final NEAR (Track A),0.4189,candidate recall,no candidate IoU ≥ 0.5
-refcocog,30603,final NEAR (Track A),0.2826,candidate recall,no candidate IoU ≥ 0.5
-refcocog,87041,final NEAR (Track A),0.3249,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,4884,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcoco+,4892,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcoco,4836,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcoco,4843,final NEAR (Track A),0.0027,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,4810,final NEAR (Track A),0.0001,selection,rule picked: wrong instance
-refcoco+,3334,final NEAR (Track A),0.0017,selection,rule unresolved -> SAM3-Sp fallback
-refcoco+,2748,final NEAR (Track A),0.0000,candidate recall,no candidates
-refcoco+,2749,final NEAR (Track A),0.0000,selection,rule unresolved -> SAM3-Sp fallback
-refcocog,64630,final NEAR (Track A),0.0035,selection,rule picked: wrong instance
-refcocog,63166,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,50580,final NEAR (Track A),0.0267,candidate recall,no candidate IoU ≥ 0.5
-refcoco+,686,final NEAR (Track A),0.0000,candidate recall,no candidate IoU ≥ 0.5
-refcocog,46713,final NEAR (Track A),0.0000,selection,rule picked: wrong instance
-refcocog,58897,final NEAR (Track A),0.0001,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,140334,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,139923,final NEAR (selector),0.0015,selection,rule picked: wrong instance
+refcocog,53652,final NEAR (selector),0.0008,selection,rule picked: wrong instance
+refcoco+,139718,final NEAR (selector),0.0011,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,12623,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,57682,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,138460,final NEAR (selector),0.2744,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,138349,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,138854,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,138120,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,137785,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,137750,final NEAR (selector),0.0000,candidate recall,no candidates
+refcoco+,137718,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco,138030,final NEAR (selector),0.3476,candidate recall,no candidate IoU ≥ 0.5
+refcocog,80194,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,136090,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,68989,final NEAR (selector),0.0618,selection,rule picked: wrong instance
+refcoco+,133416,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,133417,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,132379,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,48897,final NEAR (selector),0.0015,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,131290,final NEAR (selector),0.0000,candidate recall,no candidates
+refcocog,34994,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,130580,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,1947,final NEAR (selector),0.0051,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,129962,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,129919,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,129751,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,71722,final NEAR (selector),0.4466,candidate recall,no candidate IoU ≥ 0.5
+refcocog,71723,final NEAR (selector),0.3363,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,128794,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,128599,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,48838,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,128935,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,128403,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,127544,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,127545,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,127546,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco,125898,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,89174,final NEAR (selector),0.0012,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,82092,final NEAR (selector),0.3304,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,125028,final NEAR (selector),0.0002,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,124836,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,125103,final NEAR (selector),0.0165,candidate recall,no candidates
+refcocog,98792,final NEAR (selector),0.2230,mask quality,
+refcoco+,123918,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,124323,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,122764,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,122766,final NEAR (selector),0.0014,selection,rule picked: miss
+refcocog,83422,final NEAR (selector),0.2652,selection,rule picked: over-selection
+refcoco+,121484,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,121485,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,121489,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,41324,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,41325,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,121240,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,89001,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,63677,final NEAR (selector),0.0461,selection,rule picked: wrong instance
+refcocog,27001,final NEAR (selector),0.0001,selection,rule picked: wrong instance
+refcoco+,117052,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,117057,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,116461,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,102628,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,115676,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,115696,final NEAR (selector),0.0000,selection,rule picked: miss
+refcoco+,115210,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,115350,final NEAR (selector),0.0022,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,114950,final NEAR (selector),0.0109,candidate recall,no candidates
+refcoco+,114951,final NEAR (selector),0.4535,candidate recall,no candidate IoU ≥ 0.5
+refcocog,62467,final NEAR (selector),0.0099,selection,rule picked: wrong instance
+refcocog,20472,final NEAR (selector),0.0000,candidate recall,no candidates
+refcoco+,113406,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,100948,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,70018,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,25783,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,109829,final NEAR (selector),0.0008,parser,
+refcoco+,109414,final NEAR (selector),0.4845,candidate recall,no candidate IoU ≥ 0.5
+refcocog,16894,final NEAR (selector),0.2363,candidate recall,no candidate IoU ≥ 0.5
+refcocog,16203,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,106469,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,37677,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,76787,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,105931,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,105864,final NEAR (selector),0.0324,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,105757,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,105759,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,33743,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,105787,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,105789,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,105394,final NEAR (selector),0.0000,candidate recall,no candidates
+refcocog,57361,final NEAR (selector),0.0149,selection,rule picked: wrong instance
+refcoco,104436,final NEAR (selector),0.3167,selection,rule picked: over-selection
+refcocog,16919,final NEAR (selector),0.0031,candidate recall,no candidate IoU ≥ 0.5
+refcocog,28963,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,102901,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,103262,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,102697,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,102463,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,102469,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,101743,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,101646,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,101354,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,100074,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,99784,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,99645,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,99646,final NEAR (selector),0.0007,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,99608,final NEAR (selector),0.0002,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,24702,final NEAR (selector),0.0094,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,98621,final NEAR (selector),0.0001,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,98313,final NEAR (selector),0.3325,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,97861,final NEAR (selector),0.2110,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,97230,final NEAR (selector),0.0250,selection,rule picked: wrong instance
+refcocog,32677,final NEAR (selector),0.0525,candidate recall,no candidate IoU ≥ 0.5
+refcocog,58617,final NEAR (selector),0.1992,candidate recall,no candidate IoU ≥ 0.5
+refcoco,95271,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,94671,final NEAR (selector),0.0065,selection,rule picked: wrong instance
+refcoco+,94149,final NEAR (selector),0.0065,selection,rule picked: wrong instance
+refcoco+,94091,final NEAR (selector),0.0000,selection,rule picked: miss
+refcoco+,93504,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,93505,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,96413,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcocog,55504,final NEAR (selector),0.0024,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,92129,final NEAR (selector),0.0005,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,92130,final NEAR (selector),0.0005,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,91998,final NEAR (selector),0.0104,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,12859,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcocog,39709,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,89906,final NEAR (selector),0.0069,selection,rule picked: wrong instance
+refcoco+,89578,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,89579,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,89582,final NEAR (selector),0.0066,selection,rule picked: wrong instance
+refcocog,59139,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,87494,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,87495,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,87117,final NEAR (selector),0.0010,selection,rule picked: wrong instance
+refcoco+,86188,final NEAR (selector),0.0009,candidate recall,no candidate IoU ≥ 0.5
+refcocog,27652,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,25171,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,84385,final NEAR (selector),0.0006,selection,rule picked: wrong instance
+refcocog,102624,final NEAR (selector),0.4853,candidate recall,no candidate IoU ≥ 0.5
+refcoco,83400,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,83074,final NEAR (selector),0.2781,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,82092,final NEAR (selector),0.0062,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,33242,final NEAR (selector),0.0000,candidate recall,no candidates
+refcoco+,82067,final NEAR (selector),0.0032,selection,rule picked: wrong instance
+refcoco+,82041,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,82025,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,81727,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,80709,final NEAR (selector),0.0004,selection,rule picked: wrong instance
+refcoco+,80352,final NEAR (selector),0.0024,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,80353,final NEAR (selector),0.0024,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,79941,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,18091,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,52773,final NEAR (selector),0.0450,selection,rule picked: wrong instance
+refcocog,21975,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,78963,final NEAR (selector),0.4594,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,78669,final NEAR (selector),0.0000,candidate recall,no candidates
+refcoco+,77544,final NEAR (selector),0.0082,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,77545,final NEAR (selector),0.0081,selection,rule picked: wrong instance
+refcoco+,76516,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,76380,final NEAR (selector),0.0841,selection,rule picked: wrong instance
+refcoco+,76381,final NEAR (selector),0.0877,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,4443,final NEAR (selector),0.0502,selection,rule picked: wrong instance
+refcocog,17228,final NEAR (selector),0.0223,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,75699,final NEAR (selector),0.0004,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,75657,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,75658,final NEAR (selector),0.0192,selection,rule picked: wrong instance
+refcoco+,74974,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,60845,final NEAR (selector),0.4830,candidate recall,no candidate IoU ≥ 0.5
+refcocog,60846,final NEAR (selector),0.4773,selection,rule picked: over-selection
+refcoco+,72111,final NEAR (selector),0.3555,selection,rule picked: over-selection
+refcoco+,72074,final NEAR (selector),0.0001,selection,rule picked: wrong instance
+refcocog,60014,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,71619,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,43582,final NEAR (selector),0.0019,selection,rule picked: wrong instance
+refcoco+,71273,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,70693,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,70460,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco,70309,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,70013,final NEAR (selector),0.3747,selection,rule picked: over-selection
+refcoco+,69744,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,69535,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,69090,final NEAR (selector),0.0015,selection,rule picked: wrong instance
+refcoco+,69094,final NEAR (selector),0.0000,parser,
+refcocog,23786,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,9028,final NEAR (selector),0.2305,selection,rule picked: over-selection
+refcoco+,68201,final NEAR (selector),0.4002,selection,rule picked: over-selection
+refcoco+,68203,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,50027,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,99716,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,67530,final NEAR (selector),0.0035,candidate recall,no candidate IoU ≥ 0.5
+refcocog,18392,final NEAR (selector),0.0172,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,65580,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,65047,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,64845,final NEAR (selector),0.3023,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,64852,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,64853,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,87307,final NEAR (selector),0.3023,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,64518,final NEAR (selector),0.0013,selection,rule picked: wrong instance
+refcoco+,63898,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,63799,final NEAR (selector),0.4139,selection,rule picked: over-selection
+refcoco+,63420,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,63610,final NEAR (selector),0.0004,selection,rule picked: wrong instance
+refcoco+,63300,final NEAR (selector),0.0011,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,63481,final NEAR (selector),0.0006,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,63085,final NEAR (selector),0.0075,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,5490,final NEAR (selector),0.0195,selection,rule picked: wrong instance
+refcoco+,61560,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,61275,final NEAR (selector),0.0000,candidate recall,no candidates
+refcoco+,58761,final NEAR (selector),0.0761,parser,
+refcoco+,58762,final NEAR (selector),0.0722,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,58763,final NEAR (selector),0.0674,selection,rule picked: wrong instance
+refcoco+,58384,final NEAR (selector),0.4831,selection,rule picked: over-selection
+refcoco+,57902,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco,57380,final NEAR (selector),0.0028,selection,rule picked: wrong instance
+refcoco+,57167,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,57174,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,57175,final NEAR (selector),0.0031,selection,rule picked: wrong instance
+refcoco,56776,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,56565,final NEAR (selector),0.0037,selection,rule picked: wrong instance
+refcoco+,56567,final NEAR (selector),0.0012,candidate recall,no candidates
+refcoco+,56568,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,56569,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,56116,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,91371,final NEAR (selector),0.0028,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,54980,final NEAR (selector),0.4232,mask quality,
+refcocog,95477,final NEAR (selector),0.0098,candidate recall,no candidate IoU ≥ 0.5
+refcocog,97698,final NEAR (selector),0.1826,selection,rule picked: wrong instance
+refcocog,4016,final NEAR (selector),0.1168,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,53010,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,52878,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,65149,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,5176,final NEAR (selector),0.0767,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,48977,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,48980,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,48558,final NEAR (selector),0.2609,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,48448,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,48449,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,47313,final NEAR (selector),0.0040,candidate recall,no candidates
+refcoco+,47137,final NEAR (selector),0.0155,selection,rule picked: wrong instance
+refcoco+,47142,final NEAR (selector),0.0020,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,46839,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,46355,final NEAR (selector),0.0035,selection,rule picked: wrong instance
+refcocog,14093,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,45592,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,45406,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,12185,final NEAR (selector),0.1943,candidate recall,no candidate IoU ≥ 0.5
+refcocog,79407,final NEAR (selector),0.0040,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,43960,final NEAR (selector),0.1906,candidate recall,no candidate IoU ≥ 0.5
+refcocog,33146,final NEAR (selector),0.4033,selection,rule picked: over-selection
+refcocog,69457,final NEAR (selector),0.0000,candidate recall,no candidates
+refcocog,52240,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,92203,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,37492,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,36762,final NEAR (selector),0.4954,selection,rule picked: over-selection
+refcoco+,36581,final NEAR (selector),0.4954,selection,rule picked: over-selection
+refcocog,80405,final NEAR (selector),0.0516,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,35720,final NEAR (selector),0.0057,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,35721,final NEAR (selector),0.0056,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,16586,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,54559,final NEAR (selector),0.4635,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,34974,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,34871,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcocog,17451,final NEAR (selector),0.2498,mask quality,
+refcocog,74008,final NEAR (selector),0.0069,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,32917,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,32410,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,32213,final NEAR (selector),0.0046,selection,rule picked: miss
+refcoco+,32218,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,31092,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,30875,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,30053,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,3541,final NEAR (selector),0.0009,selection,rule picked: wrong instance
+refcoco+,28915,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,67435,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco,28384,final NEAR (selector),0.4657,selection,rule picked: over-selection
+refcocog,59456,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,27392,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,27393,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,27056,final NEAR (selector),0.4397,candidate recall,no candidate IoU ≥ 0.5
+refcocog,46646,final NEAR (selector),0.0537,candidate recall,no candidate IoU ≥ 0.5
+refcocog,376,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,26604,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,39338,final NEAR (selector),0.0007,selection,rule picked: miss
+refcoco+,25531,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,24598,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,24399,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,24400,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,24401,final NEAR (selector),0.0009,selection,rule picked: wrong instance
+refcoco+,24403,final NEAR (selector),0.0008,selection,rule picked: wrong instance
+refcoco+,22984,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,22405,final NEAR (selector),0.0057,candidate recall,no candidate IoU ≥ 0.5
+refcoco,22337,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,22243,final NEAR (selector),0.0036,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,21523,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,20655,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,102560,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,20518,final NEAR (selector),0.0059,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,20324,final NEAR (selector),0.0059,selection,rule picked: wrong instance
+refcoco+,20246,final NEAR (selector),0.0021,candidate recall,no candidate IoU ≥ 0.5
+refcocog,15830,final NEAR (selector),0.0013,selection,rule picked: miss
+refcoco+,19203,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,18853,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco,18772,final NEAR (selector),0.4551,mask quality,
+refcoco,18775,final NEAR (selector),0.3221,selection,rule picked: over-selection
+refcocog,17173,final NEAR (selector),0.2856,selection,rule picked: over-selection
+refcocog,78475,final NEAR (selector),0.0001,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,15302,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,15303,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,14496,final NEAR (selector),0.0001,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,14397,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,11967,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,11972,final NEAR (selector),0.0000,parser,
+refcoco+,11534,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,11536,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,11021,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,33825,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,9764,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,9362,final NEAR (selector),0.0004,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,9364,final NEAR (selector),0.0005,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,7546,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,7450,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,7455,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,7355,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,7233,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,96889,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,7129,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,21113,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,21114,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,6776,final NEAR (selector),0.0014,candidate recall,no candidates
+refcoco+,6579,final NEAR (selector),0.0254,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,5975,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,5976,final NEAR (selector),0.2443,selection,rule picked: over-selection
+refcocog,19882,final NEAR (selector),0.4189,candidate recall,no candidate IoU ≥ 0.5
+refcocog,30603,final NEAR (selector),0.2826,candidate recall,no candidate IoU ≥ 0.5
+refcocog,87041,final NEAR (selector),0.3249,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,4884,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcoco+,4892,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcoco,4836,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcoco,4843,final NEAR (selector),0.0027,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,4810,final NEAR (selector),0.0001,selection,rule picked: wrong instance
+refcoco+,3334,final NEAR (selector),0.0017,selection,rule unresolved -> SAM3-Sp fallback
+refcoco+,2748,final NEAR (selector),0.0000,candidate recall,no candidates
+refcoco+,2749,final NEAR (selector),0.0000,selection,rule unresolved -> SAM3-Sp fallback
+refcocog,64630,final NEAR (selector),0.0035,selection,rule picked: wrong instance
+refcocog,63166,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,50580,final NEAR (selector),0.0267,candidate recall,no candidate IoU ≥ 0.5
+refcoco+,686,final NEAR (selector),0.0000,candidate recall,no candidate IoU ≥ 0.5
+refcocog,46713,final NEAR (selector),0.0000,selection,rule picked: wrong instance
+refcocog,58897,final NEAR (selector),0.0001,selection,rule unresolved -> SAM3-Sp fallback

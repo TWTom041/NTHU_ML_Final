@@ -1,4 +1,4 @@
-"""Rule-based referring-expression parser (SPEC M1).
+"""Rule-based referring-expression parser.
 
 Splits an expression into the target noun phrase to send to SAM3, the relation type
 (lexicon priority: relative > ordinal > absolute), absolute direction(s), ordinal index,

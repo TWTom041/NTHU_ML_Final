@@ -1,9 +1,9 @@
-"""B1(c) activation patching: which route carries the left/right (top/bottom) effect?
+"""Activation patching: which route carries the left/right (top/bottom) effect?
 
 The prompt reaches the output through three routes:
-  E  text -> fusion encoder -> fused image memory      (L2)
-  D  text -> decoder text cross-attention + presence    (L3, decoder)
-  S  text -> DotProductScoring's pooled prompt          (L3, scoring)
+  E  text -> fusion encoder -> fused image memory
+  D  text -> decoder text cross-attention + presence
+  S  text -> DotProductScoring's pooled prompt
 For a pair of opposite prompts (first = left/top, second = right/bottom) every route takes
 its text from either prompt: a 2x2x2 factorial in one batch of 8.
 
@@ -24,10 +24,10 @@ Choice measure, without matching the pair. The model's choice is the instance un
 overall top-scoring query. Among cases whose two unpatched runs choose different instances:
 how often does patching one route move the choice to the instance of the run it came from?
 
-Cases and templates come from B1(a) (dev images, COCO instances). Query logits and boxes are
+Cases and templates come from `prompt_sensitivity` (dev images, COCO instances). Query logits and boxes are
 cached in $ML_ROOT/features, so a rerun with unchanged cases needs no GPU.
 
-    scripts/gpu_slot uv run python -m spatial_sam3.experiments.b1c_patching
+    scripts/gpu_slot uv run python -m spatial_sam3.experiments.activation_patching
 """
 
 import itertools
@@ -41,7 +41,7 @@ from PIL import Image
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.experiments.b1a_prompt_sensitivity import find_cases
+from spatial_sam3.experiments.prompt_sensitivity import find_cases
 from spatial_sam3.masks import box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
@@ -62,7 +62,7 @@ MATCH_IOU = 0.5
 BOOTSTRAP = 1000
 SEED = 0
 CACHE_DIR = ML_ROOT / "features"
-OUT = RESULTS_DIR / "b1c_patching"
+OUT = RESULTS_DIR / "activation_patching"
 
 
 @dataclass
@@ -320,7 +320,7 @@ def main() -> None:
     ]
     records, summary = run(cases, CACHE_DIR / "b1c_patching.pt")
     OUT.with_suffix(".json").write_text(json.dumps({"summary": summary, "records": records}, indent=2))
-    OUT.with_suffix(".md").write_text("# B1(c) activation patching — plain SAM3, dev split\n\n" + to_markdown(summary))
+    OUT.with_suffix(".md").write_text("# Activation patching — plain SAM3, dev split\n\n" + to_markdown(summary))
     print(OUT.with_suffix(".md").read_text())
 
 

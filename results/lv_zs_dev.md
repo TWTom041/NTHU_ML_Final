@@ -37,7 +37,7 @@ gIoU / Acc@0.5 per method. Diagnostics: candidate recall (any candidate IoU ≥ 
 | all | absolute (1k sample) | 1000 | 0.655 / 0.734 | 0.597 / 0.663 | 0.396 / 0.432 | -0.259 | 0.648 | 0.718 | 0.423 / 0.498 / 0.394 | 0.558 | 0.647 |
 | all | all | 4217 | 0.472 / 0.526 | 0.473 / 0.526 | 0.329 / 0.362 | -0.144 | 0.649 | 0.668 | 0.390 / 0.475 / 0.364 | 0.536 | 0.653 |
 
-A-G3 (LV-zs selection accuracy above SAM3 top-score and random-candidate selection, all 4217 expressions): 0.390 vs 0.475 / 0.364 → **FAIL**.
+Target (LV-zs selection accuracy above SAM3 top-score and random-candidate selection, all 4217 expressions): 0.390 vs 0.475 / 0.364 → **FAIL**.
 
 ## Laya Vision latency (stage 2, per `predict` call incl. preprocessing, warm)
 

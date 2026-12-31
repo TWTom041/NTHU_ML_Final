@@ -6,7 +6,7 @@ $ML_ROOT/lv/dev/scores_ft-<run>_fp16.jsonl (reranker/lv_score.py --run <run>), s
 
 Methods: SAM3, rules, LV-zs, LV-ft (LV-ft on every expression), and two routers: `LV-ft rel`
 (LV-ft on relative expressions, SAM3 elsewhere) and `LV-ft ord+rel` (LV-ft on ordinal + relative).
-A-G4 (SPEC 5.1): dev G >= 0.70 for the hybrid and no relation type below SAM3. G uses the SAM3 Agent
+Target: dev G >= 0.70 for the hybrid and no relation type below SAM3. G uses the SAM3 Agent
 dev run (results/agent_dev_dev225.json) on its overlap with these expressions.
 `--compare` adds the 300-expression subset table for short variant-comparison runs.
 Writes results/lv_ft_dev_<run>.{json,md}.
@@ -165,7 +165,7 @@ def main() -> None:
                  f"{fmt(s['oracle gIoU'])} | {fmt(s['LV-ft selection acc'])} / {fmt(s['LV-zs selection acc'])} / "
                  f"{fmt(s['top-score selection acc'])} / {fmt(s['random selection acc'])} | {fmt(s['LV-ft AUC'])} / {fmt(s['LV-zs AUC'])} |")
     L += ["", f"Best simple router (overall dev gIoU): **{best}**.", "",
-          "## A-G4 (SPEC 5.1: dev G ≥ 0.70 for the hybrid; no relation type below SAM3)", "",
+          "## Target (dev G ≥ 0.70 for the hybrid; no relation type below SAM3)", "",
           "| method | relation types below SAM3 | ord+rel gIoU gain | dev G [95% bootstrap CI] (n, ours / SAM3 / Agent) | verdict |",
           "|---|---|---:|---:|---|"]
     for m, g in gate.items():

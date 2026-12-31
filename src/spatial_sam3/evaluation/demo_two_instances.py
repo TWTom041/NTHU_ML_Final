@@ -1,4 +1,4 @@
-"""SPEC P3 check: "the <X> on the left" on images with exactly two instances of X.
+"""Demo check: "the <X> on the left" on images with exactly two instances of X.
 
 COCO has no `tree` category (and `potted plant` is not a tree), so the motivating example
 is reproduced with any category: dev images (image-disjoint from evaluation) with exactly
@@ -11,7 +11,7 @@ instance covered. Overlays of the first sampled case (the demo, chosen before ru
 written for every method, plus the GT; `gallery_left.png` shows the first GALLERY_CASES cases
 (`on the left`) for the GT and every method with the pass/fail verdict.
 
-    CPUS=4 MEM=32G TIME=30 scripts/gpu_slot uv run python -W ignore -m spatial_sam3.evaluation.p3_demo
+    CPUS=4 MEM=32G TIME=30 scripts/gpu_slot uv run python -W ignore -m spatial_sam3.evaluation.demo_two_instances
 """
 
 import json
@@ -33,7 +33,7 @@ CASES = 30
 MIN_AREA = 0.02
 PASS_IOU = 0.5
 MAX_OTHER_COVER = 0.1
-OUT_DIR = RESULTS_DIR / "official/p3_demo"
+OUT_DIR = RESULTS_DIR / "official/demo"
 DEMO_MAX_SIDE = 320
 GALLERY_CASES = 8
 GALLERY_TILE = 220
@@ -135,15 +135,15 @@ def main() -> None:
     table = table.sort_values(["side", "method"]).reset_index(drop=True)
     demo = df[df["case"] == 0][["method", "prompt", "route", "iou", "other_cover", "pass"]]
     first = cases[0]
-    (OUT_DIR / "p3.json").write_text(json.dumps({
+    (OUT_DIR / "two_instances.json").write_text(json.dumps({
         "config": {"seed": SEED, "cases": len(cases), "min_area": MIN_AREA, "pass_iou": PASS_IOU,
                    "max_other_cover": MAX_OTHER_COVER, "split": "dev"},
         "demo": {"image_id": first["image_id"], "file_name": first["file_name"], "category": first["category"]},
         "summary": table.astype({"method": str}).to_dict(orient="records"),
         "records": records,
     }, indent=1))
-    (OUT_DIR / "p3.md").write_text(
-        "# P3 check — two same-category instances, `the <X> on the left/right`\n\n"
+    (OUT_DIR / "two_instances.md").write_text(
+        "# Demo check — two same-category instances, `the <X> on the left/right`\n\n"
         f"{len(cases)} dev images (seed {SEED}) with exactly two non-crowd instances of one COCO category "
         f"(each ≥ {MIN_AREA:.0%} of the image, boxes horizontally disjoint). Pass = union-mask IoU ≥ {PASS_IOU} "
         f"with the named instance and < {MAX_OTHER_COVER:.0%} of the other instance covered.\n\n"
@@ -153,7 +153,7 @@ def main() -> None:
         f"first {GALLERY_CASES} cases (`on the left`, GT + every method): `gallery_left.png`.\n\n"
         + render_table(demo.reset_index(drop=True))
     )
-    print((OUT_DIR / "p3.md").read_text())
+    print((OUT_DIR / "two_instances.md").read_text())
 
 
 if __name__ == "__main__":

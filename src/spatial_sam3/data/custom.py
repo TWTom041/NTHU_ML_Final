@@ -1,7 +1,7 @@
-"""SPEC D2 custom set: assistant-drafted spatial expressions on unused COCO images, verified by the user.
+"""Custom set: assistant-drafted spatial expressions on unused COCO images, verified by the user.
 
 Images: COCO train2014 images used by no RefCOCO/+/g split (data/splits/*_images.txt) and
-not in Ref-L4, with image id % 10 == 0 (D3 uses the other unused ids). Ground truth of an
+not in Ref-L4, with image id % 10 == 0 (the template set uses the other unused ids). Ground truth of an
 item = the COCO instance mask of its `ann_id`. Only items the user accepted in the review
 tool (tools/review/) count; the draft is never evaluated as if it were verified.
 
@@ -46,7 +46,7 @@ WORK_DIR = ML_ROOT / "custom"
 CANDIDATES_PATH = WORK_DIR / "candidates.json"
 PROBES_PATH = WORK_DIR / "probes.jsonl"
 
-D2_MODULUS = 10  # D2: unused image ids with id % 10 == 0; D3: the rest
+CUSTOM_MODULUS = 10  # custom set: unused image ids with id % 10 == 0; template set: the rest
 MIN_AREA_FRAC = 0.01  # target instances cover >= 1% of the image
 MAX_INSTANCES = 6
 MAX_SMALL = 2  # extra instances of the category below MIN_AREA_FRAC allowed in a candidate scene
@@ -78,20 +78,20 @@ def used_image_ids() -> set[int]:
     return used
 
 
-def is_d2_id(image_id: int) -> bool:
-    return image_id % D2_MODULUS == 0
+def is_custom_id(image_id: int) -> bool:
+    return image_id % CUSTOM_MODULUS == 0
 
 
 # ---------------------------------------------------------------- candidate pool (CPU)
 
 
 def build_pool() -> None:
-    """D2 candidate (image, category) pairs: 2..MAX_INSTANCES non-crowd instances >= 1% of the image,
+    """Candidate (image, category) pairs: 2..MAX_INSTANCES non-crowd instances >= 1% of the image,
     no crowd region and at most MAX_SMALL smaller instances of that category (listed, never targets)."""
     coco = _load_coco()
     used = used_image_ids()
     cats = {c["id"]: c["name"] for c in coco["categories"]}
-    images = {im["id"]: im for im in coco["images"] if is_d2_id(im["id"]) and im["id"] not in used}
+    images = {im["id"]: im for im in coco["images"] if is_custom_id(im["id"]) and im["id"] not in used}
     by_img_cat = defaultdict(list)
     for a in coco["annotations"]:
         if a["image_id"] in images:
@@ -111,7 +111,7 @@ def build_pool() -> None:
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     CANDIDATES_PATH.write_text(json.dumps(out))
     n_img = len({c["image_id"] for c in out})
-    print(f"D2 pool: {len(images)} unused images with id % {D2_MODULUS} == 0; "
+    print(f"custom-set pool: {len(images)} unused images with id % {CUSTOM_MODULUS} == 0; "
           f"{len(out)} (image, category) candidates on {n_img} images -> {CANDIDATES_PATH}")
 
 
@@ -160,7 +160,7 @@ def _score(pred_mask, gts: dict, target: int) -> dict:
 
 
 def mine() -> None:
-    """Plain SAM3 (top-1, the SPEC §1 baseline) on the probe prompts of every candidate; resumable."""
+    """Plain SAM3 (top-1) on the probe prompts of every candidate; resumable."""
     import torch
     from PIL import Image
 
@@ -274,7 +274,7 @@ def select(n_images: int, preview_dir: Path | None, seed: int = 0) -> None:
     coco = _load_coco()
     ids = {r.image_id for r in chosen}
     subset = {
-        "info": {"description": "COCO train2014 instances of the SPEC D2 custom-set images (unused by "
+        "info": {"description": "COCO train2014 instances of the custom-set images (unused by "
                                 "RefCOCO/+/g and Ref-L4, image id % 10 == 0)", "source": "instances_train2014.json"},
         "images": [im for im in coco["images"] if im["id"] in ids],
         "annotations": [a for a in coco["annotations"] if a["image_id"] in ids],
@@ -331,8 +331,8 @@ def validate_items(doc: dict, require_reviewed: bool) -> list[dict]:
     for it in items:
         if not isinstance(it["item_id"], int) or it["item_id"] // 100 != it["image_id"]:
             raise ValueError(f"item_id {it['item_id']!r} must be the int image_id * 100 + k")
-        if it["image_id"] not in images or not is_d2_id(it["image_id"]):
-            raise ValueError(f"item {it['item_id']}: image {it['image_id']} is not a D2 custom-set image")
+        if it["image_id"] not in images or not is_custom_id(it["image_id"]):
+            raise ValueError(f"item {it['item_id']}: image {it['image_id']} is not a custom-set image")
         a = anns.get(it["ann_id"])
         if a is None or a["image_id"] != it["image_id"] or a["iscrowd"]:
             raise ValueError(f"item {it['item_id']}: ann {it['ann_id']} is not a non-crowd instance of image {it['image_id']}")
@@ -354,7 +354,7 @@ def load_expressions() -> pd.DataFrame:
     labels are never used as ground truth."""
     if not VERIFIED_PATH.exists():
         raise NotVerifiedError(
-            f"custom (D2) is not verified: {VERIFIED_PATH.relative_to(REPO_ROOT)} does not exist. Review the draft in "
+            f"custom set is not verified: {VERIFIED_PATH.relative_to(REPO_ROOT)} does not exist. Review the draft in "
             "tools/review/index.html and save its export there (data/custom/README.md). Draft labels are never evaluated.")
     doc = json.loads(VERIFIED_PATH.read_text())
     if doc.get("format") != VERIFIED_FORMAT:
@@ -363,7 +363,7 @@ def load_expressions() -> pd.DataFrame:
     items = validate_items(doc, require_reviewed=True)
     pending = [it["item_id"] for it in items if it["status"] == "pending"]
     if pending:
-        raise NotVerifiedError(f"custom (D2): review incomplete, {len(pending)} pending items (e.g. {pending[:3]}); "
+        raise NotVerifiedError(f"custom set: review incomplete, {len(pending)} pending items (e.g. {pending[:3]}); "
                                "accept or reject every item in tools/review/ and re-export verified.json")
     images, anns, cats = _ann_index()
     lexicon = default_lexicon()
@@ -381,7 +381,7 @@ def load_expressions() -> pd.DataFrame:
         })
     df = pd.DataFrame(rows)
     if df.empty:
-        raise NotVerifiedError("custom (D2): verified.json has no accepted items")
+        raise NotVerifiedError("custom set: verified.json has no accepted items")
     return df
 
 
@@ -441,7 +441,7 @@ def build_review_data() -> None:
 
 
 def check_draft() -> None:
-    """Plain SAM3 on the drafted expressions, for selection statistics only (not a D2 result)."""
+    """Plain SAM3 on the drafted expressions, for selection statistics only (not a benchmark result)."""
     import torch
     from PIL import Image
 
@@ -467,7 +467,7 @@ def check_draft() -> None:
         for it, pred in zip(its, preds):
             per_item.append({"item_id": it["item_id"], **_score(pred.union(), gts, it["ann_id"])})
     kinds = Counter(r["kind"] for r in per_item)
-    out = {"note": "plain SAM3 (top-1) on the UNVERIFIED draft, used for image/item selection only; not a D2 result",
+    out = {"note": "plain SAM3 (top-1) on the UNVERIFIED draft, used for image/item selection only; not a benchmark result",
            "n_items": len(per_item), "failures": len(per_item) - kinds["ok"], "kinds": dict(kinds), "items": per_item}
     DRAFT_CHECK_PATH.write_text(json.dumps(out, indent=1))
     print(json.dumps({k: out[k] for k in ("n_items", "failures", "kinds")}))

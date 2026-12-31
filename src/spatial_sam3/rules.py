@@ -1,4 +1,4 @@
-"""Geometry-rule selector over SAM3 candidates (SPEC M2, Track A rules-only).
+"""Geometry-rule selector over SAM3 candidates.
 
 Candidates are SAM3 queries for the parsed target phrase above a score threshold, with
 near-duplicate boxes removed. Absolute and ordinal expressions sort candidates along the

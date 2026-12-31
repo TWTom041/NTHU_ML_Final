@@ -50,6 +50,6 @@ SAM3 tokens include SOT/EOT; SAM3 truncates prompts longer than 32 tokens.
 | test | absolute | 8401 | 25.2 | 24 | 35 | 77 | 31.4 | 40.5% |
 | test | non-spatial | 7557 | 21.0 | 20 | 30 | 89 | 27.1 | 22.8% |
 
-## Leakage (SPEC D4)
+## Leakage
 
 Ref-L4 COCO images: 6502. Overlap with our image splits: eval (RefCOCO/+/g val/test) 6502, dev 0, synth_pool 0. `splits.check_leakage` treats every Ref-L4 COCO image as an evaluation image.

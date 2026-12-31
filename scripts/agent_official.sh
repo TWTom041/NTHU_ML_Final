@@ -6,7 +6,7 @@
 #   scripts/agent_official.sh latency
 # GPU_UTIL: vLLM's share of the GPU (default 0.76: KV cache >= the 32k max length, ~7 GB left
 # for SAM3). vLLM starts first, so its memory check sees an empty GPU.
-# AGENT=sam3-agent-27b: Qwen3.8-27B 4-bit GPTQ instead of the 8B (LOG 2026-10-24: eager
+# AGENT=sam3-agent-27b: Qwen3.8-27B 4-bit GPTQ instead of the 8B (eager
 # GemmaRMSNorm, max 8 sequences, GPU_UTIL 0.78); records/outputs are kept separate.
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"

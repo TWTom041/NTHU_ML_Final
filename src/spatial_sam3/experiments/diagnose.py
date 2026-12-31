@@ -1,11 +1,11 @@
-"""SPEC E4 / §5.2 steps 1-3: failure attribution, slices, and failure galleries on dev.
+"""Failure attribution, slices, and failure galleries on dev.
 
 Every failing dev expression (IoU < 0.5) of a method is assigned to exactly one bucket, tested
 in pipeline order; buckets are counted overall and per slice (relation type, number of
 same-category COCO instances, GT mask area, dataset, expression length), and a gallery of the
 largest bucket is rendered.
 
-Track B (one prediction = union of the method's selected masks; COCO instances of the image):
+Mask predictions (one prediction = union of the method's selected masks; COCO instances of the image):
   Miss            nothing returned                                        (sub: "nothing returned")
   Over-selection  the referent AND >= 1 other instance of its category are covered (>= 50% of
                   their area); sub: all instances / some instances
@@ -14,13 +14,13 @@ Track B (one prediction = union of the method's selected masks; COCO instances o
                   inside it)
   Mask quality    the prediction lands on the referent (or overlaps it most, IoU >= 0.1), IoU < 0.5
   Miss            otherwise: the referent is not detected (sub: other category / background)
-  Teacher noise   training labels only: no deployed model trains on SAM3 Agent labels (LOG
-                  2026-10-19, G2), so it is 0 for every method; the Agent's own disagreement with
+  Teacher noise   training labels only: no deployed model trains on SAM3 Agent labels
+                  (they were not precise enough), so it is 0 for every method; the Agent's own disagreement with
                   GT is reported separately on the dev225 run.
-  Views: plain SAM3 top-1 (the SPEC baseline prediction) and thresholded (Sam3Processor's score
+  Views: plain SAM3 top-1 (the baseline prediction) and thresholded (Sam3Processor's score
   > 0.5 set, SAM3's native output); `final` (CLI default).
 
-Track A (selector over SAM3 target-phrase candidates, $ML_ROOT/lv/dev/candidates.jsonl: score >=
+Selectors (over SAM3 target-phrase candidates, $ML_ROOT/lv/dev/candidates.jsonl: score >=
 0.3, dedup box IoU 0.7, <= 20; 4,217 dev expressions = all ordinal + relative + 1,000 absolute):
   Parser            parse wrong on the hand-checked subset (data/parser_gold.csv, parser_eval.judge)
   Candidate recall  no candidate with IoU >= 0.5 (sub: no candidates / the referent is among the
@@ -40,9 +40,9 @@ Subcommands:
            -> $ML_ROOT/runs/diagnose/masks.jsonl. The per-expression records of baseline_dev /
            final_select store IoU only, no masks, so instance matching needs this re-run.
   analyze  CPU. Buckets, slices, consistency with the stored records, Agent teacher noise,
-           galleries -> results/diagnose/{plain_sam3,final,track_a}.md, diagnose.json,
+           galleries -> results/diagnose/{plain_sam3,final,selectors}.md, diagnose.json,
            buckets.csv, gallery_*.jpg. Text below the OBSERVATIONS marker of an existing .md is
-           kept (hand-written §5.2 step 3 observations).
+           kept (hand-written observations).
 
     CPUS=8 MEM=48G TIME=180 scripts/gpu_slot uv run python -W ignore -m spatial_sam3.experiments.diagnose dump
     CPUS=8 MEM=32G TIME=60 scripts/art2 uv run python -m spatial_sam3.experiments.diagnose analyze
@@ -78,10 +78,10 @@ GALLERY_SIDE = 300
 SEED = 0
 OBSERVATIONS = "<!-- OBSERVATIONS: hand-written text below this line is kept on regeneration -->"
 
-TRACK_B = ("over-selection", "wrong instance", "miss", "mask quality")
-TRACK_A = ("parser", "candidate recall", "selection", "threshold", "mask quality")
+MASK_BUCKETS = ("over-selection", "wrong instance", "miss", "mask quality")
+SELECTOR_BUCKETS = ("parser", "candidate recall", "selection", "threshold", "mask quality")
 VIEWS = {  # view -> (title, file stem)
-    "sam3-top1": ("plain SAM3, top-1 query (SPEC baseline prediction)", "plain_sam3"),
+    "sam3-top1": ("plain SAM3, top-1 query (baseline prediction)", "plain_sam3"),
     "sam3-thr": ("plain SAM3, thresholded > 0.5 (Sam3Processor output)", "plain_sam3"),
     "final": ("final (SAM3-Sp + rules over SAM3-Sp candidates for NEAR relations; CLI default)", "final"),
 }
@@ -290,7 +290,7 @@ def cand_bin(n: int) -> str:
     return "0" if n == 0 else "1" if n == 1 else "2-3" if n <= 3 else "4-6" if n <= 6 else "7+"
 
 
-SLICES = {  # column -> (title, value order); Track A only: cand_bin (frames with `n_candidates`)
+SLICES = {  # column -> (title, value order); selectors only: cand_bin (frames with `n_candidates`)
     "relation": ("relation type", ["absolute", "ordinal", "relative", "non-spatial"]),
     "same_bin": ("same-category COCO instances in the image (≥ 2 for every RefCOCO-family referent)", ["2", "3-4", "5+"]),
     "cand_bin": ("number of candidates (target-phrase queries, score ≥ 0.3, dedup 0.7)", ["0", "1", "2-3", "4-6", "7+"]),
@@ -408,7 +408,7 @@ def contact_sheet(tiles: list[Image.Image], title: str, path) -> None:
 
 
 def gallery(rows: pd.DataFrame, mask_col: str, coco: COCO, title: str, path) -> None:
-    """Track B: the method's prediction; other COCO instances of the GT category in yellow."""
+    """The method's prediction; other COCO instances of the GT category in yellow."""
     tiles = []
     for r in rows.itertuples(index=False):
         h, w = int(r.height), int(r.width)
@@ -431,8 +431,8 @@ def lv_picks(run: str) -> dict:
     return out
 
 
-def gallery_track_a(rows: pd.DataFrame, cands: dict, picks: dict, masks: dict, title: str, path) -> None:
-    """Track A: every stored candidate (cyan outline), the selector's pick (red; plain-SAM3 top-1
+def gallery_selector(rows: pd.DataFrame, cands: dict, picks: dict, masks: dict, title: str, path) -> None:
+    """Every stored candidate (cyan outline), the selector's pick (red; plain-SAM3 top-1
     fallback when there is no candidate), GT (green)."""
     tiles = []
     for r in rows.itertuples(index=False):
@@ -455,7 +455,7 @@ def gallery_track_a(rows: pd.DataFrame, cands: dict, picks: dict, masks: dict, t
 # ----------------------------------------------------------------------------- analyze
 
 
-def track_b_frame(dev: pd.DataFrame, masks: dict, coco: COCO) -> pd.DataFrame:
+def prediction_frame(dev: pd.DataFrame, masks: dict, coco: COCO) -> pd.DataFrame:
     """One row per (expression, view) with IoU, failure flag, bucket, sub-bucket, mask RLE."""
     out = []
     for image_id, rows in dev.groupby("image_id"):
@@ -501,7 +501,7 @@ def candidate_landing(inst: ImageInstances, cands: list[dict], h: int, w: int, r
     return out
 
 
-def track_a_frame(dev: pd.DataFrame, coco: COCO, gold: pd.DataFrame, cands: dict, ft_picks: dict) -> tuple[pd.DataFrame, dict]:
+def selector_frame(dev: pd.DataFrame, coco: COCO, gold: pd.DataFrame, cands: dict, ft_picks: dict) -> tuple[pd.DataFrame, dict]:
     """`cands`: lv_candidates records by (dataset, sent_id); `ft_picks`: LV-ft's pick per expression."""
     ft = pd.DataFrame(load_results(f"lv_ft_dev_{LV_FT_RUN}.json")["records"])
     zs = pd.DataFrame(load_results("lv_zs_dev.json")["records"])[["dataset", "sent_id", "lv_pick"]]
@@ -569,8 +569,8 @@ def track_a_frame(dev: pd.DataFrame, coco: COCO, gold: pd.DataFrame, cands: dict
     return ta, stats
 
 
-def near_track_a(dev: pd.DataFrame, tb: pd.DataFrame, gold: pd.DataFrame) -> pd.DataFrame:
-    """`final`'s NEAR-routed relative expressions (rules over SAM3-Sp candidates), Track A buckets."""
+def near_selector(dev: pd.DataFrame, tb: pd.DataFrame, gold: pd.DataFrame) -> pd.DataFrame:
+    """`final`'s NEAR-routed relative expressions (rules over SAM3-Sp candidates), selector buckets."""
     fs = pd.DataFrame(read_jsonl(ML_ROOT / "runs/final_select/records.jsonl"))
     fs = fs[fs["near"]].rename(columns={"lv-target:recall": "sp_recall", "lv-target:n_cands": "sp_n_cands"})
     x = tb[tb["view"] == "final"].merge(fs[["dataset", "sent_id", "sp_recall", "sp_n_cands"]], on=["dataset", "sent_id"], validate="one_to_one")
@@ -596,7 +596,7 @@ def near_track_a(dev: pd.DataFrame, tb: pd.DataFrame, gold: pd.DataFrame) -> pd.
 
 
 def agent_noise(dev: pd.DataFrame, tb: pd.DataFrame, coco: COCO) -> tuple[list[str], dict]:
-    """SAM3 Agent (dev225) vs GT: teacher precision, Track B buckets of its failures, overlap with
+    """SAM3 Agent (dev225) vs GT: teacher precision, mask buckets of its failures, overlap with
     the failures of plain SAM3 and `final` on the same expressions."""
     recs = pd.DataFrame(load_results("agent_dev_dev225.json")["records"])
     recs["sent_id"] = recs["sent_id"].astype(int)
@@ -627,7 +627,7 @@ def agent_noise(dev: pd.DataFrame, tb: pd.DataFrame, coco: COCO) -> tuple[list[s
         g = a if rel == "all" else a[a["relation"] == rel]
         c = g["agent_bucket"].value_counts()
         lines.append(f"| {rel} | {len(g)} | {(g['agent_iou'] >= FAIL_IOU).mean():.3f} | " +
-                     " | ".join(str(int(c.get(b, 0))) for b in ("agent error",) + TRACK_B) + " |")
+                     " | ".join(str(int(c.get(b, 0))) for b in ("agent error",) + MASK_BUCKETS) + " |")
     lines += ["", "Agent correctness × method correctness on the same 225 expressions (IoU ≥ 0.5):", "",
               "| | Agent correct | Agent wrong (teacher noise) |", "|---|---:|---:|"]
     js = {"teacher precision": float(ok.mean()), "n": len(a), "buckets": a["agent_bucket"].value_counts().to_dict()}
@@ -658,39 +658,39 @@ def analyze() -> None:
     coco = COCO(str(DATA_ROOT / "coco/annotations/instances_train2014.json"))
     gold = parser_gold()
 
-    tb = track_b_frame(dev, masks, coco)
+    tb = prediction_frame(dev, masks, coco)
     meta_cols = ["dataset", "sent_id", "relation", "num_same_category", "gt_frac", "n_words", "image_id", "file_name", "height",
                  "width", "sentence", "segmentation", "ann_id", "category_id", "top1_bucket", "thresholded_bucket", "near", "anchor_kind"]
     tbm = add_slices(tb.merge(dev[meta_cols], on=["dataset", "sent_id"], validate="many_to_one"))
     cons = consistency(dev, tb)
     js = {"config": {"fail_iou": FAIL_IOU, "cover": COVER, "partial_iou": PARTIAL_IOU, "masks": str(MASKS),
                      "expressions": len(dev), "spatial": int((dev["relation"] != "non-spatial").sum())},
-          "consistency": cons, "track_b": {}, "track_a": {}}
+          "consistency": cons, "predictions": {}, "selectors": {}}
 
-    # -- Track B: plain SAM3 (two views) and final
+    # -- Mask predictions: plain SAM3 (two views) and final
     rng = np.random.default_rng(SEED)
     galleries = {}
     for stem in ("plain_sam3", "final"):
-        lines = [f"# §5.2 failure attribution on dev — {'plain SAM3' if stem == 'plain_sam3' else '`final`'} (Track B buckets)", "",
+        lines = [f"# Failure attribution on dev — {'plain SAM3' if stem == 'plain_sam3' else '`final`'}", "",
                  "Generated by `spatial_sam3.experiments.diagnose analyze` from the masks of `diagnose dump` "
                  f"(`{MASKS}`). Failure = IoU < {FAIL_IOU} vs GT (prediction = union of the returned masks). Buckets in pipeline "
                  "order (module docstring): miss (nothing returned) → over-selection (referent and ≥ 1 other same-category "
                  f"instance each ≥ {COVER:.0%} covered) → wrong instance (lands on another same-category instance, not on the referent) "
                  "→ mask quality (on the referent, IoU < 0.5) → miss (referent not detected). Teacher noise = 0 for every "
-                 "deployed model (trained on GT only; see the Agent section of `track_a.md`). Shares are of the failures in the row.", ""]
+                 "deployed model (trained on GT only; see the Agent section of `selectors.md`). Shares are of the failures in the row.", ""]
         for view in [v for v, (_, s) in VIEWS.items() if s == stem]:
             d = tbm[tbm["view"] == view]
             spatial = d[d["relation"] != "non-spatial"]
-            t_all, r_all = bucket_table(spatial, None, [], TRACK_B)
-            sl, r_sl = slice_section(d, TRACK_B)
+            t_all, r_all = bucket_table(spatial, None, [], MASK_BUCKETS)
+            sl, r_sl = slice_section(d, MASK_BUCKETS)
             lines += [f"## {VIEWS[view][0]}", "", f"Spatial dev expressions (n = {len(spatial)}), gIoU {spatial['iou'].mean():.3f}:", "",
-                      *t_all, "", "Sub-buckets (spatial):", "", *sub_table(spatial, TRACK_B), "", *sl]
-            t_anchor, r_anchor = bucket_table(d[d["relation"] == "relative"], "anchor_kind", ANCHOR_KINDS, TRACK_B)
+                      *t_all, "", "Sub-buckets (spatial):", "", *sub_table(spatial, MASK_BUCKETS), "", *sl]
+            t_anchor, r_anchor = bucket_table(d[d["relation"] == "relative"], "anchor_kind", ANCHOR_KINDS, MASK_BUCKETS)
             lines += ["**By anchor phrase** (relative expressions; parser anchor vs target phrase, a proxy for a same-category anchor):", "",
                       *t_anchor, ""]
             r_sl += r_anchor
             if view == "final":
-                t_route, _ = bucket_table(spatial.assign(route_s=spatial["route"]), "route_s", ["sam3", "rules"], TRACK_B)
+                t_route, _ = bucket_table(spatial.assign(route_s=spatial["route"]), "route_s", ["sam3", "rules"], MASK_BUCKETS)
                 lines += ["**By route** (`rules` = NEAR relative expression resolved by the geometry rule; `sam3` = SAM3-Sp top-1):", "", *t_route, ""]
             if view == "sam3-top1":
                 x = spatial[spatial["fail"]]
@@ -698,7 +698,7 @@ def analyze() -> None:
                 lines += ["Check against `baseline_dev.json`'s top-1 buckets (rows; on-GPU instance matching at IoU ≥ 0.5) for the same failures:", "",
                           "| baseline_dev top-1 bucket | " + " | ".join(ct.columns) + " |", "|---|" + "---:|" * len(ct.columns)]
                 lines += [f"| {i} | " + " | ".join(str(int(v)) for v in row) + " |" for i, row in ct.iterrows()] + [""]
-            js["track_b"][view] = {"gIoU spatial": float(spatial["iou"].mean()), "all": r_all, "slices": r_sl,
+            js["predictions"][view] = {"gIoU spatial": float(spatial["iou"].mean()), "all": r_all, "slices": r_sl,
                                    "sub": spatial[spatial["fail"]].groupby(["bucket", "sub"]).size().reset_index().values.tolist()}
         # gallery of the largest bucket (top-1 view for plain SAM3)
         view = "final" if stem == "final" else "sam3-top1"
@@ -710,7 +710,7 @@ def analyze() -> None:
         gallery(pick, "rle", coco, f"{VIEWS[view][0]} — largest bucket: {largest} ({len(pool)} of {len(d)} spatial failures); "
                 f"{len(pick)} random (seed {SEED}). Green = GT, red = prediction, yellow = other instances of the GT category.", OUT_DIR / name)
         galleries[stem] = {"bucket": largest, "file": name, "n_bucket": len(pool), "items": pick[["dataset", "sent_id"]].values.tolist()}
-        lines += ["## Gallery (§5.2 step 3)", "",
+        lines += ["## Gallery", "",
                   (f"Largest bucket of {VIEWS[view][0]}: **{largest}** ({len(pool)} of {len(d)} spatial failures). "
                    f"`{name}`: {len(pick)} random members (seed {SEED}); green = GT outline, red = prediction, yellow = other COCO "
                    "instances of the GT category."), "", f"![gallery]({name})", "",
@@ -722,13 +722,13 @@ def analyze() -> None:
         path.write_text(keep_observations(path, "\n".join(lines)))
     js["galleries"] = galleries
 
-    # -- Track A selectors
+    # -- Selectors
     cands = {(c["dataset"], int(c["sent_id"])): c for c in read_jsonl(LV_DIR / "candidates.jsonl")}
     ft_picks = lv_picks(LV_FT_RUN)
-    ta, ta_stats = track_a_frame(dev, coco, gold, cands, ft_picks)
+    ta, ta_stats = selector_frame(dev, coco, gold, cands, ft_picks)
     ta = add_slices(ta)
-    na = add_slices(near_track_a(dev, tb, gold))
-    lines = ["# §5.2 failure attribution on dev — Track A selectors", "",
+    na = add_slices(near_selector(dev, tb, gold))
+    lines = ["# Failure attribution on dev — selectors", "",
              "Generated by `spatial_sam3.experiments.diagnose analyze`. Candidates: plain-SAM3 queries for the parsed target phrase "
              f"(`{LV_DIR / 'candidates.jsonl'}`; score ≥ 0.3, dedup at box IoU 0.7, ≤ 20) on the 4,217 `lv_candidates` dev expressions "
              "(all ordinal + relative, 1,000 absolute). Buckets in pipeline order: parser (wrong parse on the hand-checked "
@@ -737,60 +737,60 @@ def analyze() -> None:
              "argmax without score cutoff) → mask quality (pick on the referent, IoU < 0.5). Shares are of the failures in the row.", "",
              f"Parser on the hand-checked subset: {int(gold['parse_ok'].sum())} / {len(gold)} correct "
              f"(target {gold['target_ok'].mean():.3f}, relation {gold['relation_ok'].mean():.3f}, anchor {gold['anchor_ok'].mean():.3f}).", ""]
-    lines += ["## Overall (4,217 expressions)", "", "| selector | gIoU | " + " | ".join(f"{b}" for b in TRACK_A) + " | fail |",
-              "|---|---:|" + "---:|" * (len(TRACK_A) + 1)]
+    lines += ["## Overall (4,217 expressions)", "", "| selector | gIoU | " + " | ".join(f"{b}" for b in SELECTOR_BUCKETS) + " | fail |",
+              "|---|---:|" + "---:|" * (len(SELECTOR_BUCKETS) + 1)]
     for sel in SELECTORS:
         d = ta[ta["selector"] == sel]
         f = d[d["fail"]]
-        lines.append(f"| {sel} | {d['iou'].mean():.3f} | " + " | ".join(f"{int((f['bucket'] == b).sum())} ({(f['bucket'] == b).mean():.0%})" for b in TRACK_A)
+        lines.append(f"| {sel} | {d['iou'].mean():.3f} | " + " | ".join(f"{int((f['bucket'] == b).sum())} ({(f['bucket'] == b).mean():.0%})" for b in SELECTOR_BUCKETS)
                      + f" | {len(f)} |")
-        js["track_a"][sel] = {"gIoU": float(d["iou"].mean()), "fail": len(f), **{b: int((f["bucket"] == b).sum()) for b in TRACK_A}}
+        js["selectors"][sel] = {"gIoU": float(d["iou"].mean()), "fail": len(f), **{b: int((f["bucket"] == b).sum()) for b in SELECTOR_BUCKETS}}
     lines += ["", f"Rules picks located in the candidate set by IoU: {ta_stats['rules pick matched by IoU']}; "
               f"outside it (rules_dev grounded separately): {ta_stats['rules pick not in candidate set']}.", ""]
     for sel in SELECTORS:
         d = ta[ta["selector"] == sel]
         g = d[d["gold"]]
-        sl, r_sl = slice_section(d, TRACK_A)
-        lines += [f"## {sel}", "", "Sub-buckets:", "", *sub_table(d, TRACK_A), "",
+        sl, r_sl = slice_section(d, SELECTOR_BUCKETS)
+        lines += [f"## {sel}", "", "Sub-buckets:", "", *sub_table(d, SELECTOR_BUCKETS), "",
                   f"Hand-checked subset: {len(g)} rows, {int(g['fail'].sum())} failures, {int((g['bucket'] == 'parser').sum())} attributed to the parser.", "",
                   *sl]
-        js["track_a"][sel]["slices"] = r_sl
-    # gallery: largest bucket of LV-ft, the Track A selector of the M4 hybrid (`lvft-ordrel`)
+        js["selectors"][sel]["slices"] = r_sl
+    # gallery: largest bucket of LV-ft, the selector of the method `lvft-ordrel`
     d = ta[(ta["selector"] == "LV-ft") & ta["fail"]]
     largest = d["bucket"].value_counts().idxmax()
     pool = d[d["bucket"] == largest].merge(dev[["dataset", "sent_id", "file_name", "height", "width", "segmentation", "sentence"]],
                                            on=["dataset", "sent_id"], validate="one_to_one")
     pick = pool.iloc[np.sort(np.random.default_rng(SEED).choice(len(pool), size=min(GALLERY_N, len(pool)), replace=False))]
-    name = f"gallery_trackA_lvft_{largest.replace(' ', '_')}.jpg"
-    gallery_track_a(pick, cands, ft_picks, masks,
+    name = f"gallery_selectors_lvft_{largest.replace(' ', '_')}.jpg"
+    gallery_selector(pick, cands, ft_picks, masks,
                     f"LV-ft over plain-SAM3 target-phrase candidates — largest bucket: {largest} ({len(pool)} of {len(d)} failures); "
                     f"{len(pick)} random (seed {SEED}). Green = GT, cyan = every candidate, red = LV-ft's pick (plain SAM3 top-1 "
                     "fallback when there is no candidate); caption: expression → parsed target phrase.", OUT_DIR / name)
-    js["galleries"]["track_a LV-ft"] = {"bucket": largest, "file": name, "n_bucket": len(pool),
+    js["galleries"]["selectors LV-ft"] = {"bucket": largest, "file": name, "n_bucket": len(pool),
                                         "items": pick[["dataset", "sent_id"]].values.tolist(),
                                         "sub": pick["sub"].value_counts().to_dict()}
-    lines += ["## Gallery (§5.2 step 3)", "",
+    lines += ["## Gallery", "",
               (f"Largest bucket of LV-ft: **{largest}** ({len(pool)} of {len(d)} failures). `{name}`: {len(pick)} random members "
                f"(seed {SEED}; sub-buckets {pick['sub'].value_counts().to_dict()}); green = GT outline, cyan = every stored candidate, "
                "red = LV-ft's pick (plain SAM3 top-1 fallback when there is no candidate)."), "", f"![gallery]({name})", ""]
     d = na[na["relation"] == "relative"]
-    t, r_near = bucket_table(d, None, [], TRACK_A)
+    t, r_near = bucket_table(d, None, [], SELECTOR_BUCKETS)
     lines += ["## `final`: NEAR-routed relative expressions (rules over SAM3-Sp candidates)", "",
               f"{len(d)} relative dev expressions with a NEAR relation phrase; candidates = SAM3-Sp target-phrase queries "
               "(`final_select` records, `lv-target:recall`); pick bucket from the dumped `final` mask.", "", *t, "",
-              *sub_table(d, TRACK_A), ""]
-    t_c, r_c = bucket_table(d, "cand_bin", SLICES["cand_bin"][1], TRACK_A)
+              *sub_table(d, SELECTOR_BUCKETS), ""]
+    t_c, r_c = bucket_table(d, "cand_bin", SLICES["cand_bin"][1], SELECTOR_BUCKETS)
     lines += ["**By number of SAM3-Sp candidates** (`lv-target:n_cands`):", "", *t_c, ""]
-    js["track_a"]["final NEAR"] = r_near + r_c
+    js["selectors"]["final NEAR"] = r_near + r_c
     agent_lines, js["teacher_noise"] = agent_noise(dev, tb, coco)
     lines += ["## Teacher noise: SAM3 Agent (dev225) vs GT", "", *agent_lines, ""]
-    path = OUT_DIR / "track_a.md"
+    path = OUT_DIR / "selectors.md"
     path.write_text(keep_observations(path, "\n".join(lines)))
 
     keep = ["dataset", "sent_id", "view", "iou", "bucket", "sub"]
     rows = pd.concat([tbm[tbm["fail"]][keep],
                       ta[ta["fail"]].rename(columns={"selector": "view"})[keep],
-                      na[na["fail"]].assign(view="final NEAR (Track A)")[keep]])
+                      na[na["fail"]].assign(view="final NEAR (selector)")[keep]])
     rows.to_csv(OUT_DIR / "buckets.csv", index=False, float_format="%.4f")
     (OUT_DIR / "diagnose.json").write_text(json.dumps(js, indent=1, default=str))
     print((OUT_DIR / "final.md").read_text()[:3000])

@@ -1,6 +1,6 @@
 {
  "method": "sam3sp",
- "description": "SAM3-Sp v2 control (B4: LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
+ "description": "SAM3-Sp (LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
  "sample": "data/latency_sample.csv",
  "sample_seed": 0,
  "sample_join_key": [

@@ -1,4 +1,4 @@
-# B1(a) prompt sensitivity — plain SAM3, dev split
+# Prompt sensitivity — plain SAM3, dev split
 
 | metric | {x} on the left | the {x} on the left | left {x} | {x} at the top | the {x} at the top | top {x} |
 |---|---:|---:|---:|---:|---:|---:|

@@ -1,4 +1,4 @@
-# Parser accuracy on hand-labeled dev expressions (SPEC M1, gate A-G1)
+# Parser accuracy on hand-labeled dev expressions
 
 Gold: `data/parser_gold.csv`, 120 RefCOCO/+/g dev spatial expressions (dev images, seed 0, 40 per lexicon relation type). **Labels written by the assistant, not user-verified**; rules R1–R8 in `spatial_sam3/experiments/parser_eval.py`. Confidence: high 100, medium 17, low 3. Parser: `spatial_sam3.parser.parse` (rule-based, lexicon v1).
 
@@ -53,7 +53,7 @@ Relation confusion (rows gold, columns parser):
 | relative | 1 | 1 | 35 | 0 |
 | none | 3 | 0 | 5 | 0 |
 
-## Gate A-G1 (Track A candidates)
+## Target (parser and candidates)
 
 Candidate recall and oracle gIoU from `results/lv_zs_dev.md` (plain-SAM3 candidates for the parsed target phrase, score ≥ 0.3, box-NMS 0.7). gIoU needed for $G = 0.70$ = SAM3 + 0.70 · (Agent − SAM3) on the ordinal + relative rows of the Agent dev225 run (n = 150: SAM3 0.415, Agent 0.511).
 
