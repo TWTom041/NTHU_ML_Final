@@ -486,12 +486,23 @@ uv run python -m spatial_sam3.evaluation.latency_competitors report
 |---|---:|---:|---:|---:|
 | SAM 3 | 0.487 | 0.355 | 203 ms | 65 ms |
 | SAM 3-Sp | 0.631 | 0.533 | 212 ms | 73 ms |
+| SAM3-I | 0.632 | 0.538 | 236 ms | 81 ms |
 | SSP-SAM-224 | 0.648 | 0.571 | 242 ms | 19 ms |
 | SSP-SAM-336 | 0.683 | 0.611 | 258 ms | 21 ms |
 | EVF-SAM | 0.775 | 0.761 | 264 ms | 43 ms |
 | EVF-SAM2 | 0.772 | 0.757 | 142 ms | 44 ms |
 
 Result file, with caveats: [results/latency_competitors.md](../results/latency_competitors.md).
+
+**SAM3-I.** The authors' code has no licence, so it is not included here. Clone https://github.com/debby-0527/SAM3-I (we used commit `5656d47`) to `$ML_ROOT/SAM3-I`, and download the Stage 3 checkpoint and the annotation JSONs from the Google Drive folder linked in its README. Save the checkpoint's `model` entry as `$ML_ROOT/checkpoint_model.pt` and the JSONs in `$ML_ROOT/sam3i_datasets/`. We ran it on one R9700 and did not repeat these steps from a clean machine.
+
+```bash
+uv run python -m spatial_sam3.evaluation.sam3i run --out records.jsonl      # 57,457 expressions, resumable
+uv run python -m spatial_sam3.evaluation.sam3i overlap --out overlap.json   # which evaluation images it was trained on
+uv run python -m spatial_sam3.evaluation.sam3i report records.jsonl overlap.json
+```
+
+Expected gIoU on ordinal and relative expressions: 57.7 for SAM3-I, 56.7 for SAM 3-Sp. Result file: [results/sam3i.md](../results/sam3i.md).
 
 ## 6. SAM 3 Agent
 

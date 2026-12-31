@@ -64,7 +64,7 @@ Code, adapter weights and the result of every expression are available at \url{h
 
 \textbf{Extending \sam{} to richer language.}
 \sam{} Agent~\cite{carion2025sam3} and prompt-search methods~\cite{evoprompt} keep \sam{} frozen and leave the reasoning to a multimodal LLM.
-SAM3-I~\cite{sam3i} showed that \sam{} can follow referring instructions in a single pass, using 312M adapter parameters and a new instruction dataset.
+SAM3-I~\cite{sam3i} showed that \sam{} can follow referring instructions in a single pass, with a reported 312M adapter parameters and a new instruction dataset; we compare with it in \cref{sec:results}.
 Closest to our work, eSAM~\cite{esam} attributes the weakness of \sam{} on referring expressions to its fusion encoder, where the start-of-text token is reported to absorb about half of the attention that image patches pay to the text, and reports gains from editing that attention without training. We arrive at the same encoder by a different route and ask different questions: whether \sam{} encodes the intended instance without choosing it, what kind of training makes it choose, and for which relations.
 Prior work also reports the symptoms we start from: \sam{} misses the referred object or returns all similar ones~\cite{earlysem}, and its presence score can veto what its features detect~\cite{pcm}.
 
@@ -318,8 +318,10 @@ Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
 \textbf{Where this leaves it among other models.}
 On the full official splits, which are dominated by expressions without order or relations, \ours{} raises cIoU by 8 to 17 points over \sam{} (\cref{tab:full}). Models built for the task remain ahead, including SSP-SAM, which like ours uses no LLM. Compared with the published \sam{} Agent with an 8B LLM, which was not trained on RefCOCO, \ours{} is slightly ahead on four splits (by 0.6 to 2.1 points) and behind on four (by 2.2 to 8.7), at the cost per query of \sam{} alone. Training data and read-out rules differ between the published rows, so we draw no finer conclusions from them.
 
+The closest comparison is SAM3-I~\cite{sam3i}, which also trains \sam{} on instructions without an LLM. We ran its released model under our protocol. It is slightly more accurate: 57.7 against 56.7 gIoU on the ordinal and relative expressions ($+1.0$ [0.2, 1.8]), 2.9 points ahead on RefCOCO testB, and within one point in either direction on the other seven splits. Its released training files contain 5{,}980 of the 6{,}549 evaluation images, ours none of them, but it keeps a lead of 0.8 points [0.1, 1.6] on the images it has not seen. \ours{} thus comes close to it with 0.5M parameters and existing data.
+
 \textbf{Small to train, not the fastest to run.}
-\Cref{tab:speed} compares models without an LLM on one V100 and the same 300 spatial expressions. \ours{} trains 0.5M parameters, 37 times fewer than SSP-SAM and over a thousand times fewer than EVF-SAM, and adds 9\,ms to \sam{}. For a single expression it is faster than SSP-SAM and the original EVF-SAM. The later EVF-SAM2 is both faster and more accurate. Its speed comes mainly from the lighter image encoder of SAM\,2, which takes 67\,ms where that of \sam{} takes 134\,ms; \ours{} leaves this encoder untouched and inherits its cost. The steps that depend on the expression are slower as well (73\,ms against 45\,ms), because \sam{} runs its text encoder, fusion encoder and decoder for every expression. For the same reason all of these models are cheaper than \ours{} when several expressions refer to one image. The 9\,ms that \ours{} adds come from evaluating the LoRA next to the original weights. Merging the two should remove them, at the price of the switch back to \sam{}; we have not measured this. The other models have seen some of the test images in training, because 160 of the expressions are on images that another of the three datasets uses for training; on the remaining 140 they are ahead as well. The case for \ours{} is therefore not that it is the best tool for referring segmentation, but that it gives an existing \sam{} this ability for a file of 2\,MB.
+\Cref{tab:speed} compares models without an LLM on one V100 and the same 300 spatial expressions. \ours{} trains 0.5M parameters, 37 times fewer than SSP-SAM and over a thousand times fewer than EVF-SAM, and adds 9\,ms to \sam{}. For a single expression it is faster than SAM3-I, SSP-SAM and the original EVF-SAM. The later EVF-SAM2 is both faster and more accurate. Its speed comes mainly from the lighter image encoder of SAM\,2, which takes 67\,ms where that of \sam{} takes 134\,ms; \ours{} leaves this encoder untouched and inherits its cost. The steps that depend on the expression are slower as well (73\,ms against 45\,ms), because \sam{} runs its text encoder, fusion encoder and decoder for every expression. For the same reason SSP-SAM and EVF-SAM are cheaper than \ours{} when several expressions refer to one image. The 9\,ms that \ours{} adds come from evaluating the LoRA next to the original weights. Merging the two should remove them, at the price of the switch back to \sam{}; we have not measured this. The other models have seen some of the test images in training, because 160 of the expressions are on images that another of the three datasets uses for training; on the remaining 140, SSP-SAM and EVF-SAM are ahead as well. The case for \ours{} is therefore not that it is the best tool for referring segmentation, but that it gives an existing \sam{} this ability for a file of 2\,MB.
 
 \begin{table}[!tb]
 \centering
@@ -331,6 +333,7 @@ Model & gIoU & cIoU & Time & Extra & Parameters & Trained \\
 \midrule
 \sam{} & 0.487 & 0.355 & 203\,ms & 65\,ms & 841 & -- \\
 \ours{} & 0.631 & 0.533 & 212\,ms & 73\,ms & 841 & \textbf{0.5} \\
+SAM3-I~\cite{sam3i} & 0.632 & 0.538 & 236\,ms & 81\,ms & 1{,}155 & 312 \\
 SSP-SAM-224~\cite{sspsam} & 0.648 & 0.571 & 242\,ms & \textbf{19\,ms} & 805 & 18.4 \\
 SSP-SAM-336~\cite{sspsam} & 0.683 & 0.611 & 258\,ms & 21\,ms & 1{,}084 & 18.7 \\
 EVF-SAM~\cite{evfsam} & \textbf{0.775} & \textbf{0.761} & 264\,ms & 43\,ms & 1{,}315 & 678 \\
@@ -378,6 +381,7 @@ eSAM~\cite{esam} (no training; may stay silent) & none (CLIPSeg) & 53.6 & 57.9 &
 \sam{} Agent~\cite{carion2025sam3} & Qwen3-VL 8B & 68.6 & 72.3 & 63.9 & 59.3 & 64.5 & 55.6 & 66.4 & 66.9 \\
 \sam{} Agent~\cite{carion2025sam3} & Gemini 2.5 Pro & 75.5 & 77.6 & 71.0 & 67.3 & 71.1 & 63.4 & 73.4 & 74.0 \\
 \midrule
+SAM3-I~\cite{sam3i}, best query & none & 71.9 & 75.4 & 68.9 & 58.1 & 65.9 & 48.7 & 64.3 & 64.2 \\
 \sam{}, best query & none & 54.9 & 59.0 & 52.1 & 43.1 & 49.8 & 36.6 & 55.5 & 54.4 \\
 \ours{} & none & 70.2 & 74.3 & 64.5 & 56.6 & 66.6 & 46.9 & 63.9 & 64.7 \\
 \bottomrule

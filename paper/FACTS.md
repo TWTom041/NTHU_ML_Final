@@ -68,6 +68,9 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Learns some relations, not all | left/right of +0.259, above/below +0.172, second from +0.127, near +0.024 (n.s.) | `results/geosynth/report.md` | stable |
 | Speed | 211 ms vs 204 ms per query, V100 | `results/official/latency_*.json` | stable |
 | Same V100, same 300 spatial prompts | time / gIoU: EVF-SAM2 142 ms / 0.772; SAM 3 203 / 0.487; **SAM 3-Sp 212 / 0.631**; SSP-SAM-224 242 / 0.648 (tie); SSP-SAM-336 258 / 0.683; EVF-SAM 264 / 0.775 | `results/latency_competitors.md` | stable |
+| **SAM3-I, run by us under our protocol** | ordinal+relative gIoU 57.7 vs ours 56.7 (-1.0 [-1.8, -0.2]); RefCOCO testB -2.9; the other seven splits within one point; 300 prompts tied; 236 ms vs 212 ms | `results/sam3i.md` | stable |
+| SAM3-I's training files contain 5,980 of our 6,549 evaluation images | on images not in them it still leads by 0.8 [0.1, 1.6] | same | stable |
+| SAM3-I's parameters | reported 312M. In the released checkpoint the weight matrices of its text adapters (311M) are all zero; kept out of the paper because we cannot tell whether that is the final model | same | for discussion only |
 | Each further prompt on the same image | SAM 3-Sp 73 ms, the slowest; EVF-SAM(2) 43-44, SSP-SAM 19-21 | same | stable |
 | More training on SAM 3's own task does not teach choosing | SAM 3's published loss, best of three rates, three seeds: gIoU +0.009 [0.003, 0.015], instance choice 0.599 vs 0.600. Limit: these runs see 1.2 prompts per step, the expression runs 6.0 | `results/gpu4/sam3sp_sam3loss_names*.json` | stable |
 | Accepting every instance on expressions hurts choosing, with every loss | instance choice 0.600 to 0.503 (our loss), 0.494 (SAM 3's loss), 0.402 (focal), three seeds each | `results/sam3sp_control_all*.json`, `results/gpu4/sam3sp_{sam3loss_all,exhaustive}*.json` | stable |
@@ -89,7 +92,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - "The training objective is *the* cause." We showed that rewarding all instances can suppress spatial words, not that this is what limits SAM 3. Missing referring phrases in its training data could explain it too.
 - "We beat SAM 3 Agent." With crashed sessions counted as wrong we lead the 8B Agent by 0.068 gIoU. On the 1,324 sessions it finished, it leads, 0.665 vs 0.640. The 27B Agent is better either way (0.720 vs 0.618).
 - "We are the first to look inside SAM 3 to explain why it fails on such phrases." eSAM (NeurIPS 2026, `esam`; read in full) did so before us: in the fusion encoder, the start-of-text token absorbs about half of the attention (54.8% on RefCOCO val), and editing that attention helps without training. It does not test whether the right instance is encoded, does not separate same-category instances, does no training, and has no results by relation type. We do all four.
-- "First to make SAM 3 follow referring expressions." SAM3-I (ACL 2026) did it before us, with 312M parameters.
+- "First to make SAM 3 follow referring expressions." SAM3-I (ACL 2026) did it before us, with a reported 312M parameters, and is slightly more accurate.
 - "The gain is about spatial language." Non-spatial prompts improve by a similar amount (+0.136).
 - "It learns to choose without seeing spatial words." Only partly. Overlap gains 70%, instance choice only 0.038 of 0.089.
 - "SAM 3-Sp replaces SAM 3" or "keeps its original abilities." It does not. Use the adapter for referring phrases only, and plain SAM 3 for "all cups". Switched off, it gives back exactly SAM 3 (bit-identical on 20 images, `results/lora_off_switch.json`).

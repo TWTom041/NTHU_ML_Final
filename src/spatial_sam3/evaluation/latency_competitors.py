@@ -20,8 +20,9 @@ preprocessed image and the encoder output reused (`extra`: rest + output).
 Third-party code and weights are not part of this repository; they are read from
 $ML_ROOT/competitors: SSP-SAM/ and EVF-SAM/ (git clones), ssp/ (CLIP Surgery weights, the
 non-CLIP weights of each checkpoint, the shared SAM ViT-H image encoder), evf-sam/, evf-sam2/
-(Hugging Face snapshots). SAM3 runs in the project environment, the others in one with
-requirements/competitors.txt (docs/REPRODUCE.md, step 5c, also for the downloads).
+(Hugging Face snapshots), SAM3-I/ and checkpoint_model.pt (evaluation/sam3i.py). SAM3 and SAM3-I
+run in the project environment, the others in one with requirements/competitors.txt
+(docs/REPRODUCE.md, step 5c, also for the downloads).
 
     python -m spatial_sam3.evaluation.latency_competitors run sam3sp [--precision fp32] [--sample val] [--limit 5]
     python -m spatial_sam3.evaluation.latency_competitors report
@@ -219,10 +220,33 @@ class EvfSam(Adapter):
         return logits[0] > 0
 
 
+class Sam3I(Adapter):
+    """SAM3-I (evaluation/sam3i.py)."""
+
+    attention = "PyTorch SDPA"
+
+    def __init__(self, precision: str):
+        from spatial_sam3.evaluation import sam3i
+
+        self.sam3i, self.precision, self.model = sam3i, precision, sam3i.build_model(ROOT)
+
+    def encode(self, image, timer):
+        with timer.stage("preprocess"):
+            pixels = self.sam3i.preprocess(image)
+        with timer.stage("encode"), _autocast(self.precision):
+            return image.size, self.model.backbone.forward_image(pixels)
+
+    def segment(self, state, sentence):
+        size, features = state
+        with _autocast(self.precision):
+            return self.sam3i.ground(self.model, features, size, [sentence])[1][0]
+
+
 MODELS = {
     # name: (label, builder, trained parameters as published)
     "sam3": ("SAM 3", lambda p: Sam3("sam3", p), "–"),
     "sam3sp": ("SAM3-Sp (ours)", lambda p: Sam3("sam3sp", p), "0.50M"),
+    "sam3i": ("SAM3-I", Sam3I, "≈312M [3]"),
     "ssp-sam-336": ("SSP-SAM-336", lambda p: SspSam(336, p), "18.73M [1]"),
     "ssp-sam-224": ("SSP-SAM-224", lambda p: SspSam(224, p), "18.37M [1]"),
     "evf-sam": ("EVF-SAM", lambda p: EvfSam("ori", p), "≈678M [2]"),

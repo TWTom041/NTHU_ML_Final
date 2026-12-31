@@ -101,6 +101,7 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 | Table and figure: official splits, by relation type | `evaluation.official`, `evaluation.summary`, figures | [results/official/summary.md](results/official/summary.md) |
 | Table: templates by relation family | `data.geosynth report` | [results/geosynth/report.md](results/geosynth/report.md) |
 | Table: SAM 3 Agent | `evaluation.agent_official`, `evaluation.g_table`, `evaluation.latency` | [results/official/g_table.md](results/official/g_table.md), `results/official/latency_*.json` |
+| Text and tables: SAM3-I | `evaluation.sam3i` | [results/sam3i.md](results/sam3i.md) |
 | Table: speed and accuracy on one V100 | `evaluation.latency_competitors` | [results/latency_competitors.md](results/latency_competitors.md) |
 | Text: label audit | judged by hand from drawn masks | [results/label_audit.json](results/label_audit.json) |
 | Figure: failures | `experiments.diagnose`, figures | [results/diagnose/](results/diagnose) |
