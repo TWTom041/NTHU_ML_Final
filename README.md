@@ -103,8 +103,6 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 | Table: full splits, against published models | `evaluation.official full ...` | `results/official_full/`; published numbers in [paper/baselines.md](paper/baselines.md) |
 | Text: does it still find every instance? | `experiments.concept_retention` | `results/concept_retention.md` once finished |
 
-At the time of writing (31 December 2026), the last two rows are still running, as are extra seeds and three training controls: category names as prompts, the referent with a focal loss, and training without spatial expressions.
-
 ## Team
 
 陳勇叡, 鄭家縉, 徐皓恩, 黃振軒, 蔡昕翰.

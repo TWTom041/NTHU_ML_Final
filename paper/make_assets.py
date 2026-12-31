@@ -311,6 +311,18 @@ def relations() -> None:
 
 def failures(runs: dict[str, list[pd.DataFrame]]) -> None:
     released = frame(json.loads((RESULTS / "sam3sp_control.json").read_text())["records"])  # the model of the official evaluation
+    sam, keep = runs["sam"][0], runs["sam"][0]["relation"].isin(METRICS["OrdRel"])
+    before, after = sam.loc[keep, "top1_bucket"], released.loc[keep, "top1_bucket"]
+    gained, lost = (before != "correct") & (after == "correct"), (before == "correct") & (after != "correct")
+    print(f"\nreleased model, ordinal + relative: {gained.sum()} newly correct, by SAM 3's outcome "
+          f"{before[gained].value_counts().to_dict()}; {lost.sum()} newly wrong")
+    silent = pd.DataFrame(json.loads((RESULTS / "baseline_dev.json").read_text()))
+    silent = silent[silent["thresholded_bucket"] == "nothing"]
+    per_image = (silent["top1_bucket"] == "correct").groupby(silent["image_id"]).agg(["sum", "size"]).to_numpy()
+    draws = per_image[np.random.default_rng(SEED).integers(0, len(per_image), (RESAMPLES, len(per_image)))].sum(1)
+    lo, hi = np.percentile(draws[:, 0] / draws[:, 1], [2.5, 97.5])
+    print(f"SAM 3 silent on {len(silent)} expressions; best query correct in "
+          f"{(silent['top1_bucket'] == 'correct').mean():.3f} [{lo:.3f}, {hi:.3f}]")
     models = (("SAM 3", runs["sam"][0], GREY), (OURS, released, BLUE))
     fig, (left, right) = plt.subplots(1, 2, figsize=(7.0, 2.2), width_ratios=(1.75, 1), layout="constrained")
     print("\nfailures (IoU < 0.5) on all development expressions")

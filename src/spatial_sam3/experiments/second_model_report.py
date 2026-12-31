@@ -66,7 +66,8 @@ ahead by 0.039 [0.011, 0.068] overall; the lead comes from relative expressions 
 there is none (-0.006 [-0.043, +0.031]).
 - *The loss matters more than for SAM 3.* The focal variant is behind the softmax variant by 0.107 [0.097, 0.116] in box IoU \
 and 0.060 [0.048, 0.073] in instance choice. In one of its three seeds at 1e-3 the boxes degrade gradually (box IoU of the best \
-query 0.930 to 0.654), which accounts for part of the box IoU gap; softmax is also ahead in the two seeds without it.
+query 0.930 to 0.654), which accounts for part of the box IoU gap. Without that seed focal is still behind: 0.448 against 0.520 \
+(seeds 1 and 2), and 0.426 (two seeds) against 0.523 (one seed) at 3e-4.
 
 **Cautions.** The names/all variant also trains with fewer prompts per step. "Best" learning rates rest on one or two seeds at \
 3e-4 and mostly differ by less than the spread over seeds. All results are on RefCOCO-style expressions, on images from the \
