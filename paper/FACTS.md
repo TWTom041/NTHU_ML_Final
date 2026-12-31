@@ -52,7 +52,10 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Transfers to other data | Ref-L4 +0.068, templates +0.074 | `results/official/g_table.md` | stable |
 | Learns some relations, not all | left/right of +0.259, above/below +0.172, second from +0.127, near +0.024 (n.s.) | `results/geosynth/report.md` | stable |
 | Speed | 211 ms vs 204 ms per query, V100 | `results/official/latency_*.json` | stable |
-| More training on SAM 3's own task does not help | 0.384 +-0.005 (three seeds), -0.031 [-0.044, -0.019] | `results/gpu4/sam3sp_concept*.json` | **do not write yet.** Our recipe also damages SAM 3's own task (F1 0.74 to 0.03), so it is not a faithful copy of its training. Runs with SAM 3's published loss are going |
+| More training on SAM 3's own task does not teach choosing | SAM 3's published loss, best of three rates, three seeds: gIoU +0.009 [0.003, 0.015], instance choice 0.599 vs 0.600 | `results/gpu4/sam3sp_sam3loss_names*.json` | stable |
+| Accepting every instance on expressions hurts choosing | instance choice 0.600 to 0.494 (SAM 3's loss), 0.402 (focal), three seeds each | `results/gpu4/sam3sp_{sam3loss_all,exhaustive}*.json` | stable |
+| One correct answer alone is not enough with SAM 3's loss | gIoU +0.069 [0.057, 0.081], but choice 0.604 +-0.019; with score weight 100 instead of 20: 0.526 and 0.647 | `results/gpu4/sam3sp_sam3loss_one*.json` | weight 100: one seed |
+| Most forgetting comes from our loss | find-everything F1: SAM 3 0.74, SAM 3's loss with one correct answer 0.66, SAM 3-Sp 0.02. That variant answers for 99.7% of absent categories | `results/concept_retention.md` | stable, seed 0 |
 | One correct answer helps even with a detector-type loss | 0.542 +-0.008 (three seeds), +0.127 [0.113, 0.140]; our loss adds 0.019 [0.012, 0.026] | `results/gpu4/sam3sp_one_sigmoid*.json` | stable |
 | Expressions, but every instance correct: harmful | 0.331 +-0.010 (three seeds), -0.085 [-0.102, -0.068] | `results/gpu4/sam3sp_exhaustive*.json` | stable |
 | **Training without spatial words gives about 70% of the gain** | 0.517 +-0.009 (three seeds), +0.102 [0.087, 0.116]; spatial examples add 0.044 [0.036, 0.052]. **But less than half of the better choosing:** instance choice 0.600 to 0.638, against 0.689 with spatial examples | `results/gpu4/sam3sp_control_nonspatial*.json` | stable |

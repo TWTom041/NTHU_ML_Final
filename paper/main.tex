@@ -185,7 +185,7 @@ This goes beyond using what was there. The classifier of \cref{sec:info}, which 
 
 \begin{table}[!tb]
 \centering
-\caption{Fine-tuning \sam{} in different ways, with the same images and number of steps (development set; mean $\pm$ standard deviation over three seeds). \emph{Names}: category names as prompts. \emph{Expressions}: referring expressions. Last two rows: one seed, with which \ours{} reaches 0.564.}
+\caption{Fine-tuning \sam{} in different ways, with the same images and number of steps (development set; mean $\pm$ standard deviation over three seeds). \emph{Names}: category names as prompts. \emph{Expressions}: referring expressions. Middle block: best of three learning rates per row. Last two rows: one seed, with which \ours{} reaches 0.564.}
 \label{tab:objective}
 \begin{tabular}{llcccc}
 \toprule
@@ -196,12 +196,16 @@ Prompts & Correct answer & ord.+rel. & absolute & non-spatial & choice \\
 \multicolumn{2}{l}{\sam{}, not fine-tuned} & 0.415 & 0.656 & 0.578 & 0.600 \\
 \midrule
 Expressions & the referent (\ours{}) & \refOrdRel\,{\scriptsize$\pm$\,\refOrdRelStd} & \refAbsolute\,{\scriptsize$\pm$\,\refAbsoluteStd} & \refNonspatial\,{\scriptsize$\pm$\,\refNonspatialStd} & \refInstanceChoice\,{\scriptsize$\pm$\,\refInstanceChoiceStd} \\
-\midrule
-Names & all instances & \conceptOrdRel\,{\scriptsize$\pm$\,\conceptOrdRelStd} & \conceptAbsolute\,{\scriptsize$\pm$\,\conceptAbsoluteStd} & \conceptNonspatial\,{\scriptsize$\pm$\,\conceptNonspatialStd} & \conceptInstanceChoice\,{\scriptsize$\pm$\,\conceptInstanceChoiceStd} \\
-Expressions & all instances & \exhOrdRel\,{\scriptsize$\pm$\,\exhOrdRelStd} & \exhAbsolute\,{\scriptsize$\pm$\,\exhAbsoluteStd} & \exhNonspatial\,{\scriptsize$\pm$\,\exhNonspatialStd} & \exhInstanceChoice\,{\scriptsize$\pm$\,\exhInstanceChoiceStd} \\
-\midrule
 Expressions & the referent, focal loss & \onesigmoidOrdRel\,{\scriptsize$\pm$\,\onesigmoidOrdRelStd} & \onesigmoidAbsolute\,{\scriptsize$\pm$\,\onesigmoidAbsoluteStd} & \onesigmoidNonspatial\,{\scriptsize$\pm$\,\onesigmoidNonspatialStd} & \onesigmoidInstanceChoice\,{\scriptsize$\pm$\,\onesigmoidInstanceChoiceStd} \\
 Expressions without spatial words & the referent & \refnonspatialOrdRel\,{\scriptsize$\pm$\,\refnonspatialOrdRelStd} & \refnonspatialAbsolute\,{\scriptsize$\pm$\,\refnonspatialAbsoluteStd} & \refnonspatialNonspatial\,{\scriptsize$\pm$\,\refnonspatialNonspatialStd} & \refnonspatialInstanceChoice\,{\scriptsize$\pm$\,\refnonspatialInstanceChoiceStd} \\
+Names & all instances, focal loss & \conceptOrdRel\,{\scriptsize$\pm$\,\conceptOrdRelStd} & \conceptAbsolute\,{\scriptsize$\pm$\,\conceptAbsoluteStd} & \conceptNonspatial\,{\scriptsize$\pm$\,\conceptNonspatialStd} & \conceptInstanceChoice\,{\scriptsize$\pm$\,\conceptInstanceChoiceStd} \\
+Expressions & all instances, focal loss & \exhOrdRel\,{\scriptsize$\pm$\,\exhOrdRelStd} & \exhAbsolute\,{\scriptsize$\pm$\,\exhAbsoluteStd} & \exhNonspatial\,{\scriptsize$\pm$\,\exhNonspatialStd} & \exhInstanceChoice\,{\scriptsize$\pm$\,\exhInstanceChoiceStd} \\
+\midrule
+\multicolumn{6}{l}{\emph{With the published loss of \sam{}}} \\
+Expressions & the referent, more weight on scores & \ownoneweightedOrdRel & \ownoneweightedAbsolute & \ownoneweightedNonspatial & \ownoneweightedInstanceChoice \\
+Expressions & the referent & \ownoneOrdRel\,{\scriptsize$\pm$\,\ownoneOrdRelStd} & \ownoneAbsolute\,{\scriptsize$\pm$\,\ownoneAbsoluteStd} & \ownoneNonspatial\,{\scriptsize$\pm$\,\ownoneNonspatialStd} & \ownoneInstanceChoice\,{\scriptsize$\pm$\,\ownoneInstanceChoiceStd} \\
+Names & all instances & \ownnamesOrdRel\,{\scriptsize$\pm$\,\ownnamesOrdRelStd} & \ownnamesAbsolute\,{\scriptsize$\pm$\,\ownnamesAbsoluteStd} & \ownnamesNonspatial\,{\scriptsize$\pm$\,\ownnamesNonspatialStd} & \ownnamesInstanceChoice\,{\scriptsize$\pm$\,\ownnamesInstanceChoiceStd} \\
+Expressions & all instances & \ownallOrdRel\,{\scriptsize$\pm$\,\ownallOrdRelStd} & \ownallAbsolute\,{\scriptsize$\pm$\,\ownallAbsoluteStd} & \ownallNonspatial\,{\scriptsize$\pm$\,\ownallNonspatialStd} & \ownallInstanceChoice\,{\scriptsize$\pm$\,\ownallInstanceChoiceStd} \\
 \midrule
 Expressions & the referent, + position input & 0.541 & 0.778 & 0.693 & 0.660 \\
 Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701 \\
@@ -210,12 +214,14 @@ Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701
 \end{table}
 
 \textbf{More of the original training does not help.}
-The same parameters, images and number of steps, spent on \sam{}'s own task of finding every instance of a named category, leave it slightly worse than before (0.384, $-0.031$ [$-0.044$, $-0.019$]). \pend{to be confirmed with SAM 3's own loss; this recipe damages the original task}
-Combining the two, by showing referring expressions but still accepting every instance, does real damage (0.331). Here the words that single out an object are misleading, and the model learns to disregard them: exchanging \emph{left} and \emph{right} changes its answer in only 17\% of cases, compared with 83\% for \sam{} and 88\% for \ours{}.
+The same parameters, images and number of steps could also be spent on \sam{}'s own task, finding every instance of a named category. We train this with \sam{}'s published loss~\cite{carion2025sam3}, which matches one query to each object, and give it the best of three learning rates. It changes next to nothing: gIoU rises by 0.009 [0.003, 0.015], and instance choice stays at 0.60. At the highest rate the model does get better at finding named categories (AP at IoU 0.5 from 0.776 to 0.790), and worse on expressions (0.391).
 
-\textbf{What matters is the single answer.}
-The benefit does not hinge on our particular loss. With a per-query focal loss~\cite{retinanet}, the type used to train detectors such as \sam{}, but still a single correct object, gIoU reaches 0.542 (+0.127 [0.113, 0.140]), most of the way to \ours{}.
-Nor does it hinge on spatial language. We train once more on expressions in which our lexicon finds no spatial word at all, such as \emph{the red cup}. The result still gains 0.102 [0.087, 0.116] on ordinal and relative expressions, about 70\% of the full effect. Instance choice tells the two apart more clearly: it improves from 0.600 to 0.638 without spatial words and to 0.689 with them. Training for one answer thus helps with any expressions, but to pick the right one of several similar objects by order or position, \ours{} also needs to see such phrases.
+\textbf{Accepting every instance unteaches choosing.}
+If we show referring expressions but still accept every instance of the category, instance choice falls from 0.60 to 0.49 with \sam{}'s loss and to 0.40 with a per-query focal loss~\cite{retinanet}. Here the words that single out an object are misleading, and the model learns to disregard them: after focal training, exchanging \emph{left} and \emph{right} changes its answer in only 17\% of cases, compared with 83\% for \sam{} and 88\% for \ours{}.
+
+\textbf{One correct answer, and enough weight on it.}
+With only the referent counted as correct, every loss we tried improves on \sam{}. How much of this is choosing depends on the loss. The focal loss comes close to \ours{} (gIoU 0.542, instance choice 0.67). \sam{}'s published loss gains 0.069 [0.057, 0.081] gIoU, but by finding objects that \sam{} had missed; instance choice stays at 0.60. In that recipe the match scores carry little weight next to boxes and masks. Raising their weight from 20 to 100, the alternative its authors list, brings instance choice to 0.65 and gIoU to 0.526. \pend{seeds 2--3 and the all-instances controls at weight 100}
+Spatial language is not required for the gain in gIoU. Trained on expressions in which our lexicon finds no spatial word, such as \emph{the red cup}, the model still gains 0.102 [0.087, 0.116] on ordinal and relative ones, about 70\% of the full effect. Its instance choice, however, only reaches 0.64, against 0.69 with spatial expressions. To pick one of several similar objects by order or position, \ours{} also needs to see such phrases.
 
 \textbf{New parts add nothing.}
 \sam{}'s fusion encoder receives no explicit position when it attends to the text, and its text encoder reads only from left to right. Both sound like handicaps for spatial language. Yet once the model is trained to choose, supplying the missing position ($-0.023$ [$-0.035$, $-0.011$]) or letting the text encoder read in both directions ($+0.007$ [$-0.003$, $+0.017$]) brings no improvement, and switching the new parts off after training makes no measurable difference. What they were meant to supply does not seem to be what was missing.
@@ -350,7 +356,7 @@ Agent, Qwen3.8 27B, 4-bit~\cite{qwen38} & \textbf{0.720} & 0.771 & \textbf{0.741
 
 \textbf{Is it still able to find them all?}
 It is not. Given plain category names on 2{,}000 development images (6{,}879 prompts, 18{,}326 objects), \sam{} finds 77\% of the objects at a precision of 71\% (F1 0.74). \ours{} finds 37\% and buries them in repeated masks, 77 per prompt on average, for an F1 of 0.02. Our loss invites the repetition, since it treats all queries on the intended object as equally right. Removing repeated masks restores precision (76\%) but not the missing objects (F1 0.49). In learning to pick one, the model has unlearned to find all.
-\ours{} is therefore an addition to \sam{} and not a replacement: its weights are kept apart from those of \sam{} and should be active for referring expressions only. With the adapter switched off, the outputs are identical to those of \sam{}. The focal-loss variant does not avoid the problem: at the native threshold it returns almost nothing. \pend{variants with SAM 3's own loss}
+\ours{} is therefore an addition to \sam{} and not a replacement: its weights are kept apart from those of \sam{} and should be active for referring expressions only. With the adapter switched off, the outputs are identical to those of \sam{}. Choosing itself does not force this forgetting. Trained for the referent with \sam{}'s loss, which penalizes repeated masks, the model keeps an F1 of 0.66, but it chooses less well, and it also returns masks for nearly every absent category, since we never train on prompts without a target.
 
 \textbf{What is left to learn.}
 On development data, failures (IoU below 0.5) fall from 38\% to 21\% of expressions. Missed objects have become rare (858 to 187), so that 71\% of the failures that remain are wrong instances. Both models fail more often in crowded images, but the advantage of \ours{} grows there, from 13 points with two instances of the category to 22 points with seven or more (\cref{fig:failures}).
