@@ -204,12 +204,12 @@ def _check() -> None:
     from PIL import Image
 
     from spatial_sam3.data import refcoco
-    from spatial_sam3.experiments import baseline_dev
+    from spatial_sam3.evaluation.dev import dev_expressions
     from spatial_sam3.paths import RESULTS_DIR
     from spatial_sam3.sam3_runner import Sam3Runner
 
     num_images, prompts_per_image = 8, 6
-    expressions = baseline_dev.dev_expressions()
+    expressions = dev_expressions()
     groups = [g.head(prompts_per_image) for _, g in expressions.groupby("image_id") if len(g) >= 3][:num_images]
     runner = Sam3Runner(amp_dtype=torch.float16)
     model = runner.model

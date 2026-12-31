@@ -24,7 +24,7 @@ import torch
 from PIL import Image
 
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import summarize, to_markdown
 from spatial_sam3.lora import LoRALinear, apply_lora, rank_for_budget
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
@@ -100,7 +100,7 @@ def main() -> None:
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     torch.save([p.detach().cpu() for p in params], ckpt_dir / f"{run_name}.pt")
 
-    summary = baseline_dev.summarize(evaluate_dev(runner, limit=args.eval_limit))
+    summary = summarize(evaluate_dev(runner, limit=args.eval_limit))
     out = {
         "component": args.component,
         "loss": args.loss,
@@ -115,7 +115,7 @@ def main() -> None:
         "summary": summary.to_dict(orient="records"),
     }
     (RESULTS_DIR / f"b1d_{run_name}.json").write_text(json.dumps(out, indent=2))
-    print(baseline_dev.to_markdown(summary))
+    print(to_markdown(summary))
 
 
 if __name__ == "__main__":

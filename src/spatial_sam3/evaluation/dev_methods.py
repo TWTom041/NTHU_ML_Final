@@ -27,8 +27,8 @@ from PIL import Image
 
 from spatial_sam3 import methods
 from spatial_sam3.data import refcoco
+from spatial_sam3.evaluation.dev import dev_expressions
 from spatial_sam3.evaluation.summary import render_table
-from spatial_sam3.experiments import baseline_dev
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 
 RUNS_DIR = ML_ROOT / "runs/dev_methods"
@@ -43,7 +43,7 @@ def records_path(method: str):
 
 
 def run(method_name: str) -> None:
-    expressions = baseline_dev.dev_expressions()
+    expressions = dev_expressions()
     path = records_path(method_name)
     path.parent.mkdir(parents=True, exist_ok=True)
     done_images, lines = set(), []
@@ -137,7 +137,7 @@ def agent_rows_by_relation(table: pd.DataFrame, methods_: list[str]) -> list[dic
 
 
 def summary() -> None:
-    expressions = baseline_dev.dev_expressions().set_index(KEY)
+    expressions = dev_expressions().set_index(KEY)
     cols = reference_frames()
     run_methods = sorted(p.parent.name for p in RUNS_DIR.glob("*/records.jsonl"))
     routed = {}

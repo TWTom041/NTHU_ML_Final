@@ -1,11 +1,11 @@
 # Reproducing the results
 
-All commands run from the repository root. Each step says what it needs, how long it took us, and what to expect. Runtimes are for one Tesla V100 (32 GB) and come from [experiments/LOG.md](../experiments/LOG.md).
+All commands run from the repository root. Each step says what it needs, how long it took us, and what to expect. Unless a step says otherwise, runtimes are for one Tesla V100 (32 GB). They come from [experiments/LOG.md](../experiments/LOG.md), the result files and our job logs.
 
 | Goal | Steps | GPU time |
 |---|---|---|
 | Rebuild the tables from committed results | 1, 3 | none |
-| Segment your own image | 1, 2a | seconds |
+| Segment your own image | 1, 2a | seconds, or under a minute on a CPU |
 | Re-evaluate SAM 3 and SAM 3-Sp on the benchmarks | 1, 2, 5 | hours |
 | Retrain SAM 3-Sp | 1, 2, 4b | about 1 h |
 | Everything, including SAM 3 Agent | all | several days |
@@ -18,9 +18,23 @@ On 31 December 2026, in a fresh copy of the repository with an empty `ML_ROOT` o
 - `scripts/download_data.sh --check` finds all three files at the expected sizes on servers that support resuming. On our existing files, the script verifies checksums and image count and downloads nothing. We resumed a small partial file, but did not repeat the full downloads.
 - Step 2b, run on already downloaded raw files, recreates the committed splits, expression lists and summaries exactly.
 - The commands in step 3 recreate the committed tables exactly.
-- The CLI example in step 1 (default method) gives the committed mask (IoU 0.9999). No GPU was free, so we ran the same code on the CPU in fp32 through a temporary patch; the released CLI needs a CUDA GPU.
 
-The GPU commands in steps 4 to 7 are the ones behind the committed results, run then through our cluster wrappers. We did not rerun them in this form.
+On the same day, in our working copy with the weights in place, also without a GPU:
+
+- The CLI example in step 1 with `--device cpu` gives the committed mask up to one pixel (IoU 0.9999), with `--method sam3sp` and with the default method.
+- The three files in `requirements/` install (with the CPU build of PyTorch), and the modules that use them start in their environments. The code of SSP-SAM and EVF-SAM imports at the commits given in step 5c.
+
+The GPU commands in steps 4 to 8 are the ones behind the committed results, run then through our cluster wrappers. We did not rerun them in this form, but we checked that every command is accepted by its program. The downloads and the weight conversion in step 5c are also rewritten from what we ran and not rerun.
+
+## Which GPU produced which result
+
+| GPU | Results |
+|---|---|
+| Tesla V100 (PyTorch 2.14.1, CUDA 12.6) | Everything not listed below, including the released model, the spatial benchmarks and all timings |
+| RTX 5090 (PyTorch 2.14.1, CUDA 13.0) | The comparison of training variants in `results/gpu4/` except the runs in the next row, the second detector (4c), and the full official splits (5b) |
+| Radeon R9700 (PyTorch 2.14.1, ROCm 7.2) | In `results/gpu4/`: seeds 3 and 4 of `sam3loss_one`, and seeds 1 to 4 of `sam3loss_one_cls100` |
+
+The GPU type makes little difference. The same training run (SAM 3-Sp, seed 0) gives 0.564 on a V100 and 0.566 on an RTX 5090. Plain SAM 3 evaluated on the R9700 has the same outcome as on the V100 for 99.7% of the 9,865 development expressions. The second detector did not train on the R9700: it crashed in the backward pass.
 
 ## Our cluster wrappers, and what to use instead
 
@@ -37,7 +51,7 @@ The GPU commands in steps 4 to 7 are the ones behind the committed results, run 
 
 ## 1. Install
 
-You need Linux x86-64, an NVIDIA GPU, [`uv`](https://docs.astral.sh/uv/), `curl` and `unzip`. We used V100s, and the pinned PyTorch build (CUDA 12.6) is the newest that supports them. It does not support RTX 50-series GPUs, which need a newer build.
+You need Linux x86-64, [`uv`](https://docs.astral.sh/uv/), `curl` and `unzip`, and an NVIDIA GPU for everything except steps 1 to 3. The pinned PyTorch build (CUDA 12.6) is the newest that supports our V100s. It does not support RTX 50-series GPUs; see [newer GPUs](#newer-gpus) below.
 
 ```bash
 export ML_ROOT=$HOME/sam3sp     # set this in every shell
@@ -54,6 +68,7 @@ uv run pytest                   # 10 s, CPU
 | COCO train2014 (twice that while unpacking) | 14 GB |
 | Ref-L4 | 7 GB |
 | Environment and two LLMs for SAM 3 Agent (step 6 only) | 45 GB |
+| Each further environment (steps 4c, 4d, 5c) | about 7 GB |
 
 After step 2a you can segment an image:
 
@@ -63,6 +78,24 @@ uv run spatial-sam3 segment results/official/p3_demo/trees/two_trees_a.jpg \
 ```
 
 Expected: `route=sam3 masks=1 scores=[0.854] area=9341px`, and a mask equal to `results/official/p3_demo/trees/two_trees_a_left_final_mask.png` up to a few pixels.
+
+Without a GPU, add `--device cpu`. It runs in fp32, took us about 45 s on four CPU cores, most of it loading and encoding the image, and needs about 8 GB of memory. The methods with a reranker (step 7) and all experiments need a GPU.
+
+### Newer GPUs
+
+For an RTX 50-series or a recent AMD GPU, build a second environment from the same locked versions with another PyTorch build. This is how we ran the RTX 5090 and R9700 jobs:
+
+```bash
+uv venv --python 3.12 $ML_ROOT/venv-new
+source $ML_ROOT/venv-new/bin/activate
+uv pip install --torch-backend cu130 torch==2.14.1 torchvision==0.29.1    # AMD: --torch-backend rocm7.2
+uv export --locked --no-dev --no-emit-project --no-hashes --no-annotate --no-header \
+    | grep -vE '^(torch|nvidia|cuda|triton)' > $ML_ROOT/requirements-new.txt
+uv pip install -r $ML_ROOT/requirements-new.txt
+export PYTHONPATH=$PWD/src
+```
+
+In this environment, write `python -m ...` wherever this guide says `uv run python -m ...`; `uv run` would switch back to the CUDA 12.6 environment.
 
 ## 2. Download weights and data
 
@@ -149,9 +182,9 @@ Expected:
 
 ## 4. Development experiments
 
-These need step 2. They overwrite the committed files in `results/`; use `git diff` to compare and `git restore results` to undo. fp16 GPU kernels are not bit-exact, so expect small differences. Seeds are fixed (0).
+These need step 2. They overwrite the committed files in `results/`; use `git diff` to compare and `git restore results` to undo. fp16 GPU kernels are not bit-exact, so expect small differences. The seed is 0 unless a command sets another.
 
-"Ord. + rel." below is gIoU on the 3,217 ordinal and relative development expressions.
+"Ord. + rel." below is gIoU on the 3,217 ordinal and relative development expressions. "Instance choice" is measured on the same expressions: when the answer is an object of the right category, how often it is the right one.
 
 ### a. What SAM 3 encodes
 
@@ -159,14 +192,22 @@ These need step 2. They overwrite the committed files in `results/`; use `git di
 uv run python -m spatial_sam3.experiments.baseline_dev
 uv run python -m spatial_sam3.experiments.b1b_probes extract
 uv run python -m spatial_sam3.experiments.b1b_probes probe
-uv run python -m spatial_sam3.experiments.b1c_patching
+uv run python -m spatial_sam3.experiments.b1c_patching    # left/right, top/bottom
+uv run python -m spatial_sam3.experiments.b1c_ordinal     # leftmost, second from the left, next to
 ```
+
+The two patching runs take a few minutes each. Their network outputs are cached in `$ML_ROOT/features/`; delete that directory to compute them again.
 
 | Result | Expected |
 |---|---|
 | Plain SAM 3, ord. + rel. | 0.415 |
 | Referent picked by the probe / SAM 3's score / chance | 0.764 / 0.724 / 0.316 |
-| Median share of the direction effect through the fusion encoder | 0.97 to 1.00 |
+| Median share of the effect of a direction word that passes through the fusion encoder | 0.98 to 1.01 |
+| The same for the decoder and for the scoring head | at most 0.02 each |
+| Exchanging the words in the fusion encoder alone switches the choice | in 99.4 to 100% of the cases where the two prompts disagree |
+| "The second X from the left/right": right object / outermost object / chance | 0.419 / 0.199 / 0.209 |
+
+Result files: `results/baseline_dev.*`, `results/b1b_probes.*`, `results/b1c_patching.*`, `results/b1c_ordinal.*`.
 
 One component at a time (12 runs, 2.5 h on two GPUs):
 
@@ -179,11 +220,17 @@ uv run python -m spatial_sam3.experiments.b1d_summary
 
 Expected ord. + rel. at the best learning rate: text 0.497, fusion 0.486, decoder 0.447, scoring 0.444.
 
-### b. Train SAM 3-Sp and its controls
+### b. Ways of fine-tuning
 
-One condition takes about 42 min of training and 12 min of evaluation, and training needs about 12 GB of GPU memory. SAM 3-Sp is the condition `control`.
+This is the paper's comparison of training variants. SAM 3-Sp is the condition `control`. Every condition trains the same number of steps on the same images; training needs about 12 GB of GPU memory.
 
-`train_sam3sp` **does nothing if its result file exists**, and only evaluates if its checkpoint exists. To retrain, remove the committed result first:
+| | V100 | R9700 | RTX 5090 |
+|---|---:|---:|---:|
+| Training, one run | 42 min | 25 to 30 min | 11 min |
+
+Evaluation comes on top (12 min on a V100).
+
+`train_sam3sp` **does nothing if its result file exists**, and only evaluates if its checkpoint exists. To retrain SAM 3-Sp, remove the committed result first:
 
 ```bash
 rm results/sam3sp_control.json
@@ -191,49 +238,259 @@ uv run python -W ignore -m spatial_sam3.experiments.train_sam3sp --cond control
 uv run python -m spatial_sam3.experiments.sam3sp_summary
 ```
 
-The checkpoint goes to `$ML_ROOT/ckpt/sam3sp/control.pt`. From then on the CLI and the benchmarks use it instead of the committed `checkpoints/sam3sp_control.pt` (sha256 `683a7790d2e8c0dcc37baa2da08db03d6e53d1f0d73643632205e97707ef9af1`). An interrupted run resumes when restarted. `--seed N` trains another seed and writes `results/sam3sp_<condition>_sN.json`.
+The checkpoint goes to `$ML_ROOT/ckpt/sam3sp/control.pt`. From then on the CLI and the benchmarks use it instead of the committed `checkpoints/sam3sp_control.pt` (sha256 `683a7790d2e8c0dcc37baa2da08db03d6e53d1f0d73643632205e97707ef9af1`). An interrupted run resumes when restarted.
 
-| `--cond` | Meaning | Ord. + rel. |
-|---|---|---:|
-| `control` | SAM 3-Sp: expressions as prompts, only the referent is correct, softmax loss | 0.564 |
-| `exhaustive` | expressions, every instance of the category is correct, focal loss | 0.294 |
-| `coord` | SAM 3-Sp plus positions in the fusion attention | 0.541 |
-| `bidir` | SAM 3-Sp plus gated bidirectional text attention | 0.571 |
-| `one_sigmoid` | expressions, only the referent is correct, focal loss | running |
-| `concept` | category names, every instance is correct, focal loss | running |
-| `control_nonspatial` | SAM 3-Sp trained without spatial expressions | running |
+- `--seed N` sets the initial weights and the order of the training samples.
+- `--lr-scale X` multiplies every learning rate by X.
+- The result file is `results/sam3sp_<condition>[_lr<X>][_s<N>].json`. The parts for scale 1 and seed 0 are left out.
 
-`--cond coord --ablate` and `--cond bidir --ablate` evaluate a trained condition with its added parameters set to zero. Expected: the same gIoU within 0.001.
+The runs in the paper's table are in `results/gpu4/`, because we trained them on another machine and copied them there. `paper/make_assets.py` reads them from that directory. This trains all of them:
 
-### c. Swapped direction words and concept retention
+```bash
+train="uv run python -W ignore -m spatial_sam3.experiments.train_sam3sp"
+for s in 0 1 2; do
+  for c in control one_sigmoid control_nonspatial exhaustive; do $train --cond $c --seed $s; done
+  for c in sam3loss_names sam3loss_all; do $train --cond $c --lr-scale 0.03 --seed $s; done
+done
+for s in 0 1 2 3 4; do
+  for c in sam3loss_one sam3loss_one_cls100; do $train --cond $c --seed $s; done
+done
+```
 
-These read checkpoints only from `$ML_ROOT/ckpt/sam3sp/`. If you did not retrain, copy the committed one there. `exhaustive` has to be trained first (step 4b).
+Expected, as mean ± standard deviation over the seeds (SAM 3 without fine-tuning: 0.415 and 0.600):
+
+| `--cond` | Prompts | Correct answer | Loss | Rate scale | Seeds | Ord. + rel. | Instance choice |
+|---|---|---|---|---:|---:|---:|---:|
+| `control` | expressions | the referent | softmax (ours) | 1 | 3 | 0.561 ± 0.010 | 0.689 ± 0.012 |
+| `one_sigmoid` | expressions | the referent | focal | 1 | 3 | 0.542 ± 0.008 | 0.666 ± 0.009 |
+| `control_nonspatial` | expressions without spatial words | the referent | softmax (ours) | 1 | 3 | 0.517 ± 0.009 | 0.638 ± 0.005 |
+| `exhaustive` | expressions | every instance | focal | 1 | 3 | 0.331 ± 0.010 | 0.402 ± 0.014 |
+| `sam3loss_one_cls100` | expressions | the referent | SAM 3's, score weight 100 | 1 | 5 | 0.506 ± 0.020 | 0.629 ± 0.021 |
+| `sam3loss_one` | expressions | the referent | SAM 3's, score weight 20 | 1 | 5 | 0.489 ± 0.013 | 0.608 ± 0.017 |
+| `sam3loss_names` | category names | every instance | SAM 3's, score weight 20 | 0.03 | 3 | 0.424 ± 0.001 | 0.599 ± 0.002 |
+| `sam3loss_all` | expressions | every instance | SAM 3's, score weight 20 | 0.03 | 3 | 0.358 ± 0.005 | 0.494 ± 0.007 |
+
+**Learning rates.** The rates were tuned for `control`. To be fair to the runs with SAM 3's own loss, we tried several scales with seed 0, kept the one with the best ord. + rel. gIoU, and trained the other seeds with it:
+
+| `--cond` | Scale 1 | 0.1 | 0.03 | Best |
+|---|---:|---:|---:|---:|
+| `sam3loss_one` | 0.470 | 0.434 | 0.419 | 1 (scale 3 diverges) |
+| `sam3loss_names` | 0.391 | 0.424 | 0.424 | 0.03 |
+| `sam3loss_all` | 0.316 | 0.331 | 0.361 | 0.03 |
+| `sam3loss_names_cls100` | 0.364 | not run | 0.421 | 0.03 |
+| `sam3loss_all_cls100` | 0.313 | not run | 0.368 | 0.03 |
+
+The last two rows raise the score weight to 100 for the runs that accept every instance (one seed). The condition `concept` trains on category names with the focal loss (0.384 ± 0.005, three seeds). The paper leaves it out, because it is not a faithful copy of SAM 3's own training; `sam3loss_names` is.
+
+**Architectural additions.** One seed each, on a V100, where `control` reaches 0.564:
+
+| `--cond` | Meaning | Ord. + rel. | Instance choice |
+|---|---|---:|---:|
+| `coord` | SAM 3-Sp plus positions in the fusion attention | 0.541 | 0.660 |
+| `bidir` | SAM 3-Sp plus gated bidirectional text attention | 0.571 | 0.701 |
+
+`--cond coord --ablate` and `--cond bidir --ablate` evaluate a trained condition with its added parameters set to zero. Expected: 0.542 and 0.571. Tables: [results/sam3sp_summary.md](../results/sam3sp_summary.md).
+
+### c. Second detector
+
+This repeats the comparison on Grounding DINO (tiny). It needs step 2 and its own environment, because it uses a newer `transformers`. We used one RTX 5090 per run, about 31 min of training for each run on expressions and 11 min for each on category names.
+
+```bash
+uv venv --python 3.12 $ML_ROOT/venv-second
+uv pip install -p $ML_ROOT/venv-second --torch-backend cu130 -r requirements/second_detector.txt    # RTX 5090; not tried on a V100
+export PYTHONPATH=$PWD/src
+$ML_ROOT/venv-second/bin/hf download IDEA-Research/grounding-dino-tiny \
+    --revision a2bb814dd30d776dcf7e30523b00659f4f141c71 --local-dir $ML_ROOT/m
+
+second="$ML_ROOT/venv-second/bin/python -W ignore -m spatial_sam3.experiments.second_model"
+$second baseline
+$second probe
+for lr in 1e-4 3e-4 1e-3 3e-3; do                              # learning-rate check, 500 steps each
+  $second train --cond control --lr $lr --steps 500 --eval-images 300 --name lr_$lr
+done
+for c in control one_sigmoid concept exhaustive; do
+  for s in 0 1 2; do $second train --cond $c --lr 1e-3 --seed $s --name ${c}_lr1e-3_s$s; done
+  $second train --cond $c --lr 3e-4 --seed 0 --name ${c}_lr3e-4_s0
+done
+$second train --cond one_sigmoid --lr 3e-4 --seed 1 --name one_sigmoid_lr3e-4_s1
+$second report
+```
+
+The names passed with `--name` are ours; the report reads the settings from the files in `$ML_ROOT/runs/`. A run is skipped if its file exists.
+
+Expected at rate 1e-3, three seeds, box IoU:
+
+| `--cond` | Prompts and correct answer | Ord. + rel. | Instance choice |
+|---|---|---:|---:|
+| not fine-tuned | | 0.366 | 0.454 |
+| `control` | expressions, the referent, softmax loss | 0.521 | 0.610 |
+| `one_sigmoid` | expressions, the referent, focal loss | 0.415 | 0.549 |
+| `concept` | category names, every instance, focal loss | 0.370 | 0.454 |
+| `exhaustive` | expressions, every instance, focal loss | 0.359 | 0.421 |
+
+The linear probe picks the referent in 0.594 of its test cases, the untrained model's own score in 0.489. Result file: [results/second_model.md](../results/second_model.md).
+
+### d. Attention sink and the eSAM edit
+
+This measures how much attention SAM 3 pays to the start-of-text token, and compares SAM 3 with and without the attention edit of eSAM under several read-out rules. The edit is our own reimplementation. One V100.
+
+The edit needs heatmaps from CLIPSeg and the head noun of each expression from spaCy. Only the first command below uses the extra environment:
+
+```bash
+uv venv --python 3.12 $ML_ROOT/venv-clipseg
+uv pip install -p $ML_ROOT/venv-clipseg --torch-backend cu126 -r requirements/clipseg.txt
+PYTHONPATH=$PWD/src $ML_ROOT/venv-clipseg/bin/python -m spatial_sam3.experiments.attention_sink prepare dev val
+
+sink="uv run python -W ignore -m spatial_sam3.experiments.attention_sink"
+$sink measure plain plain@names plain+clipseg control control_s1 exhaustive exhaustive_s2    # 35 min for 11 models
+$sink measure plain plain+clipseg --split val
+$sink val plain plain+uniform plain+clipseg plain+boost_only plain+start_only                # 54 min
+$sink dev plain plain+uniform plain+clipseg plain+boost_only plain+start_only \
+          control control+uniform control+clipseg control+boost_only control+start_only
+$sink report                                                                                 # CPU
+```
+
+`control`, `exhaustive` and their seeds (`control_s1`, `exhaustive_s2`) are checkpoints in `$ML_ROOT/ckpt/sam3sp/`: train them with step 4b, or leave them out of `measure`. Step 4e shows how to use the committed checkpoint as `control`. Per-expression output goes to `$ML_ROOT/attention_sink/`; `val` and `dev` resume from there. We ran an older setup with the same `transformers`, `spacy` and spaCy model versions, installed next to the main environment.
+
+| Result | Expected |
+|---|---|
+| Share of attention on the start token: SAM 3 | 0.503 |
+| The same: SAM 3-Sp, two seeds | 0.575, 0.538 |
+| The same: every instance correct, two seeds | 0.619, 0.649 |
+
+cIoU / gIoU on all 10,834 expressions of RefCOCO val, in %:
+
+| Read-out | SAM 3 | SAM 3 + edit |
+|---|---:|---:|
+| Best mask above 0.5 | 40.0 / 37.1 | 49.1 / 49.0 |
+| Best mask above 0.15 | 47.4 / 46.8 | 53.4 / 55.7 |
+| Best mask above 0.15, then retry with the head noun (as published) | 48.9 / 52.9 | 53.6 / 58.6 |
+| Best query, always | 54.9 / 61.0 | 55.4 / 62.5 |
+
+On ord. + rel. development expressions the edit changes instance choice from 0.600 to 0.586. Result file: [results/attention_sink.md](../results/attention_sink.md). `report` overwrites it and drops its last section, which we wrote by hand.
+
+### e. Swapped words, finding every instance, adapter switched off
+
+These read checkpoints only from `$ML_ROOT/ckpt/sam3sp/`. If you did not retrain, copy the committed one there. The other conditions have to be trained first (step 4b); leave out those you do not have. One V100.
 
 ```bash
 mkdir -p $ML_ROOT/ckpt/sam3sp && cp -n checkpoints/sam3sp_control.pt $ML_ROOT/ckpt/sam3sp/control.pt
 uv run python -m spatial_sam3.experiments.sam3sp_cf_probe plain sam3sp:control sam3sp:exhaustive
-uv run python -m spatial_sam3.experiments.concept_retention plain control exhaustive
-uv run python -m spatial_sam3.experiments.concept_retention --summarize
+uv run python -m spatial_sam3.experiments.concept_retention plain control exhaustive             # 26 min
+uv run python -m spatial_sam3.experiments.concept_retention sam3loss_names sam3loss_one          # 19 min
+uv run python -m spatial_sam3.experiments.concept_retention --summarize                          # CPU
+uv run python -m spatial_sam3.experiments.lora_off_switch control
 ```
 
-Expected share of correct answers that change when "left" and "right" (or "top" and "bottom") are swapped: SAM 3 83%, SAM 3-Sp 88%, `exhaustive` 17%. The concept retention result was not finished at the time of writing.
+**Swapped words.** Expected share of correct answers that change when "left" and "right" (or "top" and "bottom") are swapped: SAM 3 83%, SAM 3-Sp 88%, `exhaustive` 17%. Result file: `results/sam3sp_cf_probe.json`.
+
+**Finding every instance.** 6,879 prompts with a plain category name, at SAM 3's threshold of 0.5. The two `sam3loss` checkpoints are those trained at rate scale 1. Result file: [results/concept_retention.md](../results/concept_retention.md).
+
+| Model | Precision | Recall | F1 | AP at IoU 0.5 | Masks per prompt |
+|---|---:|---:|---:|---:|---:|
+| SAM 3 | 0.705 | 0.771 | 0.737 | 0.776 | 3.1 |
+| SAM 3-Sp | 0.013 | 0.367 | 0.024 | 0.055 | 77.4 |
+| `sam3loss_names` | 0.633 | 0.821 | 0.715 | 0.790 | 3.6 |
+| `sam3loss_one` | 0.655 | 0.656 | 0.656 | 0.664 | 2.7 |
+
+After removing repeated masks, SAM 3-Sp reaches a precision of 0.756 and an F1 of 0.490.
+
+**Adapter switched off.** The check sets the trained adapter to zero and compares all outputs with those of plain SAM 3 on 20 images and 113 prompts. Expected: `"bit_identical": true` for `lora_zeroed`, with a largest difference of 0. Result file: [results/lora_off_switch.json](../results/lora_off_switch.json). `tests/test_lora.py` checks the same property on a small network without a GPU.
 
 ## 5. Benchmarks and latency
 
+### a. Spatial expressions and latency
+
 ```bash
 uv run python -W ignore -m spatial_sam3.evaluation.official all sam3,sam3sp,final
-uv run python -W ignore -m spatial_sam3.evaluation.official full sam3,sam3sp
 for m in sam3 sam3sp final; do uv run python -W ignore -m spatial_sam3.evaluation.latency $m; done
 uv run python -m spatial_sam3.evaluation.g_table
 uv run python -m spatial_sam3.data.geosynth report
 ```
 
 - `all` is the spatial subset of every benchmark. It took 2.3 h for `final`; the RefCOCO/+/g and Ref-L4 part took 3.8 h for `sam3`. Expected numbers: the table in the [README](../README.md#results), and [results/official/summary.md](../results/official/summary.md) for `final`.
-- `full` is the whole RefCOCO/+/g splits, for comparison with published numbers, and writes `results/official_full/`. It was still running at the time of writing.
-- Both resume from `$ML_ROOT/runs/official/`. Delete that directory to start over.
+- It resumes from `$ML_ROOT/runs/official/`. Delete that directory to start over.
 - Expected median latency on a V100: 204 ms (`sam3`), 211 ms (`sam3sp`), 212 ms (`final`).
 
 For a quick check, run one small benchmark, such as our 211 hard expressions: `... evaluation.official custom sam3,sam3sp` should give 0.467 and 0.487.
+
+### b. Full official splits
+
+All expressions of the RefCOCO/+/g splits, for comparison with published numbers. We ran this on an RTX 5090, about 18 min per method.
+
+```bash
+uv run python -W ignore -m spatial_sam3.evaluation.official full sam3,sam3sp
+```
+
+Expected cIoU in %; result files in `results/official_full/`:
+
+| | RefCOCO val / testA / testB | RefCOCO+ val / testA / testB | RefCOCOg val / test |
+|---|---:|---:|---:|
+| SAM 3 | 54.9 / 59.0 / 52.1 | 43.1 / 49.8 / 36.6 | 55.5 / 54.4 |
+| SAM 3-Sp | 70.2 / 74.3 / 64.5 | 56.6 / 66.6 / 46.9 | 63.9 / 64.7 |
+
+### c. Speed against published models
+
+This times SAM 3, SAM 3-Sp, SSP-SAM and EVF-SAM on the same 300 expressions (`data/latency_sample.csv`), one at a time, on one V100 with nothing else running on it. Each run takes a few minutes. The published models need their own environment, code and weights (more than 24 GB for SSP-SAM alone):
+
+```bash
+C=$ML_ROOT/competitors && mkdir -p $C
+uv venv --python 3.12 $C/venv
+uv pip install -p $C/venv --torch-backend cu126 -r requirements/competitors.txt
+uv pip install -p $C/venv --no-deps torchscale==0.2.0 fairscale==0.4.13
+
+git clone https://github.com/WayneTomas/SSP-SAM $C/SSP-SAM
+git -C $C/SSP-SAM checkout 7d69aaf6f56b7659efaa638b8c3f429b080ddf8c
+git clone https://github.com/hustvl/EVF-SAM $C/EVF-SAM
+git -C $C/EVF-SAM checkout 9935dc52571678b806830821b3ddeacb30e7af07
+$C/venv/bin/hf download YxZhang/evf-sam --revision f88263c8c7acf4f5eff2ab301e6ba07618180fab --local-dir $C/evf-sam
+$C/venv/bin/hf download YxZhang/evf-sam2 --revision ca262a5ccf95aca1f0ecb6148804781262af9937 --local-dir $C/evf-sam2
+$C/venv/bin/hf download wayneicloud/SSP-SAM --revision b490d8e84a68b902df5d9f115d5057d89778a111 --local-dir $C/ssp-download \
+    --include "pretrained_checkpoints/CS/*" "output/refcoco*/checkpoint_best_miou.pth"
+```
+
+The six SSP-SAM checkpoints share one image encoder. The timing code expects it in a file of its own:
+
+```bash
+$C/venv/bin/python - <<'EOF'
+import os, shutil, torch
+root = os.environ["ML_ROOT"] + "/competitors"
+src, out = f"{root}/ssp-download", f"{root}/ssp"
+os.makedirs(out, exist_ok=True)
+for name in ("CS-ViT-L-14-336px.pt", "CS-ViT-B-16.pt"):
+    shutil.copy(f"{src}/pretrained_checkpoints/CS/{name}", out)
+for size in ("336", "224"):
+    for dataset in ("refcoco", "refcoco+", "refcocog_umd"):
+        state = torch.load(f"{src}/output/{dataset}/{size}/checkpoint_best_miou.pth", map_location="cpu", weights_only=False)["model"]
+        encoder = {k: v.clone() for k, v in state.items() if k.startswith("sam.image_encoder.")}
+        rest = {k: v.clone() for k, v in state.items() if not k.startswith(("sam.image_encoder.", "encoder"))}
+        torch.save(encoder, f"{out}/sam_image_encoder.pt")
+        torch.save(rest, f"{out}/{dataset}_{size}.pt")
+EOF
+```
+
+Then time all models and write the table:
+
+```bash
+for m in sam3 sam3sp; do uv run python -W ignore -m spatial_sam3.evaluation.latency_competitors run $m; done
+for m in ssp-sam-224 ssp-sam-336 evf-sam evf-sam2; do
+  PYTHONPATH=$PWD/src $C/venv/bin/python -W ignore -m spatial_sam3.evaluation.latency_competitors run $m
+done
+uv run python -m spatial_sam3.evaluation.latency_competitors report
+```
+
+`--precision fp32` and `--sample val` give the additional rows of the result file: fp32 timings, and a check of each setup against its published accuracy.
+
+| Model | gIoU | cIoU | Median time | Each further expression on the image |
+|---|---:|---:|---:|---:|
+| SAM 3 | 0.487 | 0.355 | 203 ms | 65 ms |
+| SAM 3-Sp | 0.631 | 0.533 | 212 ms | 73 ms |
+| SSP-SAM-224 | 0.648 | 0.571 | 242 ms | 19 ms |
+| SSP-SAM-336 | 0.683 | 0.611 | 258 ms | 21 ms |
+| EVF-SAM | 0.775 | 0.761 | 264 ms | 43 ms |
+| EVF-SAM2 | 0.772 | 0.757 | 142 ms | 44 ms |
+
+Result file, with caveats: [results/latency_competitors.md](../results/latency_competitors.md).
 
 ## 6. SAM 3 Agent
 
@@ -294,3 +551,12 @@ uv run python paper/make_assets.py                                   # all other
 ```
 
 `uv run python -m spatial_sam3.experiments.diagnose analyze` rewrites `results/diagnose/`. It covers the rerankers and the Agent too, so it also needs step 7 and the Agent's development run (`scripts/agent_job.sh`, written for our cluster).
+
+### Label audit
+
+There is no command for this one. We drew 72 random ordinal and relative development expressions: 36 that only SAM 3-Sp gets right, and 36 that it gets wrong. An AI assistant judged the labels by looking at the images with both answers and the label shown. It was not blind, and no second person checked it. Every judgement, with a reason, is in [results/label_audit.json](../results/label_audit.json).
+
+| Sample | Label or phrase debatable | The other answer defensible |
+|---|---:|---:|
+| Only SAM 3-Sp right | 3 of 36 | 0 (SAM 3's answer) |
+| SAM 3-Sp wrong | 8 of 36 | 3 (SAM 3-Sp's answer) |

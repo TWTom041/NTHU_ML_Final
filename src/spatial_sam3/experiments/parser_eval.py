@@ -100,11 +100,11 @@ MAX_EXAMPLES = 4
 
 
 def sample() -> None:
-    from spatial_sam3.experiments import baseline_dev
+    from spatial_sam3.evaluation.dev import dev_expressions
 
     if GOLD_CSV.exists():
         raise SystemExit(f"{GOLD_CSV} exists; refusing to overwrite labels")
-    dev = baseline_dev.dev_expressions()
+    dev = dev_expressions()
     dev = dev[dev["relation"] != "non-spatial"].rename(columns={"relation": "lexicon_relation"})
     parts = [
         dev[dev["lexicon_relation"] == rel].sample(n=PER_RELATION, random_state=SEED)

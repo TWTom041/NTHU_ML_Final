@@ -12,7 +12,7 @@ import torch.nn.functional as F
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions, evaluate_image
 from spatial_sam3.masks import box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT
 
@@ -283,10 +283,10 @@ def counterfactual_loss(g, rows_cf: pd.DataFrame) -> torch.Tensor | None:
 
 
 def evaluate_dev(runner, partial: Path | None = None, every: int = 200, limit: int | None = None) -> pd.DataFrame:
-    """`baseline_dev` records for the current model on the dev set. With `partial`, finished
+    """`evaluation.dev` records for the current model on the dev set. With `partial`, finished
     images are saved every `every` images and skipped on restart (yield-safe). `limit`: only
     the first images up to ~`limit` expressions (smoke runs)."""
-    groups = list(baseline_dev.dev_expressions().groupby("image_id"))
+    groups = list(dev_expressions().groupby("image_id"))
     if limit is not None:
         counts = np.cumsum([len(rows) for _, rows in groups])
         groups = groups[: int(np.searchsorted(counts, limit)) + 1]
@@ -297,7 +297,7 @@ def evaluate_dev(runner, partial: Path | None = None, every: int = 200, limit: i
     coco = COCO(str(DATA_ROOT / "coco/annotations/instances_train2014.json"))
     with torch.inference_mode():
         for i in range(state["done"], len(groups)):
-            records.extend(baseline_dev.evaluate_image(runner, coco, groups[i][1]))
+            records.extend(evaluate_image(runner, coco, groups[i][1]))
             if partial is not None and ((i + 1) % every == 0 or i + 1 == len(groups)):
                 partial.write_text(json.dumps({"done": i + 1, "records": records}))
             if i % 500 == 0:

@@ -20,7 +20,7 @@ from PIL import Image
 
 from spatial_sam3 import sam3sp
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions, pairwise_iou
 from spatial_sam3.lora import apply_lora
 from spatial_sam3.masks import box_iou_xyxy, upsample_mask_logits
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
@@ -53,7 +53,7 @@ def load_model(name: str) -> Sam3Runner:
 
 def main() -> None:
     names = sys.argv[1:] or ["plain", "b1d_text", "b1d_fusion"]
-    dev = baseline_dev.dev_expressions()
+    dev = dev_expressions()
     groups = [g.head(8) for _, g in dev[dev["relation"] != "non-spatial"].groupby("image_id")]
     groups = [groups[i] for i in np.random.default_rng(0).choice(len(groups), NUM_IMAGES, replace=False)]
     results = json.loads(OUT_JSON.read_text()) if OUT_JSON.exists() else {}
@@ -69,7 +69,7 @@ def main() -> None:
                 gt_boxes = referent_boxes(rows, runner.device).float()
                 for p, row in enumerate(rows.itertuples(index=False)):
                     gt = torch.as_tensor(refcoco.decode_mask(row.segmentation, h, w), device=runner.device)
-                    mask_iou = baseline_dev.pairwise_iou(upsample_mask_logits(g.mask_logits[p], h, w), gt[None])[:, 0]
+                    mask_iou = pairwise_iou(upsample_mask_logits(g.mask_logits[p], h, w), gt[None])[:, 0]
                     box_iou = box_iou_xyxy(gt_boxes[p : p + 1], g.boxes_xyxy[p])[0]
                     top = int(g.scores[p].argmax())
                     pos = box_iou >= MATCH_IOU

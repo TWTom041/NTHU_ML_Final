@@ -15,7 +15,8 @@ of the query-token logits (Hugging Face post-processing and mmdetection's RefCOC
                (condition names of train_sam3sp; same sampling, losses and schedule, boxes only)
     report     results/second_model.{json,md} (second_model_report.py)
 
-Needs transformers (5.27.1 was used); the model files are read from $ML_ROOT/m.
+Runs in an environment with requirements/second_detector.txt (docs/REPRODUCE.md, step 4c); the
+model files are read from $ML_ROOT/m.
 
     python -m spatial_sam3.experiments.second_model train --cond control --lr 3e-4 --seed 0
 """
@@ -36,7 +37,8 @@ from torch.utils.checkpoint import checkpoint
 from torchvision.ops import generalized_box_iou_loss
 
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.experiments import b1b_probes, baseline_dev
+from spatial_sam3.evaluation.dev import PARTIAL_IOU, dev_expressions
+from spatial_sam3.experiments import b1b_probes
 from spatial_sam3.lora import apply_lora
 from spatial_sam3.masks import box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
@@ -184,7 +186,7 @@ def pixel_iou(a: torch.Tensor, b: torch.Tensor, w: int, h: int) -> torch.Tensor:
 
 @torch.inference_mode()
 def evaluate(model: GroundingDino, coco: COCO, expressions: pd.DataFrame, features: dict | None = None) -> pd.DataFrame:
-    """Top-1 box records with the buckets of baseline_dev (box IoU instead of mask IoU). With
+    """Top-1 box records with the buckets of `evaluation.dev` (box IoU instead of mask IoU). With
     `features`, also collects the probe inputs of spatial expressions (protocol of b1b_probes)."""
     records = []
     groups = list(expressions.groupby("image_id"))
@@ -208,7 +210,7 @@ def evaluate(model: GroundingDino, coco: COCO, expressions: pd.DataFrame, featur
                 elif best_iou >= MATCH_IOU:
                     bucket = "wrong instance" if cats[int(best)] == r.category_id else "wrong object"
                 else:
-                    bucket = "partial" if iou >= baseline_dev.PARTIAL_IOU else "miss"
+                    bucket = "partial" if iou >= PARTIAL_IOU else "miss"
                 record = {"dataset": r.dataset, "relation": r.relation, "sent_id": int(r.sent_id),
                           "image_id": int(image_id), "iou": iou, "bucket": bucket,
                           "best_iou": float(pixel_iou(gt[p][None], g.boxes_xyxy[p], w, h).max()), "score_pick": None}
@@ -255,14 +257,14 @@ FEATURE_KEYS = ("query", "geometry", "prompt", "score", "score_best_box", "score
 
 
 def baseline() -> None:
-    """All dev expressions (superset of baseline_dev.dev_expressions(), whose non-spatial part
+    """All dev expressions (superset of `dev_expressions()`, whose non-spatial part
     is a sample): the full set is what published RefCOCO accuracies compare to."""
     df = refcoco.load_expressions()
     dev = df[(df["split"] == "train") & df["image_id"].isin(splits.read_split("dev"))].copy()
     dev["relation"] = dev["relation"].fillna("non-spatial")
     features = {"num_exprs": 0, "rows": [], **{k: [] for k in FEATURE_KEYS}}
     records = evaluate(GroundingDino(), load_coco(), dev, features)
-    paper = baseline_dev.dev_expressions()
+    paper = dev_expressions()
     keys = set(zip(paper["dataset"], paper["sent_id"]))
     records["in_paper_dev"] = [k in keys for k in zip(records["dataset"], records["sent_id"])]
     RUNS_DIR.mkdir(parents=True, exist_ok=True)
@@ -407,7 +409,7 @@ def train(cond: str, seed: int, lr: float, steps: int, eval_limit: int | None, n
     state = {n: p.detach().cpu() for n, p in model.model.named_parameters() if "lora_" in n}
     torch.save({"config": config, "state": state}, RUNS_DIR / f"{name}.pt")
 
-    dev = baseline_dev.dev_expressions()
+    dev = dev_expressions()
     if eval_limit is not None:
         dev = dev[dev["image_id"].isin(np.sort(dev["image_id"].unique())[:eval_limit])]
     records = evaluate(model, coco, dev)

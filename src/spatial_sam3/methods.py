@@ -362,14 +362,19 @@ def fill_fallback(runner, features, image, sentences, preds, timer) -> list[Pred
     return preds
 
 
-@cache
-def plain_sam3_runner() -> Sam3Runner:
-    """The frozen SAM3 shared by all methods built in this process (fp16 autocast, SPEC G0)."""
-    return Sam3Runner(amp_dtype=torch.float16)
+def _new_runner(device: str) -> Sam3Runner:
+    """fp16 autocast on a GPU (SPEC G0), fp32 on the CPU."""
+    return Sam3Runner(device, amp_dtype=None if device == "cpu" else torch.float16)
 
 
 @cache
-def sam3sp_runner(name: str) -> Sam3Runner:
+def plain_sam3_runner(device: str) -> Sam3Runner:
+    """The frozen SAM3 shared by all methods built in this process."""
+    return _new_runner(device)
+
+
+@cache
+def sam3sp_runner(name: str, device: str) -> Sam3Runner:
     """SAM3 patched and loaded with the SAM3-Sp checkpoint `$ML_ROOT/ckpt/sam3sp/<name>.pt`, or the
     committed copy `checkpoints/sam3sp_<name>.pt` when the training output is absent (one instance per
     checkpoint and process, shared by the methods that use it)."""
@@ -378,7 +383,7 @@ def sam3sp_runner(name: str) -> Sam3Runner:
     ckpt = SAM3SP_CKPT_DIR / f"{name}.pt"
     if not ckpt.exists():
         ckpt = REPO_ROOT / "checkpoints" / f"sam3sp_{name}.pt"
-    runner = Sam3Runner(amp_dtype=torch.float16)
+    runner = _new_runner(device)
     sam3sp.load(runner.model, ckpt)
     runner.model.eval()
     return runner
@@ -402,59 +407,60 @@ def laya_text_reranker(run: str):
 @dataclass(frozen=True)
 class MethodSpec:
     description: str
-    build: Callable[[], Method]
+    build: Callable[[str], Method]  # device ("cuda" or "cpu") -> method
 
 
 REGISTRY: dict[str, MethodSpec] = {
     "sam3": MethodSpec(
         "plain SAM3: full sentence as prompt, top-1 query",
-        lambda: Sam3Method(plain_sam3_runner()),
+        lambda device: Sam3Method(plain_sam3_runner(device)),
     ),
     "rules": MethodSpec(
         "parser + geometry rules for absolute/ordinal/relative expressions, SAM3 fallback",
-        lambda: RulesMethod(plain_sam3_runner(), frozenset({"absolute", "ordinal", "relative"})),
+        lambda device: RulesMethod(plain_sam3_runner(device), frozenset({"absolute", "ordinal", "relative"})),
     ),
     "rules-rel": MethodSpec(
         "geometry rules for relative expressions only, plain SAM3 otherwise",
-        lambda: RulesMethod(plain_sam3_runner(), frozenset({"relative"})),
+        lambda device: RulesMethod(plain_sam3_runner(device), frozenset({"relative"})),
     ),
     "lv-zs": MethodSpec(
         "LV-zs: zero-shot Laya Vision (thaitea/laya-vision, `dim` rendering) argmax over SAM3 target-phrase "
         "candidates for ordinal + relative, plain SAM3 otherwise",
-        lambda: LVRerankMethod(plain_sam3_runner(), lv_reranker("zs-dim"), frozenset({"ordinal", "relative"})),
+        lambda device: LVRerankMethod(plain_sam3_runner(device), lv_reranker("zs-dim"), frozenset({"ordinal", "relative"})),
     ),
     "lvft-ordrel": MethodSpec(
         "Track A hybrid: LV-ft reranker (dim-full-fp32head) over SAM3 candidates for ordinal + relative, plain SAM3 otherwise",
-        lambda: LVRerankMethod(plain_sam3_runner(), lv_reranker("dim-full-fp32head"), frozenset({"ordinal", "relative"})),
+        lambda device: LVRerankMethod(plain_sam3_runner(device), lv_reranker("dim-full-fp32head"), frozenset({"ordinal", "relative"})),
     ),
     "laya-text-ft": MethodSpec(
         "Laya-text-ft (M5 ablation): text-only Laya (run text-v2-100m) on candidate geometry (box, area, SAM3 score) "
         "over SAM3 target-phrase candidates for ordinal + relative, plain SAM3 otherwise",
-        lambda: LVRerankMethod(plain_sam3_runner(), laya_text_reranker("text-v2-100m"), frozenset({"ordinal", "relative"})),
+        lambda device: LVRerankMethod(plain_sam3_runner(device), laya_text_reranker("text-v2-100m"), frozenset({"ordinal", "relative"})),
     ),
     "hybrid": MethodSpec(
         "Track A hybrid as worded in SPEC M4: geometry rules (M2) for absolute + ordinal, LV-ft (M3) for relative, "
         "plain SAM3 when unresolved / no candidates",
-        lambda: CompositeMethod(plain_sam3_runner(), [
-            RulesMethod(plain_sam3_runner(), frozenset({"absolute", "ordinal"})),
-            LVRerankMethod(plain_sam3_runner(), lv_reranker("dim-full-fp32head"), frozenset({"relative"})),
+        lambda device: CompositeMethod(plain_sam3_runner(device), [
+            RulesMethod(plain_sam3_runner(device), frozenset({"absolute", "ordinal"})),
+            LVRerankMethod(plain_sam3_runner(device), lv_reranker("dim-full-fp32head"), frozenset({"relative"})),
         ]),
     ),
     "sam3sp": MethodSpec(
         "SAM3-Sp v2 control (B4: LoRA text r1 + fusion r9, referring + localization loss): full sentence, top-1 query",
-        lambda: Sam3Method(sam3sp_runner("control")),
+        lambda device: Sam3Method(sam3sp_runner("control", device)),
     ),
     "final": MethodSpec(
         "final pipeline (M4, results/final_select_dev.md): SAM3-Sp full sentence top-1; geometry rules over SAM3-Sp "
         "candidates for relative expressions with a near/next-to relation phrase (rules.NEAR), SAM3-Sp fallback",
-        lambda: RulesMethod(sam3sp_runner("control"), frozenset({"relative"}), phrases=frozenset(NEAR)),
+        lambda device: RulesMethod(sam3sp_runner("control", device), frozenset({"relative"}), phrases=frozenset(NEAR)),
     ),
 }
 # The declared final pipeline (SPEC P2), selected on dev by experiments/final_select.py.
 DEFAULT_METHOD = "final"
 
 
-def build(name: str) -> Method:
+def build(name: str, device: str = "cuda") -> Method:
+    """The rerankers (`lv-zs`, `lvft-ordrel`, `laya-text-ft`, `hybrid`) need a GPU."""
     if name not in REGISTRY:
         raise KeyError(f"unknown method {name!r}; registered: {', '.join(REGISTRY)}")
-    return REGISTRY[name].build()
+    return REGISTRY[name].build(device)

@@ -60,7 +60,7 @@ from pycocotools import mask as mask_utils
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import MAX_SELECTED, SELECT_THRESHOLD, dev_expressions
 from spatial_sam3.experiments.lv_candidates import DEV_DIR as LV_DIR
 from spatial_sam3.parser import parse
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
@@ -71,8 +71,6 @@ OUT_DIR = RESULTS_DIR / "diagnose"
 FAIL_IOU = 0.5
 COVER = 0.5  # an instance is covered / landed on at >= 50%
 PARTIAL_IOU = 0.1
-SELECT_THRESHOLD = baseline_dev.SELECT_THRESHOLD
-MAX_SELECTED = baseline_dev.MAX_SELECTED
 LV_FT_RUN = "dim-full-fp32head"
 GALLERY_N = 24
 GALLERY_COLS = 6
@@ -155,7 +153,7 @@ def _dump_image(final, plain, rows: pd.DataFrame) -> list[dict]:
 def dump(limit: int | None) -> None:
     from spatial_sam3 import methods
 
-    expressions = baseline_dev.dev_expressions()
+    expressions = dev_expressions()
     groups = list(expressions.groupby("image_id"))
     path = MASKS
     if limit:
@@ -165,7 +163,7 @@ def dump(limit: int | None) -> None:
     if path.exists():
         done = {json.loads(line)["image_id"] for line in path.read_text().splitlines() if line.strip()}
     final = methods.build("final")
-    plain = methods.plain_sam3_runner()
+    plain = methods.plain_sam3_runner("cuda")
     methods.assert_shared_vision(final.runner, plain)
     todo = [(i, g) for i, g in groups if int(i) not in done]
     print(f"{len(done)} images done, {len(todo)} to go", flush=True)
@@ -251,7 +249,7 @@ def anchor_kind(sentence: str) -> str:
 
 
 def dev_frame() -> pd.DataFrame:
-    dev = baseline_dev.dev_expressions().copy()
+    dev = dev_expressions().copy()
     dev["sent_id"] = dev["sent_id"].astype(int)
     dev["n_words"] = dev["sentence"].str.split().str.len()
     dev["anchor_kind"] = dev["sentence"].map(anchor_kind)

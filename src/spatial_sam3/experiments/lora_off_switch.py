@@ -17,7 +17,7 @@ from PIL import Image
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions
 from spatial_sam3.experiments.sam3sp_mask_probe import load_model
 from spatial_sam3.lora import LoRALinear
 from spatial_sam3.paths import DATA_ROOT, RESULTS_DIR
@@ -46,7 +46,7 @@ def main() -> None:
     names = sys.argv[1:] or ["control"]
     categories = COCO(str(DATA_ROOT / "coco/annotations/instances_train2014.json")).cats
     groups = []
-    for _, rows in list(baseline_dev.dev_expressions().groupby("image_id"))[:NUM_IMAGES]:
+    for _, rows in list(dev_expressions().groupby("image_id"))[:NUM_IMAGES]:
         rows = rows.head(8)
         groups.append((rows.iloc[0].file_name, [*rows["sentence"], *(categories[c]["name"] for c in rows["category_id"].unique())]))
     plain_runner = load_model("plain")

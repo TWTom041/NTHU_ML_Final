@@ -20,9 +20,9 @@ appends to the text, is left alone.
     boost_only  clipseg without the start-token bias (their Table 4, "None")
     start_only  h = 1, only the -10 on the start token: removes the sink and nothing else (ours)
 
-CLIPSeg and spaCy are not in the locked environment; install them next to it, e.g.
-    uv pip install --target $X transformers==5.17.0 spacy <en_core_web_sm wheel>; rm -r $X/numpy*
-    PYTHONPATH=$X ... attention_sink prepare {dev,val}      heatmaps (GPU) and first nouns
+CLIPSeg and spaCy are not in the locked environment: run `prepare` in an environment with
+requirements/clipseg.txt (docs/REPRODUCE.md, step 4d), the rest in the project environment.
+    ... attention_sink prepare {dev,val}                    heatmaps (GPU) and first nouns
     ... attention_sink measure plain plain@names plain+clipseg control [dir:cond ...]
     ... attention_sink measure plain plain+clipseg --split val     against the published shares
     ... attention_sink {val,dev} <variant> ...              variant = model or model+edit
@@ -42,7 +42,7 @@ from pycocotools.coco import COCO
 from scipy.stats import rankdata
 
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions, evaluate_image
 from spatial_sam3.experiments.sam3sp_mask_probe import load_model
 from spatial_sam3.masks import upsample_mask_logits
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
@@ -280,7 +280,7 @@ class AttentionEdit:
 
 
 class Variant:
-    """A model with an optional edit, usable where `baseline_dev` expects a runner. The image
+    """A model with an optional edit, usable where `evaluation.dev` expects a runner. The image
     features are computed once per image and shared by all variants."""
 
     def __init__(self, runner: Sam3Runner, edit: AttentionEdit | None, kind: str | None):
@@ -317,7 +317,7 @@ def build_variants(names: list[str]) -> dict[str, Variant]:
 
 def expressions_of(split: str) -> pd.DataFrame:
     if split == "dev":
-        return baseline_dev.dev_expressions()
+        return dev_expressions()
     df = refcoco.load_expressions()
     return df[(df["dataset"] == "refcoco") & (df["split"] == "val")]
 
@@ -425,7 +425,7 @@ def evaluate(split: str, names: list[str], limit: int | None) -> None:
             if state[name]["done"] > i:
                 continue
             variant.features, variant.heat = features, heat
-            records = evaluate_val_image(variant, rows, heatmaps.nouns) if split == "val" else baseline_dev.evaluate_image(variant, coco, rows)
+            records = evaluate_val_image(variant, rows, heatmaps.nouns) if split == "val" else evaluate_image(variant, coco, rows)
             state[name]["records"] += records
             state[name]["done"] = i + 1
         if (i + 1) % CHECKPOINT_EVERY == 0 or i + 1 == len(groups):
@@ -496,7 +496,7 @@ def table(head: list[str], rows: list[list[str]]) -> list[str]:
 
 def recorded_iou(model: str) -> pd.Series | None:
     """Best-query mask IoU by (dataset, sent_id) from the stored dev evaluation, if there is one."""
-    path = baseline_dev.OUT_JSON if model == "plain" else RESULTS_DIR / f"sam3sp_{model}.json"
+    path = RESULTS_DIR / "baseline_dev.json" if model == "plain" else RESULTS_DIR / f"sam3sp_{model}.json"
     if not path.exists():
         return None
     stored = json.loads(path.read_text())

@@ -10,7 +10,8 @@ boundary of the text path (B1 diagnosis):
     pooled_prompt prompt vector used by DotProductScoring               (P, d)
 """
 
-from contextlib import nullcontext
+from collections.abc import Iterator
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 
 import torch
@@ -55,7 +56,30 @@ def _unfused_vit_mlp_forward(self, x):
     return self.drop2(x)
 
 
+@contextmanager
+def _lazy_coordinate_caches() -> Iterator[None]:
+    """Build SAM3 without its two coordinate caches, which upstream allocates on "cuda" whatever
+    the requested device. The model then fills them on first use, on the device of its input."""
+    from sam3.model.decoder import TransformerDecoder
+    from sam3.model.position_encoding import PositionEmbeddingSine
+
+    original = {TransformerDecoder: TransformerDecoder.__init__, PositionEmbeddingSine: PositionEmbeddingSine.__init__}
+
+    def without(init, name):
+        return lambda self, *args, **kwargs: init(self, *args, **{**kwargs, name: None})
+
+    TransformerDecoder.__init__ = without(original[TransformerDecoder], "resolution")
+    PositionEmbeddingSine.__init__ = without(original[PositionEmbeddingSine], "precompute_resolution")
+    try:
+        yield
+    finally:
+        for cls, init in original.items():
+            cls.__init__ = init
+
+
 class Sam3Runner:
+    """`device="cpu"` needs `amp_dtype=None` (fp32)."""
+
     def __init__(self, device: str = "cuda", amp_dtype: torch.dtype | None = None):
         from sam3 import build_sam3_image_model
         from sam3.model import vitdet
@@ -64,9 +88,14 @@ class Sam3Runner:
 
         self.device = device
         self.amp_dtype = amp_dtype
-        self.model = build_sam3_image_model(
-            device=device, checkpoint_path=str(SAM3_CKPT), load_from_HF=False
-        )
+        with _lazy_coordinate_caches() if device == "cpu" else nullcontext():
+            self.model = build_sam3_image_model(
+                device=device, checkpoint_path=str(SAM3_CKPT), load_from_HF=False
+            )
+        if device == "cpu":
+            # Box prompts, which this class never passes, are pooled through a pinned tensor, and
+            # pinning needs a GPU even for the zero boxes of a text prompt.
+            self.model.geometry_encoder.boxes_pool_project = None
         self.transform = v2.Compose(
             [
                 v2.ToDtype(torch.uint8, scale=True),

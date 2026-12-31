@@ -55,7 +55,7 @@ from pycocotools.coco import COCO
 
 from spatial_sam3 import sam3sp
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions, summarize, to_markdown
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
 from spatial_sam3.training import (
@@ -358,7 +358,7 @@ def main() -> None:
                 p.zero_()
         config["ablated"] = list(NEW_PARAMS)
     if cond.coord and not args.ablate:
-        dev = baseline_dev.dev_expressions()
+        dev = dev_expressions()
         sample = [g.head(8) for _, g in dev.groupby("image_id")][:50]
         log["coord_usage_ratio"] = coord_usage(runner, sample)
         log["coord_norm"] = coord_norms(model)
@@ -367,11 +367,11 @@ def main() -> None:
 
     partial = CKPT_DIR / f"{tag}.eval_partial.json"
     records = evaluate_dev(runner, partial)
-    summary = baseline_dev.summarize(records)
+    summary = summarize(records)
     out = {**config, "train": log, "summary": summary.to_dict(orient="records"), "records": records.to_dict(orient="records")}
     out_path.write_text(json.dumps(out))
     partial.unlink(missing_ok=True)
-    print(baseline_dev.to_markdown(summary))
+    print(to_markdown(summary))
 
 
 if __name__ == "__main__":

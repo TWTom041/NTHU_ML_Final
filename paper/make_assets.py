@@ -32,7 +32,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
-SEED_RUNS = RESULTS / "gpu4"  # three seeds per variant, all trained on RTX 5090
+SEED_RUNS = RESULTS / "gpu4"  # all seeds of the training comparison; which GPU trained which: docs/REPRODUCE.md
 FIGS = ROOT / "paper/figs"
 
 EXPRESSIONS = 9865

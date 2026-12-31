@@ -38,7 +38,7 @@ All tables: [results/official/summary.md](results/official/summary.md) and [resu
 
 ## Quickstart
 
-You need Linux x86-64, an NVIDIA GPU, [`uv`](https://docs.astral.sh/uv/), `curl`, and about 11 GB of disk. No dataset is needed to segment an image.
+You need Linux x86-64, [`uv`](https://docs.astral.sh/uv/), `curl`, and about 11 GB of disk. An NVIDIA GPU is best, but a CPU works too. No dataset is needed to segment an image.
 
 ```bash
 export ML_ROOT=$HOME/sam3sp        # weights, datasets and run files go here
@@ -52,7 +52,8 @@ uv run spatial-sam3 segment results/official/p3_demo/trees/two_trees_a.jpg \
 The SAM 3-Sp weights (2 MB) are in this repository, in `checkpoints/`. `overlay.png` should look like [this committed example](results/official/p3_demo/trees/two_trees_a_left_final_overlay.jpg).
 
 - `--method sam3sp` is the method of the paper, and `--method sam3` is plain SAM 3. Without `--method`, the CLI runs `final`: SAM 3-Sp plus geometry rules for "near"-type phrases ("next to", "beside", "closest to", ...).
-- RTX 50-series GPUs need a newer PyTorch build than the pinned CUDA 12.6 one.
+- Without a GPU, add `--device cpu`. One image takes under a minute on four CPU cores and needs about 8 GB of memory.
+- RTX 50-series GPUs need a newer PyTorch build than the pinned one: see [newer GPUs](docs/REPRODUCE.md#newer-gpus).
 
 Run the unit tests, which need no GPU, weights or datasets, with `uv run pytest`.
 
@@ -71,6 +72,7 @@ Run the unit tests, which need no GPU, weights or datasets, with `uv run pytest`
 | `data/` | Word list, image splits, our two evaluation sets, evaluation samples (no COCO images) |
 | `checkpoints/` | SAM 3-Sp LoRA weights |
 | `results/` | Outputs of every experiment: `.json` with per-expression records, `.md` with tables |
+| `requirements/` | Pinned packages for three experiments that need their own environment: second detector, eSAM's heatmaps, published models |
 | `agent_server/` | Separate environment that serves the LLM for SAM 3 Agent (vLLM) |
 | `reranker/` | Separate environment for an earlier approach: a vision-language reranker over SAM 3's candidates |
 | `tools/review/` | Browser page used to review our 211 expressions |
@@ -81,7 +83,7 @@ Run the unit tests, which need no GPU, weights or datasets, with `uv run pytest`
 
 ## Where each result in the paper comes from
 
-Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.<module>`. "Figures" means [paper/make_assets.py](paper/make_assets.py), which reads the result files.
+Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.<module>`. [docs/REPRODUCE.md](docs/REPRODUCE.md) has the exact commands, the GPU we used and the expected numbers. "Figures" means [paper/make_assets.py](paper/make_assets.py), which reads the result files.
 
 | Paper table or figure | Produced by | Result file |
 |---|---|---|
@@ -89,10 +91,11 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 | Figure: linear probe | `experiments.b1b_probes`, figures | [results/b1b_probes.md](results/b1b_probes.md) |
 | Figure and text: text routes | `experiments.b1c_patching`, `experiments.b1c_ordinal`, figures | [results/b1c_patching.md](results/b1c_patching.md), [results/b1c_ordinal.md](results/b1c_ordinal.md) |
 | Table: one component at a time | `experiments.b1d_component_ft`, `experiments.b1d_summary` | [results/b1d_summary.md](results/b1d_summary.md) |
-| Table: ways of fine-tuning | `experiments.train_sam3sp`, figures | `results/gpu4/sam3sp_<condition>[_lr<scale>][_s<seed>].json` |
+| Table: ways of fine-tuning | `experiments.train_sam3sp`, figures | [results/gpu4/](results/gpu4), one file per run: `sam3sp_<condition>[_lr<scale>][_s<seed>].json` |
 | Table: second detector | `experiments.second_model` | [results/second_model.md](results/second_model.md) |
 | Text and table: eSAM's edit, read-out rules, attention sink | `experiments.attention_sink` | [results/attention_sink.md](results/attention_sink.md) |
 | Text: finding all instances | `experiments.concept_retention` | [results/concept_retention.md](results/concept_retention.md) |
+| Text: adapter switched off | `experiments.lora_off_switch` | [results/lora_off_switch.json](results/lora_off_switch.json) |
 | Text: swapping "left" and "right" | `experiments.sam3sp_cf_probe` | [results/sam3sp_cf_probe.json](results/sam3sp_cf_probe.json) |
 | Table: architectural additions | `experiments.train_sam3sp`, `experiments.sam3sp_summary` | [results/sam3sp_summary.md](results/sam3sp_summary.md) |
 | Table and figure: official splits, by relation type | `evaluation.official`, `evaluation.summary`, figures | [results/official/summary.md](results/official/summary.md) |
@@ -102,14 +105,19 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 | Text: label audit | judged by hand from drawn masks | [results/label_audit.json](results/label_audit.json) |
 | Figure: failures | `experiments.diagnose`, figures | [results/diagnose/](results/diagnose) |
 | Figures: qualitative examples | [paper/make_qualitative.py](paper/make_qualitative.py) | `paper/figs/qualitative*.pdf` |
-| Table: full splits, against published models | `evaluation.official full ...` | `results/official_full/`; published numbers in [paper/baselines.md](paper/baselines.md) |
-| Text: does it still find every instance? | `experiments.concept_retention` | `results/concept_retention.md` once finished |
+| Table: full splits, against published models | `evaluation.official full ...` | [results/official_full/](results/official_full); published numbers in [paper/baselines.md](paper/baselines.md) |
 
 ## Team
 
-陳勇叡, 鄭家縉, 徐皓恩, 黃振軒, 蔡昕翰.
+| Led by | Area |
+|---|---|
+| 陳勇叡 | Data and evaluation: datasets, image-disjoint splits, benchmarks, metrics, comparison with SAM 3 Agent |
+| 鄭家縉 | Diagnosis of SAM 3: error analysis, linear probe, activation patching, training of single components |
+| 徐皓恩, 黃振軒 | SAM 3-Sp: training objective, training variants and controls, architectural additions |
+| 蔡昕翰 | Reference selectors: geometric rules and a vision-language reranker over SAM 3's candidates |
+| All | Research questions, interpretation of the results, presentation and report |
 
-We used an AI coding assistant extensively to write code, run experiments and draft text. It also drafted the 211 hard expressions. We confirmed those as a set, not one by one.
+An AI coding assistant wrote most of the code, ran the experiments under our direction, and drafted text. It also drafted the 211 hard expressions. We confirmed those as a set, not one by one.
 
 ## Licenses and attribution
 

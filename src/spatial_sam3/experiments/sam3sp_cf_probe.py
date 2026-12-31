@@ -22,7 +22,7 @@ from PIL import Image
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions
 from spatial_sam3.experiments.sam3sp_mask_probe import load_model
 from spatial_sam3.masks import box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, RESULTS_DIR
@@ -33,7 +33,7 @@ BATCH = 8
 
 
 def eligible(coco: COCO) -> pd.DataFrame:
-    dev = baseline_dev.dev_expressions()
+    dev = dev_expressions()
     dev = dev.assign(swapped=dev["sentence"].map(swap_direction)).dropna(subset=["swapped"])
     many = [len(category_instances(coco, r.image_id, r.category_id)) >= 2 for r in dev.itertuples()]
     return dev[many]

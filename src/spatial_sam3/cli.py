@@ -1,6 +1,6 @@
 """Command-line interface (SPEC P2).
 
-    uv run spatial-sam3 segment img.jpg "the tree on the left" -o mask.png [--overlay overlay.png]
+    uv run spatial-sam3 segment img.jpg "the tree on the left" -o mask.png [--overlay overlay.png] [--device cpu]
 """
 
 import argparse
@@ -29,7 +29,7 @@ def overlay(image: Image.Image, mask: np.ndarray) -> Image.Image:
 
 def segment(args: argparse.Namespace) -> int:
     image = Image.open(args.image).convert("RGB")
-    method = methods.build(args.method)
+    method = methods.build(args.method, args.device)
     start = time.perf_counter()
     pred = method.predict(image, args.prompt)
     mask = pred.union().cpu().numpy()
@@ -66,6 +66,12 @@ def main(argv: list[str] | None = None) -> int:
         default=methods.DEFAULT_METHOD,
         help=f"pipeline (default: {methods.DEFAULT_METHOD}, the declared final pipeline, "
         "selected on dev in results/final_select_dev.md)",
+    )
+    seg.add_argument(
+        "--device",
+        choices=("cuda", "cpu"),
+        default="cuda",
+        help="cuda: fp16 on an NVIDIA GPU (default); cpu: fp32, slow, and not for the methods with a reranker",
     )
     args = parser.parse_args(argv)
     if args.command == "segment":

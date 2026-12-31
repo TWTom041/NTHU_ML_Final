@@ -16,7 +16,7 @@ import torch
 from PIL import Image
 
 from spatial_sam3.data import refcoco
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions
 from spatial_sam3.masks import upsample_mask_logits
 from spatial_sam3.parser import parse
 from spatial_sam3.paths import RESULTS_DIR
@@ -60,7 +60,7 @@ def evaluate_image(runner: Sam3Runner, rows: pd.DataFrame) -> list[dict]:
 
 
 def main() -> None:
-    expressions = baseline_dev.dev_expressions()
+    expressions = dev_expressions()
     baseline = pd.DataFrame(json.loads((RESULTS_DIR / "baseline_dev.json").read_text())).set_index(["dataset", "sent_id"])
     runner = Sam3Runner(amp_dtype=torch.float16)
     records = []

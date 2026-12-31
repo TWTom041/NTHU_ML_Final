@@ -13,7 +13,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import summarize
 from spatial_sam3.experiments.b1d_summary import CELLS, instance_choice, weighted
 from spatial_sam3.paths import RESULTS_DIR
 
@@ -95,7 +95,7 @@ def load(prefix: str, conditions) -> dict:
 
 def main() -> None:
     base_records = pd.DataFrame(json.loads((RESULTS_DIR / "baseline_dev.json").read_text()))
-    base_summary = baseline_dev.summarize(base_records).to_dict(orient="records")
+    base_summary = summarize(base_records).to_dict(orient="records")
     plain = {"plain SAM3": (None, base_records, base_summary)}
     runs = {**plain, **load("sam3sp_", CONDITIONS)}
     ablated = load("sam3sp_", [f"{c}_ablated" for c in ("coord", "bidir", "both")])

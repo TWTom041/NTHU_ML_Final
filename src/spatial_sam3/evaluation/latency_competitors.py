@@ -20,7 +20,8 @@ preprocessed image and the encoder output reused (`extra`: rest + output).
 Third-party code and weights are not part of this repository; they are read from
 $ML_ROOT/competitors: SSP-SAM/ and EVF-SAM/ (git clones), ssp/ (CLIP Surgery weights, the
 non-CLIP weights of each checkpoint, the shared SAM ViT-H image encoder), evf-sam/, evf-sam2/
-(Hugging Face snapshots). SAM3 runs in the project environment, the others in their own.
+(Hugging Face snapshots). SAM3 runs in the project environment, the others in one with
+requirements/competitors.txt (docs/REPRODUCE.md, step 5c, also for the downloads).
 
     python -m spatial_sam3.evaluation.latency_competitors run sam3sp [--precision fp32] [--sample val] [--limit 5]
     python -m spatial_sam3.evaluation.latency_competitors report

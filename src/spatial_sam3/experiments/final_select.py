@@ -49,10 +49,11 @@ from PIL import Image
 
 from spatial_sam3 import methods
 from spatial_sam3.data import refcoco
+from spatial_sam3.evaluation import dev as dev_eval
 from spatial_sam3.evaluation import latency as latency_bench
 from spatial_sam3.evaluation.official import load_records
 from spatial_sam3.evaluation.summary import render_table
-from spatial_sam3.experiments import baseline_dev, lv_candidates
+from spatial_sam3.experiments import lv_candidates
 from spatial_sam3.parser import parse
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 from spatial_sam3.rules import NEAR
@@ -76,8 +77,8 @@ OUT_LATENCY = RESULTS_DIR / "final_select_latency.json"
 
 
 def build_candidates() -> dict[str, methods.Method]:
-    sp = methods.sam3sp_runner(SAM3SP_CKPT)
-    plain = methods.plain_sam3_runner()
+    sp = methods.sam3sp_runner(SAM3SP_CKPT, "cuda")
+    plain = methods.plain_sam3_runner("cuda")
     lv = methods.lv_reranker(LV_RUN)
     return {
         "sam3sp": methods.Sam3Method(sp),
@@ -91,7 +92,7 @@ def build_candidates() -> dict[str, methods.Method]:
 
 
 def dev_expressions() -> pd.DataFrame:
-    dev = baseline_dev.dev_expressions()
+    dev = dev_eval.dev_expressions()
     sub = lv_candidates.eval_expressions()
     keys = set(zip(sub.loc[sub["subset"], "dataset"], sub.loc[sub["subset"], "sent_id"].astype(int)))
     dev["subset"] = [(d, int(s)) in keys for d, s in zip(dev["dataset"], dev["sent_id"])]
@@ -298,7 +299,7 @@ def summarize() -> None:
 
     result = {
         "config": {
-            "expressions": "baseline_dev.dev_expressions() (7,865 spatial + 2,000 non-spatial RefCOCO/+/g dev)",
+            "expressions": "evaluation.dev.dev_expressions() (7,865 spatial + 2,000 non-spatial RefCOCO/+/g dev)",
             "sam3sp_checkpoint": SAM3SP_CKPT, "lv_run": LV_RUN, "near_phrases": sorted(NEAR),
             "lv_sentence_source": {"min_score": methods.LV_SENTENCE_MIN_SCORE, "max": methods.LV_SENTENCE_MAX},
             "prediction": "union of selected masks (one mask per candidate); fp16", "bootstrap": f"paired over expressions, {BOOTSTRAP} resamples, seed 0",

@@ -1,7 +1,7 @@
 """LV stage 1 (SAM3 side): candidate masks and per-candidate highlight renderings.
 
 `--split dev` (LV-zs / LV-ft evaluation): every dev ordinal + relative expression of
-`baseline_dev.dev_expressions()` plus a fixed random 1,000 dev absolute expressions (seed 0).
+`dev_expressions()` plus a fixed random 1,000 dev absolute expressions (seed 0).
 `SUBSET` (300, seed 0) of them is the variant-selection subset.
 
 `--split train` (LV-ft training data): RefCOCO/+/g train-split spatial expressions in
@@ -31,7 +31,7 @@ from PIL import Image
 from pycocotools import mask as mask_utils
 
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.experiments import baseline_dev
+from spatial_sam3.evaluation.dev import dev_expressions
 from spatial_sam3.masks import upsample_mask_logits
 from spatial_sam3.parser import parse
 from spatial_sam3.paths import ML_ROOT
@@ -52,7 +52,7 @@ RED = np.array([255, 0, 0], dtype=np.float32)
 
 def eval_expressions() -> pd.DataFrame:
     """Dev ordinal + relative expressions and 1,000 absolute ones (seed 0), with a `subset` flag."""
-    dev = baseline_dev.dev_expressions()
+    dev = dev_expressions()
     ord_rel = dev[dev["relation"].isin(["ordinal", "relative"])]
     absolute = dev[dev["relation"] == "absolute"].sample(n=ABSOLUTE_SAMPLE, random_state=SEED)
     out = pd.concat([ord_rel, absolute]).reset_index(drop=True)
