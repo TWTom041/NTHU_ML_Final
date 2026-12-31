@@ -24,7 +24,11 @@ On the same day, in our working copy with the weights in place, also without a G
 - The CLI example in step 1 with `--device cpu` gives the committed mask up to one pixel (IoU 0.9999), with `--method sam3sp` and with the default method.
 - The three files in `requirements/` install (with the CPU build of PyTorch), and the modules that use them start in their environments. The code of SSP-SAM and EVF-SAM imports at the commits given in step 5c.
 
-The GPU commands in steps 4 to 8 are the ones behind the committed results, run then through our cluster wrappers. We did not rerun them in this form, but we checked that every command is accepted by its program. The downloads and the weight conversion in step 5c are also rewritten from what we ran and not rerun.
+Also on that day, in another fresh copy with a new environment from `uv.lock`, on a V100:
+
+- The main training run (`train_sam3sp --cond control`, step 4b) from scratch, with the raw data and SAM 3 weights linked in. It took 50 min including evaluation and gave 0.570 on ordinal and relative expressions and an instance choice of 0.700. The released model has 0.564 and 0.692 (result files: `results/reruns/sam3sp_control_fresh_copy.json` and `results/sam3sp_control.json`); the standard deviation between seeds is 0.010 and 0.012. Training is therefore repeatable but not bit-identical.
+
+The other GPU commands in steps 4 to 8 are the ones behind the committed results, run then through our cluster wrappers. We did not rerun them in this form, but we checked that every command is accepted by its program. The downloads and the weight conversion in step 5c are also rewritten from what we ran and not rerun.
 
 ## Which GPU produced which result
 
