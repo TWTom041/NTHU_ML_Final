@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-\sam{} outlines every object that matches a short noun phrase, but it often fails when a phrase singles out one of them, as in \emph{the second cup from the left}. We ask what is missing and what kind of training supplies it. \sam{} returns nothing for half of such expressions, although its best guess is right in half of these cases. Choosing among similar objects is a different matter: a linear classifier on \sam{}'s features finds the intended object only slightly more often than \sam{} itself (76\% against 72\%), so what it lacks is, at least to such a classifier, mostly not in its features. It can be taught. Fine-tuning 0.5M LoRA parameters with a single correct answer per expression raises gIoU on the ordinal and relative expressions of the official RefCOCO, RefCOCO+ and RefCOCOg splits from 0.409 to 0.567, and cIoU on the full splits by 8 to 17 points, at almost unchanged latency. With the same images and number of steps, more training on \sam{}'s own task has almost no effect, and accepting every instance of the category as correct makes the choice worse. The same comparison on Grounding DINO gives the same order. The gain has a price: the adapted model no longer finds all instances of a concept, so the adapter should be active for referring expressions only.
+\sam{} outlines every object that matches a short noun phrase, but it often fails when a phrase singles out one of them, as in \emph{the second cup from the left}. We ask what is missing and what kind of training supplies it. Part of the problem is silence: \sam{} returns nothing for half of such expressions, although its best guess is often right. Choosing among similar objects is a different matter. A linear classifier on \sam{}'s features finds the intended object hardly more often than \sam{} itself, so the answer is mostly not waiting there to be read out. It can be taught, however. Fine-tuning 0.5M LoRA parameters with a single correct answer per expression raises gIoU on ordinal and relative expressions of the official RefCOCO, RefCOCO+ and RefCOCOg splits from 0.409 to 0.567, at almost unchanged latency. What counts as correct decides the outcome: more training on \sam{}'s own task has almost no effect, and accepting every instance of the category makes the choice worse. A second detector, Grounding DINO, shows the same order. The gain has a price, since the adapted model no longer finds all instances of a concept.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -187,29 +187,29 @@ A linear read-out of \sam{}'s features does not explain this. The classifier of 
 
 \begin{table}[!tb]
 \centering
-\caption{Fine-tuning \sam{} in different ways (development set; mean $\pm$ standard deviation over three seeds, five in the first two rows of the middle block, one in the last two rows, where \ours{} reaches 0.564). \emph{Names}: category names as prompts.}
+\caption{Fine-tuning \sam{} in different ways (development set, mean $\pm$ standard deviation over seeds). \emph{Names}: category names as prompts. The single seed of the last two rows gives 0.564 for \ours{}.}
 \label{tab:objective}
-\begin{tabular}{llcccc}
+\begin{tabular}{llccccc}
 \toprule
- & & \multicolumn{3}{c}{gIoU} & Instance \\
+ & & \multicolumn{3}{c}{gIoU} & Instance & \\
 \cmidrule(lr){3-5}
-Prompts & Correct answer & ord.+rel. & absolute & non-spatial & choice \\
+Prompts & Correct answer & ord.+rel. & absolute & non-spatial & choice & Seeds \\
 \midrule
-\multicolumn{2}{l}{\sam{}, not fine-tuned} & 0.415 & 0.656 & 0.578 & 0.600 \\
+\multicolumn{2}{l}{\sam{}, not fine-tuned} & 0.415 & 0.656 & 0.578 & 0.600 & -- \\
 \midrule
-Expressions & the referent (\ours{}) & \refOrdRel\,{\scriptsize$\pm$\,\refOrdRelStd} & \refAbsolute\,{\scriptsize$\pm$\,\refAbsoluteStd} & \refNonspatial\,{\scriptsize$\pm$\,\refNonspatialStd} & \refInstanceChoice\,{\scriptsize$\pm$\,\refInstanceChoiceStd} \\
-Expressions & the referent, focal loss & \onesigmoidOrdRel\,{\scriptsize$\pm$\,\onesigmoidOrdRelStd} & \onesigmoidAbsolute\,{\scriptsize$\pm$\,\onesigmoidAbsoluteStd} & \onesigmoidNonspatial\,{\scriptsize$\pm$\,\onesigmoidNonspatialStd} & \onesigmoidInstanceChoice\,{\scriptsize$\pm$\,\onesigmoidInstanceChoiceStd} \\
-Expressions without spatial words & the referent & \refnonspatialOrdRel\,{\scriptsize$\pm$\,\refnonspatialOrdRelStd} & \refnonspatialAbsolute\,{\scriptsize$\pm$\,\refnonspatialAbsoluteStd} & \refnonspatialNonspatial\,{\scriptsize$\pm$\,\refnonspatialNonspatialStd} & \refnonspatialInstanceChoice\,{\scriptsize$\pm$\,\refnonspatialInstanceChoiceStd} \\
-Expressions & all instances, focal loss & \exhOrdRel\,{\scriptsize$\pm$\,\exhOrdRelStd} & \exhAbsolute\,{\scriptsize$\pm$\,\exhAbsoluteStd} & \exhNonspatial\,{\scriptsize$\pm$\,\exhNonspatialStd} & \exhInstanceChoice\,{\scriptsize$\pm$\,\exhInstanceChoiceStd} \\
+Expressions & the referent (\ours{}) & \refOrdRel\,{\scriptsize$\pm$\,\refOrdRelStd} & \refAbsolute\,{\scriptsize$\pm$\,\refAbsoluteStd} & \refNonspatial\,{\scriptsize$\pm$\,\refNonspatialStd} & \refInstanceChoice\,{\scriptsize$\pm$\,\refInstanceChoiceStd} & 3 \\
+Expressions & the referent, focal loss & \onesigmoidOrdRel\,{\scriptsize$\pm$\,\onesigmoidOrdRelStd} & \onesigmoidAbsolute\,{\scriptsize$\pm$\,\onesigmoidAbsoluteStd} & \onesigmoidNonspatial\,{\scriptsize$\pm$\,\onesigmoidNonspatialStd} & \onesigmoidInstanceChoice\,{\scriptsize$\pm$\,\onesigmoidInstanceChoiceStd} & 3 \\
+Expressions without spatial words & the referent & \refnonspatialOrdRel\,{\scriptsize$\pm$\,\refnonspatialOrdRelStd} & \refnonspatialAbsolute\,{\scriptsize$\pm$\,\refnonspatialAbsoluteStd} & \refnonspatialNonspatial\,{\scriptsize$\pm$\,\refnonspatialNonspatialStd} & \refnonspatialInstanceChoice\,{\scriptsize$\pm$\,\refnonspatialInstanceChoiceStd} & 3 \\
+Expressions & all instances, focal loss & \exhOrdRel\,{\scriptsize$\pm$\,\exhOrdRelStd} & \exhAbsolute\,{\scriptsize$\pm$\,\exhAbsoluteStd} & \exhNonspatial\,{\scriptsize$\pm$\,\exhNonspatialStd} & \exhInstanceChoice\,{\scriptsize$\pm$\,\exhInstanceChoiceStd} & 3 \\
 \midrule
-\multicolumn{6}{l}{\emph{With the published loss of \sam{}}} \\
-Expressions & the referent, more weight on scores & \ownoneweightedOrdRel\,{\scriptsize$\pm$\,\ownoneweightedOrdRelStd} & \ownoneweightedAbsolute\,{\scriptsize$\pm$\,\ownoneweightedAbsoluteStd} & \ownoneweightedNonspatial\,{\scriptsize$\pm$\,\ownoneweightedNonspatialStd} & \ownoneweightedInstanceChoice\,{\scriptsize$\pm$\,\ownoneweightedInstanceChoiceStd} \\
-Expressions & the referent & \ownoneOrdRel\,{\scriptsize$\pm$\,\ownoneOrdRelStd} & \ownoneAbsolute\,{\scriptsize$\pm$\,\ownoneAbsoluteStd} & \ownoneNonspatial\,{\scriptsize$\pm$\,\ownoneNonspatialStd} & \ownoneInstanceChoice\,{\scriptsize$\pm$\,\ownoneInstanceChoiceStd} \\
-Names & all instances & \ownnamesOrdRel\,{\scriptsize$\pm$\,\ownnamesOrdRelStd} & \ownnamesAbsolute\,{\scriptsize$\pm$\,\ownnamesAbsoluteStd} & \ownnamesNonspatial\,{\scriptsize$\pm$\,\ownnamesNonspatialStd} & \ownnamesInstanceChoice\,{\scriptsize$\pm$\,\ownnamesInstanceChoiceStd} \\
-Expressions & all instances & \ownallOrdRel\,{\scriptsize$\pm$\,\ownallOrdRelStd} & \ownallAbsolute\,{\scriptsize$\pm$\,\ownallAbsoluteStd} & \ownallNonspatial\,{\scriptsize$\pm$\,\ownallNonspatialStd} & \ownallInstanceChoice\,{\scriptsize$\pm$\,\ownallInstanceChoiceStd} \\
+\multicolumn{7}{l}{\emph{With the published loss of \sam{}}} \\
+Expressions & the referent, more weight on scores & \ownoneweightedOrdRel\,{\scriptsize$\pm$\,\ownoneweightedOrdRelStd} & \ownoneweightedAbsolute\,{\scriptsize$\pm$\,\ownoneweightedAbsoluteStd} & \ownoneweightedNonspatial\,{\scriptsize$\pm$\,\ownoneweightedNonspatialStd} & \ownoneweightedInstanceChoice\,{\scriptsize$\pm$\,\ownoneweightedInstanceChoiceStd} & 5 \\
+Expressions & the referent & \ownoneOrdRel\,{\scriptsize$\pm$\,\ownoneOrdRelStd} & \ownoneAbsolute\,{\scriptsize$\pm$\,\ownoneAbsoluteStd} & \ownoneNonspatial\,{\scriptsize$\pm$\,\ownoneNonspatialStd} & \ownoneInstanceChoice\,{\scriptsize$\pm$\,\ownoneInstanceChoiceStd} & 5 \\
+Names & all instances & \ownnamesOrdRel\,{\scriptsize$\pm$\,\ownnamesOrdRelStd} & \ownnamesAbsolute\,{\scriptsize$\pm$\,\ownnamesAbsoluteStd} & \ownnamesNonspatial\,{\scriptsize$\pm$\,\ownnamesNonspatialStd} & \ownnamesInstanceChoice\,{\scriptsize$\pm$\,\ownnamesInstanceChoiceStd} & 3 \\
+Expressions & all instances & \ownallOrdRel\,{\scriptsize$\pm$\,\ownallOrdRelStd} & \ownallAbsolute\,{\scriptsize$\pm$\,\ownallAbsoluteStd} & \ownallNonspatial\,{\scriptsize$\pm$\,\ownallNonspatialStd} & \ownallInstanceChoice\,{\scriptsize$\pm$\,\ownallInstanceChoiceStd} & 3 \\
 \midrule
-Expressions & the referent, + position input & 0.541 & 0.778 & 0.693 & 0.660 \\
-Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701 \\
+Expressions & the referent, + position input & 0.541 & 0.778 & 0.693 & 0.660 & 1 \\
+Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701 & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -253,7 +253,7 @@ Expressions & all instances, focal loss & 0.359 & $-0.007$ [$-0.022$, 0.008] & 0
 \end{table}
 
 \textbf{New parts do not help.}
-\sam{}'s fusion encoder receives no explicit position when it attends to the text, and its text encoder reads only from left to right. Both sound like handicaps for spatial language. Yet once the model is trained to choose, supplying the missing position ($-0.023$ [$-0.033$, $-0.012$]) or letting the text encoder read in both directions ($+0.007$ [$-0.002$, $+0.017$]) brings no improvement, and switching the new parts off after training makes no measurable difference. What they were meant to supply does not seem to be what was missing.
+\sam{}'s fusion encoder receives no explicit position when it attends to the text, and its text encoder reads only from left to right. Both sound like handicaps for spatial language. Yet once the model is trained to choose, supplying the missing position ($-0.023$ [$-0.033$, $-0.012$]) or letting the text encoder read in both directions ($+0.007$ [$-0.002$, $+0.017$]) brings no improvement, and switching the new parts off after training makes no measurable difference. Neither the missing position nor the reading direction thus explains the failures, and \ours{} keeps the original architecture.
 
 \textbf{The attention sink stays.}
 If the start-of-text token held \sam{} back by absorbing attention~\cite{esam}, a model that learned to choose should have freed some of it. We confirm the measurement: on 1{,}000 development expressions, the token receives 50\% of the attention from image to text. In \ours{}, however, it receives more, 58\% and 54\% for two seeds. It also grows in the variant that accepts all instances (62\% and 65\%), which is worse than \sam{}, and across expressions its change is almost unrelated to the change in IoU (rank correlation 0.05 and 0.07). \ours{} thus does not work by removing the sink, and the size of the sink does not tell a good model from a bad one. In line with the ablation of eSAM, suppressing the token in the layer that it edits, and nothing else, leaves cIoU on RefCOCO val unchanged when \sam{} always answers (+0.1 points [$-0.3$, 0.4]).
@@ -384,7 +384,7 @@ eSAM~\cite{esam} (no training; may stay silent) & none (CLIPSeg) & 53.6 & 57.9 &
 \end{table}
 
 \textbf{Choosing alone, or asking an LLM.}
-\Cref{tab:agent} sets \ours{} beside the official \sam{} Agent on the same 1{,}600 spatial expressions. In our setup, 17\% of the sessions of the 8B Agent end in a malformed answer (a reasoning model with a limit of 4{,}096 tokens). Counting these as errors, \ours{} is ahead by 0.068; on the sessions the Agent completes, the Agent is ahead by 0.025 [0.003, 0.047]. A 27B Agent is clearly better either way. Its advantage is concentrated in relative expressions, where a second object has to be recognized first; on absolute ones \ours{} is on par. \ours{} answers in 0.21\,s, about 250 times faster than the faster Agent.
+\Cref{tab:agent} sets \ours{} beside the official \sam{} Agent on the same 1{,}600 spatial expressions. In our setup, 17\% of the sessions of the 8B Agent end in a malformed answer (a reasoning model with a limit of 4{,}096 tokens). Counting these as errors, \ours{} is ahead by 0.068; on the sessions the Agent completes, the Agent is ahead by 0.025 [0.003, 0.047]. A 27B Agent is clearly better either way. Its advantage is concentrated in relative expressions, where a second object has to be recognized first; on absolute ones \ours{} is on par. In terms of the distance between \sam{} and the Agent over all sessions, \ours{} covers 59\% of it for the 27B Agent and 190\% for the 8B Agent. \ours{} answers in 0.21\,s, about 250 times faster than the faster Agent.
 
 \begin{table}[!tb]
 \centering
