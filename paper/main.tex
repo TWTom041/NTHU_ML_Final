@@ -392,21 +392,21 @@ On development data, failures (IoU below 0.5) fall from 38\% to 21\% of expressi
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\linewidth]{qualitative.pdf}
-\caption{\sam{} (top) and \ours{} (bottom) on development images; yellow outlines mark the ground truth. Drawn at random from ordinal and relative expressions that only \ours{} gets right (first four) or that both get wrong (last), after filtering for legibility.}
+\caption{\sam{} (top) and \ours{} (bottom) on development images; yellow outlines mark the ground truth. Drawn at random from ordinal and relative expressions that only \ours{} gets right (first four) or that both get wrong (last), after filtering for legibility. Labels are those of RefCOCO/+/g and not always beyond doubt: in the first example, \sam{} outlines the jacket that the phrase names, but the label is the person.}
 \label{fig:qualitative}
 \end{figure}
 
 \begin{figure}[!tb]
 \centering
 \fig{qualitative_failures}
-\caption{Failures of \ours{}, drawn at random within three error types: wrong instance (three examples), incomplete mask, and missed object. Yellow outlines mark the ground truth, which is itself debatable in some cases.}
+\caption{Failures of \ours{}, drawn at random within three error types: wrong instance (three examples), incomplete mask, and missed object. Yellow outlines mark the ground truth, which is debatable for \emph{far left tire}: the label covers the front of the motorcycle, and \ours{} outlines the tire.}
 \label{fig:qualfail}
 \end{figure}
 
 \FloatBarrier
 %=====================================================================
 \section{Limitations}
-Our classifier is linear and was trained on far fewer expressions than \ours{}, so \sam{}'s features may hold more about the intended object than it can read. Always returning the best query is only sensible where the object exists, as in all our benchmarks; \ours{} was never trained to say that nothing matches. The gains are not specific to spatial language, and part of them may reflect adaptation to the style of RefCOCO: on Ref-L4 and Templates the gains are about half as large. We cannot tell whether \sam{}'s behavior stems from its objective or from a lack of referring phrases in its training data, since that data cannot be varied here. The training comparison covers two detectors, everything else only \sam{}, and our 27B Agent uses a community quantization.
+Our classifier is linear and was trained on far fewer expressions than \ours{}, so \sam{}'s features may hold more about the intended object than it can read. The labels contain errors and ambiguous phrases. In a sample of 72 expressions judged by an AI assistant, the label or the phrase was debatable for 3 of 36 cases that only \ours{} gets right, none of which would have to be credited to \sam{} instead, and for 8 of 36 failures of \ours{}. Label noise thus lowers the scores more than it inflates the gain. Always returning the best query is only sensible where the object exists, as in all our benchmarks; \ours{} was never trained to say that nothing matches. The gains are not specific to spatial language, and part of them may reflect adaptation to the style of RefCOCO: on Ref-L4 and Templates the gains are about half as large. We cannot tell whether \sam{}'s behavior stems from its objective or from a lack of referring phrases in its training data, since that data cannot be varied here. The training comparison covers two detectors, everything else only \sam{}, and our 27B Agent uses a community quantization.
 
 %=====================================================================
 \section{Conclusion}

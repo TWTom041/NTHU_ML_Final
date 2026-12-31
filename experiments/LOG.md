@@ -633,3 +633,5 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Names conditions see 1.16 prompts per step on average, expression conditions 5.96 (3,000 sampled steps), because prompts are one per category among the sampled expressions. Now stated in the paper.
 - The focal `concept` row is no longer in the paper's table: it is not a faithful copy of SAM3's task (retention F1 0.029), and it favoured our claim. `sam3loss_names` is the control that counts.
 - Abstract now uses the official-split numbers (0.409 -> 0.567) instead of the development ones.
+
+- Label audit (user: figures 5 and 6 show inaccurate labels). 72 random ord+rel dev expressions, `results/label_audit.json`, judged by the assistant, not blind: debatable label or phrase in 3 of 36 gains (SAM3's answer defensible in 0) and 8 of 36 SAM3-Sp failures (SAM3-Sp's answer defensible in 3). Known cases in the figures: "tan jacket second from left" (label is the person, SAM3 outlines the jacket), "far left tire" (label is the motorcycle's front).
