@@ -37,11 +37,11 @@
 \maketitle
 
 \begin{abstract}
-\pend{ABSTRACT: write last}
+\sam{} outlines every object that matches a short noun phrase, but it often fails when a phrase singles out one of them, as in \emph{the second cup from the left}. We ask what is missing and what kind of training supplies it. \sam{} returns nothing for half of such expressions, although its best guess is right in half of these cases. Choosing among similar objects is a different matter: a linear classifier on \sam{}'s features finds the intended object only slightly more often than \sam{} itself (76\% against 72\%), so the ability is largely absent and not merely unused. It can be taught. Fine-tuning 0.5M LoRA parameters with a single correct answer per expression raises gIoU on ordinal and relative expressions from 0.415 to 0.561, and cIoU on the full RefCOCO, RefCOCO+ and RefCOCOg splits by 8 to 17 points, at almost unchanged latency. With the same images and number of steps, more training on \sam{}'s own task has almost no effect, and accepting every instance of the category as correct makes the choice worse. The same pattern appears in Grounding DINO. The gain has a price: the adapted model no longer finds all instances of a concept, so the adapter should be active for referring expressions only.
 \end{abstract}
 
 \begin{IEEEkeywords}
-referring segmentation, spatial language, foundation models, probing, training objectives
+referring segmentation, spatial language, promptable segmentation, fine-tuning, training objectives
 \end{IEEEkeywords}
 
 %=====================================================================
@@ -411,7 +411,9 @@ Our classifier is linear, so \sam{}'s features may hold information about the in
 
 %=====================================================================
 \section{Conclusion}
-\pend{CONCLUSION: write with results}
+\sam{} fails on phrases that single out one object for two reasons that are easily confused. Often it stays silent although its best guess is right, which is repaired by always taking that guess. When it does pick the wrong one of several similar objects, its features rarely point to the right one either. That ability has to be learned, and in both detectors we tested it was learned only when training accepted a single correct answer. More training of the original kind did not help, and neither did new components. How well the choice is learned also depends on the loss, for reasons we have not found.
+
+Two problems remain. Finding all and choosing one compete in our model, so that it needs a switch between the two. And choosing by order or direction does not extend to phrases such as \emph{the cup near the laptop}, where a second object must be found first. A single model that finds all instances when asked for a concept, picks one when asked for an object, and relates one object to another would make the LLM in the loop unnecessary for many requests.
 
 \section*{Author Contributions}
 The authors carried out this project jointly, working together throughout rather than dividing it into separate parts.
