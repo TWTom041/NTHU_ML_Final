@@ -392,14 +392,14 @@ On development data, failures (IoU below 0.5) fall from 38\% to 21\% of expressi
 \begin{figure}[!tb]
 \centering
 \includegraphics[width=\linewidth]{qualitative.pdf}
-\caption{\sam{} (top) and \ours{} (bottom) on development images; yellow outlines mark the ground truth. Drawn at random from ordinal and relative expressions that only \ours{} gets right (first four) or that both get wrong (last), after filtering for legibility. Labels are those of RefCOCO/+/g and not always beyond doubt: in the first example, \sam{} outlines the jacket that the phrase names, but the label is the person.}
+\caption{\sam{} (top) and \ours{} (bottom) on development images; yellow outlines mark the ground truth. Drawn at random from ordinal and relative expressions that only \ours{} gets right (first four) or that both get wrong (last), after filtering for legibility and leaving out doubtful labels.}
 \label{fig:qualitative}
 \end{figure}
 
 \begin{figure}[!tb]
 \centering
 \fig{qualitative_failures}
-\caption{Failures of \ours{}, drawn at random within three error types: wrong instance (three examples), incomplete mask, and missed object. Yellow outlines mark the ground truth, which is debatable for \emph{far left tire}: the label covers the front of the motorcycle, and \ours{} outlines the tire.}
+\caption{Failures of \ours{}, drawn at random within three error types: wrong instance (three examples), incomplete mask, and missed object. Yellow outlines mark the ground truth; doubtful labels are left out.}
 \label{fig:qualfail}
 \end{figure}
 

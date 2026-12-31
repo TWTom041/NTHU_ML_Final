@@ -635,3 +635,4 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - Abstract now uses the official-split numbers (0.409 -> 0.567) instead of the development ones.
 
 - Label audit (user: figures 5 and 6 show inaccurate labels). 72 random ord+rel dev expressions, `results/label_audit.json`, judged by the assistant, not blind: debatable label or phrase in 3 of 36 gains (SAM3's answer defensible in 0) and 8 of 36 SAM3-Sp failures (SAM3-Sp's answer defensible in 3). Known cases in the figures: "tan jacket second from left" (label is the person, SAM3 outlines the jacket), "far left tire" (label is the motorcycle's front).
+- Figures 5 and 6 (user: do not use those images): expressions with a doubtful label are skipped and the next in the same shuffled order taken (`DOUBTFUL` in `paper/make_qualitative.py`, 5 expressions with reasons). Which model was right played no role.

@@ -16,7 +16,8 @@ Selection rule of qualitative.pdf
   The pool is shuffled once with SEED and read in order, each image used at most once:
     first 2 ordinal and first 2 relative expressions with SAM 3 IoU < 0.5 and SAM3-Sp IoU >= 0.8,
     then the first expression of either type with both IoUs < 0.5.
-  No expression was passed over by hand.
+  Expressions in DOUBTFUL were passed over by hand and the next one in the shuffled order taken: their
+  label or phrase does not settle which mask is right. Whether a model was right played no role.
 
 Selection rule of qualitative_failures.pdf
   Same pool, legibility filters (one visible region: SAM3-Sp's mask only) and seeded shuffle.
@@ -45,6 +46,13 @@ MASKS = ML_ROOT / "runs/diagnose/masks.jsonl"
 FIGS = REPO_ROOT / "paper/figs"
 SEED = 0
 FAIL, RIGHT = 0.5, 0.8
+DOUBTFUL = {  # (dataset, sent_id): why
+    ("refcoco", 3397): "phrase names the jacket, label is the person",
+    ("refcoco", 57386): "unclear how the elephants are counted from the bottom",
+    ("refcoco", 22340): "phrase names the tire, label is the front of the motorcycle",
+    ("refcoco", 120007): "phrase names the plant, label includes its pot",
+    ("refcoco+", 21523): "the picture shows the same plate twice, label is on one copy only",
+}
 FAILURE_TYPES = {"wrong instance": 3, "partial mask": 1, "miss": 1}
 
 WIDTH = 7.0  # inches
@@ -95,6 +103,12 @@ def load_pool() -> pd.DataFrame:
     return df
 
 
+def shuffled(pool: pd.DataFrame) -> pd.DataFrame:
+    """The pool in its fixed random order; DOUBTFUL is dropped afterwards, so the others keep their place."""
+    pool = pool.sample(frac=1, random_state=SEED)
+    return pool[[key not in DOUBTFUL for key in zip(pool["dataset"], pool["sent_id"])]]
+
+
 def take(subset: pd.DataFrame, n: int, used: set[int]) -> list:
     """First n rows whose image is not used yet; marks their images as used."""
     chosen = []
@@ -107,7 +121,7 @@ def take(subset: pd.DataFrame, n: int, used: set[int]) -> list:
 
 
 def select_comparison(df: pd.DataFrame, used: set[int]) -> list:
-    pool = df[df["sam_visible"] & df["ours_visible"]].sample(frac=1, random_state=SEED)
+    pool = shuffled(df[df["sam_visible"] & df["ours_visible"]])
     fixed = (pool["sam_iou"] < FAIL) & (pool["ours_iou"] >= RIGHT)
     both = (pool["sam_iou"] < FAIL) & (pool["ours_iou"] < FAIL)
     print(f"both predictions one visible region: {len(pool)}; SAM 3 wrong and SAM3-Sp right: {fixed.sum()}; both wrong: {both.sum()}")
@@ -119,7 +133,7 @@ def select_comparison(df: pd.DataFrame, used: set[int]) -> list:
 
 
 def select_failures(df: pd.DataFrame, used: set[int]) -> list:
-    pool = df[df["ours_visible"]].sample(frac=1, random_state=SEED)
+    pool = shuffled(df[df["ours_visible"]])
     pool = pool[pool["ours_iou"] < FAIL]
     print(f"SAM3-Sp failures with one visible region: {len(pool)}: {pool['ours_bucket'].value_counts().to_dict()}")
     return [r for kind, n in FAILURE_TYPES.items() for r in take(pool[pool["ours_bucket"] == kind], n, used)]
