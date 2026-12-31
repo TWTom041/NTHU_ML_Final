@@ -7,6 +7,20 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 
 **Do not write that SAM 3 knows the answer but does not use it.** The 51% was a measurement error of ours. The script read the score of only one SAM 3 output per object (the best-fitting box), while SAM 3 often gives its high score to another output on the same object. Giving each object the highest score of any output on it, on all 2,394 test prompts: **SAM 3 72.4%, probe 76.4%** (+4.0 points [2.3, 5.7]). The gap is real but small.
 
+## Compared with the presentation
+
+| Said in the talk | Now |
+|---|---|
+| Simple positions ("on the left") are fine; "second from the left" and "next to" are the problem | holds |
+| When it fails, it mostly returns nothing | holds at SAM 3's own threshold; in half of those cases its top guess was right |
+| The position information arrives, the model just does not use it well | **wrong for SAM 3**: a probe reads 76.4%, SAM 3 itself gets 72.4% |
+| If any object of that kind counts, "SAM 3's original way", the model gets worse | holds for *expressions* with every instance correct (0.415 to 0.331). That is not SAM 3's original training: on category names with its own loss, nothing changes (0.424) |
+| "So the cause is training it to find them all" | **not shown**: this training can suppress position words; why SAM 3 lacks the skill stays open |
+| Only the training goal changes; LoRA on L1 and L2, 0.5M parameters, 42 minutes | holds |
+| 0.41 to 0.57 | holds (0.567 for SAM 3-Sp, 0.574 with the rules for "near") |
+| "More accurate" than SAM 3 Agent, 0.63 against 0.55 | **only if the 8B Agent's failed sessions (17%) count as zero**. On the sessions it finished: Agent 0.665, SAM 3-Sp 0.640, full pipeline 0.648. The 27B Agent scores 0.720 |
+| About 350 times faster | holds (8B Agent) |
+
 ## The argument in four sentences
 
 1. SAM 3 is trained to find *every* instance of a noun phrase, so it does badly when a prompt means *one* instance ("the second cup from the left").
