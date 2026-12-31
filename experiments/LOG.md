@@ -647,3 +647,4 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 - Outside feedback on the draft: the combination "softmax loss, all instances correct" was never run. `control_all` = `control` with every query on any instance of the category as a positive (same localization targets as `exhaustive`), V100, seeds 0-2.
 - Reading, fixed before the runs (ord+rel instance choice, SAM3 0.600): at or below SAM3 -> the target decides, also under our loss; clearly above -> our loss teaches choosing by itself, and "no run without a single correct answer learned to choose" is withdrawn.
+- Result, three V100 seeds: gIoU 0.398, 0.424, 0.428; instance choice 0.478, 0.510, 0.521 (SAM3 0.600, control 0.689). mean gIoU diff 0.001 [-0.015  0.017] choice diff -0.097 [-0.118 -0.076]. Misses 2.8% (SAM3 10.1%), wrong instance 46.0% (SAM3 30.7%). By the reading fixed before: the target decides, also under our loss.

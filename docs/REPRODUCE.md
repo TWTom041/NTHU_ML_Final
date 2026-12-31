@@ -30,7 +30,7 @@ The GPU commands in steps 4 to 8 are the ones behind the committed results, run 
 
 | GPU | Results |
 |---|---|
-| Tesla V100 (PyTorch 2.14.1, CUDA 12.6) | Everything not listed below, including the released model, the spatial benchmarks and all timings |
+| Tesla V100 (PyTorch 2.14.1, CUDA 12.6) | Everything not listed below, including the released model, the spatial benchmarks and all timings; the three seeds of `control_all` (`results/sam3sp_control_all*.json`) |
 | RTX 5090 (PyTorch 2.14.1, CUDA 13.0) | The comparison of training variants in `results/gpu4/` except the runs in the next row, the second detector (4c), and the full official splits (5b) |
 | Radeon R9700 (PyTorch 2.14.1, ROCm 7.2) | In `results/gpu4/`: seeds 3 and 4 of `sam3loss_one`, and seeds 1 to 4 of `sam3loss_one_cls100` |
 
@@ -249,7 +249,7 @@ The runs in the paper's table are in `results/gpu4/`, because we trained them on
 ```bash
 train="uv run python -W ignore -m spatial_sam3.experiments.train_sam3sp"
 for s in 0 1 2; do
-  for c in control one_sigmoid control_nonspatial exhaustive; do $train --cond $c --seed $s; done
+  for c in control one_sigmoid control_nonspatial control_all exhaustive; do $train --cond $c --seed $s; done
   for c in sam3loss_names sam3loss_all; do $train --cond $c --lr-scale 0.03 --seed $s; done
 done
 for s in 0 1 2 3 4; do
@@ -264,6 +264,7 @@ Expected, as mean ± standard deviation over the seeds (SAM 3 without fine-tunin
 | `control` | expressions | the referent | softmax (ours) | 1 | 3 | 0.561 ± 0.010 | 0.689 ± 0.012 |
 | `one_sigmoid` | expressions | the referent | focal | 1 | 3 | 0.542 ± 0.008 | 0.666 ± 0.009 |
 | `control_nonspatial` | expressions without spatial words | the referent | softmax (ours) | 1 | 3 | 0.517 ± 0.009 | 0.638 ± 0.005 |
+| `control_all` | expressions | every instance | softmax, as `control` | 1 | 3 | 0.416 ± 0.016 | 0.503 ± 0.022 |
 | `exhaustive` | expressions | every instance | focal | 1 | 3 | 0.331 ± 0.010 | 0.402 ± 0.014 |
 | `sam3loss_one_cls100` | expressions | the referent | SAM 3's, score weight 100 | 1 | 5 | 0.506 ± 0.020 | 0.629 ± 0.021 |
 | `sam3loss_one` | expressions | the referent | SAM 3's, score weight 20 | 1 | 5 | 0.489 ± 0.013 | 0.608 ± 0.017 |

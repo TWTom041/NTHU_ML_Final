@@ -12,7 +12,7 @@ numbers.tex: \\<cond><Metric>        mean over seeds
              \\<cond>Seeds           number of seeds (SAM 3 has no training seed: 1)
              \\<cond><Metric>N       the same number, per metric
              \\<a>Minus<B>{,Lo,Hi,CI}  paired gIoU difference on ordinal + relative, 95% interval
-  cond   = sam | concept | exh | onesigmoid | ref | refnonspatial | ownnames | ownall | ownone | ownoneweighted
+  cond   = sam | concept | exh | onesigmoid | ref | refnonspatial | refall | ownnames | ownall | ownone | ownoneweighted
   Metric = OrdRel | Absolute | Nonspatial | AllSpatial (gIoU) | InstanceChoice (ordinal + relative)
 A condition without any complete seed only gets its counts (0), so using its mean in the paper
 fails to compile instead of printing a wrong value.
@@ -41,11 +41,12 @@ RESAMPLES = 2000
 SEED = 0
 TRAINED = {
     "concept": "concept", "exh": "exhaustive", "onesigmoid": "one_sigmoid",
-    "ref": "control", "refnonspatial": "control_nonspatial",
+    "ref": "control", "refnonspatial": "control_nonspatial", "refall": "control_all",
     # SAM 3's published loss, each at its best of three learning rates (seed 0, experiments/LOG.md)
     "ownnames": "sam3loss_names_lr0.03", "ownall": "sam3loss_all_lr0.03",
     "ownone": "sam3loss_one", "ownoneweighted": "sam3loss_one_cls100",
 }
+ON_V100 = {"refall"}  # run last, on the V100s; the other conditions are in SEED_RUNS
 SEEDS = (0, 1, 2, 3, 4)  # 3 and 4 exist only for `ownone` and `ownoneweighted`
 CONDS = ("sam", *TRAINED)
 METRICS = {
@@ -95,7 +96,7 @@ def load_runs() -> dict[str, list[pd.DataFrame]]:
     for cond, stem in TRAINED.items():
         runs[cond] = []
         for seed in SEEDS:
-            path = SEED_RUNS / f"sam3sp_{stem}{f'_s{seed}' if seed else ''}.json"
+            path = (RESULTS if cond in ON_V100 else SEED_RUNS) / f"sam3sp_{stem}{f'_s{seed}' if seed else ''}.json"
             if not path.exists():
                 print(f"missing     {path.name}")
                 continue
