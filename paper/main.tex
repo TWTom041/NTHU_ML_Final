@@ -455,17 +455,16 @@ Our classifier is linear and was trained on far fewer expressions than \ours{}, 
 
 Two problems remain. Finding all and choosing one compete in our model, so that it needs a switch between the two. And choosing by order or direction does not extend to phrases such as \emph{the cup near the laptop}, where a second object must be found first. A model that does all three would make the LLM in the loop unnecessary for many requests.
 
-\enlargethispage{3\baselineskip}
-\section*{Author Contributions}
-We worked in the same room: we decided together what to ask of the AI assistant and discussed its results until we understood them. Each member was responsible for one part.
+\section*{Teamwork and Author Contributions}
+We worked in the same room: we decided together what to ask of the AI assistant and discussed its results until we understood them. Each member was responsible for one part of the project and for the matching parts of this paper.
 \begin{itemize}
-\item \textbf{陳勇叡}: data and image-disjoint splits, the comparison with \sam{} Agent (8B and 27B), label audit, reproduction guide.
-\item \textbf{鄭家縉}: diagnosis of \sam{}: linear probes, activation patching, attention sink, and the lost ability to find all instances.
-\item \textbf{徐皓恩}: training with \sam{}'s own loss, the comparison of losses and correct answers, reproduction of eSAM, full official splits.
-\item \textbf{黃振軒}: training controls (names, focal loss, non-spatial expressions), Grounding DINO, SAM3-I and the speed comparison.
-\item \textbf{蔡昕翰}: reference selectors (rules and rerankers), Templates, evaluation and timing tools.
+\item \textbf{陳勇叡} (data and baselines): image-disjoint splits and the leakage check, Ref-L4, the 211 hard expressions, the comparison with \sam{} Agent (8B and 27B) and its latency, the label audit, the reproduction guide and the rerun from a fresh copy. Paper: first draft, research questions and definitions, qualitative figures.
+\item \textbf{鄭家縉} (diagnosis): fine-tuning of single components, the linear probes, activation patching for direction, order and relations, the attention sink, failure analysis, and the test of whether \ours{} still finds all instances. Paper: abstract, conclusion and the section on what \sam{} knows.
+\item \textbf{徐皓恩} (losses and published baselines): training with \sam{}'s own loss, its learning rates and five seeds, the comparison of losses and correct answers, the reproduction of eSAM, and the full official splits. Paper: related work on eSAM, the results with \sam{}'s loss, the explanation of the speed differences.
+\item \textbf{黃振軒} (controls and other models): the controls with category names, focal loss and non-spatial expressions, the check with the adapter switched off, Grounding DINO, SAM3-I, and speed and accuracy against SSP-SAM and EVF-SAM. Paper: overall structure, the training section, revisions after review.
+\item \textbf{蔡昕翰} (selectors and tools): the parser, the geometric rules and the rerankers used as a reference, Templates, the official evaluation, the timing tools and the command-line program. Paper: generated numbers and fact sheet.
 \end{itemize}
-In the repository, we assigned each commit afterwards to the member responsible for that part; commit dates are therefore not the original ones.
+The parts depend on each other. All experiments share the splits and the evaluation code. The diagnosis pointed to the text and fusion encoders, where \ours{} is trained; the controls and the loss comparison then tested why this training works, the second detector whether it holds elsewhere, and the selectors and Agents what can be reached without changing \sam{}. In the repository, we assigned each commit afterwards to the member responsible for that part; commit dates are therefore not the original ones.
 
 \section*{Use of AI Tools}
 An AI coding assistant wrote most of the code, ran the experiments and drafted text under the authors' direction. The authors are responsible for the content.

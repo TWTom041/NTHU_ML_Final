@@ -110,15 +110,17 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 
 ## Team
 
-We worked in the same room: we decided together what to ask of the AI assistant and discussed its results until we understood them. Each member was responsible for one part:
+We worked in the same room: we decided together what to ask of the AI assistant and discussed its results until we understood them. Each member was responsible for one part of the project and for the matching parts of the paper:
 
-| Member | Account | Responsible for |
-|---|---|---|
-| 陳勇叡 | [RaphaelWiwos](https://github.com/RaphaelWiwos) | Data and image-disjoint splits, comparison with SAM 3 Agent (8B and 27B), label audit, reproduction guide |
-| 鄭家縉 | [JohnSmith24533](https://github.com/JohnSmith24533) | Diagnosis of SAM 3: linear probes, activation patching, attention sink, the lost ability to find all instances |
-| 徐皓恩 | [snshawntin](https://github.com/snshawntin) | Training with SAM 3's own loss, comparison of losses and correct answers, reproduction of eSAM, full official splits |
-| 黃振軒 | [NEVERLAND0407](https://github.com/NEVERLAND0407) | Training controls, second detector (Grounding DINO), SAM3-I, speed comparison |
-| 蔡昕翰 | [TWTom041](https://github.com/TWTom041) | Reference selectors (rules and rerankers), Templates, evaluation and timing tools |
+| Member | Account | Responsible for | Part of the paper |
+|---|---|---|---|
+| 陳勇叡 | [RaphaelWiwos](https://github.com/RaphaelWiwos) | **Data and baselines.** Image-disjoint splits and leakage check, Ref-L4, the 211 hard expressions, SAM 3 Agent (8B and 27B) and its latency, label audit, reproduction guide, rerun from a fresh copy | First draft, research questions and definitions, qualitative figures |
+| 鄭家縉 | [JohnSmith24533](https://github.com/JohnSmith24533) | **Diagnosis.** Fine-tuning of single components, linear probes, activation patching, attention sink, failure analysis, finding all instances | Abstract, conclusion, what SAM 3 knows |
+| 徐皓恩 | [snshawntin](https://github.com/snshawntin) | **Losses and published baselines.** Training with SAM 3's own loss (learning rates, five seeds), comparison of losses and correct answers, reproduction of eSAM, full official splits | Related work on eSAM, results with SAM 3's loss, speed differences |
+| 黃振軒 | [NEVERLAND0407](https://github.com/NEVERLAND0407) | **Controls and other models.** Category names, focal loss, non-spatial expressions, adapter switched off, Grounding DINO, SAM3-I, speed against SSP-SAM and EVF-SAM | Overall structure, training section, revisions after review |
+| 蔡昕翰 | [TWTom041](https://github.com/TWTom041) | **Selectors and tools.** Parser, geometric rules, rerankers, Templates, official evaluation, timing tools, command-line program | Generated numbers, fact sheet |
+
+The parts depend on each other: all experiments share the splits and the evaluation code. The diagnosis pointed to the text and fusion encoders, where SAM 3-Sp is trained. The controls and the loss comparison tested why this training works, the second detector whether it holds elsewhere, and the selectors and Agents what can be reached without changing SAM 3.
 
 We assigned each commit afterwards to the member responsible for that part; commit dates are therefore not the original ones.
 
