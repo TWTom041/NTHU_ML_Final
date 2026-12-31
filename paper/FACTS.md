@@ -63,7 +63,8 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Against published models (cIoU) | 3.4 to 9.4 points below SSP-SAM on every split; against SAM 3 Agent 8B, ahead on four (+0.6 to +2.1), behind on four (-2.2 to -8.7) | `paper/baselines.md` | stable, but different training data and read-out |
 | A repeat on another GPU type agrees | ordinal+relative 0.566 (RTX 5090) vs 0.564 (V100) | `results/gpu4/sam3sp_control.json` | stable |
 | **It forgets how to find every instance** | plain names: recall 77% to 37%, F1 0.74 to 0.02 (0.49 after removing repeated masks), 77 masks per prompt | `results/concept_retention.md` | stable |
-| Does it hold for a second detector? | | `results/second_model.md` | **pending** |
+| **It holds for a second detector** (Grounding DINO tiny, three seeds) | instance choice 0.454 before; referent with our loss 0.610, referent focal 0.549, names 0.454, expressions with every instance 0.421. Box IoU 0.366 to 0.521 with our loss | `results/second_model.md` | stable |
+| The second detector leaves more unused | probe 59.4% vs own score 48.9%, +10.5 points [8.0, 12.9] (SAM 3: +4.0) | same | stable |
 
 ## Do not write
 
