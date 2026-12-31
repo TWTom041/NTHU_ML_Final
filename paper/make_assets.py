@@ -46,7 +46,7 @@ TRAINED = {
     "ownnames": "sam3loss_names_lr0.03", "ownall": "sam3loss_all_lr0.03",
     "ownone": "sam3loss_one", "ownoneweighted": "sam3loss_one_cls100",
 }
-SEEDS = (0, 1, 2)
+SEEDS = (0, 1, 2, 3, 4)  # 3 and 4 exist only for `ownone` and `ownoneweighted`
 CONDS = ("sam", *TRAINED)
 METRICS = {
     "OrdRel": ("ordinal", "relative"),
