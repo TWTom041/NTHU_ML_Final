@@ -287,6 +287,16 @@ Expected, as mean ± standard deviation over the seeds (SAM 3 without fine-tunin
 
 The last two rows raise the score weight to 100 for the runs that accept every instance (one seed). The condition `concept` trains on category names with the focal loss (0.384 ± 0.005, three seeds). The paper leaves it out, because it is not a faithful copy of SAM 3's own training; `sam3loss_names` is.
 
+The other conditions with several rates, also with seed 0 (ord. + rel. gIoU / instance choice). The table above uses scale 1 for them. The runs at other scales were trained on V100s; result files `results/sam3sp_<cond>_lr<scale>.json`:
+
+| `--cond` | Scale 3 | 1 | 0.3 | 0.1 | 0.03 |
+|---|---:|---:|---:|---:|---:|
+| `one_sigmoid` | 0.530 / 0.655 | 0.547 / 0.667 | 0.508 / 0.634 | not run | not run |
+| `control_all` | not run | 0.398 / 0.478 | not run | 0.392 / 0.487 | 0.417 / 0.561 |
+| `exhaustive` | not run | 0.322 / 0.391 | not run | 0.356 / 0.443 | 0.394 / 0.535 |
+
+With every instance accepted, instance choice stays below that of SAM 3 (0.600) at every rate.
+
 **Architectural additions.** One seed each, on a V100, where `control` reaches 0.564:
 
 | `--cond` | Meaning | Ord. + rel. | Instance choice |
