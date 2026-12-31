@@ -642,3 +642,8 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 - 300 spatial expressions (`data/latency_sample.csv`), one at a time, fp16, median ms / gIoU: SAM3 203 / 0.487; SAM3-Sp 212 / 0.631; SSP-SAM-224 242 / 0.648; SSP-SAM-336 258 / 0.683; EVF-SAM 264 / 0.775; EVF-SAM2 142 / 0.772. Extra per further expression on one image: 65, 73, 19, 21, 43, 44.
 - SAM3-Sp minus: SSP-SAM-224 -0.018 [-0.063, +0.028]; SSP-SAM-336 -0.053 [-0.099, -0.007]; EVF-SAM -0.144 [-0.189, -0.099]; EVF-SAM2 -0.141 [-0.186, -0.096].
 - 160 of 300 expressions are on images in another dataset's training split, seen by the competitors in training; on the other 140 the order is the same (SAM3-Sp 0.596, SSP-SAM-224 0.619, SSP-SAM-336 0.680, EVF-SAM2 0.694, EVF-SAM 0.709).
+
+## 2026-12-31 · Paper · Missing cell of the loss x target table: `control_all`
+
+- Outside feedback on the draft: the combination "softmax loss, all instances correct" was never run. `control_all` = `control` with every query on any instance of the category as a positive (same localization targets as `exhaustive`), V100, seeds 0-2.
+- Reading, fixed before the runs (ord+rel instance choice, SAM3 0.600): at or below SAM3 -> the target decides, also under our loss; clearly above -> our loss teaches choosing by itself, and "no run without a single correct answer learned to choose" is withdrawn.

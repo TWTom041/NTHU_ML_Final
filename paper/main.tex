@@ -57,6 +57,8 @@ The same pattern appears in a second detector.
 
 Learning to choose is not the whole answer. \ours{} handles order and direction well, but remains weak when it must first find a second object (\emph{the cup near the laptop}), where LLM agents keep a clear lead.
 
+Code, adapter weights and the result of every expression are available at \url{https://github.com/TWTom041/NTHU_ML_Final}.
+
 %=====================================================================
 \section{Related Work}
 
@@ -185,7 +187,7 @@ A linear read-out of \sam{}'s features does not explain this. The classifier of 
 
 \begin{table}[!tb]
 \centering
-\caption{Fine-tuning \sam{} in different ways, with the same images and number of steps (development set; mean $\pm$ standard deviation over three seeds). \emph{Names}: category names as prompts. \emph{Expressions}: referring expressions. First block: learning rates tuned for \ours{}. Middle block: best of three rates per row, chosen by the first column, which favors these controls; five seeds for its first two rows, of which the upper uses the rate of the lower. Last two rows: one seed, with which \ours{} reaches 0.564. \emph{Names} see one prompt per category in the image, on average 1.2 instead of 6.0 per step.}
+\caption{Fine-tuning \sam{} in different ways (development set; mean $\pm$ standard deviation over three seeds, five in the first two rows of the middle block, one in the last two rows, where \ours{} reaches 0.564). \emph{Names}: category names as prompts.}
 \label{tab:objective}
 \begin{tabular}{llcccc}
 \toprule
@@ -212,14 +214,21 @@ Expressions & the referent, + bidirectional text & 0.571 & 0.791 & 0.712 & 0.701
 \end{tabular}
 \end{table}
 
+%=====================================================================
+\section{What the Training Needs}
+\label{sec:needs}
+
+Would any further training have done the same? \Cref{tab:objective} compares runs with the same added parameters, images and number of steps, which differ in the prompts, in what counts as a correct answer, and in the loss.
+Where we use the published loss of \sam{}, each row has the best of three learning rates, chosen by the first column of the table, which favors these controls; the other rows use the rates tuned for \ours{}. Runs on category names see one prompt per category in the image, on average 1.2 per step instead of 6.0.
+
 \textbf{More of the original training does not help.}
-The same parameters, images and number of steps could also be spent on \sam{}'s own task, finding every instance of a named category. We train this with \sam{}'s published loss~\cite{carion2025sam3}, which matches one query to each object, and give it the best of three learning rates. It changes next to nothing: gIoU rises by 0.009 [0.003, 0.015], and instance choice stays at 0.60. At the highest rate the model does get better at finding named categories (AP at IoU 0.5 from 0.776 to 0.790), and worse on expressions (0.391).
+We first spend the training on \sam{}'s own task, finding every instance of a named category, with its published loss~\cite{carion2025sam3}, which matches one query to each object. It changes next to nothing: gIoU rises by 0.009 [0.003, 0.015], and instance choice stays at 0.60. At the highest rate the model does get better at finding named categories (AP at IoU 0.5 from 0.776 to 0.790), and worse on expressions (0.391).
 
 \textbf{Accepting every instance unteaches choosing.}
 If we show referring expressions but still accept every instance of the category, instance choice falls from 0.60 to 0.49 with \sam{}'s loss and to 0.40 with a per-query focal loss~\cite{retinanet}. Here the words that single out an object are misleading, and the model learns to disregard them: after focal training, exchanging \emph{left} and \emph{right} changes its answer in only 17\% of cases, compared with 83\% for \sam{} and 88\% for \ours{}.
 
 \textbf{One correct answer, and a loss that commits to it.}
-With only the referent counted as correct, every loss we tried improves on \sam{}. How much of this is choosing depends on the loss. The focal loss comes close to \ours{} (gIoU 0.542, instance choice 0.67). \sam{}'s published loss gains 0.073 [0.060, 0.085] gIoU, but by finding objects that \sam{} had missed; instance choice hardly moves (0.608). One might suspect that its recipe gives the match scores too little weight next to boxes and masks. Raising that weight from 20 to 100, the alternative its authors list, explains only a small part: instance choice reaches 0.629, and the benefit over weight 20 ranges from $-0.003$ to $+0.065$ across five seeds. With all instances as correct answers, the higher weight leaves instance choice at or below that of \sam{} (0.60 for names, 0.51 for expressions; one seed). No run without a single correct answer learned to choose. How well it is learned with one depends on the loss, and we do not know what makes \sam{}'s own loss less suited.
+With only the referent counted as correct, every loss we tried improves on \sam{}. How much of this is choosing depends on the loss. The focal loss comes close to \ours{} (gIoU 0.542, instance choice 0.67). \sam{}'s published loss gains 0.073 [0.060, 0.085] gIoU, but by finding objects that \sam{} had missed; instance choice hardly moves (0.608). One might suspect that its recipe gives the match scores too little weight next to boxes and masks. Raising that weight from 20 to 100, the alternative its authors list (\emph{more weight on scores} in the table), explains only a small part: instance choice reaches 0.629, and the benefit over weight 20 ranges from $-0.003$ to $+0.065$ across five seeds. With all instances as correct answers, the higher weight leaves instance choice at or below that of \sam{} (0.60 for names, 0.51 for expressions; one seed). No run without a single correct answer learned to choose. How well it is learned with one depends on the loss, and we do not know what makes \sam{}'s own loss less suited.
 Spatial language is not required for the gain in gIoU. Trained on expressions in which our lexicon finds no spatial word, such as \emph{the red cup}, the model still gains 0.102 [0.087, 0.116] on ordinal and relative ones, about 70\% of the full effect. Its instance choice, however, only reaches 0.64, against 0.69 with spatial expressions. To pick one of several similar objects by order or position, \ours{} also needs to see such phrases.
 
 \textbf{The same in a second detector.}
@@ -243,7 +252,7 @@ Expressions & all instances, focal loss & 0.359 & $-0.007$ [$-0.022$, 0.008] & 0
 \end{tabular}
 \end{table}
 
-\textbf{New parts add nothing.}
+\textbf{New parts do not help.}
 \sam{}'s fusion encoder receives no explicit position when it attends to the text, and its text encoder reads only from left to right. Both sound like handicaps for spatial language. Yet once the model is trained to choose, supplying the missing position ($-0.023$ [$-0.033$, $-0.012$]) or letting the text encoder read in both directions ($+0.007$ [$-0.002$, $+0.017$]) brings no improvement, and switching the new parts off after training makes no measurable difference. What they were meant to supply does not seem to be what was missing.
 
 \textbf{The attention sink stays.}
@@ -253,7 +262,7 @@ If the start-of-text token held \sam{} back by absorbing attention~\cite{esam}, 
 \section{How Far Choosing Goes}
 \label{sec:results}
 
-\textbf{Better on every benchmark.}
+\textbf{Better on every official split.}
 On images and expressions it has never seen, \ours{} improves every official split by 0.12--0.18 gIoU (\cref{tab:official}), and the 8{,}201 ordinal and relative expressions together from 0.409 to 0.567 (+0.158 [0.149, 0.167]). It also transfers to Ref-L4 (+0.068 [0.064, 0.072]) and Templates (+0.074 [0.059, 0.089]). On 211 further expressions for images chosen to be hard for \sam{}, drafted by an AI assistant and reviewed as a batch by the authors, the gain is not significant (+0.020 [$-0.024$, 0.063]).
 
 \begin{table}[!tb]
@@ -309,11 +318,11 @@ Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
 On the full official splits, which are dominated by expressions without order or relations, \ours{} raises cIoU by 8 to 17 points over \sam{} (\cref{tab:full}). Models built for the task remain ahead, including SSP-SAM, which like ours uses no LLM. Compared with the published \sam{} Agent with an 8B LLM, which was not trained on RefCOCO, \ours{} is slightly ahead on four splits (by 0.6 to 2.1 points) and behind on four (by 2.2 to 8.7), at the cost per query of \sam{} alone. Training data and read-out rules differ between the published rows, so we draw no finer conclusions from them.
 
 \textbf{Small to train, not the fastest to run.}
-\Cref{tab:speed} compares models without an LLM on one V100 and the same 300 spatial expressions. \ours{} trains 0.5M parameters, 37 times fewer than SSP-SAM and over a thousand times fewer than EVF-SAM, and adds 9\,ms to \sam{}. For a single expression it is faster than SSP-SAM and the original EVF-SAM. The later EVF-SAM2 is both faster and more accurate. Its speed comes mainly from the lighter image encoder of SAM\,2, which takes 67\,ms where that of \sam{} takes 134\,ms; \ours{} leaves this encoder untouched and inherits its cost. The steps that depend on the expression are slower as well (73\,ms against 45\,ms), because \sam{} runs its text encoder, fusion encoder and decoder for every expression. For the same reason all of these models are cheaper than \ours{} when several expressions refer to one image. The 9\,ms that \ours{} adds come from evaluating the LoRA next to the original weights. Merging the two should remove them, at the price of the switch back to \sam{}; we have not measured this. The case for \ours{} is therefore not that it is the best tool for referring segmentation, but that it gives an existing \sam{} this ability for a file of 2\,MB.
+\Cref{tab:speed} compares models without an LLM on one V100 and the same 300 spatial expressions. \ours{} trains 0.5M parameters, 37 times fewer than SSP-SAM and over a thousand times fewer than EVF-SAM, and adds 9\,ms to \sam{}. For a single expression it is faster than SSP-SAM and the original EVF-SAM. The later EVF-SAM2 is both faster and more accurate. Its speed comes mainly from the lighter image encoder of SAM\,2, which takes 67\,ms where that of \sam{} takes 134\,ms; \ours{} leaves this encoder untouched and inherits its cost. The steps that depend on the expression are slower as well (73\,ms against 45\,ms), because \sam{} runs its text encoder, fusion encoder and decoder for every expression. For the same reason all of these models are cheaper than \ours{} when several expressions refer to one image. The 9\,ms that \ours{} adds come from evaluating the LoRA next to the original weights. Merging the two should remove them, at the price of the switch back to \sam{}; we have not measured this. The other models have seen some of the test images in training, because 160 of the expressions are on images that another of the three datasets uses for training; on the remaining 140 they are ahead as well. The case for \ours{} is therefore not that it is the best tool for referring segmentation, but that it gives an existing \sam{} this ability for a file of 2\,MB.
 
 \begin{table}[!tb]
 \centering
-\caption{Accuracy and time on the same 300 spatial expressions of the official splits, one V100, half precision. Time: median per expression, from image file to mask. \emph{Extra}: each further expression on the same image. Parameters in millions; trained parameters of EVF-SAM are derived from its released code. 160 of the expressions are on images that occur in the training split of another of the three datasets, which only \ours{} excludes.}
+\caption{Accuracy and median time from image file to mask on the same 300 spatial expressions, one V100, half precision. \emph{Extra}: each further expression on the same image. Parameters in millions.}
 \label{tab:speed}
 \begin{tabular}{lcccccc}
 \toprule
