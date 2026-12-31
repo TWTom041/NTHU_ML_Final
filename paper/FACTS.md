@@ -67,6 +67,8 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 | Transfers to other data | Ref-L4 +0.068, templates +0.074 | `results/official/g_table.md` | stable |
 | Learns some relations, not all | left/right of +0.259, above/below +0.172, second from +0.127, near +0.024 (n.s.) | `results/geosynth/report.md` | stable |
 | Speed | 211 ms vs 204 ms per query, V100 | `results/official/latency_*.json` | stable |
+| Same V100, same 300 spatial prompts | time / gIoU: EVF-SAM2 142 ms / 0.772; SAM 3 203 / 0.487; **SAM 3-Sp 212 / 0.631**; SSP-SAM-224 242 / 0.648 (tie); SSP-SAM-336 258 / 0.683; EVF-SAM 264 / 0.775 | `results/latency_competitors.md` | stable |
+| Each further prompt on the same image | SAM 3-Sp 73 ms, the slowest; EVF-SAM(2) 43-44, SSP-SAM 19-21 | same | stable |
 | More training on SAM 3's own task does not teach choosing | SAM 3's published loss, best of three rates, three seeds: gIoU +0.009 [0.003, 0.015], instance choice 0.599 vs 0.600. Limit: these runs see 1.2 prompts per step, the expression runs 6.0 | `results/gpu4/sam3sp_sam3loss_names*.json` | stable |
 | Accepting every instance on expressions hurts choosing | instance choice 0.600 to 0.494 (SAM 3's loss), 0.402 (focal), three seeds each | `results/gpu4/sam3sp_{sam3loss_all,exhaustive}*.json` | stable |
 | With SAM 3's own loss, one correct answer barely teaches choosing | gIoU +0.073 [+0.060, +0.085], but choice 0.608 +-0.017 vs 0.600 (five seeds). Score weight 100 instead of 20: 0.629 +-0.021; gain per seed +0.065, +0.036, -0.003, +0.004, +0.005. Small and seed dependent, so not the explanation | `results/gpu4/sam3sp_sam3loss_one*.json` | stable |
@@ -94,6 +96,7 @@ Status: **stable** = will not change today; **pending** = a run is still going, 
 - "Rarely" for the probe when SAM 3 is wrong: it is right in 34%, which is no better than guessing among the others.
 - Development numbers (0.415 to 0.561) as the headline. The clean ones are from the official splits: 0.409 to 0.567.
 - "It knows when nothing matches." It was never trained or tested on that.
+- "The most efficient" or "the fastest". EVF-SAM2 is faster and more accurate. What holds: far fewer trained parameters (0.5M), 9 ms on top of SAM 3, faster than SSP-SAM and the first EVF-SAM for a single prompt.
 - "Improves everything." On the 211 hard prompts the gain is not significant (+0.020 [-0.024, 0.063]).
 - "User-verified dataset", without explaining: the 211 prompts were drafted by the AI and confirmed in one go, not one by one.
 

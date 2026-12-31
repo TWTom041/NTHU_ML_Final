@@ -308,6 +308,27 @@ Relative & near & 455 & 0.463 & 0.488 & $+0.024$ [$-0.021$, $+0.068$] \\
 \textbf{Where this leaves it among other models.}
 On the full official splits, which are dominated by expressions without order or relations, \ours{} raises cIoU by 8 to 17 points over \sam{} (\cref{tab:full}). Models built for the task remain ahead, including SSP-SAM, which like ours uses no LLM. Compared with the published \sam{} Agent with an 8B LLM, which was not trained on RefCOCO, \ours{} is slightly ahead on four splits (by 0.6 to 2.1 points) and behind on four (by 2.2 to 8.7), at the cost per query of \sam{} alone. Training data and read-out rules differ between the published rows, so we draw no finer conclusions from them.
 
+\textbf{Small to train, not the fastest to run.}
+\Cref{tab:speed} compares models without an LLM on one V100 and the same 300 spatial expressions. \ours{} trains 0.5M parameters, 37 times fewer than SSP-SAM and over a thousand times fewer than EVF-SAM, and adds 9\,ms to \sam{}. For a single expression it is faster than SSP-SAM and the original EVF-SAM. The later EVF-SAM2 is both faster and more accurate, and all of these models are cheaper than \ours{} when several expressions refer to one image, since \sam{} has to run its fusion encoder and decoder again for each. The case for \ours{} is therefore not that it is the best tool for referring segmentation, but that it gives an existing \sam{} this ability for a file of 2\,MB.
+
+\begin{table}[!tb]
+\centering
+\caption{Accuracy and time on the same 300 spatial expressions of the official splits, one V100, half precision. Time: median per expression, from image file to mask. \emph{Extra}: each further expression on the same image. Parameters in millions; trained parameters of EVF-SAM are derived from its released code. 160 of the expressions are on images that occur in the training split of another of the three datasets, which only \ours{} excludes.}
+\label{tab:speed}
+\begin{tabular}{lcccccc}
+\toprule
+Model & gIoU & cIoU & Time & Extra & Parameters & Trained \\
+\midrule
+\sam{} & 0.487 & 0.355 & 203\,ms & 65\,ms & 841 & -- \\
+\ours{} & 0.631 & 0.533 & 212\,ms & 73\,ms & 841 & \textbf{0.5} \\
+SSP-SAM-224~\cite{sspsam} & 0.648 & 0.571 & 242\,ms & \textbf{19\,ms} & 805 & 18.4 \\
+SSP-SAM-336~\cite{sspsam} & 0.683 & 0.611 & 258\,ms & 21\,ms & 1{,}084 & 18.7 \\
+EVF-SAM~\cite{evfsam} & \textbf{0.775} & \textbf{0.761} & 264\,ms & 43\,ms & 1{,}315 & 678 \\
+EVF-SAM2~\cite{evfsam} & 0.772 & 0.757 & \textbf{142\,ms} & 44\,ms & 898 & 674 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \textbf{Answering is not choosing.}
 Published results for unmodified \sam{} do not agree. On RefCOCO val, its cIoU is given as 38.8~\cite{earlysem} and 47.2~\cite{esam}, and neither paper states how the output was turned into one mask. Always returning the best query gives 54.9.
 To see what this means for a method, we reimplemented the edit of eSAM from its description and read out both models in the same ways (\cref{tab:readout}). Under the published protocol, which keeps masks above a confidence of 0.15 and otherwise retries with the head noun, we obtain 53.6 cIoU and 58.6 gIoU, the published values. The published gain over \sam{} is 6.4 points; it shrinks to 4.8 when \sam{} is granted the same retry. When both models must always answer, 0.6 points remain [$-0.1$, 1.2], and 1.5 points of gIoU [1.1, 2.0]. Most of the gain is thus an answer where \sam{} had been silent, and only a small part is a better mask. The choice between objects does not improve: on our ordinal and relative development expressions, instance choice goes from 0.600 to 0.586 with the edit ($-0.015$ [$-0.027$, $-0.002$]) and to 0.692 with \ours{}, to which the edit adds nothing. All our comparisons between \sam{} and \ours{} use the last read-out, under which the same split improves by 15 points of cIoU.

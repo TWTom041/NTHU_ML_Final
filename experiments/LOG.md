@@ -636,3 +636,9 @@ Fields: date · track · gate · commit · Slurm job · config · hypothesis · 
 
 - Label audit (user: figures 5 and 6 show inaccurate labels). 72 random ord+rel dev expressions, `results/label_audit.json`, judged by the assistant, not blind: debatable label or phrase in 3 of 36 gains (SAM3's answer defensible in 0) and 8 of 36 SAM3-Sp failures (SAM3-Sp's answer defensible in 3). Known cases in the figures: "tan jacket second from left" (label is the person, SAM3 outlines the jacket), "far left tire" (label is the motorcycle's front).
 - Figures 5 and 6 (user: do not use those images): expressions with a doubtful label are skipped and the next in the same shuffled order taken (`DOUBTFUL` in `paper/make_qualitative.py`, 5 expressions with reasons). Which model was right played no role.
+
+## 2026-12-31 · Paper · Competitors timed on our V100 (`latency_competitors`)
+
+- 300 spatial expressions (`data/latency_sample.csv`), one at a time, fp16, median ms / gIoU: SAM3 203 / 0.487; SAM3-Sp 212 / 0.631; SSP-SAM-224 242 / 0.648; SSP-SAM-336 258 / 0.683; EVF-SAM 264 / 0.775; EVF-SAM2 142 / 0.772. Extra per further expression on one image: 65, 73, 19, 21, 43, 44.
+- SAM3-Sp minus: SSP-SAM-224 -0.018 [-0.063, +0.028]; SSP-SAM-336 -0.053 [-0.099, -0.007]; EVF-SAM -0.144 [-0.189, -0.099]; EVF-SAM2 -0.141 [-0.186, -0.096].
+- 160 of 300 expressions are on images in another dataset's training split, seen by the competitors in training; on the other 140 the order is the same (SAM3-Sp 0.596, SSP-SAM-224 0.619, SSP-SAM-336 0.680, EVF-SAM2 0.694, EVF-SAM 0.709).
