@@ -75,7 +75,7 @@ Run the unit tests, which need no GPU, weights or datasets, with `uv run pytest`
 | `reranker/` | Separate environment for an earlier approach: a vision-language reranker over SAM 3's candidates |
 | `tools/review/` | Browser page used to review our 211 expressions |
 | `paper/` | Paper source, and the scripts that draw its figures |
-| `report/`, `proposal/` | Working report of October 2026, superseded by `paper/`, and the project proposal |
+| `proposal/` | Project proposal |
 | `docs/REPRODUCE.md` | Step-by-step reproduction |
 | `experiments/LOG.md`, `SPEC.md` | Our working documents: a dated log of every experiment, including failed ones, and the original requirements. They use internal code names |
 
