@@ -6,6 +6,8 @@
 \usepackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{pgfgantt}
+\usepackage{fontspec}
+\usepackage{xeCJK}
 
 \definecolor{accent}{HTML}{1F5FAD}
 \definecolor{bad}{HTML}{C0392B}
@@ -20,6 +22,8 @@
 \setbeamertemplate{itemize items}[circle]
 \setbeamertemplate{footline}{%
   \hfill\usebeamerfont{footline}\color{muted}\insertframenumber/\inserttotalframenumber\hspace*{1.2em}\vspace*{0.6em}}
+
+\setCJKmainfont{Noto Sans CJK TC}
 
 % Visible placeholder, replace before presenting.
 \newcommand{\placeholder}[1]{\textcolor{bad}{[#1]}}
@@ -50,8 +54,8 @@
 \title{Where Does SAM3 Lose ``Left''?}
 \subtitle{Diagnosing and Repairing Spatial Grounding in SAM3\\[0.3em]
   \small Investigation Track --- Proposal}
-\author{\placeholder{Team member 1 --- Student ID}\\\placeholder{Team member 2 --- Student ID}}
-\institute{\placeholder{Course name}}
+\author{陳勇叡 113062119 \\ 鄭家縉 113062207 \\ 徐皓恩 113062304 \\ 黃振軒 113062320 \\ 蔡昕翰 114000110 }
+\institute{Introduction to Machine Learning}
 \date{November 3, 2026}
 
 \begin{document}
@@ -204,12 +208,11 @@
   \begin{tabular}{@{}lccccc@{}}
     \toprule
     \textbf{Workstream} & Data + eval & Diagnosis & SAM3-Sp redesign & Selector reference & Report\\
-    \textbf{Owner} & \placeholder{Name} & \placeholder{Name} & \placeholder{Name} & \placeholder{Name} & \placeholder{All}\\
+    \textbf{Owner} & 陳勇叡 & 鄭家縉 & 徐皓恩\&黃振軒 & 蔡昕翰 & All\\
     \bottomrule
   \end{tabular}
 
   \vspace{0.3em}
-  {\scriptsize\color{muted}Compute: $\le$ 2 V100s (Slurm, \texttt{art2})}
 \end{frame}
 
 \end{document}
