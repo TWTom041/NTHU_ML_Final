@@ -4,6 +4,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+MATCH_IOU = 0.5  # a mask or box counts as an object from this IoU on
+
 
 def upsample_mask_logits(mask_logits: torch.Tensor, height: int, width: int) -> torch.Tensor:
     """(..., h, w) low-res logits -> (..., height, width) bool masks, as Sam3Processor does."""

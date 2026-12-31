@@ -21,13 +21,12 @@ from PIL import Image
 
 from spatial_sam3.data import refcoco, refl4
 from spatial_sam3.lexicon import RELATION_TYPES
-from spatial_sam3.masks import upsample_mask_logits
+from spatial_sam3.masks import MATCH_IOU, upsample_mask_logits
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
 
 SPLIT = "val"
 BATCH = 8
-MATCH_IOU = 0.5
 MACC_THRESHOLDS = np.arange(0.5, 1.0, 0.05)  # Ref-L4's mAcc@0.5:0.95 (IoU > threshold)
 SMALL, LARGE = 128, 256  # Ref-L4 size buckets on sqrt(box area)
 RUN_DIR = ML_ROOT / "runs/refl4_baseline_val"

@@ -46,12 +46,12 @@ uv sync --locked                   # Python 3.12 environment in .venv
 scripts/download_data.sh sam3      # SAM 3 weights, 3.5 GB, checked against their sha256
 
 uv run spatial-sam3 segment results/official/demo/trees/two_trees_a.jpg \
-    "the tree on the left" --method sam3sp -o mask.png --overlay overlay.png
+    "the tree on the left" -o mask.png --overlay overlay.png
 ```
 
 The SAM 3-Sp weights (2 MB) are in this repository, in `checkpoints/`. `overlay.png` should look like [this committed example](results/official/demo/trees/two_trees_a_left_final_overlay.jpg).
 
-- `--method sam3sp` is the method of the paper, and `--method sam3` is plain SAM 3. Without `--method`, the CLI runs `final`: SAM 3-Sp plus geometry rules for "near"-type phrases ("next to", "beside", "closest to", ...).
+- The default is SAM 3-Sp, the model of the paper. `--method sam3` is plain SAM 3. `--method final` adds geometry rules for "near"-type phrases ("next to", "beside", "closest to", ...), which help on RefCOCO/+/g (+0.007 gIoU on ordinal and relative expressions) but hurt on Ref-L4 (-0.017).
 - Without a GPU, add `--device cpu`. One image takes under a minute on four CPU cores and needs about 8 GB of memory.
 - RTX 50-series GPUs need a newer PyTorch build than the pinned one: see [newer GPUs](docs/REPRODUCE.md#newer-gpus).
 

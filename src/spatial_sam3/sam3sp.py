@@ -178,6 +178,13 @@ def trainable_state(model: nn.Module) -> dict[str, torch.Tensor]:
     return {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad}
 
 
+def load_trainable_state(model: nn.Module, state: dict[str, torch.Tensor]) -> None:
+    """Load exactly the trained parameters; the frozen SAM3 weights are not part of `state`."""
+    mismatch = set(state) ^ {n for n, p in model.named_parameters() if p.requires_grad}
+    assert not mismatch, f"checkpoint and model differ in: {sorted(mismatch)[:5]}"
+    model.load_state_dict(state, strict=False)
+
+
 def save(model: nn.Module, path: Path, config: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"config": config, "state": trainable_state(model)}, path)
@@ -189,9 +196,7 @@ def load(model: nn.Module, path: Path) -> dict:
     config = ckpt["config"]
     build(model, coord=config["coord"], bidir=config["bidir"], bidir_mode=config.get("bidir_mode", "hard"),
           lora=config.get("lora", True))
-    missing = set(ckpt["state"]) - {n for n, _ in model.named_parameters()}
-    assert not missing, f"checkpoint parameters not in the model: {sorted(missing)[:5]}"
-    model.load_state_dict(ckpt["state"], strict=False)
+    load_trainable_state(model, ckpt["state"])
     return config
 
 

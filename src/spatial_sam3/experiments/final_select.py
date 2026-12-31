@@ -54,6 +54,7 @@ from spatial_sam3.evaluation import latency as latency_bench
 from spatial_sam3.evaluation.official import load_records
 from spatial_sam3.evaluation.summary import render_table
 from spatial_sam3.experiments import lv_candidates
+from spatial_sam3.masks import MATCH_IOU
 from spatial_sam3.parser import parse
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 from spatial_sam3.rules import NEAR
@@ -66,7 +67,6 @@ LV_SOURCES = ("target", "sentence")
 CANDIDATES = ("sam3sp", "sp+rulesSp-near", "sp+rulesSp-rel", "sp+rules-near", "sp+rules-rel", "sp+lv-target", "sp+lv-sentence")
 TYPES = ("absolute", "ordinal", "relative", "non-spatial")
 SELECT_MARGIN = 0.005
-MATCH_IOU = 0.5
 BOOTSTRAP = 2000
 AGENT_MEDIAN_S = 163.0  # SAM3 Agent dev225, 4 concurrent sessions; single-stream pending
 RUN_DIR = ML_ROOT / "runs/final_select"

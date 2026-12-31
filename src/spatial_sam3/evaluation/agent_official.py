@@ -41,6 +41,7 @@ from spatial_sam3.data import refcoco
 from spatial_sam3.evaluation.benchmarks import REFCOCO_BENCHMARKS
 from spatial_sam3.evaluation.latency import SAMPLE_PATH as LATENCY_SAMPLE_PATH
 from spatial_sam3.evaluation.latency import load_sample as load_latency_sample
+from spatial_sam3.masks import MATCH_IOU
 from spatial_sam3.paths import DERIVED_DIR, ML_ROOT, REPO_ROOT, RESULTS_DIR
 
 SAMPLE_PATH = DERIVED_DIR / "agent_sample.csv"
@@ -66,7 +67,6 @@ AGENTS = {
                                 "official-27b", "latency-27b", "agent_sample_27b"),
 }
 WARMUP = 2
-MATCH_IOU = 0.5
 SUBSETS = ("spatial", "absolute", "ordinal", "relative")
 SAMPLE_COLUMNS = ["benchmark", "dataset", "split", "sent_id", "image_id", "relation", "sentence"]
 

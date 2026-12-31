@@ -17,12 +17,11 @@ import torch
 
 from spatial_sam3.agent_runner import DEFAULT_MODEL, AgentRunner, decode_final_masks
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.masks import iou
+from spatial_sam3.masks import MATCH_IOU, iou
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
 
 SEED = 0
-MATCH_IOU = 0.5
 
 
 def stratified_sample(per_cell: int) -> pd.DataFrame:

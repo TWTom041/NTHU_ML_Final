@@ -32,11 +32,11 @@ from spatial_sam3.data import refcoco
 from spatial_sam3.evaluation import summary
 from spatial_sam3.evaluation.benchmarks import Benchmark, resolve
 from spatial_sam3.lexicon import RELATION_TYPES
+from spatial_sam3.masks import MATCH_IOU
 from spatial_sam3.paths import ML_ROOT, RESULTS_DIR
 
 RUNS_DIR = ML_ROOT / "runs/official"
 OUT_DIR = RESULTS_DIR / "official"
-MATCH_IOU = 0.5
 FULL_OUT_DIR = RESULTS_DIR / "official_full"
 SUBSETS = ("spatial", *reversed(RELATION_TYPES))  # spatial, absolute, ordinal, relative
 

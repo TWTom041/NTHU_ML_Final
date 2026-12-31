@@ -42,7 +42,7 @@ from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
 from spatial_sam3.experiments.prompt_sensitivity import find_cases
-from spatial_sam3.masks import box_iou_xyxy
+from spatial_sam3.masks import MATCH_IOU, box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
 
@@ -58,7 +58,6 @@ PATCH_IN = {r: CONDITIONS.index(tuple(int(k != i) for k in range(3))) for i, r i
 PATCH_OUT = {r: CONDITIONS.index(tuple(int(k == i) for k in range(3))) for i, r in enumerate(ROUTES)}
 KINDS = ("sufficiency", "necessity")
 MIN_EFFECT = 0.5
-MATCH_IOU = 0.5
 BOOTSTRAP = 1000
 SEED = 0
 CACHE_DIR = ML_ROOT / "features"

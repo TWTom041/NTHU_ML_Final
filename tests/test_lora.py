@@ -113,3 +113,14 @@ def test_a_checkpoint_with_unknown_parameters_is_rejected(tmp_path):
     torch.save({"config": config, "state": sam3sp.trainable_state(model) | {"decoder.lora_a": torch.zeros(1)}}, tmp_path / "bad.pt")
     with pytest.raises(AssertionError, match="decoder.lora_a"):
         sam3sp.load(tiny_sam3(), tmp_path / "bad.pt")
+
+
+def test_a_checkpoint_without_part_of_the_adapter_is_rejected(tmp_path):
+    model, config = tiny_sam3(), {"coord": False, "bidir": False}
+    sam3sp.build(model, **config)
+    state = sam3sp.trainable_state(model)
+    dropped = next(iter(state))
+    del state[dropped]
+    torch.save({"config": config, "state": state}, tmp_path / "partial.pt")
+    with pytest.raises(AssertionError, match=dropped):
+        sam3sp.load(tiny_sam3(), tmp_path / "partial.pt")

@@ -19,14 +19,13 @@ from PIL import Image
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.masks import upsample_mask_logits
+from spatial_sam3.masks import MATCH_IOU, upsample_mask_logits
 from spatial_sam3.sam3_runner import Sam3Runner
 
 SEED = 0
 NON_SPATIAL_SAMPLE = 2000
 BATCH = 8
 SELECT_THRESHOLD = 0.5
-MATCH_IOU = 0.5
 PARTIAL_IOU = 0.1
 MAX_SELECTED = 50
 TOP1_BUCKETS = ("correct", "wrong instance", "wrong object", "partial mask", "miss")

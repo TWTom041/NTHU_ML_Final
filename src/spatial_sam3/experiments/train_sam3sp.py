@@ -201,7 +201,7 @@ def train(runner: Sam3Runner, groups_params: dict, cond: Condition, steps: int, 
     optimizer, scheduler = make_optimizer(0)
     if resume.exists():
         st = torch.load(resume, map_location="cpu", weights_only=False)
-        model.load_state_dict(st["state"], strict=False)
+        sam3sp.load_trainable_state(model, st["state"])
         phase = st["phase"]
         optimizer, scheduler = make_optimizer(phase)
         optimizer.load_state_dict(st["optimizer"])
@@ -349,7 +349,7 @@ def main() -> None:
     final = CKPT_DIR / f"{run}.pt"
     if final.exists():
         ckpt = torch.load(final, map_location="cpu")
-        model.load_state_dict(ckpt["state"], strict=False)
+        sam3sp.load_trainable_state(model, ckpt["state"])
         log = ckpt["config"]["train"]
         print(f"loaded trained state from {final}", flush=True)
     else:

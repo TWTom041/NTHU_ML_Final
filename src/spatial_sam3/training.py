@@ -14,10 +14,9 @@ from pycocotools.coco import COCO
 from spatial_sam3.data import refcoco, splits
 from spatial_sam3.evaluation.dev import dev_expressions, evaluate_image
 from spatial_sam3.lexicon import default_lexicon
-from spatial_sam3.masks import box_iou_xyxy
+from spatial_sam3.masks import MATCH_IOU, box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT
 
-MATCH_IOU = 0.5
 EXPRESSIONS_PER_STEP = 8
 
 

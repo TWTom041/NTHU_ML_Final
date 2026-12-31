@@ -33,11 +33,10 @@ from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
 from spatial_sam3.experiments.sam3sp_mask_probe import load_model
-from spatial_sam3.masks import upsample_mask_logits
+from spatial_sam3.masks import MATCH_IOU, upsample_mask_logits
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
 
 SEED = 0
-MATCH_IOU = 0.5
 CROWD_FRACTION = 0.5
 NMS_IOU = 0.5
 SCORE_THRESHOLD = 0.5  # Sam3Processor default

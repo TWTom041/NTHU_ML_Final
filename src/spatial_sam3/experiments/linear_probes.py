@@ -37,13 +37,12 @@ from PIL import Image
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.masks import box_iou_xyxy
+from spatial_sam3.masks import MATCH_IOU, box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, ML_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Sam3Runner
 
 SEED = 0
 BATCH = 8
-MATCH_IOU = 0.5
 FEATURES_PATH = ML_ROOT / "features/b1b_dev.npz"
 META_PATH = ML_ROOT / "features/b1b_dev_meta.parquet"
 OUT_JSON = RESULTS_DIR / "linear_probes.json"

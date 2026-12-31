@@ -456,7 +456,7 @@ REGISTRY: dict[str, MethodSpec] = {
     ),
 }
 # The declared final pipeline, selected on dev by experiments/final_select.py.
-DEFAULT_METHOD = "final"
+DEFAULT_METHOD = "sam3sp"
 
 
 def build(name: str, device: str = "cuda") -> Method:

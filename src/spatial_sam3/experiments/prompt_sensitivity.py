@@ -29,7 +29,7 @@ from PIL import Image
 from pycocotools.coco import COCO
 
 from spatial_sam3.data import refcoco, splits
-from spatial_sam3.masks import box_iou_xyxy
+from spatial_sam3.masks import MATCH_IOU, box_iou_xyxy
 from spatial_sam3.paths import DATA_ROOT, RESULTS_DIR
 from spatial_sam3.sam3_runner import Grounding, Sam3Runner
 
@@ -37,7 +37,6 @@ SEED = 0
 CASES_PER_AXIS = 200
 MIN_AREA_FRAC = 0.01  # instance area / image area
 MIN_SEPARATION = 0.15  # center distance of the extreme instances / image extent
-MATCH_IOU = 0.5
 SELECT_THRESHOLD = 0.5  # Sam3Processor default confidence threshold
 # Per axis: phrasing templates (first relation, second relation); {x} is the category name.
 TEMPLATES = {

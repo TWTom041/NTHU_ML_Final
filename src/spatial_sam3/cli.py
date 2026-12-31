@@ -64,8 +64,7 @@ def main(argv: list[str] | None = None) -> int:
         "--method",
         choices=list(methods.REGISTRY),
         default=methods.DEFAULT_METHOD,
-        help=f"pipeline (default: {methods.DEFAULT_METHOD}, the declared final pipeline, "
-        "selected on dev in results/final_select_dev.md)",
+        help=f"pipeline (default: {methods.DEFAULT_METHOD}, the model of the paper)",
     )
     seg.add_argument(
         "--device",
