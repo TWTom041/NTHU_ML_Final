@@ -110,13 +110,17 @@ Modules are under `spatial_sam3.`; run them with `uv run python -m spatial_sam3.
 
 ## Team
 
-| Led by | Area |
-|---|---|
-| 陳勇叡 | Data and evaluation: datasets, image-disjoint splits, benchmarks, metrics, comparison with SAM 3 Agent |
-| 鄭家縉 | Diagnosis of SAM 3: error analysis, linear probe, activation patching, training of single components |
-| 徐皓恩, 黃振軒 | SAM 3-Sp: training objective, training variants and controls, architectural additions |
-| 蔡昕翰 | Reference selectors: geometric rules and a vision-language reranker over SAM 3's candidates |
-| All | Research questions, interpretation of the results, presentation and report |
+We worked in the same room: we decided together what to ask of the AI assistant and discussed its results until we understood them. Each member was responsible for one part:
+
+| Member | Account | Responsible for |
+|---|---|---|
+| 陳勇叡 | [RaphaelWiwos](https://github.com/RaphaelWiwos) | Data and image-disjoint splits, comparison with SAM 3 Agent (8B and 27B), label audit, reproduction guide |
+| 鄭家縉 | [JohnSmith24533](https://github.com/JohnSmith24533) | Diagnosis of SAM 3: linear probes, activation patching, attention sink, the lost ability to find all instances |
+| 徐皓恩 | [snshawntin](https://github.com/snshawntin) | Training with SAM 3's own loss, comparison of losses and correct answers, reproduction of eSAM, full official splits |
+| 黃振軒 | [NEVERLAND0407](https://github.com/NEVERLAND0407) | Training controls, second detector (Grounding DINO), SAM3-I, speed comparison |
+| 蔡昕翰 | [TWTom041](https://github.com/TWTom041) | Reference selectors (rules and rerankers), Templates, evaluation and timing tools |
+
+We assigned each commit afterwards to the member responsible for that part; commit dates are therefore not the original ones.
 
 An AI coding assistant wrote most of the code, ran the experiments under our direction, and drafted text. It also drafted the 211 hard expressions. We confirmed those as a set, not one by one.
 

@@ -425,21 +425,21 @@ On development data, wrong answers fall from 38\% to 21\% of expressions. Missed
 
 \begin{figure}[!tb]
 \centering
-\includegraphics[width=0.88\linewidth]{failures.pdf}
+\includegraphics[width=0.8\linewidth]{failures.pdf}
 \caption{Failures on development data. (a) By type. (b) Failure rate by the number of instances of the referent's category in the image.}
 \label{fig:failures}
 \end{figure}
 
 \begin{figure}[!tb]
 \centering
-\includegraphics[width=0.82\linewidth]{qualitative.pdf}
+\includegraphics[width=0.77\linewidth]{qualitative.pdf}
 \caption{\sam{} (top) and \ours{} (bottom) on development images; yellow outlines mark the ground truth. Drawn at random from ordinal and relative expressions that only \ours{} gets right (first four) or that both get wrong (last), after filtering for legibility and leaving out doubtful labels.}
 \label{fig:qualitative}
 \end{figure}
 
 \begin{figure}[!tb]
 \centering
-\includegraphics[width=0.82\linewidth]{qualitative_failures.pdf}
+\includegraphics[width=0.77\linewidth]{qualitative_failures.pdf}
 \caption{Failures of \ours{}, drawn at random within three error types: wrong instance (three examples), incomplete mask, and missed object. Yellow outlines mark the ground truth; doubtful labels are left out.}
 \label{fig:qualfail}
 \end{figure}
@@ -457,14 +457,15 @@ Two problems remain. Finding all and choosing one compete in our model, so that 
 
 \enlargethispage{3\baselineskip}
 \section*{Author Contributions}
-The members named led these areas.
+We worked in the same room: we decided together what to ask of the AI assistant and discussed its results until we understood them. Each member was responsible for one part.
 \begin{itemize}
-\item \textbf{陳勇叡}: data and evaluation. Datasets and image-disjoint splits, benchmarks, metrics, and the comparison with \sam{} Agent.
-\item \textbf{鄭家縉}: diagnosis of \sam{}. Error analysis, linear probe, activation patching, and training of single components.
-\item \textbf{徐皓恩} and \textbf{黃振軒}: \ours{}. Training objective, training variants and controls, and architectural additions.
-\item \textbf{蔡昕翰}: selection methods as a reference. Geometric rules and a vision--language reranker over the candidates of \sam{}.
-\item \textbf{All}: research questions, interpretation of the results, presentation and report.
+\item \textbf{陳勇叡}: data and image-disjoint splits, the comparison with \sam{} Agent (8B and 27B), label audit, reproduction guide.
+\item \textbf{鄭家縉}: diagnosis of \sam{}: linear probes, activation patching, attention sink, and the lost ability to find all instances.
+\item \textbf{徐皓恩}: training with \sam{}'s own loss, the comparison of losses and correct answers, reproduction of eSAM, full official splits.
+\item \textbf{黃振軒}: training controls (names, focal loss, non-spatial expressions), Grounding DINO, SAM3-I and the speed comparison.
+\item \textbf{蔡昕翰}: reference selectors (rules and rerankers), Templates, evaluation and timing tools.
 \end{itemize}
+In the repository, we assigned each commit afterwards to the member responsible for that part; commit dates are therefore not the original ones.
 
 \section*{Use of AI Tools}
 An AI coding assistant wrote most of the code, ran the experiments and drafted text under the authors' direction. The authors are responsible for the content.
